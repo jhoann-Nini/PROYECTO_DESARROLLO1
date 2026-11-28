@@ -1737,24 +1737,31 @@ La cola (`GET /api/moderacion/resenas/en-revision`, §30.1) recalcula los dos mo
 - **Ruta:** `GET /api/moderacion/pendientes/resumen` (requiere rol `Moderador` o `Administrador` activo)
 - **Respuesta `200`:**
   ```json
-  { "revisionAutomatica": 3, "reportesResenas": 1, "reportesOfertas": 0, "total": 4 }
+  { "revisionAutomatica": 3, "reportesResenas": 1, "reportesOfertas": 0, "apelaciones": 0,
+    "comunidadRevision": 0, "comunidadReportes": 0, "comunidadApelaciones": 1, "total": 5 }
   ```
   - `revisionAutomatica`: reseñas activas en `PENDIENTE` (§30.1).
   - `reportesResenas` y `reportesOfertas`: reportes en `PENDIENTE` o `EN_REVISION`.
+  - `apelaciones`: apelaciones de reseñas pendientes (§33.6).
+  - `comunidadRevision`, `comunidadReportes` y `comunidadApelaciones`: la comunidad (§34.5 y §34.6).
+  - `total` suma todos los anteriores.
 - Solo devuelve cantidades: no expone contenido, autores ni reportantes.
 - **Errores:** `401`; `403` sin rol de moderación o con la cuenta suspendida.
 
 ## 33.5 Reincidencia con restricciones graduales
 Las restricciones se calculan a partir del historial de moderación; no se guardan. Diseño: `docs/superpowers/specs/2026-11-22-reincidencia-design.md`.
 
-- **Falta:** un `RECHAZAR`, o un `OCULTAR` sin un `RESTAURAR` posterior en la misma reseña, en los últimos 90 días. Cuenta también si el autor eliminó la reseña. El ocultamiento automático por 3 reportes no cuenta.
+- **Historial único (comunidad, fase 3, P2):** las faltas de las reseñas y las del foro suman juntas, y los escalones aplican en los dos espacios.
+- **Falta en una reseña:** un `RECHAZAR`, o un `OCULTAR` sin un `RESTAURAR` posterior en la misma reseña, en los últimos 90 días. Cuenta también si el autor eliminó la reseña. El ocultamiento automático por 3 reportes no cuenta.
+- **Falta en el foro** (`moderacion_comunidad_auditoria`, 030): un `RECHAZAR`, un `ELIMINAR_MODERADOR`, o un `OCULTAR` sin un `RESTAURAR` posterior sobre el mismo contenido, en los últimos 90 días. «Posterior» se decide por id de auditoría. Cuenta también si el autor eliminó el contenido. El ocultamiento por reportes no cuenta.
+- **No cuentan** las decisiones con una apelación `ACEPTADA` (§33.6 y §34.6). Aceptar una apelación levanta la restricción en la petición siguiente, sin caché.
 - **Escalones.** Los plazos se cuentan desde la falta más reciente:
 
   | Faltas | Restricción |
   |---|---|
   | 1 | Aviso en el perfil |
-  | 2 | Revisión previa durante 30 días: las reseñas nuevas o editadas quedan en `PENDIENTE` |
-  | 3 | Bloqueo durante 7 días: crear o editar reseñas y reportar reseñas u ofertas devuelve `403` con `Tu cuenta no puede publicar ni reportar hasta el dd/MM/yyyy HH:mm por reincidencia.` Eliminar una reseña propia sigue permitido |
+  | 2 | Revisión previa durante 30 días: las reseñas, publicaciones y respuestas nuevas o editadas quedan en `PENDIENTE` |
+  | 3 | Bloqueo durante 7 días: crear o editar reseñas, reportar reseñas u ofertas, y publicar, responder o editar en el foro devuelve `403` con `Tu cuenta no puede publicar ni reportar hasta el dd/MM/yyyy HH:mm por reincidencia.` Eliminar contenido propio, dar o retirar «Me gusta» y apelar siguen permitidos |
   | 4 o más | Aparece en la lista del administrador, que decide si suspende la cuenta (§33.2) |
 
 - **Cola de revisión (§30.1):** con 2 faltas o más, una reseña cuyo texto no tiene otros motivos muestra `riesgo: "MEDIO"` y el motivo `Revisión previa por reincidencia`.
@@ -1771,7 +1778,7 @@ Cualquier usuario autenticado.
 - **Errores:** `401`.
 
 ### `GET /api/admin/usuarios/reincidentes`
-Solo `Administrador`. Lista las cuentas **activas** con 4 faltas o más, ordenadas por número de faltas:
+Solo `Administrador`. Lista las cuentas **activas** con 4 faltas o más (sumando reseñas y foro), ordenadas por número de faltas:
 `[{ "idUsuario": 9, "nombre": "…", "correo": "…", "faltas": 5, "ultimaFalta": "…" }]`.
 **Errores:** `401`; `403` sin rol de administrador.
 
@@ -2012,4 +2019,56 @@ Por defecto, los abiertos (PENDIENTE y EN_REVISION). `estado` va en mayúsculas 
 - **Errores:** `400`; `403` (reporte propio o sobre contenido propio); `404`; `409` si el reporte ya está resuelto, otra persona lo resolvió a la vez o la acción no corresponde al estado del contenido.
 
 ### Contador del panel
-`GET /api/moderacion/pendientes/resumen` suma `comunidadRevision` (contenido PENDIENTE) y `comunidadReportes` (reportes abiertos) al `total`.
+`GET /api/moderacion/pendientes/resumen` suma `comunidadRevision` (contenido PENDIENTE), `comunidadReportes` (reportes abiertos) y `comunidadApelaciones` (apelaciones del foro pendientes, §34.6) al `total`.
+
+## 34.6 Apelaciones del foro (fase 3, migración 031)
+
+El autor apela una decisión de moderación sobre su publicación o respuesta. Mismas reglas que las de reseñas (§33.6): 15 días desde la decisión, una apelación por decisión y la resuelve otra persona con rol activo que no sea el autor ni el moderador de la decisión. PostgreSQL lo hace cumplir con los triggers de la 031.
+
+- **Se apelan** `RECHAZAR`, `OCULTAR` y `ELIMINAR_MODERADOR`, y solo la decisión más reciente de esas tres sobre el contenido (por id de auditoría).
+- **No se apela** si el autor eliminó el contenido, si el ocultamiento ya se restauró, fuera de plazo o si ya la apeló.
+- **Si se acepta,** la falta deja de contar (§33.5) y, en la misma transacción:
+  - un rechazo se publica, registrando `APROBAR` firmado por quien resuelve. La 031 solo lo permite si en esa transacción se aceptó la apelación del último `RECHAZAR`;
+  - un ocultamiento se restaura, registrando `RESTAURAR`;
+  - una eliminación no se deshace: solo se anula la falta;
+  - si el contenido cambió (editado, ya restaurado, eliminado o con una decisión igual posterior), solo se anula la falta y no se publica nada sin revisión.
+- **Si se rechaza:** la decisión queda firme.
+- **Bloqueo y suspensión:** un usuario bloqueado por reincidencia sí puede apelar. Una cuenta suspendida no puede.
+
+### `POST /api/comunidad/apelaciones`
+Autor autenticado. Cuerpo: `{ "idAuditoria": 41, "motivo": "No insulté a nadie" }`; el motivo es obligatorio, máximo 1000 caracteres.
+- **Respuesta `201`:** `{ idApelacion, estado: "PENDIENTE", motivo, respuesta: null, fechaSolicitud, fechaResolucion: null }`.
+- **Errores:**
+  - `400` sin `idAuditoria`, o motivo vacío o largo;
+  - `401`;
+  - `403` contenido ajeno o cuenta suspendida;
+  - `404` decisión inexistente;
+  - `409` decisión no apelable (APROBAR, RESTAURAR…), ya apelada, fuera de plazo, contenido eliminado por su autor, ocultamiento ya restaurado o decisión que no es la más reciente.
+
+### `GET /api/comunidad/apelaciones/mias`
+Requiere sesión (también es `GET`, pero no es público). Decisiones `RECHAZAR`, `OCULTAR` y `ELIMINAR_MODERADOR` de los últimos 90 días sobre publicaciones y respuestas del autor, incluidas las eliminadas, de la más reciente a la más antigua. Cada elemento trae:
+- `idAuditoria`, `tipo` (`PUBLICACION` o `RESPUESTA`), `idContenido`, `idPublicacion` (el hilo) y `titulo` (el de la publicación);
+- `contenidoRevisado`, `accion`, `motivoDecision`, `fechaDecision` y `plazoHasta`;
+- `apelable`, que indica si todavía puede apelarla;
+- `contenidoEliminado`;
+- `apelacion`, con el formato de la respuesta de `POST`, o `null`.
+
+### `GET /api/moderacion/comunidad/apelaciones?estado=PENDIENTE|ACEPTADA|RECHAZADA`
+Moderador o administrador. Por defecto, las `PENDIENTE`, de la más antigua a la más reciente. Cada elemento trae:
+- `idApelacion`, `estado`, `motivoApelacion`, `respuesta`, `fechaSolicitud` y `fechaResolucion`;
+- `tipo`, `idContenido`, `idPublicacion`, `titulo`, `contenidoRevisado`, `accion`, `motivoDecision` y `fechaDecision`;
+- `idAutor`, `nombreAutor`, `nombreModeradorOriginal` y `nombreModeradorResolucion`;
+- `contenidoEliminado` y `puedeResolver` (`false` si quien consulta es el autor o tomó la decisión);
+- `contenidoRevertido`: `null` en la cola.
+
+### `PUT /api/moderacion/comunidad/apelaciones/{id}/aceptar` y `/rechazar`
+Cuerpo opcional: `{ "respuesta": "…" }`, máximo 1000 caracteres.
+- Al aceptar, la respuesta es opcional. Si no se envía se guarda `Apelación aceptada: la decisión se revirtió.`, o, para una eliminación, `Apelación aceptada: la falta se anuló, pero el contenido eliminado no se puede recuperar.`
+- Al rechazar, la respuesta es obligatoria.
+- **Respuesta `200`:** el elemento de la cola, con `contenidoRevertido`: `true` si se publicó o restauró, `false` si solo se anuló la falta o se rechazó.
+- **Errores:**
+  - `400` rechazo sin respuesta;
+  - `401`;
+  - `403` sin rol de moderación, `Tú tomaste la decisión original; debe resolverla otra persona.` o `No puedes resolver una apelación sobre tu propio contenido.`;
+  - `404`;
+  - `409` `Esta apelación ya fue resuelta.` u otra persona la resolvió a la vez.

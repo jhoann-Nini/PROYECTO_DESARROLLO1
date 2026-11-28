@@ -28,9 +28,9 @@ function mensajeNivel(estado: EstadoReincidencia): string {
     case "BLOQUEO":
       return `No puedes publicar ni reportar hasta el ${formatear(estado.bloqueoHasta, FORMATO_FECHA_HORA)}.`;
     case "REVISION_PREVIA":
-      return `Tus reseñas pasarán por revisión antes de publicarse hasta el ${formatear(estado.revisionPreviaHasta, FORMATO_FECHA_HORA)}.`;
+      return `Tus reseñas, publicaciones y respuestas pasarán por revisión antes de publicarse hasta el ${formatear(estado.revisionPreviaHasta, FORMATO_FECHA_HORA)}.`;
     default:
-      return "Una de tus reseñas fue rechazada por moderación. Si se acumulan más, tus próximas reseñas pasarán por revisión antes de publicarse.";
+      return "Moderación rechazó, ocultó o eliminó una de tus reseñas o publicaciones del foro. Si se acumulan más, lo próximo que publiques pasará por revisión antes de publicarse.";
   }
 }
 

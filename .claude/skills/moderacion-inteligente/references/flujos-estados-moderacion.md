@@ -103,3 +103,34 @@ Migraciones en `proyectos/backend/src/main/resources/db/migration/` (copia en `p
   - `ModeracionComunidadPostgresTest` corre con `-Dtecreview.postgres.real=true` contra un
     PostgreSQL local con las migraciones.
   - Script `docs/sql/tests/030_verificacion_moderacion_comunidad.sql`.
+
+## Reincidencia y apelaciones (reseñas: 025 y 026; foro: 031)
+
+- **Reincidencia** (`service/ReincidenciaService.java`): se calcula al leer, sin guardar nada.
+  - Historial único: suma las faltas de reseñas (`ResenaModeracionAuditoriaRepository`) y del foro
+    (`ModeracionComunidadAuditoriaRepository.FALTA`) de los últimos 90 días.
+  - Falta: `RECHAZAR`, `OCULTAR` sin `RESTAURAR` posterior (por id) y, en el foro, `ELIMINAR_MODERADOR`.
+    No cuenta si tiene una apelación `ACEPTADA`.
+  - Escalones: 2 faltas, revisión previa 30 días; 3, bloqueo 7 días (publicar, editar, responder y
+    reportar; no «Me gusta», eliminar lo propio ni apelar); 4, lista del administrador.
+- **Apelaciones de reseñas** (026): `ApelacionService`, `/api/apelaciones` y `/api/moderacion/apelaciones`;
+  UI `components/perfil/DecisionesModeracion.tsx` y `components/moderacion/ColaApelaciones.tsx`.
+- **Apelaciones del foro** (031): `ApelacionComunidadService`, `/api/comunidad/apelaciones` y
+  `/api/moderacion/comunidad/apelaciones`; UI `components/perfil/DecisionesComunidad.tsx` y la vista
+  «Apelaciones» de `ColaComunidad.tsx`.
+  - Se apela `RECHAZAR`, `OCULTAR` o `ELIMINAR_MODERADOR`, solo la más reciente del contenido, en 15 días.
+  - Aceptar revierte en la misma transacción con `ModeracionComunidadService.revertirPorApelacion`:
+    `APROBAR` un rechazo (la 031 solo lo permite con la apelación del último `RECHAZAR` aceptada en esa
+    transacción, `id_transaccion_resolucion = txid_current()`) o `RESTAURAR` un ocultamiento. Una
+    eliminación no se deshace: solo se anula la falta.
+  - Guardar la apelación resuelta **antes** de la reversión; si no, el trigger rechaza el `APROBAR`.
+- **Invariantes propios:**
+  - una apelación por decisión, inmutable al resolverse y sin borrado;
+  - la resuelve otra persona con rol activo: ni el autor ni el moderador de la decisión;
+  - orden de bloqueo: al apelar, usuario y después contenido (lo hace el trigger de la 031; no bloquear
+    el contenido desde Java antes de insertar, o se interbloquea con responder); al resolver, apelación
+    y después contenido.
+- **Pruebas:** `ApelacionesComunidadIntegrationTest` (H2), `ApelacionesComunidadPostgresTest`,
+  `ApelacionComunidadConcurrenciaPostgresTest`, `ReincidenciaUnificadaIntegrationTest`; scripts
+  `docs/sql/tests/031_*`; E2E `e2e/pila-completa/reincidencia-unificada.spec.ts`.
+- **Documentación:** `proyectos/docs/api.md` §33.5, §33.6 y §34.6.

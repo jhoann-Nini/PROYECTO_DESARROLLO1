@@ -1,6 +1,6 @@
 ---
 name: moderacion-inteligente
-description: Usar cuando en TecReview se trabaje con moderación de reseñas, el filtro automático de contenido, reseñas pendientes o en revisión, reportes de reseñas o de ofertas (precio o enlace incorrecto), colas del panel de moderación, ocultar o restaurar contenido, umbrales de auto-ocultamiento, límites de reportes por hora o historiales de decisiones de moderadores.
+description: Usar cuando en TecReview se trabaje con moderación de reseñas, el filtro automático de contenido, reseñas pendientes o en revisión, reportes de reseñas o de ofertas (precio o enlace incorrecto), colas del panel de moderación, ocultar o restaurar contenido, umbrales de auto-ocultamiento, límites de reportes por hora, historiales de decisiones de moderadores, reincidencia (faltas, revisión previa, bloqueo) o apelaciones de decisiones, tanto en reseñas como en el foro de la comunidad.
 ---
 
 # Moderación TecReview
@@ -74,8 +74,12 @@ Resumen:
 Desde `proyectos/backend`:
 
 ```bash
-./mvnw test -Dtest='Moderacion*,ReporteResena*,ReporteOferta*,Resena*,RevisionResenas*'
+./mvnw test -Dtest='Moderacion*,ReporteResena*,ReporteOferta*,Resena*,RevisionResenas*,Reincidencia*,Apelacion*,Comunidad*'
 ```
+
+Las `*PostgresTest` y `*ConcurrenciaPostgresTest` corren con `-Dtecreview.postgres.real=true` contra un
+PostgreSQL local con las migraciones (ver la referencia); las de concurrencia confirman datos y van
+aparte, en una base desechable.
 
 `ReporteResenaPostgresIntegrationTest` necesita Docker. Desde `proyectos/frontend`:
 

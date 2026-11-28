@@ -715,6 +715,16 @@ A la fecha de esta actualización, el repositorio contiene las migraciones 001�
   - `reporte_comunidad_historial`: de solo inserción; cada cambio de estado de un reporte exige su evento. Quien resuelve no puede ser quien reportó ni el autor del contenido.
   - Ocultamiento por reportes: con 3 o más reportes no rechazados, `oculta_por_reportes = true`; con menos, false (mismo umbral que las reseñas).
   - Verificación: `docs/sql/tests/030_verificacion_moderacion_comunidad.sql`.
+- Apelaciones de la comunidad (migración 031, fase 3):
+  - `apelacion_comunidad`: una apelación por decisión (`id_auditoria` UNIQUE, FK a `moderacion_comunidad_auditoria`).
+    - Columnas: `id_autor`, `motivo` (de 1 a 1000 caracteres), `estado` (PENDIENTE, ACEPTADA o RECHAZADA), `fecha_solicitud`, `id_moderador`, `respuesta`, `fecha_resolucion` e `id_transaccion_resolucion`.
+    - Al insertar: solo de `RECHAZAR`, `OCULTAR` o `ELIMINAR_MODERADOR`, del autor del contenido, en 15 días y no si el autor eliminó el contenido. El trigger bloquea el usuario y después el contenido, el mismo orden que al publicar.
+    - Al resolver: una sola vez desde PENDIENTE; quien resuelve tiene rol activo y no es el autor ni el moderador de la decisión; la base fija `fecha_resolucion` e `id_transaccion_resolucion = txid_current()`.
+    - No se borra (DELETE y TRUNCATE prohibidos).
+  - Cambio en dos funciones de la 030: `APROBAR` sobre un contenido RECHAZADA, y RECHAZADA → PUBLICADA, solo si en la misma transacción se aceptó la apelación del último `RECHAZAR` de ese contenido (`fn_apelacion_comunidad_revierte_rechazo`). No reaplicar la 030 después de la 031.
+  - Reincidencia: las faltas del foro suman a las de reseñas; no cuentan las decisiones con apelación ACEPTADA.
+  - RLS sin políticas y sin privilegios para `anon` ni `authenticated`. Aplicada y verificada en Supabase el 26 de noviembre de 2026.
+  - Verificación: `docs/sql/tests/031_verificacion_apelaciones_comunidad.sql` y `031_verificacion_transacciones.sh`.
 
 ## 25.1 Modelo conceptual frente al esquema implementado
 

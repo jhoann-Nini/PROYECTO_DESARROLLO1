@@ -53,6 +53,8 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
   const [errorMotivo, setErrorMotivo] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [intento, setIntento] = useState(0);
 
   useEffect(() => {
     if (!idUsuario) return;
@@ -67,7 +69,7 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
     return () => {
       activo = false;
     };
-  }, [idUsuario]);
+  }, [idUsuario, intento]);
 
   if (!idUsuario || !decisiones || decisiones.length === 0) return null;
 
@@ -95,7 +97,14 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
       );
       setAbierta(null);
     } catch (err) {
-      setErrorEnvio(err instanceof ApiError ? err.message : "No fue posible enviar la apelación.");
+      if (err instanceof ApiError && err.status === 409) {
+        // La causa suele ser definitiva (ya apelada, ya restaurada, hay otra más reciente): recargar.
+        setAviso(err.message);
+        setAbierta(null);
+        setIntento((valor) => valor + 1);
+      } else {
+        setErrorEnvio(err instanceof ApiError ? err.message : "No fue posible enviar la apelación.");
+      }
     } finally {
       setEnviando(false);
     }
@@ -110,6 +119,11 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
         Decisiones de los últimos 90 días sobre tus publicaciones y respuestas en la comunidad. Si crees
         que alguna fue un error, puedes apelarla durante 15 días; la revisará otra persona.
       </p>
+      {aviso && (
+        <p role="alert" className="mt-2 text-xs text-status-error">
+          {aviso}
+        </p>
+      )}
       <ul className="mt-2 space-y-2">
         {decisiones.map((decision) => {
           const idMotivo = `motivo-apelacion-comunidad-${decision.idAuditoria}`;
@@ -137,8 +151,9 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
               )}
               {decision.contenidoEliminado ? (
                 <p className="mt-2 text-xs text-subtle">
-                  Si apelas y te dan la razón, la falta deja de contar, pero el contenido eliminado no se
-                  puede recuperar.
+                  {decision.apelable
+                    ? "Si apelas y te dan la razón, la falta deja de contar, pero el contenido eliminado no se puede recuperar."
+                    : "El contenido eliminado no se puede recuperar."}
                 </p>
               ) : (
                 <Link
@@ -152,6 +167,13 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
                 <p className="mt-2 text-xs text-ink">
                   <span className="font-medium">Respuesta de moderación: </span>
                   {decision.apelacion.respuesta}
+                </p>
+              )}
+
+              {!decision.apelable && !decision.apelacion && (
+                <p className="mt-2 text-xs text-subtle">
+                  Ya no se puede apelar: venció el plazo, el contenido cambió o hay una decisión más reciente
+                  sobre él.
                 </p>
               )}
 

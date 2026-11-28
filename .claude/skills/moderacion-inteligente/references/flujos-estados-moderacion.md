@@ -110,7 +110,9 @@ Migraciones en `proyectos/backend/src/main/resources/db/migration/` (copia en `p
   - Historial único: suma las faltas de reseñas (`ResenaModeracionAuditoriaRepository`) y del foro
     (`ModeracionComunidadAuditoriaRepository.FALTA`) de los últimos 90 días.
   - Falta: `RECHAZAR`, `OCULTAR` sin `RESTAURAR` posterior (por id) y, en el foro, `ELIMINAR_MODERADOR`.
-    No cuenta si tiene una apelación `ACEPTADA`.
+    No cuenta si tiene una apelación `ACEPTADA`. En el foro, como máximo una falta por contenido
+    (`GROUP BY` publicación o respuesta en `findFechasFaltasDelAutorDesde` y `COUNT(DISTINCT …)` en
+    `contarFaltasPorAutorDesde`).
   - Escalones: 2 faltas, revisión previa 30 días; 3, bloqueo 7 días (publicar, editar, responder y
     reportar; no «Me gusta», eliminar lo propio ni apelar); 4, lista del administrador.
 - **Apelaciones de reseñas** (026): `ApelacionService`, `/api/apelaciones` y `/api/moderacion/apelaciones`;

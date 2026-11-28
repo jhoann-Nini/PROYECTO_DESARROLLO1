@@ -74,6 +74,7 @@ describe("DecisionesComunidad", () => {
 
     await screen.findByText("Texto de la respuesta revisada");
     expect(screen.queryByRole("button", { name: /apelar/i })).toBeNull();
+    expect(screen.getByText(/ya no se puede apelar/i)).toBeDefined();
   });
 
   it("apelacionPendienteMuestraSuEstado y la respuesta de moderación", async () => {
@@ -92,8 +93,8 @@ describe("DecisionesComunidad", () => {
     expect(screen.getByText(/El texto incumple las normas/)).toBeDefined();
   });
 
-  it("un 409 muestra el mensaje del servidor", async () => {
-    mockDecisiones.mockResolvedValue([APELABLE]);
+  it("un 409 muestra el mensaje del servidor y recarga la lista", async () => {
+    mockDecisiones.mockResolvedValueOnce([APELABLE]).mockResolvedValueOnce([{ ...APELABLE, apelable: false }]);
     mockCrear.mockRejectedValue(new ApiError("El contenido ya fue restaurado; esta decisión ya no cuenta como falta.", 409));
     render(<DecisionesComunidad idUsuario={1} />);
     fireEvent.click(await screen.findByRole("button", { name: /apelar la decisión/i }));
@@ -101,6 +102,19 @@ describe("DecisionesComunidad", () => {
     fireEvent.click(screen.getByRole("button", { name: "Enviar apelación" }));
 
     expect((await screen.findByRole("alert")).textContent).toMatch(/ya fue restaurado/);
+    await waitFor(() => expect(mockDecisiones).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByRole("button", { name: /apelar la decisión/i })).toBeNull());
+    expect(screen.getByRole("alert").textContent).toMatch(/ya fue restaurado/);
+  });
+
+  it("lo eliminado que ya no se apela no promete anular la falta", async () => {
+    mockDecisiones.mockResolvedValue([
+      { ...APELABLE, accion: "ELIMINAR_MODERADOR", contenidoEliminado: true, apelable: false },
+    ]);
+    render(<DecisionesComunidad idUsuario={1} />);
+
+    expect(await screen.findByText(/el contenido eliminado no se puede recuperar/i)).toBeDefined();
+    expect(screen.queryByText(/si apelas/i)).toBeNull();
   });
 
   it("una eliminación dice que el contenido no se recupera y no ofrece «Ver publicación»", async () => {

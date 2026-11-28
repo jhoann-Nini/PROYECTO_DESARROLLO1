@@ -1754,6 +1754,7 @@ Las restricciones se calculan a partir del historial de moderación; no se guard
 - **Historial único (comunidad, fase 3, P2):** las faltas de las reseñas y las del foro suman juntas, y los escalones aplican en los dos espacios.
 - **Falta en una reseña:** un `RECHAZAR`, o un `OCULTAR` sin un `RESTAURAR` posterior en la misma reseña, en los últimos 90 días. Cuenta también si el autor eliminó la reseña. El ocultamiento automático por 3 reportes no cuenta.
 - **Falta en el foro** (`moderacion_comunidad_auditoria`, 030): un `RECHAZAR`, un `ELIMINAR_MODERADOR`, o un `OCULTAR` sin un `RESTAURAR` posterior sobre el mismo contenido, en los últimos 90 días. «Posterior» se decide por id de auditoría. Cuenta también si el autor eliminó el contenido. El ocultamiento por reportes no cuenta.
+  - **Como máximo una falta por contenido:** varias decisiones sobre la misma publicación o respuesta (por ejemplo, ocultarla y después eliminarla) cuentan como una sola, con la fecha de la más reciente. Si se acepta la apelación de la última, una decisión anterior sobre ese contenido que siga contando mantiene esa falta.
 - **No cuentan** las decisiones con una apelación `ACEPTADA` (§33.6 y §34.6). Aceptar una apelación levanta la restricción en la petición siguiente, sin caché.
 - **Escalones.** Los plazos se cuentan desde la falta más reciente:
 

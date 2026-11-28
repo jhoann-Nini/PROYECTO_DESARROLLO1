@@ -25,6 +25,7 @@ test("una moderadora rechaza lo retenido y acepta un reporte ocultando el conten
     "GET /api/usuarios/me/reincidencia": (r) => json(r, 200, { faltas: 0, nivel: "NINGUNO", ultimaFalta: null,
       revisionPreviaHasta: null, bloqueoHasta: null, proximaCaducidad: null }),
     "GET /api/apelaciones/mias": (r) => json(r, 200, []),
+    "GET /api/comunidad/apelaciones/mias": (r) => json(r, 200, []),
     "GET /api/moderacion/resenas/reportadas": (r) => json(r, 200, []),
     "GET /api/moderacion/pendientes/resumen": (r) => json(r, 200, resumen),
     "GET /api/moderacion/comunidad/en-revision": (r) => json(r, 200, decisiones.length ? [] : [pendiente]),

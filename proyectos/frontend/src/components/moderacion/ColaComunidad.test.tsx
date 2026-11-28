@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { ElementoRevisionComunidad, ReporteModeracionComunidad } from "@/types/comunidad";
+import type { ApelacionComunidadModeracion, ElementoRevisionComunidad, ReporteModeracionComunidad } from "@/types/comunidad";
 
 const api = vi.hoisted(() => ({
   obtenerColaRevisionComunidad: vi.fn(),
   obtenerReportesComunidad: vi.fn(),
   decidirModeracionComunidad: vi.fn(),
   resolverReporteComunidad: vi.fn(),
+  obtenerApelacionesComunidad: vi.fn(),
+  resolverApelacionComunidad: vi.fn(),
 }));
 vi.mock("@/services/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/services/api")>()),
@@ -26,6 +28,21 @@ const reporte: ReporteModeracionComunidad = {
   autorContenido: "Luis", reportante: "Bea", motivo: "spam", descripcion: null, estado: "PENDIENTE",
   fechaCreacion: "2026-11-25T11:00:00", reportesActivos: 2, ocultaPorReportes: false, ocultaPorModeracion: false, eliminada: false,
 };
+
+const apelacion: ApelacionComunidadModeracion = {
+  idApelacion: 3, estado: "PENDIENTE", motivoApelacion: "No insulté a nadie", respuesta: null,
+  fechaSolicitud: "2026-11-26T10:00:00", fechaResolucion: null, tipo: "PUBLICACION", idContenido: 4, idPublicacion: 4,
+  titulo: "Mala atención", contenidoRevisado: "Mala atención\n\nel vendedor fue grosero", accion: "RECHAZAR",
+  motivoDecision: "Lenguaje ofensivo", fechaDecision: "2026-11-25T10:00:00", idAutor: 2, nombreAutor: "Ana",
+  nombreModeradorOriginal: "Mod Uno", nombreModeradorResolucion: null, contenidoEliminado: false,
+  puedeResolver: true, contenidoRevertido: null,
+};
+
+async function abrirApelaciones() {
+  api.obtenerColaRevisionComunidad.mockResolvedValue([]);
+  render(<ColaComunidad onCambio={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("button", { name: /^apelaciones/i }));
+}
 
 afterEach(() => {
   cleanup();
@@ -132,5 +149,71 @@ describe("ColaComunidad", () => {
 
     await waitFor(() => expect(api.resolverReporteComunidad).toHaveBeenCalledWith(9, "aceptar",
       { justificacion: "Es spam", accion: "OCULTAR" }));
+  });
+
+  describe("vista Apelaciones", () => {
+    it("muestra el motivo del autor, la decisión original y el texto revisado", async () => {
+      api.obtenerApelacionesComunidad.mockResolvedValue([apelacion]);
+      await abrirApelaciones();
+
+      expect(await screen.findByText("No insulté a nadie")).toBeTruthy();
+      expect(screen.getByText(/el vendedor fue grosero/)).toBeTruthy();
+      expect(screen.getByText(/Mod Uno/)).toBeTruthy();
+      expect(screen.getByText(/Lenguaje ofensivo/)).toBeTruthy();
+    });
+
+    it("rechazarApelacionExigeRespuesta", async () => {
+      api.obtenerApelacionesComunidad.mockResolvedValue([apelacion]);
+      await abrirApelaciones();
+      fireEvent.click(await screen.findByRole("button", { name: "Rechazar la apelación de Ana" }));
+
+      expect(screen.getByRole("alert").textContent).toMatch(/escribe una respuesta/i);
+      expect(api.resolverApelacionComunidad).not.toHaveBeenCalled();
+    });
+
+    it("aceptar sin respuesta revierte y avisa al panel", async () => {
+      api.obtenerApelacionesComunidad.mockResolvedValue([apelacion]);
+      api.resolverApelacionComunidad.mockResolvedValue({ ...apelacion, estado: "ACEPTADA", contenidoRevertido: true });
+      const onCambio = vi.fn();
+      api.obtenerColaRevisionComunidad.mockResolvedValue([]);
+      render(<ColaComunidad onCambio={onCambio} />);
+      fireEvent.click(await screen.findByRole("button", { name: /^apelaciones/i }));
+      fireEvent.click(await screen.findByRole("button", { name: "Aceptar la apelación de Ana" }));
+
+      await waitFor(() => expect(api.resolverApelacionComunidad).toHaveBeenCalledWith(3, "aceptar", undefined));
+      expect((await screen.findByRole("status")).textContent).toMatch(/se publicó o se restauró/i);
+      expect(screen.queryByText("No insulté a nadie")).toBeNull();
+      expect(onCambio).toHaveBeenCalled();
+    });
+
+    it("aceptarEliminacionAvisaQueSigueEliminada", async () => {
+      const eliminacion = { ...apelacion, accion: "ELIMINAR_MODERADOR" as const, contenidoEliminado: true };
+      api.obtenerApelacionesComunidad.mockResolvedValue([eliminacion]);
+      api.resolverApelacionComunidad.mockResolvedValue({ ...eliminacion, estado: "ACEPTADA", contenidoRevertido: false });
+      await abrirApelaciones();
+
+      expect(await screen.findByText(/aceptar solo anula la falta/i)).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Aceptar la apelación de Ana" }));
+
+      expect((await screen.findByRole("status")).textContent).toMatch(/sigue eliminado/i);
+    });
+
+    it("quien tomó la decisión no puede resolverla", async () => {
+      api.obtenerApelacionesComunidad.mockResolvedValue([{ ...apelacion, puedeResolver: false }]);
+      await abrirApelaciones();
+
+      expect((await screen.findByRole("button", { name: "Aceptar la apelación de Ana" }) as HTMLButtonElement).disabled).toBe(true);
+      expect(screen.getByText(/debe resolverla otra persona/i)).toBeTruthy();
+    });
+
+    it("un 409 recarga y explica", async () => {
+      api.obtenerApelacionesComunidad.mockResolvedValueOnce([apelacion]).mockResolvedValueOnce([]);
+      api.resolverApelacionComunidad.mockRejectedValue(new ApiError("Esta apelación ya fue resuelta.", 409));
+      await abrirApelaciones();
+      fireEvent.click(await screen.findByRole("button", { name: "Aceptar la apelación de Ana" }));
+
+      expect(await screen.findByText("Esta apelación ya fue resuelta.")).toBeTruthy();
+      await waitFor(() => expect(api.obtenerApelacionesComunidad).toHaveBeenCalledTimes(2));
+    });
   });
 });

@@ -120,6 +120,8 @@ export interface ResumenPendientesModeracion {
   comunidadRevision?: number;
   /** Reportes de la comunidad pendientes o en revisión (fase 2). */
   comunidadReportes?: number;
+  /** Apelaciones del foro pendientes (fase 3). */
+  comunidadApelaciones?: number;
   total: number;
 }
 

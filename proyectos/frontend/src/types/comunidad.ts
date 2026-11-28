@@ -1,5 +1,7 @@
 /** Comunidad (fase 1): contratos de /api/comunidad. Ver proyectos/docs/api.md. */
 
+import type { Apelacion, EstadoApelacion } from "@/types/moderacion";
+
 export type TipoPublicacion = "GENERAL" | "PRODUCTO";
 export type OrdenComunidad = "actividad" | "recientes";
 export type EstadoModeracionComunidad = "PUBLICADA" | "PENDIENTE" | "RECHAZADA";
@@ -127,4 +129,52 @@ export interface ReporteModeracionComunidad {
   ocultaPorReportes: boolean;
   ocultaPorModeracion: boolean;
   eliminada: boolean;
+}
+
+/** Comunidad, fase 3: decisiones del foro que se pueden apelar (migración 031). */
+export type AccionApelableComunidad = "RECHAZAR" | "OCULTAR" | "ELIMINAR_MODERADOR";
+
+/** Decisión del foro sobre contenido propio (GET /api/comunidad/apelaciones/mias). */
+export interface DecisionComunidadApelable {
+  idAuditoria: number;
+  tipo: TipoContenidoComunidad;
+  idContenido: number;
+  /** El hilo: la publicación, o la publicación de la respuesta. */
+  idPublicacion: number;
+  titulo: string;
+  contenidoRevisado: string;
+  accion: AccionApelableComunidad;
+  motivoDecision: string;
+  fechaDecision: string;
+  plazoHasta: string;
+  apelable: boolean;
+  /** Eliminado (por moderación o por su autor): no se ofrece «Ver publicación». */
+  contenidoEliminado: boolean;
+  apelacion: Apelacion | null;
+}
+
+/** Apelación del foro en la cola de moderación (/api/moderacion/comunidad/apelaciones). */
+export interface ApelacionComunidadModeracion {
+  idApelacion: number;
+  estado: EstadoApelacion;
+  motivoApelacion: string;
+  respuesta: string | null;
+  fechaSolicitud: string;
+  fechaResolucion: string | null;
+  tipo: TipoContenidoComunidad;
+  idContenido: number;
+  idPublicacion: number;
+  titulo: string;
+  contenidoRevisado: string;
+  accion: AccionApelableComunidad;
+  motivoDecision: string;
+  fechaDecision: string;
+  idAutor: number;
+  nombreAutor: string;
+  nombreModeradorOriginal: string;
+  nombreModeradorResolucion: string | null;
+  contenidoEliminado: boolean;
+  puedeResolver: boolean;
+  /** Solo al resolver: true si se publicó o restauró; false si solo se anuló la falta. */
+  contenidoRevertido: boolean | null;
 }

@@ -41,6 +41,8 @@ import type { RolAdmin, UsuarioAdmin,
 } from "@/types/administracion";
 import type {
   AccionAlAceptarReporte,
+  ApelacionComunidadModeracion,
+  DecisionComunidadApelable,
   DecisionModeracionComunidad,
   ElementoRevisionComunidad,
   MotivoReporteComunidad,
@@ -1543,5 +1545,37 @@ export async function resolverReporteComunidad(
   return apiFetchAutenticado<{ idReporte: number; estado: string }>(
     `/api/moderacion/comunidad/reportes/${idReporte}/${resolucion}`,
     { method: "PUT", body: JSON.stringify(datos) },
+  );
+}
+
+/** Comunidad, fase 3: decisiones del foro sobre mi contenido (90 días), con su apelación. */
+export async function obtenerMisDecisionesComunidad(): Promise<DecisionComunidadApelable[]> {
+  return apiFetchAutenticado<DecisionComunidadApelable[]>("/api/comunidad/apelaciones/mias", { method: "GET" });
+}
+
+/** Comunidad, fase 3: apela una decisión del foro (motivo de 1 a 1000 caracteres). */
+export async function crearApelacionComunidad(idAuditoria: number, motivo: string): Promise<Apelacion> {
+  return apiFetchAutenticado<Apelacion>("/api/comunidad/apelaciones", {
+    method: "POST",
+    body: JSON.stringify({ idAuditoria, motivo: motivo.trim() }),
+  });
+}
+
+/** Comunidad, fase 3: cola de apelaciones del foro (por defecto, las pendientes). */
+export async function obtenerApelacionesComunidad(estado?: EstadoApelacion): Promise<ApelacionComunidadModeracion[]> {
+  const query = estado ? `?estado=${estado}` : "";
+  return apiFetchAutenticado<ApelacionComunidadModeracion[]>(`/api/moderacion/comunidad/apelaciones${query}`, { method: "GET" });
+}
+
+/** Comunidad, fase 3: acepta (respuesta opcional) o rechaza (respuesta obligatoria) una apelación del foro. */
+export async function resolverApelacionComunidad(
+  idApelacion: number,
+  decision: "aceptar" | "rechazar",
+  respuesta?: string,
+): Promise<ApelacionComunidadModeracion> {
+  const limpia = respuesta?.trim();
+  return apiFetchAutenticado<ApelacionComunidadModeracion>(
+    `/api/moderacion/comunidad/apelaciones/${idApelacion}/${decision}`,
+    { method: "PUT", body: JSON.stringify(limpia ? { respuesta: limpia } : {}) },
   );
 }

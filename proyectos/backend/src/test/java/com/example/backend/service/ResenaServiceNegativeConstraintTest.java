@@ -10,6 +10,7 @@ import com.example.backend.repository.CategoriaRepository;
 import com.example.backend.repository.MarcaRepository;
 import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaRepository;
+import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import org.hibernate.exception.ConstraintViolationException;
@@ -74,6 +75,9 @@ class ResenaServiceNegativeConstraintTest {
     @Autowired
     private ResenaRepository resenaRepository;
 
+    @Autowired
+    private ResenaDecisionAutomaticaAuditoriaRepository decisionAutomaticaRepository;
+
     @MockitoSpyBean
     private ResenaUpdateHelper resenaUpdateHelper;
 
@@ -108,6 +112,7 @@ class ResenaServiceNegativeConstraintTest {
         jdbcTemplate.execute("ALTER TABLE resena DROP CONSTRAINT IF EXISTS chk_resena_puntuacion;");
         jdbcTemplate.execute("ALTER TABLE resena ADD CONSTRAINT chk_resena_puntuacion CHECK (puntuacion BETWEEN 1 AND 5);");
 
+        decisionAutomaticaRepository.deleteAllInBatch();
         resenaRepository.deleteAll();
         productoRepository.deleteAll();
         categoriaRepository.deleteAll();

@@ -7,6 +7,7 @@ import com.example.backend.entity.Categoria;
 import com.example.backend.entity.Marca;
 import com.example.backend.entity.Producto;
 import com.example.backend.entity.Resena;
+import com.example.backend.entity.ResenaDecisionAutomaticaAuditoria;
 import com.example.backend.entity.Rol;
 import com.example.backend.entity.Usuario;
 import com.example.backend.exception.ResourceNotFoundException;
@@ -15,6 +16,7 @@ import com.example.backend.repository.CategoriaRepository;
 import com.example.backend.repository.MarcaRepository;
 import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaRepository;
+import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import org.junit.jupiter.api.Assertions;
@@ -74,6 +76,9 @@ class ResenaServiceRateLimitTest {
     private ResenaRepository resenaRepository;
 
     @Autowired
+    private ResenaDecisionAutomaticaAuditoriaRepository decisionAutomaticaRepository;
+
+    @Autowired
     private ProductoRepository productoRepository;
 
     @Autowired
@@ -103,6 +108,7 @@ class ResenaServiceRateLimitTest {
     void setUp() {
         jdbcTemplate.execute("CREATE UNIQUE INDEX IF NOT EXISTS uk_resena_usuario_producto_activa ON resena (id_usuario, id_producto) WHERE estado = true;");
 
+        decisionAutomaticaRepository.deleteAllInBatch();
         resenaRepository.deleteAll();
         productoRepository.deleteAll();
         categoriaRepository.deleteAll();
@@ -365,4 +371,35 @@ class ResenaServiceRateLimitTest {
                 () -> resenaService.crearOActualizar(requestInvalido, testJwtUser1)
         );
     }
+
+    @Test
+    @DisplayName("Audita en PostgreSQL la decisión automática de creación y segunda validación")
+    void registraAuditoriaAutomaticaEnCreacionYEdicion() {
+        Producto producto = crearProducto("Producto Auditoria");
+        ResenaResponse creada = resenaService.crearOActualizar(
+                new ResenaRequest(producto.getIdProducto(), "La batería funciona excelente", 5),
+                testJwtUser1);
+
+        List<ResenaDecisionAutomaticaAuditoria> eventos =
+                decisionAutomaticaRepository.findByResenaIdResenaOrderByFechaEventoDescIdEventoDesc(creada.idResena());
+        Assertions.assertEquals(1, eventos.size());
+        Assertions.assertEquals("AUTOMATIZACION", eventos.get(0).getActor());
+        Assertions.assertEquals("PUBLICADA", eventos.get(0).getEstadoResultante());
+        Assertions.assertEquals("VALIDACION_AUTOMATICA_INICIAL", eventos.get(0).getEtapa());
+        Assertions.assertEquals("[]", eventos.get(0).getMotivosJson());
+        Assertions.assertNotNull(eventos.get(0).getIdTransaccion());
+
+        resenaService.actualizar(
+                creada.idResena(),
+                new ResenaUpdateRequest("Esta muy cabrona de buena", 4),
+                testJwtUser1);
+
+        eventos = decisionAutomaticaRepository.findByResenaIdResenaOrderByFechaEventoDescIdEventoDesc(creada.idResena());
+        Assertions.assertEquals(2, eventos.size());
+        Assertions.assertEquals("SEGUNDA_VALIDACION_AUTOMATICA", eventos.get(0).getEtapa());
+        Assertions.assertTrue(eventos.get(0).isSegundaValidacionSuperada());
+        Assertions.assertEquals("PUBLICADA", eventos.get(0).getEstadoResultante());
+        Assertions.assertEquals("resena-hybrid-v1", eventos.get(0).getVersionReglas());
+    }
+
 }

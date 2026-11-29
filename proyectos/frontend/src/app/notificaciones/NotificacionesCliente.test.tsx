@@ -31,6 +31,7 @@ vi.mock("@/services/api", async (importOriginal) => ({
 
 import NotificacionesCliente from "./NotificacionesCliente";
 import { ApiError } from "@/services/api";
+import { EVENTO_NOTIFICACIONES_CAMBIARON } from "@/hooks/useResumenNotificaciones";
 
 function n(id: number, extra: Partial<NotificacionComunidad> = {}): NotificacionComunidad {
   return {
@@ -108,6 +109,19 @@ describe("NotificacionesCliente", () => {
     fireEvent.click(screen.getByRole("button", { name: "Marcar todas como leídas" }));
     await waitFor(() => expect(screen.queryAllByText("Sin leer")).toHaveLength(0));
     expect(screen.getByRole("button", { name: "Marcar todas como leídas" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("marcar avisa a la campana para que se actualice", async () => {
+    api.obtenerNotificaciones.mockResolvedValue({ items: [n(1), n(2, { disponible: false, idPublicacion: null })], nextCursor: null });
+    api.marcarTodasNotificacionesLeidas.mockResolvedValue({ marcadas: 2 });
+    const avisos = vi.fn();
+    window.addEventListener(EVENTO_NOTIFICACIONES_CAMBIARON, avisos);
+    render(<NotificacionesCliente />);
+    fireEvent.click(await screen.findByRole("button", { name: "Marcar como leída" }));
+    await waitFor(() => expect(avisos).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByRole("button", { name: "Marcar todas como leídas" }));
+    await waitFor(() => expect(avisos).toHaveBeenCalledTimes(2));
+    window.removeEventListener(EVENTO_NOTIFICACIONES_CAMBIARON, avisos);
   });
 
   it("preferenciasGuardanYAnuncian", async () => {

@@ -1,5 +1,6 @@
 package com.example.backend.service;
 
+import com.example.backend.entity.AccionModeracionComunidad;
 import com.example.backend.entity.Notificacion;
 import com.example.backend.entity.PreferenciaNotificacion;
 import com.example.backend.entity.PublicacionComunidad;
@@ -7,6 +8,7 @@ import com.example.backend.entity.ReporteComunidad;
 import com.example.backend.entity.RespuestaComunidad;
 import com.example.backend.entity.TipoNotificacion;
 import com.example.backend.entity.Usuario;
+import com.example.backend.repository.ModeracionComunidadAuditoriaRepository;
 import com.example.backend.repository.NotificacionRepository;
 import com.example.backend.repository.PreferenciaNotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
@@ -43,15 +45,18 @@ public class NotificacionService {
   private final PreferenciaNotificacionRepository preferenciaRepository;
   private final RespuestaComunidadRepository respuestaRepository;
   private final PublicacionComunidadRepository publicacionRepository;
+  private final ModeracionComunidadAuditoriaRepository auditoriaRepository;
   private final boolean postgres;
 
   public NotificacionService(NotificacionRepository notificacionRepository,
       PreferenciaNotificacionRepository preferenciaRepository, RespuestaComunidadRepository respuestaRepository,
-      PublicacionComunidadRepository publicacionRepository, @Value("${spring.datasource.url:}") String urlBaseDatos) {
+      PublicacionComunidadRepository publicacionRepository, ModeracionComunidadAuditoriaRepository auditoriaRepository,
+      @Value("${spring.datasource.url:}") String urlBaseDatos) {
     this.notificacionRepository = notificacionRepository;
     this.preferenciaRepository = preferenciaRepository;
     this.respuestaRepository = respuestaRepository;
     this.publicacionRepository = publicacionRepository;
+    this.auditoriaRepository = auditoriaRepository;
     this.postgres = urlBaseDatos.startsWith("jdbc:postgresql");
   }
 
@@ -82,13 +87,14 @@ public class NotificacionService {
       registrarUnaVez(d.getKey(), d.getValue(), hilo.getIdPublicacion(), r.getIdRespuesta(), null, actor, clave, ahora);
     }
 
-    // Actividad del hilo: solo quien la activó (desactivada por defecto) y no recibió otra por esta respuesta.
+    // Actividad del hilo: solo la primera vez que la respuesta queda visible (reaprobarla tras una edición no
+    // es una respuesta nueva), y solo a quien la activó y no recibió otra por esta respuesta, aunque sea el
+    // autor del hilo o de la contestada con esas preferencias desactivadas («la más específica que acepta»).
+    if (!primeraVezVisible(r)) {
+      return;
+    }
     Set<Long> participantes = new HashSet<>(respuestaRepository.autoresVisiblesDelHilo(hilo.getIdPublicacion(), actor));
     participantes.removeAll(destinatarios.keySet());
-    participantes.remove(hilo.getAutor().getIdUsuario());
-    if (contestada != null) {
-      participantes.remove(contestada.getAutor().getIdUsuario());
-    }
     if (participantes.isEmpty()) {
       return;
     }
@@ -153,6 +159,17 @@ public class NotificacionService {
   }
 
   // ---------- Ayudas ----------
+
+  /**
+   * La respuesta se acaba de crear publicada (ninguna aprobación) o es su
+   * primera aprobación sin ediciones. Si se editó, pudo haber estado visible
+   * antes: en la duda no se vuelve a contar la actividad (nunca duplicar).
+   */
+  private boolean primeraVezVisible(RespuestaComunidad r) {
+    long aprobaciones = auditoriaRepository.countByRespuestaIdRespuestaAndAccion(r.getIdRespuesta(),
+      AccionModeracionComunidad.APROBAR);
+    return aprobaciones == 0 || (aprobaciones == 1 && r.getFechaEdicion() == null);
+  }
 
   /** El destinatario recibe este tipo si no es el actor, si aún no tiene otro y si lo acepta. */
   private void proponer(Map<Long, TipoNotificacion> destinatarios, long destinatario, long actor,

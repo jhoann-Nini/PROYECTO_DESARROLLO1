@@ -152,6 +152,23 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$.items[0].actor").value(nullValue()));
   }
 
+  @Test
+  void reporteAceptadoQueOcultaElContenidoConservaElResultado() throws Exception {
+    String cuerpo = mockMvc.perform(post("/api/comunidad/publicaciones/" + hilo + "/reportes").with(como(otro))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"motivo\":\"spam\"}"))
+      .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+    long reporte = ((Number) JsonPath.read(cuerpo, "$.idReporte")).longValue();
+    mockMvc.perform(put("/api/moderacion/comunidad/reportes/" + reporte + "/aceptar").with(como(moderador))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"justificacion\":\"Es spam\",\"accion\":\"OCULTAR\"}"))
+      .andExpect(status().isOk());
+
+    listar(otro, null)
+      .andExpect(jsonPath("$.items[0].tipo").value("REPORTE_RESUELTO"))
+      .andExpect(jsonPath("$.items[0].disponible").value(false))
+      .andExpect(jsonPath("$.items[0].resultadoReporte").value("ACEPTADO"))
+      .andExpect(jsonPath("$.items[0].titulo").value(nullValue()));
+  }
+
   // ---------- Marcar ----------
 
   @Test

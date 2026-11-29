@@ -2113,7 +2113,7 @@ Solo dentro de la aplicación, sin correo ni push. Todo exige sesión (`401` sin
 |---|---|---|
 | `RESPUESTA_RESPUESTA` | Una respuesta queda visible: al crearla publicada o al aprobarla (también al aceptar una apelación) | El autor de la respuesta contestada: la citada («En respuesta a @usuario») o, si no hay, la madre |
 | `RESPUESTA_PUBLICACION` | Igual | El autor de la publicación, si no recibió la anterior |
-| `ACTIVIDAD_HILO` | Igual | Quienes respondieron en el hilo y activaron esta preferencia (desactivada por defecto); agrupa |
+| `ACTIVIDAD_HILO` | Igual, pero solo la primera vez que la respuesta queda visible (reaprobarla tras una edición no cuenta) | Quienes respondieron en el hilo, activaron esta preferencia (desactivada por defecto) y no recibieron una de las anteriores por esta respuesta; agrupa |
 | `REACCION_AGRUPADA` | Un «Me gusta» nuevo (dar dos veces no cuenta) | El autor del contenido; agrupa en la fila sin leer |
 | `REPORTE_RESUELTO` | Un reporte del foro pasa a ACEPTADO o RECHAZADO | Quien reportó |
 
@@ -2125,7 +2125,7 @@ De la más reciente a la más antigua; `limite` de 1 a 50 (por defecto 20). Devu
 - `idPublicacion`, `idRespuesta` y `titulo` (el de la publicación);
 - `actor`: el autor de la respuesta, solo en los dos tipos de respuesta; los «Me gusta» no dicen quién los dio;
 - `resultadoReporte`: `ACEPTADO` o `RECHAZADO`, solo en REPORTE_RESUELTO; no dice qué moderador lo resolvió;
-- `disponible`: false si el destinatario ya no puede ver el contenido; entonces `titulo`, `actor` e identificadores llegan nulos.
+- `disponible`: false si el destinatario ya no puede ver el contenido; entonces `titulo`, `actor` e identificadores llegan nulos. En REPORTE_RESUELTO, `resultadoReporte` llega igual (un reporte aceptado suele ocultar el contenido).
 
 ### `GET /api/notificaciones/resumen`
 `{ noLeidas }`.

@@ -251,6 +251,17 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void conRespuestaPublicacionDesactivadaRecibeLaActividadDelHilo() {
+    // La autora del hilo participó, desactivó las respuestas a su publicación y activó la actividad del hilo.
+    respuesta(autor, null, null, EstadoModeracion.PUBLICADA);
+    preferencias(autor, false, true, true, true, true);
+
+    notificaciones.respuestaVisible(respuesta(otro, null, null, EstadoModeracion.PUBLICADA));
+
+    assertThat(de(autor)).extracting(Notificacion::getTipo).containsExactly(TipoNotificacion.ACTIVIDAD_HILO);
+  }
+
+  @Test
   void conRespuestaRespuestaDesactivadaRecibeLaDePublicacion() {
     preferencias(autor, true, false, true, false, true);
     RespuestaComunidad madre = respuesta(autor, null, null, EstadoModeracion.PUBLICADA);

@@ -8,6 +8,7 @@ import { CLASE_ALERTA, CLASE_BOTON, CLASE_BOTON_PRINCIPAL } from "@/components/c
 import { formatearFecha, mensajeError } from "@/components/comunidad/errores";
 import { enlaceNotificacion, textoNotificacion } from "@/components/notificaciones/textoNotificacion";
 import { CLASE_FOCO } from "@/components/ui/foco";
+import { avisarCambioNotificaciones } from "@/hooks/useResumenNotificaciones";
 import { useSesionTecReview } from "@/hooks/useSesionTecReview";
 import {
   guardarPreferenciasNotificacion,
@@ -79,6 +80,7 @@ export default function NotificacionesCliente() {
     try {
       await marcarNotificacionLeida(id);
       marcarLocal(id);
+      avisarCambioNotificaciones();
     } catch (err) {
       setErrorAccion(mensajeError(err, "No fue posible marcar la notificación."));
     }
@@ -97,6 +99,7 @@ export default function NotificacionesCliente() {
     try {
       await marcarTodasNotificacionesLeidas();
       setItems((previas) => previas?.map((n) => ({ ...n, leida: true })) ?? previas);
+      avisarCambioNotificaciones();
     } catch (err) {
       setErrorAccion(mensajeError(err, "No fue posible marcar las notificaciones."));
     }

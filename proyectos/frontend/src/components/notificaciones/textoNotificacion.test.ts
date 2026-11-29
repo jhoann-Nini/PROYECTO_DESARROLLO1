@@ -41,6 +41,14 @@ describe("textoNotificacion", () => {
       .toBe("Revisamos tu reporte sobre «Qué portátil compro»: no incumple las normas.");
   });
 
+  it("reporte resuelto sobre contenido que ya no está disponible conserva el resultado", () => {
+    const base = { tipo: "REPORTE_RESUELTO" as const, disponible: false, titulo: null, actor: null, idPublicacion: null, idRespuesta: null };
+    expect(textoNotificacion(n({ ...base, resultadoReporte: "ACEPTADO" })))
+      .toBe("Revisamos un reporte tuyo: tomamos medidas.");
+    expect(textoNotificacion(n({ ...base, resultadoReporte: "RECHAZADO" })))
+      .toBe("Revisamos un reporte tuyo: no incumple las normas.");
+  });
+
   it("no disponible", () => {
     expect(textoNotificacion(n({ disponible: false, titulo: null, actor: null, idPublicacion: null })))
       .toBe("Este contenido ya no está disponible.");

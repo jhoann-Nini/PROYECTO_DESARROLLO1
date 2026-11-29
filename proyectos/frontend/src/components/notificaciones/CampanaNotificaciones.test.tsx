@@ -12,7 +12,7 @@ vi.mock("@/services/api", async (importOriginal) => ({
 }));
 
 import CampanaNotificaciones from "./CampanaNotificaciones";
-import { INTERVALO_RESUMEN_NOTIFICACIONES_MS } from "@/hooks/useResumenNotificaciones";
+import { avisarCambioNotificaciones, INTERVALO_RESUMEN_NOTIFICACIONES_MS } from "@/hooks/useResumenNotificaciones";
 
 const ANA = { id: "u1", nombre: "Ana", usuario: "ana", email: "ana@test.local" } as UsuarioSesion;
 
@@ -74,6 +74,17 @@ describe("CampanaNotificaciones", () => {
 
     expect(api.obtenerResumenNotificaciones).toHaveBeenCalledTimes(1);
     expect(container.innerHTML).toBe("");
+  });
+
+  it("se recarga cuando la página avisa que cambiaron las notificaciones", async () => {
+    sesion.usuario = ANA;
+    render(<CampanaNotificaciones />);
+    await screen.findByRole("link", { name: "Notificaciones, 3 sin leer" });
+    api.obtenerResumenNotificaciones.mockResolvedValue({ noLeidas: 0 });
+
+    act(() => { avisarCambioNotificaciones(); });
+
+    expect(await screen.findByRole("link", { name: "Notificaciones" })).toBeTruthy();
   });
 
   it("con haySesion de la página no usa su propia suscripción", async () => {

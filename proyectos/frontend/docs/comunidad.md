@@ -83,13 +83,15 @@ Los límites de texto (`LIMITES_COMUNIDAD`) coinciden con el backend: título de
 - **Campana** (`components/notificaciones/CampanaNotificaciones.tsx`) en la cabecera, junto al perfil:
   - «Notificaciones, N sin leer» (o «Notificaciones» sin número), enlace a `/notificaciones`;
   - consulta `GET /api/notificaciones/resumen` cada 60 segundos (`useResumenNotificaciones`) y solo con sesión;
-  - usa `useHaySesion` (solo la sesión de Supabase, sin volver a pedir el perfil); la portada le pasa `haySesion` a `SiteHeader` porque ya conoce la sesión.
+  - usa `useHaySesion` (solo la sesión de Supabase, sin volver a pedir el perfil); la portada le pasa `haySesion` a `SiteHeader` porque ya conoce la sesión;
+  - se recarga al instante cuando una página dispara `avisarCambioNotificaciones()` (evento `tecreview:notificaciones`), como hace `/notificaciones` al marcar;
+  - son unas dos consultas por minuto y pestaña con sesión, más una por cada cambio de sección, dentro del límite general de 100 por minuto.
 - **Página `/notificaciones`** (`app/notificaciones/NotificacionesCliente.tsx`):
   - lista con «Cargar más»; abrir una notificación la marca como leída y lleva a la publicación;
   - «Marcar todas como leídas»; las que apuntan a contenido que ya no está disponible lo dicen, no tienen enlace y tienen «Marcar como leída»;
   - «Preferencias»: una casilla por tipo y «Guardar preferencias», que anuncia «Preferencias guardadas.»;
   - sin sesión, «Iniciar sesión».
-- **Textos** (`textoNotificacion.ts`), en tuteo: «Luis respondió tu publicación «…»», «A 3 personas les gustó…», «Hay 2 respuestas nuevas en «…»», «Revisamos tu reporte sobre «…»: tomamos medidas.» o «…: no incumple las normas.».
+- **Textos** (`textoNotificacion.ts`), en tuteo: «Luis respondió tu publicación «…»», «A 3 personas les gustó…», «Hay 2 respuestas nuevas en «…»», «Revisamos tu reporte sobre «…»: tomamos medidas.» o «…: no incumple las normas.»; si el contenido reportado ya no está disponible, «Revisamos un reporte tuyo: tomamos medidas.».
 - **E2E:**
   - `e2e/simulada/notificaciones.spec.ts` (la API simulada responde el contador de la campana por defecto);
   - `e2e/pila-completa/notificaciones.spec.ts` (`npm run test:e2e:pila`, con la 032 en el PostgreSQL local).

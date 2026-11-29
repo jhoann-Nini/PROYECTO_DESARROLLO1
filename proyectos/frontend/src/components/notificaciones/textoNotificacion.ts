@@ -2,7 +2,15 @@ import type { NotificacionComunidad } from "@/types/notificaciones";
 
 /** Texto de una notificación, en tuteo. Solo usa lo que el servidor dejó ver. */
 export function textoNotificacion(n: NotificacionComunidad): string {
-  if (!n.disponible) return "Este contenido ya no está disponible.";
+  if (!n.disponible) {
+    // Un reporte aceptado suele ocultar o eliminar el contenido: el resultado se muestra igual, sin título.
+    if (n.tipo === "REPORTE_RESUELTO" && n.resultadoReporte) {
+      return n.resultadoReporte === "ACEPTADO"
+        ? "Revisamos un reporte tuyo: tomamos medidas."
+        : "Revisamos un reporte tuyo: no incumple las normas.";
+    }
+    return "Este contenido ya no está disponible.";
+  }
   const titulo = `«${n.titulo ?? ""}»`;
   switch (n.tipo) {
     case "RESPUESTA_PUBLICACION":

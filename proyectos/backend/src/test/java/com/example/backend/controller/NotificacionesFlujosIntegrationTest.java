@@ -84,6 +84,22 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void reaprobarUnaRespuestaNoVuelveAContarLaActividadDelHilo() throws Exception {
+    // Carla participa en el hilo y activó la actividad del hilo.
+    idRespuesta(usuarioConActividad(), hilo, "Yo también tengo esa duda");
+    long r = idRespuesta(otro, hilo, "Buena pregunta");
+    assertThat(deCarla()).singleElement().extracting(Notificacion::getCantidad).isEqualTo(1);
+
+    // Editarla con un insulto la devuelve a revisión; aprobarla otra vez no es una respuesta nueva.
+    mockMvc.perform(put("/api/comunidad/respuestas/" + r).with(como(otro)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"contenido\":\"" + OFENSIVA + "\"}"))
+      .andExpect(status().isOk());
+    decidirRespuesta(moderador, r, "aprobar").andExpect(status().isOk());
+
+    assertThat(deCarla()).singleElement().extracting(Notificacion::getCantidad).isEqualTo(1);
+  }
+
+  @Test
   void restaurarOcultoNoNotifica() throws Exception {
     long r = idRespuesta(otro, hilo, "Buena pregunta");
     decidirRespuesta(moderador, r, "ocultar").andExpect(status().isOk());
@@ -164,6 +180,21 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
   }
 
   // ---------- Ayudas ----------
+
+  private Usuario carla;
+
+  private Usuario usuarioConActividad() throws Exception {
+    carla = usuario("Carla comunidad", rol("Usuario registrado"));
+    mockMvc.perform(put("/api/notificaciones/preferencias").with(como(carla)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"respuestaPublicacion\":true,\"respuestaRespuesta\":true,\"reacciones\":true,"
+          + "\"actividadHilo\":true,\"reporteResuelto\":true}"))
+      .andExpect(status().isOk());
+    return carla;
+  }
+
+  private List<Notificacion> deCarla() {
+    return de(carla);
+  }
 
   private List<Notificacion> de(Usuario u) {
     entityManager.flush();

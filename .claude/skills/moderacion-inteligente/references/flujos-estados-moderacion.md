@@ -104,6 +104,10 @@ Migraciones en `proyectos/backend/src/main/resources/db/migration/` (copia en `p
   - Fase 4: `cerrar` y `reabrir`, solo sobre publicaciones (`respuestas/{id}/cerrar` da 404). Cerrar exige que
     no esté cerrado ni eliminado; reabrir, que esté cerrado. No son faltas ni se pueden apelar
     (`ApelacionComunidadService.APELABLES`). Un hilo cerrado no admite respuestas (servicio y trigger de la 029).
+- **Notificaciones** (fase 5, migración 032, `service/NotificacionService.java`): aprobar una respuesta (también al aceptar
+  su apelación) notifica al autor de la contestada o de la publicación, y resolver un reporte (ACEPTADO o RECHAZADO)
+  notifica al reportante, sin decir qué moderador lo resolvió. Se registran en la misma transacción que la decisión:
+  si la decisión falla, no hay notificación. Restaurar un contenido oculto no notifica.
 - **Señales de comportamiento automatizado** (fase 4, `service/SenalesComportamientoComunidad.java`, sin migración):
   - ráfaga: al crear una respuesta, 3 o más del autor en los 60 segundos anteriores (eliminadas incluidas);
   - cuenta de menos de 24 horas con un enlace (solo agrega el motivo: cualquier enlace ya da MEDIO);

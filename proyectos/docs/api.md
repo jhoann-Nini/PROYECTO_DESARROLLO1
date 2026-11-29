@@ -2102,3 +2102,40 @@ Al crear o editar en el foro, tres señales dejan el contenido en `PENDIENTE`, c
 | Mismo texto en varios hilos | El contenido es igual al de una publicación o respuesta del mismo autor en otro hilo, en los 30 días anteriores (hasta 100 textos de cada tipo, eliminados incluidos). Se compara sin mayúsculas, tildes ni puntuación y desde 8 palabras. Repetir en el mismo hilo no cuenta | «Mismo texto que otro hilo del mismo autor» |
 
 La cola (`GET /api/moderacion/comunidad/en-revision`) las recalcula con la fecha del contenido. La ráfaga usa la fecha de creación; las otras dos, la de la última edición o, si no la hay, la de creación. Así el motivo sigue apareciendo cuando ya pasó el minuto.
+
+## 34.8 Notificaciones (fase 5, migración 032)
+
+Solo dentro de la aplicación, sin correo ni push. Todo exige sesión (`401` sin ella); una cuenta suspendida también puede leer. El frontend consulta el resumen cada 60 segundos y solo con sesión.
+
+**Cuándo se generan** (en la misma transacción que la acción):
+
+| Tipo | Cuándo | Destinatario |
+|---|---|---|
+| `RESPUESTA_RESPUESTA` | Una respuesta queda visible: al crearla publicada o al aprobarla (también al aceptar una apelación) | El autor de la respuesta contestada: la citada («En respuesta a @usuario») o, si no hay, la madre |
+| `RESPUESTA_PUBLICACION` | Igual | El autor de la publicación, si no recibió la anterior |
+| `ACTIVIDAD_HILO` | Igual | Quienes respondieron en el hilo y activaron esta preferencia (desactivada por defecto); agrupa |
+| `REACCION_AGRUPADA` | Un «Me gusta» nuevo (dar dos veces no cuenta) | El autor del contenido; agrupa en la fila sin leer |
+| `REPORTE_RESUELTO` | Un reporte del foro pasa a ACEPTADO o RECHAZADO | Quien reportó |
+
+Nunca se notifica al actor, ni por contenido o hilos que no sean visibles para todos. Cada destinatario recibe una sola notificación por respuesta, la más específica que acepte. Las de respuesta y reporte se generan una vez aunque ya estén leídas; restaurar un contenido oculto no vuelve a notificar. Agrupar suma `cantidad` sin cambiar la `fecha`, así que la lista no se reordena.
+
+### `GET /api/notificaciones?cursor=&limite=`
+De la más reciente a la más antigua; `limite` de 1 a 50 (por defecto 20). Devuelve `{ items, nextCursor }`. Cada elemento:
+- `idNotificacion`, `tipo`, `leida`, `fecha` y `cantidad`;
+- `idPublicacion`, `idRespuesta` y `titulo` (el de la publicación);
+- `actor`: el autor de la respuesta, solo en los dos tipos de respuesta; los «Me gusta» no dicen quién los dio;
+- `resultadoReporte`: `ACEPTADO` o `RECHAZADO`, solo en REPORTE_RESUELTO; no dice qué moderador lo resolvió;
+- `disponible`: false si el destinatario ya no puede ver el contenido; entonces `titulo`, `actor` e identificadores llegan nulos.
+
+### `GET /api/notificaciones/resumen`
+`{ noLeidas }`.
+
+### `PUT /api/notificaciones/{id}/leida`
+`204`, idempotente. `404` si no existe o es de otra persona.
+
+### `PUT /api/notificaciones/leidas`
+Marca todas; devuelve `{ marcadas }`.
+
+### `GET` y `PUT /api/notificaciones/preferencias`
+`{ respuestaPublicacion, respuestaRespuesta, reacciones, actividadHilo, reporteResuelto }`. Por defecto, todo `true` salvo `actividadHilo`. El `PUT` exige los cinco campos (`400` si falta alguno) y devuelve lo guardado.
+

@@ -143,9 +143,9 @@ public class ResenaModerationService {
   }
 
   /**
-   * Cada edición o reenvío vuelve a pasar por la política completa. Una
-   * corrección legítima puede publicarse automáticamente; si sigue siendo
-   * dudosa o grave, vuelve a PENDIENTE.
+   * Cada edición o reenvío vuelve a pasar por la política completa. Las reseñas
+   * que ya estaban PENDIENTE o RECHAZADA siguen PENDIENTE hasta una decisión
+   * humana: la migración 020 exige auditoría humana para salir de ese estado.
    */
   public EstadoModeracion estadoTrasEdicion(EstadoModeracion actual, String comentario) {
     return estadoTrasEdicion(actual, comentario, List.of());
@@ -153,7 +153,11 @@ public class ResenaModerationService {
 
   public EstadoModeracion estadoTrasEdicion(
       EstadoModeracion actual, String comentario, Collection<String> otrosComentariosDelAutor) {
-    return determinarEstado(comentario, otrosComentariosDelAutor);
+    EstadoModeracion nuevoEstado = determinarEstado(comentario, otrosComentariosDelAutor);
+    if (actual == EstadoModeracion.PENDIENTE || actual == EstadoModeracion.RECHAZADA) {
+      return EstadoModeracion.PENDIENTE;
+    }
+    return nuevoEstado;
   }
 
   /** Motivos efectivos de retención después de aplicar la segunda validación. */

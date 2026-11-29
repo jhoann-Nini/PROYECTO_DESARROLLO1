@@ -144,6 +144,14 @@ public class RevisionResenasService {
                     RiesgoModeracion.MEDIO, EstadoModeracion.PENDIENTE, "REVISION_PREVIA",
                     java.util.List.of(ReincidenciaService.MOTIVO_REVISION_PREVIA), false);
         }
+        else if (resena.getEstadoModeracion() == EstadoModeracion.PENDIENTE
+                && decision.estado() == EstadoModeracion.PUBLICADA) {
+            // La 020 exige una decisión humana auditada para salir de PENDIENTE.
+            // Aunque una edición corrija el texto, no se publica sin APROBAR.
+            decision = new DecisionModeracionResena(
+                    RiesgoModeracion.MEDIO, EstadoModeracion.PENDIENTE, "REVISION_HUMANA_TRAS_EDICION",
+                    java.util.List.of("La reseña ya estaba pendiente y requiere aprobación humana"), false);
+        }
         return new ResenaEnRevisionResponse(
                 resena.getIdResena(),
                 resena.getProducto() != null ? resena.getProducto().getIdProducto() : null,

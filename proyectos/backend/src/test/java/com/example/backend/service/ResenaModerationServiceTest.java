@@ -99,9 +99,9 @@ class ResenaModerationServiceTest {
 
   @Test
   void cadaEdicionVuelveAEvaluarseConLaPoliticaHibrida() {
-    assertEquals(EstadoModeracion.PUBLICADA,
+    assertEquals(EstadoModeracion.PENDIENTE,
       moderationService.estadoTrasEdicion(EstadoModeracion.PENDIENTE, "Texto limpio"));
-    assertEquals(EstadoModeracion.PUBLICADA,
+    assertEquals(EstadoModeracion.PENDIENTE,
       moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Texto limpio"));
     assertEquals(EstadoModeracion.PUBLICADA,
       moderationService.estadoTrasEdicion(EstadoModeracion.PUBLICADA, "Texto limpio"));

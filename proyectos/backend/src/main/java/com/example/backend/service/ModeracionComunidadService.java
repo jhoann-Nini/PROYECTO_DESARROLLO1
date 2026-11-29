@@ -204,7 +204,9 @@ public class ModeracionComunidadService {
       case OCULTAR -> !oculta && !eliminada;
       case RESTAURAR -> oculta && !eliminada;
       case ELIMINAR_MODERADOR -> !eliminada;
-      case CERRAR, REABRIR -> false; // Fase 4.
+      // Fase 4: solo las publicaciones se cierran (las mismas reglas que el trigger de la 030).
+      case CERRAR -> p != null && !p.isCerrada() && !eliminada;
+      case REABRIR -> p != null && p.isCerrada();
     };
     if (!valida) {
       throw new ConflictException("La acción no corresponde al estado actual del contenido.");
@@ -236,7 +238,7 @@ public class ModeracionComunidadService {
           r.setEliminadaPor(moderador);
         }
       }
-      default -> throw new IllegalStateException("Acción no soportada: " + accion);
+      case CERRAR, REABRIR -> p.setCerrada(accion == AccionModeracionComunidad.CERRAR);
     }
     if (p != null) publicacionRepository.flush(); else respuestaRepository.flush();
   }
@@ -412,12 +414,12 @@ public class ModeracionComunidadService {
 
   private ContenidoModeradoResponse estado(PublicacionComunidad p) {
     return new ContenidoModeradoResponse("PUBLICACION", p.getIdPublicacion(), p.getEstadoModeracion().name(),
-      p.isOcultaPorModeracion(), p.isOcultaPorReportes(), p.isEliminada());
+      p.isOcultaPorModeracion(), p.isOcultaPorReportes(), p.isEliminada(), p.isCerrada());
   }
 
   private ContenidoModeradoResponse estado(RespuestaComunidad r) {
     return new ContenidoModeradoResponse("RESPUESTA", r.getIdRespuesta(), r.getEstadoModeracion().name(),
-      r.isOcultaPorModeracion(), r.isOcultaPorReportes(), r.isEliminada());
+      r.isOcultaPorModeracion(), r.isOcultaPorReportes(), r.isEliminada(), null);
   }
 
   private AuditoriaModeracionComunidadResponse auditoria(ModeracionComunidadAuditoria a) {

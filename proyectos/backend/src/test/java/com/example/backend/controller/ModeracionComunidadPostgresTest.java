@@ -92,6 +92,48 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void cerrarYReabrirPasanLosTriggers() throws Exception {
+    String ruta = "/api/moderacion/comunidad/publicaciones/" + publicacion.getIdPublicacion();
+    mockMvc.perform(put(ruta + "/cerrar").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"motivo\":\"Tema resuelto\"}"))
+      .andExpect(status().isOk());
+    confirmarRestricciones();
+    // Responder en el hilo cerrado: 409 del servicio, sin llegar al trigger de la 029.
+    mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
+      .andExpect(status().isConflict());
+    mockMvc.perform(put(ruta + "/reabrir").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"motivo\":\"Hay novedades\"}"))
+      .andExpect(status().isOk());
+
+    confirmarRestricciones();
+  }
+
+  @Test
+  void respuestaEnPublicacionCerradaMientrasTanto409() throws Exception {
+    // Como respuestaEnPublicacionEliminadaMientrasTanto409, pero con un cierre: el trigger de la 029 lo rechaza.
+    publicacionRepository.findById(publicacion.getIdPublicacion()).orElseThrow();
+    entityManager.createNativeQuery("INSERT INTO moderacion_comunidad_auditoria (id_publicacion, id_moderador, accion,"
+        + " motivo, contenido_revisado) VALUES (:p, :m, 'CERRAR', 'Tema resuelto', 'x')")
+      .setParameter("p", publicacion.getIdPublicacion()).setParameter("m", moderador.getIdUsuario()).executeUpdate();
+    entityManager.createNativeQuery("UPDATE publicacion_comunidad SET cerrada = TRUE WHERE id_publicacion = :id")
+      .setParameter("id", publicacion.getIdPublicacion()).executeUpdate();
+
+    mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
+      .andExpect(status().isConflict());
+  }
+
+  @Test
+  void cambiarCerradaSinAuditoriaFalla() {
+    PublicacionComunidad p = recargar();
+    p.setCerrada(true);
+    publicacionRepository.saveAndFlush(p);
+
+    assertThrows(Exception.class, this::confirmarRestricciones);
+  }
+
+  @Test
   void moderadorQueOcultaSinAuditoriaFalla() {
     PublicacionComunidad p = recargar();
     p.setOcultaPorModeracion(true);

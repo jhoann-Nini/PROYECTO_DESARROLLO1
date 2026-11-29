@@ -742,7 +742,7 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
     expect(screen.getByText(/Opiniones de la comunidad:/i)).toBeDefined();
   });
 
-  it("muestra el aviso de revisión y conserva el texto al detectar términos bloqueados", async () => {
+  it("muestra el aviso preventivo y conserva el texto al detectar términos que requieren evaluación", async () => {
     mockObtenerResenas.mockResolvedValueOnce([]);
 
     render(
@@ -766,7 +766,7 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
 
     expect(
       screen.getByText(
-        "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla."
+        "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse."
       )
     ).toBeDefined();
 

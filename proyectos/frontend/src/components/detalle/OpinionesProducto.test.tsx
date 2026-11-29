@@ -344,7 +344,7 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
     ).toBeNull();
   });
 
-  it("muestra el aviso de revisión mientras se escribe y lo quita con texto limpio", () => {
+  it("muestra el aviso preventivo mientras se escribe y lo quita con texto limpio", () => {
     renderComponente({ usuario: usuarioAutor });
 
     const area = screen.getByLabelText(
@@ -355,7 +355,7 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
 
     expect(
       screen.getByText(
-        "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.",
+        "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.",
       ),
     ).toBeDefined();
 

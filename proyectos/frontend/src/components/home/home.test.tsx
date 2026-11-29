@@ -732,14 +732,14 @@ describe("OpinionesHome", () => {
     expect(screen.queryByText("Identificarse para opinar")).toBeNull();
   });
 
-  it("muestra el aviso de revisión con términos bloqueados y no con falsos positivos", () => {
+  it("muestra el aviso preventivo con señales de riesgo y no con falsos positivos", () => {
     const { rerender } = render(
       <OpinionesHome {...propsBase} comentario="esto es una mierda" />,
     );
 
     expect(
       screen.getByText(
-        "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.",
+        "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.",
       ),
     ).toBeDefined();
 

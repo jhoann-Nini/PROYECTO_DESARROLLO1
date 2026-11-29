@@ -736,7 +736,7 @@ describe("Página principal / (Home)", () => {
       expect(screen.queryByText("La pantalla AMOLED es brillante.")).toBeNull();
     });
 
-    it("muestra el aviso de revisión mientras se escribe y conserva el texto", async () => {
+    it("muestra el aviso preventivo mientras se escribe y conserva el texto", async () => {
       mockObtenerProductos.mockResolvedValueOnce([]);
       mockObtenerResenas.mockResolvedValueOnce([]);
 
@@ -753,7 +753,7 @@ describe("Página principal / (Home)", () => {
       expect(inputComentario.value).toBe("esto es una mierda");
       expect(
         screen.getByText(
-          "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.",
+          "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.",
         ),
       ).toBeDefined();
 

@@ -62,6 +62,7 @@ public class ModeracionComunidadService {
   private final PermisosComunidad permisos;
   private final AnalizadorContenido analizador;
   private final SenalesComportamientoComunidad senales;
+  private final NotificacionService notificaciones;
 
   @PersistenceContext
   private EntityManager entityManager;
@@ -70,7 +71,7 @@ public class ModeracionComunidadService {
       RespuestaComunidadRepository respuestaRepository, ModeracionComunidadAuditoriaRepository auditoriaRepository,
       ReporteComunidadRepository reporteRepository, ReporteComunidadHistorialRepository historialRepository,
       UsuarioService usuarioService, PermisosComunidad permisos, AnalizadorContenido analizador,
-      SenalesComportamientoComunidad senales) {
+      SenalesComportamientoComunidad senales, NotificacionService notificaciones) {
     this.publicacionRepository = publicacionRepository;
     this.respuestaRepository = respuestaRepository;
     this.auditoriaRepository = auditoriaRepository;
@@ -80,6 +81,7 @@ public class ModeracionComunidadService {
     this.permisos = permisos;
     this.analizador = analizador;
     this.senales = senales;
+    this.notificaciones = notificaciones;
   }
 
   // ---------- Cola de revisión ----------
@@ -241,6 +243,10 @@ public class ModeracionComunidadService {
       case CERRAR, REABRIR -> p.setCerrada(accion == AccionModeracionComunidad.CERRAR);
     }
     if (p != null) publicacionRepository.flush(); else respuestaRepository.flush();
+    // Una respuesta aprobada (también al aceptar una apelación) notifica ahora, como si se acabara de publicar.
+    if (accion == AccionModeracionComunidad.APROBAR && r != null) {
+      notificaciones.respuestaVisible(r);
+    }
   }
 
   private static void cambiarEstado(PublicacionComunidad p, RespuestaComunidad r, EstadoModeracion nuevo) {
@@ -300,6 +306,7 @@ public class ModeracionComunidadService {
       mover(reporte, moderador, EstadoReporte.EN_REVISION, justificacion);
     }
     mover(reporte, moderador, destino, justificacion);
+    notificaciones.reporteResuelto(reporte);
     if (accion != null) {
       // Sin motivo propio se usa la justificación, recortada al máximo de la auditoría (500).
       String motivo = request.motivo() == null || request.motivo().isBlank()

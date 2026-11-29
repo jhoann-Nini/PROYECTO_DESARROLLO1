@@ -9,6 +9,7 @@ import com.example.backend.entity.TipoNotificacion;
 import com.example.backend.entity.Usuario;
 import com.example.backend.repository.NotificacionRepository;
 import com.example.backend.repository.PreferenciaNotificacionRepository;
+import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -41,14 +42,16 @@ public class NotificacionService {
   private final NotificacionRepository notificacionRepository;
   private final PreferenciaNotificacionRepository preferenciaRepository;
   private final RespuestaComunidadRepository respuestaRepository;
+  private final PublicacionComunidadRepository publicacionRepository;
   private final boolean postgres;
 
   public NotificacionService(NotificacionRepository notificacionRepository,
       PreferenciaNotificacionRepository preferenciaRepository, RespuestaComunidadRepository respuestaRepository,
-      @Value("${spring.datasource.url:}") String urlBaseDatos) {
+      PublicacionComunidadRepository publicacionRepository, @Value("${spring.datasource.url:}") String urlBaseDatos) {
     this.notificacionRepository = notificacionRepository;
     this.preferenciaRepository = preferenciaRepository;
     this.respuestaRepository = respuestaRepository;
+    this.publicacionRepository = publicacionRepository;
     this.postgres = urlBaseDatos.startsWith("jdbc:postgresql");
   }
 
@@ -114,6 +117,21 @@ public class NotificacionService {
     String clave = p != null ? "MG_PUB:" + p.getIdPublicacion() : "MG_RESP:" + r.getIdRespuesta();
     registrarAgrupada(autor, TipoNotificacion.REACCION_AGRUPADA, p != null ? p.getIdPublicacion() : null,
       r != null ? r.getIdRespuesta() : null, actor.getIdUsuario(), clave, PublicacionComunidad.ahora());
+  }
+
+  /**
+   * «Me gusta» nuevo sobre una publicación o respuesta, por id: la inserción
+   * nativa del «Me gusta» vacía el contexto de persistencia, así que el
+   * contenido se vuelve a leer aquí.
+   */
+  @Transactional(propagation = Propagation.MANDATORY)
+  public void meGustaPublicacion(Usuario actor, Long idPublicacion) {
+    publicacionRepository.findById(idPublicacion).ifPresent(p -> meGusta(actor, p, null));
+  }
+
+  @Transactional(propagation = Propagation.MANDATORY)
+  public void meGustaRespuesta(Usuario actor, Long idRespuesta) {
+    respuestaRepository.findById(idRespuesta).ifPresent(r -> meGusta(actor, null, r));
   }
 
   /** Un reporte del foro pasó a ACEPTADO o RECHAZADO. Sin actor: no se revela quién lo resolvió. */

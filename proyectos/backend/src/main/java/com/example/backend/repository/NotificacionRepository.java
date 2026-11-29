@@ -22,9 +22,11 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
   /**
    * PostgreSQL: inserta si no hay una sin leer con la misma clave. El destino
    * del ON CONFLICT es el índice parcial uq_notificacion_sin_leer, y debe
-   * escribirse WHERE NOT leida.
+   * escribirse WHERE NOT leida. No vacía el contexto de persistencia: la
+   * acción que notifica sigue usando sus entidades después (por ejemplo,
+   * aplicar una decisión tras resolver un reporte).
    */
-  @Modifying(flushAutomatically = true, clearAutomatically = true)
+  @Modifying(flushAutomatically = true)
   @Query(value = "INSERT INTO notificacion (id_destinatario, tipo, id_publicacion, id_respuesta, id_reporte, id_actor,"
     + " cantidad, leida, fecha, clave_deduplicacion)"
     + " VALUES (:dest, :tipo, :pub, :resp, :rep, :actor, 1, FALSE, :fecha, :clave)"
@@ -33,8 +35,8 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
     @Param("resp") Long respuesta, @Param("rep") Long reporte, @Param("actor") Long actor,
     @Param("fecha") LocalDateTime fecha, @Param("clave") String clave);
 
-  /** PostgreSQL: agrupa sobre la fila sin leer (suma uno y guarda el último actor) o crea una nueva. */
-  @Modifying(flushAutomatically = true, clearAutomatically = true)
+  /** PostgreSQL: agrupa sobre la fila sin leer (suma uno y guarda el último actor) o crea una nueva. Sin vaciar el contexto. */
+  @Modifying(flushAutomatically = true)
   @Query(value = "INSERT INTO notificacion (id_destinatario, tipo, id_publicacion, id_respuesta, id_reporte, id_actor,"
     + " cantidad, leida, fecha, clave_deduplicacion)"
     + " VALUES (:dest, :tipo, :pub, :resp, NULL, :actor, 1, FALSE, :fecha, :clave)"

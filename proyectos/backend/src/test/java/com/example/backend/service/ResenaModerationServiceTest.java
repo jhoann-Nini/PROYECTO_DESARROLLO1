@@ -213,12 +213,16 @@ class ResenaModerationServiceTest {
 
   @Test
   void editarUnaResenaVuelveAEvaluarElTextoCorregido() {
-    assertEquals(EstadoModeracion.PUBLICADA,
+    // Lo PENDIENTE o RECHAZADA sigue PENDIENTE aunque el texto quede limpio: la migración 020
+    // exige una decisión humana auditada para salir de ese estado.
+    assertEquals(EstadoModeracion.PENDIENTE,
       moderationService.estadoTrasEdicion(EstadoModeracion.PENDIENTE, "Texto corregido y respetuoso"));
-    assertEquals(EstadoModeracion.PUBLICADA,
+    assertEquals(EstadoModeracion.PENDIENTE,
       moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Texto corregido y respetuoso"));
     assertEquals(EstadoModeracion.PENDIENTE,
       moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Te voy a matar"));
+    assertEquals(EstadoModeracion.PUBLICADA,
+      moderationService.estadoTrasEdicion(EstadoModeracion.PUBLICADA, "Texto corregido y respetuoso"));
   }
 
   private void assertRiesgo(String comentario, RiesgoModeracion esperado) {

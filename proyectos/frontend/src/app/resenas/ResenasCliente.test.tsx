@@ -377,7 +377,7 @@ describe("ResenasCliente", () => {
 
     const aviso = screen
       .getAllByRole("status")
-      .find((elemento) => (elemento.textContent ?? "").startsWith("Tu opinión tiene lenguaje"))
+      .find((elemento) => (elemento.textContent ?? "").startsWith("El sistema revisará tu opinión"))
       ;
     expect(aviso?.textContent).toBe(
       "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse."
@@ -397,14 +397,14 @@ describe("ResenasCliente", () => {
     expect(
       screen
         .getAllByRole("status")
-        .some((elemento) => (elemento.textContent ?? "").startsWith("Tu opinión tiene lenguaje")),
+        .some((elemento) => (elemento.textContent ?? "").startsWith("El sistema revisará tu opinión")),
     ).toBe(true);
 
     fireEvent.change(area, { target: { value: "excelente producto" } });
     expect(
       screen
         .queryAllByRole("status")
-        .filter((elemento) => (elemento.textContent ?? "").startsWith("Tu opinión tiene lenguaje"))
+        .filter((elemento) => (elemento.textContent ?? "").startsWith("El sistema revisará tu opinión"))
         .length,
     ).toBe(0);
   });

@@ -16,7 +16,7 @@ describe("AvisoTerminosResena", () => {
     expect(aviso.getAttribute("aria-atomic")).toBe("true");
     expect(
       screen.getByText(
-        "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.",
+        "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.",
       ),
     ).toBeDefined();
 
@@ -34,7 +34,7 @@ describe("AvisoTerminosResena", () => {
 
   it("con riesgo medio o alto pide corregir antes de publicar", () => {
     render(<AvisoTerminosResena riesgo="alto" />);
-    expect(screen.getByRole("status").textContent).toMatch(/Corrígelo para poder publicarla/);
+    expect(screen.getByRole("status").textContent).toMatch(/quedará pendiente/);
   });
 
   it("sin riesgo no muestra nada", () => {

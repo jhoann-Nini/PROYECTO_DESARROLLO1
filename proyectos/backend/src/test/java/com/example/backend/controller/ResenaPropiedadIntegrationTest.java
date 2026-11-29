@@ -628,8 +628,8 @@ class ResenaPropiedadIntegrationTest {
       );
     }
     @Test
-    @DisplayName("[TEC-97] PUT conserva PENDIENTE aunque el comentario corregido sea normal")
-    void putResena_pendienteConComentarioNormal_siguePendiente() throws Exception {
+    @DisplayName("PUT reevalúa una reseña pendiente y publica una corrección de riesgo bajo")
+    void putResena_pendienteConComentarioNormal_sePublicaAutomaticamente() throws Exception {
       Resena resena = resenaRepository.findById(idResenaAutor).orElseThrow();
       resena.setEstadoModeracion(EstadoModeracion.PENDIENTE);
       resena.setComentario("Este producto es una estafa");
@@ -642,7 +642,7 @@ class ResenaPropiedadIntegrationTest {
           .contentType(MediaType.APPLICATION_JSON)
           .content("{\"comentario\":\"Excelente producto, funciona perfectamente\",\"puntuacion\":5}"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
+        .andExpect(jsonPath("$.estadoModeracion").value("PUBLICADA"));
 
       Resena resenaActualizada = resenaRepository.findById(idResenaAutor).orElseThrow();
 
@@ -652,7 +652,7 @@ class ResenaPropiedadIntegrationTest {
       );
 
       Assertions.assertEquals(
-        EstadoModeracion.PENDIENTE,
+        EstadoModeracion.PUBLICADA,
         resenaActualizada.getEstadoModeracion()
       );
     }

@@ -36,7 +36,7 @@ export async function simularApi(
 ) {
   const noPrevistas: string[] = [];
   const base = urlApi.replace(/\/$/, "");
-  await page.route(`${base}/**`, async (route) => {
+  await page.route(`${base}/**`, async (route: Route) => {
     const peticion = route.request();
     if (peticion.method() === "OPTIONS") {
       return route.fulfill({ status: 204, headers: CORS });

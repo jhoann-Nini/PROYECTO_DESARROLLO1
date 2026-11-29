@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@playwright/test": ["./proyectos/frontend/node_modules/@playwright/test"]
+    },
+    "typeRoots": ["./proyectos/frontend/node_modules/@types"],
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true
+  },
+  "include": [
+    ".agents/**/*.ts",
+    ".claude/**/*.ts"
+  ]
+}

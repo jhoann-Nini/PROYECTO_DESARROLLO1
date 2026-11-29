@@ -3,9 +3,8 @@ package com.example.backend.service;
 import com.example.backend.entity.Resena;
 import com.example.backend.entity.ResenaDecisionAutomaticaAuditoria;
 import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.LocalDateTime;
+import java.util.stream.Collectors;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,15 +16,12 @@ public class RegistroDecisionModeracionService {
     public static final String VERSION_REGLAS = "resena-hybrid-v1";
 
     private final ResenaDecisionAutomaticaAuditoriaRepository repository;
-    private final ObjectMapper objectMapper;
     private final JdbcTemplate jdbcTemplate;
 
     public RegistroDecisionModeracionService(
             ResenaDecisionAutomaticaAuditoriaRepository repository,
-            ObjectMapper objectMapper,
             JdbcTemplate jdbcTemplate) {
         this.repository = repository;
-        this.objectMapper = objectMapper;
         this.jdbcTemplate = jdbcTemplate;
     }
 
@@ -49,10 +45,8 @@ public class RegistroDecisionModeracionService {
     }
 
     private String serializarMotivos(DecisionModeracionResena decision) {
-        try {
-            return objectMapper.writeValueAsString(decision.motivos());
-        } catch (JsonProcessingException ex) {
-            throw new IllegalStateException("No fue posible serializar las señales de moderación.", ex);
-        }
+        return decision.motivos().stream()
+                .map(motivo -> "\"" + motivo.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
+                .collect(Collectors.joining(",", "[", "]"));
     }
 }

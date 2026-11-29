@@ -233,15 +233,15 @@ class RevisionResenasIntegrationTest {
     }
 
     @Test
-    @DisplayName("Si el autor corrige una reseña rechazada, la política puede publicarla automáticamente")
-    void edicionDeRechazadaSeReevaluaConLaPoliticaHibrida() throws Exception {
+    @DisplayName("Si el autor corrige una reseña rechazada, vuelve a revisión para aprobación humana")
+    void edicionDeRechazadaVuelveARevision() throws Exception {
         Resena rechazada = resena("eres un idiota", EstadoModeracion.RECHAZADA);
 
         mockMvc.perform(put("/api/resenas/" + rechazada.getIdResena()).with(como(autor))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"comentario\":\"Texto corregido y respetuoso\",\"puntuacion\":3}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.estadoModeracion").value("PUBLICADA"));
+                .andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
     }
 
     private RequestPostProcessor como(Usuario usuario) {

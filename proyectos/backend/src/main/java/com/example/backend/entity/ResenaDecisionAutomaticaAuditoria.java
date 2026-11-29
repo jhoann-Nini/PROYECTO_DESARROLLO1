@@ -47,7 +47,7 @@ public class ResenaDecisionAutomaticaAuditoria {
     @Column(name = "fecha_evento", nullable = false, updatable = false)
     private LocalDateTime fechaEvento;
 
-    protected ResenaDecisionAutomaticaAuditoria() {}
+    public ResenaDecisionAutomaticaAuditoria() {}
 
     public Long getIdEvento() { return idEvento; }
     public Resena getResena() { return resena; }

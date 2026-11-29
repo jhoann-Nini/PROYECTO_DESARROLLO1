@@ -157,10 +157,12 @@ public class ResenaService {
           usuario.getIdUsuario(), resena.getIdResena()));
       if (reincidenciaService.requiereRevisionPrevia(usuario.getIdUsuario())) {
         decision = new DecisionModeracionResena(decision.riesgo(), EstadoModeracion.PENDIENTE,
-          "REVISION_PREVIA_REINCIDENCIA", decision.motivos(), decision.segundaValidacionSuperada());
+          ("CONTENCION_CRITICA".equals(decision.etapa()) ? "CONTENCION_CRITICA" : "REVISION_PREVIA_REINCIDENCIA"),
+          decision.motivos(), decision.segundaValidacionSuperada());
       } else if (estadoAnterior == EstadoModeracion.PENDIENTE || estadoAnterior == EstadoModeracion.RECHAZADA) {
         decision = new DecisionModeracionResena(decision.riesgo(), EstadoModeracion.PENDIENTE,
-          "REVISION_HUMANA", decision.motivos(), decision.segundaValidacionSuperada());
+          ("CONTENCION_CRITICA".equals(decision.etapa()) ? "CONTENCION_CRITICA" : "REVISION_HUMANA"),
+          decision.motivos(), decision.segundaValidacionSuperada());
       }
       resena.setEstadoModeracion(decision.estado());
 

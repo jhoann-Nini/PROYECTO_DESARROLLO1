@@ -35,10 +35,16 @@ public interface ModeracionComunidadAuditoriaRepository extends JpaRepository<Mo
           WHERE ap.decision = a AND ap.estado = com.example.backend.entity.EstadoApelacion.ACEPTADA)
       """;
 
-  /** Fechas de las faltas del foro del autor desde {@code desde} (incluye contenido eliminado). */
-  @Query("SELECT a.fechaEvento FROM ModeracionComunidadAuditoria a LEFT JOIN a.publicacion p LEFT JOIN a.respuesta r"
+  /**
+   * Fechas de las faltas del foro del autor desde {@code desde} (incluye
+   * contenido eliminado). Como máximo una falta por contenido, con la fecha
+   * de su decisión más reciente: ocultar y después eliminar la misma
+   * publicación es una sola falta (revisión de la fase 3).
+   */
+  @Query("SELECT MAX(a.fechaEvento) FROM ModeracionComunidadAuditoria a LEFT JOIN a.publicacion p LEFT JOIN a.respuesta r"
     + " WHERE (p.autor.idUsuario = :idUsuario OR r.autor.idUsuario = :idUsuario)"
-    + " AND a.fechaEvento >= :desde AND " + FALTA + " ORDER BY a.fechaEvento DESC")
+    + " AND a.fechaEvento >= :desde AND " + FALTA
+    + " GROUP BY p.idPublicacion, r.idRespuesta ORDER BY MAX(a.fechaEvento) DESC")
   List<LocalDateTime> findFechasFaltasDelAutorDesde(@Param("idUsuario") Long idUsuario, @Param("desde") LocalDateTime desde);
 
   /**
@@ -64,8 +70,12 @@ public interface ModeracionComunidadAuditoriaRepository extends JpaRepository<Mo
   Long ultimaDeRespuesta(@Param("id") Long idRespuesta,
       @Param("acciones") Collection<AccionModeracionComunidad> acciones);
 
-  /** Faltas del foro por autor desde {@code desde}: id de usuario, número de faltas y la más reciente. */
-  @Query("SELECT COALESCE(p.autor.idUsuario, r.autor.idUsuario), COUNT(a), MAX(a.fechaEvento)"
+  /**
+   * Faltas del foro por autor desde {@code desde}: id de usuario, número de
+   * faltas (una por contenido, como la consulta anterior) y la más reciente.
+   */
+  @Query("SELECT COALESCE(p.autor.idUsuario, r.autor.idUsuario),"
+    + " COUNT(DISTINCT p.idPublicacion) + COUNT(DISTINCT r.idRespuesta), MAX(a.fechaEvento)"
     + " FROM ModeracionComunidadAuditoria a LEFT JOIN a.publicacion p LEFT JOIN a.respuesta r"
     + " WHERE a.fechaEvento >= :desde AND " + FALTA
     + " GROUP BY COALESCE(p.autor.idUsuario, r.autor.idUsuario)")

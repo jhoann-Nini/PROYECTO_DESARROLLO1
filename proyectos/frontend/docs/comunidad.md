@@ -47,3 +47,21 @@ Los límites de texto (`LIMITES_COMUNIDAD`) coinciden con el backend: título de
 - **E2E:**
   - `e2e/simulada/comunidad-reportar.spec.ts` y `moderacion-comunidad.spec.ts`;
   - `e2e/pila-completa/moderacion-reportes.spec.ts` (`npm run test:e2e:pila`).
+
+## Fase 3: apelaciones y reincidencia unificada
+
+- **Perfil, «Decisiones del foro»** (`DecisionesComunidad`), junto a las decisiones de reseñas:
+  - decisiones de los últimos 90 días sobre publicaciones y respuestas propias: qué se decidió, motivo, texto revisado y enlace «Ver la publicación»;
+  - «Apelar» mientras `apelable`: plazo, motivo obligatorio (hasta 1000 caracteres); un `409` muestra el mensaje del servidor;
+  - estado de la apelación («En revisión», «Aceptada», «Rechazada») y la respuesta de moderación;
+  - si el contenido fue eliminado, avisa de que no se recupera y no ofrece el enlace.
+- **Pestaña «Comunidad», vista «Apelaciones»** (`ColaComunidad`):
+  - motivo del autor, decisión original (moderadora, fecha y motivo) y texto revisado;
+  - aceptar (respuesta opcional) o rechazar (obligatoria); al aceptar dice si se publicó o restauró, si solo se anuló la falta o si sigue eliminado;
+  - quien tomó la decisión la ve con los botones desactivados;
+  - un `409` recarga y explica.
+- **Contador:** la pestaña suma `comunidadApelaciones`.
+- **Reincidencia unificada:** el estado del perfil (`EstadoCuentaReincidencia`) ya muestra las faltas de los dos espacios; el bloqueo también impide publicar, responder y editar en el foro.
+- **E2E:**
+  - `e2e/simulada/apelaciones-comunidad.spec.ts`;
+  - `e2e/pila-completa/reincidencia-unificada.spec.ts` (`npm run test:e2e:pila`, con `E2E_PG_CONTENEDOR` y `E2E_PG_PASSWORD` del PostgreSQL local con la 031).

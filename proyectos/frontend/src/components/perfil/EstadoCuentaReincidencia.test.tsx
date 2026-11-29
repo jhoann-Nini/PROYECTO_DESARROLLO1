@@ -47,7 +47,8 @@ describe("EstadoCuentaReincidencia", () => {
     render(<EstadoCuentaReincidencia idUsuario={7} />);
 
     const estado = await screen.findByRole("status");
-    expect(estado.textContent).toContain("Una de tus reseñas fue rechazada por moderación.");
+    // Fase 3: las faltas son de reseñas y del foro, en un solo historial.
+    expect(estado.textContent).toContain("Moderación rechazó, ocultó o eliminó una de tus reseñas o publicaciones del foro.");
     expect(estado.textContent).toContain("Faltas en los últimos 90 días: 1.");
     expect(estado.textContent).toContain("La más antigua deja de contar el 18 de febrero de 2027");
   });
@@ -59,7 +60,7 @@ describe("EstadoCuentaReincidencia", () => {
     render(<EstadoCuentaReincidencia idUsuario={7} />);
 
     expect((await screen.findByRole("status")).textContent).toContain(
-      "Tus reseñas pasarán por revisión antes de publicarse hasta el 20 de diciembre de 2026",
+      "Tus reseñas, publicaciones y respuestas pasarán por revisión antes de publicarse hasta el 20 de diciembre de 2026",
     );
   });
 

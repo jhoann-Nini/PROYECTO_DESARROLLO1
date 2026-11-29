@@ -5,11 +5,14 @@ import {
   ApiError,
   decidirModeracionComunidad,
   obtenerColaRevisionComunidad,
+  obtenerApelacionesComunidad,
   obtenerReportesComunidad,
+  resolverApelacionComunidad,
   resolverReporteComunidad,
 } from "@/services/api";
 import type {
   AccionAlAceptarReporte,
+  ApelacionComunidadModeracion,
   DecisionModeracionComunidad,
   ElementoRevisionComunidad,
   ReporteModeracionComunidad,
@@ -18,7 +21,7 @@ import TextoPlano from "@/components/comunidad/TextoPlano";
 import { CLASE_ALERTA, CLASE_BOTON, CLASE_CAMPO } from "@/components/comunidad/estilos";
 import { formatearFecha, mensajeError } from "@/components/comunidad/errores";
 
-type Vista = "revision" | "reportes";
+type Vista = "revision" | "reportes" | "apelaciones";
 
 const ETIQUETA_RIESGO: Record<ElementoRevisionComunidad["riesgo"], string> = {
   NINGUNO: "Riesgo bajo (revisión previa del autor)",
@@ -31,8 +34,9 @@ const rutaDe = (tipo: "PUBLICACION" | "RESPUESTA") => (tipo === "PUBLICACION" ? 
 
 /**
  * Pestaña «Comunidad» del panel de moderación: lo retenido por el filtro
- * (aprobar o rechazar) y los reportes (aceptar, con ocultar o eliminar, o
- * rechazar). Toda decisión lleva motivo o justificación y queda auditada.
+ * (aprobar o rechazar), los reportes (aceptar, con ocultar o eliminar, o
+ * rechazar) y las apelaciones del foro (fase 3). Toda decisión lleva motivo,
+ * justificación o respuesta y queda auditada.
  */
 export default function ColaComunidad({ onCambio }: { onCambio: () => void }) {
   const [vista, setVista] = useState<Vista>("revision");
@@ -46,8 +50,13 @@ export default function ColaComunidad({ onCambio }: { onCambio: () => void }) {
         <button type="button" aria-pressed={vista === "reportes"} onClick={() => setVista("reportes")} className={CLASE_BOTON}>
           Reportes
         </button>
+        <button type="button" aria-pressed={vista === "apelaciones"} onClick={() => setVista("apelaciones")} className={CLASE_BOTON}>
+          Apelaciones
+        </button>
       </div>
-      {vista === "revision" ? <ColaRevision onCambio={onCambio} /> : <ColaReportes onCambio={onCambio} />}
+      {vista === "revision" && <ColaRevision onCambio={onCambio} />}
+      {vista === "reportes" && <ColaReportes onCambio={onCambio} />}
+      {vista === "apelaciones" && <ColaApelacionesComunidad onCambio={onCambio} />}
     </div>
   );
 }
@@ -306,6 +315,164 @@ function TarjetaReporte({ reporte, onResuelto, onDesactualizado }: {
       <div className="mt-2 flex gap-2">
         <button type="button" disabled={enviando} onClick={() => resolver("aceptar")} className={CLASE_BOTON}>Aceptar reporte</button>
         <button type="button" disabled={enviando} onClick={() => resolver("rechazar")} className={CLASE_BOTON}>Rechazar reporte</button>
+      </div>
+    </article>
+  );
+}
+
+const ETIQUETA_DECISION_APELADA: Record<ApelacionComunidadModeracion["accion"], string> = {
+  RECHAZAR: "Rechazo apelado",
+  OCULTAR: "Ocultamiento apelado",
+  ELIMINAR_MODERADOR: "Eliminación apelada",
+};
+
+export const MENSAJE_RESPUESTA_OBLIGATORIA_COMUNIDAD = "Escribe una respuesta para el autor al rechazar la apelación.";
+
+/**
+ * Apelaciones del foro (fase 3): el autor pide revisar un rechazo, un
+ * ocultamiento o una eliminación; la resuelve otra persona. Aceptar anula la
+ * falta y, si se puede, publica o restaura; una eliminación no se deshace.
+ */
+function ColaApelacionesComunidad({ onCambio }: { onCambio: () => void }) {
+  const [apelaciones, setApelaciones] = useState<ApelacionComunidadModeracion[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [intento, setIntento] = useState(0);
+
+  useEffect(() => {
+    let activo = true;
+    obtenerApelacionesComunidad()
+      .then((datos) => {
+        if (activo) setApelaciones(datos);
+      })
+      .catch((err: unknown) => {
+        if (activo) setError(mensajeError(err, "No fue posible cargar las apelaciones."));
+      });
+    return () => {
+      activo = false;
+    };
+  }, [intento]);
+
+  if (error) {
+    return (
+      <div role="alert" className={CLASE_ALERTA}>
+        <p>{error}</p>
+        <button type="button" onClick={() => { setError(null); setIntento((v) => v + 1); }} className={`mt-2 ${CLASE_BOTON}`}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
+  if (apelaciones === null) return <p role="status" aria-busy="true" className="text-xs text-[var(--color-subtle)]">Cargando…</p>;
+  const avisoVisible = aviso && <p role="status" className="rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900">{aviso}</p>;
+  if (apelaciones.length === 0) {
+    return <>{avisoVisible}<p className="text-xs text-[var(--color-subtle)]">No hay apelaciones del foro pendientes.</p></>;
+  }
+
+  return (
+    <>
+    {avisoVisible}
+    <ul className="space-y-3">
+      {apelaciones.map((a) => (
+        <li key={a.idApelacion}>
+          <TarjetaApelacion
+            apelacion={a}
+            onResuelta={(mensaje) => {
+              setApelaciones((previas) => (previas ?? []).filter((x) => x.idApelacion !== a.idApelacion));
+              setAviso(mensaje);
+              onCambio();
+            }}
+            onDesactualizado={(mensaje) => {
+              setAviso(mensaje);
+              setIntento((v) => v + 1);
+              onCambio();
+            }}
+          />
+        </li>
+      ))}
+    </ul>
+    </>
+  );
+}
+
+function TarjetaApelacion({ apelacion, onResuelta, onDesactualizado }: {
+  apelacion: ApelacionComunidadModeracion; onResuelta: (mensaje: string) => void; onDesactualizado: (mensaje: string) => void;
+}) {
+  const [respuesta, setRespuesta] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
+  const idRespuesta = `respuesta-apelacion-comunidad-${apelacion.idApelacion}`;
+  const esEliminacion = apelacion.accion === "ELIMINAR_MODERADOR";
+
+  async function resolver(decision: "aceptar" | "rechazar") {
+    if (!apelacion.puedeResolver || enviando) return;
+    if (decision === "rechazar" && !respuesta.trim()) {
+      setError(MENSAJE_RESPUESTA_OBLIGATORIA_COMUNIDAD);
+      return;
+    }
+    setEnviando(true);
+    setError(null);
+    try {
+      const resuelta = await resolverApelacionComunidad(apelacion.idApelacion, decision, respuesta.trim() || undefined);
+      if (decision === "rechazar") {
+        onResuelta(`Apelación de ${apelacion.nombreAutor} rechazada: la decisión se mantiene.`);
+      } else if (resuelta.contenidoRevertido) {
+        onResuelta(`Apelación de ${apelacion.nombreAutor} aceptada: el contenido se publicó o se restauró y la falta ya no cuenta.`);
+      } else {
+        onResuelta(esEliminacion || resuelta.contenidoEliminado
+          ? `Apelación de ${apelacion.nombreAutor} aceptada: la falta ya no cuenta, pero el contenido sigue eliminado.`
+          : `Apelación de ${apelacion.nombreAutor} aceptada: la falta ya no cuenta; el contenido cambió y no se modificó.`);
+      }
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) onDesactualizado(err.message);
+      else setError(mensajeError(err, "No fue posible registrar la decisión."));
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  return (
+    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm">
+      <p className="text-xs text-[var(--color-subtle)]">
+        {`${apelacion.tipo === "PUBLICACION" ? "Publicación" : "Respuesta en"} «${apelacion.titulo}» · ${apelacion.nombreAutor} · apelada el ${formatearFecha(apelacion.fechaSolicitud)}`}
+      </p>
+      <p className="mt-1 text-xs font-semibold text-[var(--color-ink)]">
+        {ETIQUETA_DECISION_APELADA[apelacion.accion]}
+        {apelacion.contenidoEliminado && " · contenido eliminado"}
+      </p>
+      <p className="mt-1 text-xs text-[var(--color-subtle)]">
+        {`Decisión de ${apelacion.nombreModeradorOriginal} el ${formatearFecha(apelacion.fechaDecision)}: ${apelacion.motivoDecision}`}
+      </p>
+      <TextoPlano texto={apelacion.contenidoRevisado} className="mt-2" />
+      <p className="mt-2 text-xs text-[var(--color-ink)]">
+        <span className="font-semibold">Motivo del autor: </span>
+        {apelacion.motivoApelacion}
+      </p>
+      {esEliminacion && (
+        <p className="mt-2 text-xs text-[var(--color-subtle)]">
+          La eliminación no se puede deshacer: aceptar solo anula la falta.
+        </p>
+      )}
+      {!apelacion.puedeResolver && (
+        <p className="mt-2 text-xs text-[var(--color-subtle)]">
+          Tú tomaste la decisión original o eres el autor; debe resolverla otra persona.
+        </p>
+      )}
+      <label htmlFor={idRespuesta} className="mt-2 block text-xs font-medium text-[var(--color-subtle)]">
+        Respuesta para el autor (opcional si aceptas, obligatoria si rechazas)
+        <textarea id={idRespuesta} rows={2} maxLength={1000} value={respuesta} disabled={!apelacion.puedeResolver}
+          onChange={(e) => setRespuesta(e.target.value)} className={CLASE_CAMPO} />
+      </label>
+      {error && <p role="alert" className={`mt-2 ${CLASE_ALERTA}`}>{error}</p>}
+      <div className="mt-2 flex gap-2">
+        <button type="button" disabled={enviando || !apelacion.puedeResolver} onClick={() => resolver("aceptar")}
+          aria-label={`Aceptar la apelación de ${apelacion.nombreAutor}`} className={CLASE_BOTON}>
+          {enviando ? "Guardando…" : "Aceptar"}
+        </button>
+        <button type="button" disabled={enviando || !apelacion.puedeResolver} onClick={() => resolver("rechazar")}
+          aria-label={`Rechazar la apelación de ${apelacion.nombreAutor}`} className={CLASE_BOTON}>
+          Rechazar
+        </button>
       </div>
     </article>
   );

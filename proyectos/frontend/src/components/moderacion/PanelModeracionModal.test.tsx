@@ -611,6 +611,16 @@ describe("PanelModeracionModal", () => {
     await waitFor(() => expect(obtenerResumenPendientesModeracion).toHaveBeenCalledTimes(2));
   });
 
+  it("el contador de «Comunidad» suma revisión, reportes y apelaciones del foro", async () => {
+    vi.mocked(obtenerResumenPendientesModeracion).mockResolvedValue({
+      revisionAutomatica: 0, reportesResenas: 0, reportesOfertas: 0, apelaciones: 0,
+      comunidadRevision: 1, comunidadReportes: 2, comunidadApelaciones: 3, total: 6,
+    });
+    render(<PanelModeracionModal isOpen onClose={vi.fn()} usuarioSesion={MODERADOR} />);
+
+    expect(await screen.findByRole("tab", { name: "Comunidad (6 pendientes)" })).toBeDefined();
+  });
+
   it("no consulta el contador con el panel cerrado", () => {
     render(<PanelModeracionModal isOpen={false} onClose={vi.fn()} usuarioSesion={MODERADOR} />);
     expect(obtenerResumenPendientesModeracion).not.toHaveBeenCalled();

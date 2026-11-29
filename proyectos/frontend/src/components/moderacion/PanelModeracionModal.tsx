@@ -310,7 +310,9 @@ export default function PanelModeracionModal({
             {
               id: "comunidad",
               etiqueta: "Comunidad",
-              pendientes: resumen ? (resumen.comunidadRevision ?? 0) + (resumen.comunidadReportes ?? 0) : undefined,
+              pendientes: resumen
+                ? (resumen.comunidadRevision ?? 0) + (resumen.comunidadReportes ?? 0) + (resumen.comunidadApelaciones ?? 0)
+                : undefined,
             },
           ] as const).map((opcion) => (
             <button

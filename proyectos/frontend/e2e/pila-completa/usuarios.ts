@@ -10,4 +10,7 @@ export const USUARIOS_PILA: Record<string, UsuarioE2E> = {
   carlos: { sub: uuid(3), email: `carlos.${corrida}@e2e.test`, nombre: "Carlos E2E" },
   dora: { sub: uuid(4), email: `dora.${corrida}@e2e.test`, nombre: "Dora E2E" },
   mod: { sub: uuid(5), email: `mod.${corrida}@e2e.test`, nombre: "Moderadora E2E" },
+  // Fase 3 (reincidencia unificada y apelaciones): autora con faltas y una segunda moderadora.
+  eva: { sub: uuid(6), email: `eva.${corrida}@e2e.test`, nombre: "Eva E2E" },
+  mod2: { sub: uuid(7), email: `mod2.${corrida}@e2e.test`, nombre: "Segunda moderadora E2E" },
 };

@@ -14,6 +14,7 @@ import ContadorPendientes from "@/components/moderacion/ContadorPendientes";
 import { useResumenPendientesModeracion } from "@/hooks/useResumenPendientesModeracion";
 import EstadoCuentaReincidencia from "@/components/perfil/EstadoCuentaReincidencia";
 import DecisionesModeracion from "@/components/perfil/DecisionesModeracion";
+import DecisionesComunidad from "@/components/perfil/DecisionesComunidad";
 import PanelRepresentanteModal from "@/components/representante/PanelRepresentanteModal";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import EstadoVacio from "@/components/ui/EstadoVacio";
@@ -339,6 +340,7 @@ export default function PerfilCliente() {
 
       <EstadoCuentaReincidencia idUsuario={usuario.idUsuario} />
       <DecisionesModeracion idUsuario={usuario.idUsuario} />
+      <DecisionesComunidad idUsuario={usuario.idUsuario} />
 
       <section aria-label="Resumen de actividad" className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-card border border-line bg-paper p-4">

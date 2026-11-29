@@ -133,6 +133,51 @@ class ReincidenciaUnificadaIntegrationTest extends ComunidadIntegrationTestBase 
   }
 
   @Test
+  void variasDecisionesSobreElMismoContenidoCuentanUnaFalta() throws Exception {
+    // Decisión de la revisión de la fase 3: como máximo una falta por contenido.
+    faltasDelForo(autor, AccionModeracionComunidad.RECHAZAR, 1, 1);
+    PublicacionComunidad p = publicacion(autor);
+    auditoria(p, AccionModeracionComunidad.OCULTAR, LocalDateTime.now().minusHours(3));
+    auditoria(p, AccionModeracionComunidad.ELIMINAR_MODERADOR, LocalDateTime.now().minusHours(2));
+
+    mockMvc.perform(get("/api/usuarios/me/reincidencia").with(como(autor)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.faltas").value(2))
+      .andExpect(jsonPath("$.nivel").value("REVISION_PREVIA"));
+  }
+
+  @Test
+  void apelacionAceptadaDeLaUltimaNoAnulaLaAnteriorDelMismoContenido() throws Exception {
+    // Con una falta por contenido, la decisión anterior no apelada sigue contando.
+    PublicacionComunidad p = publicacion(autor);
+    auditoria(p, AccionModeracionComunidad.OCULTAR, LocalDateTime.now().minusHours(3));
+    ModeracionComunidadAuditoria eliminar = auditoria(p, AccionModeracionComunidad.ELIMINAR_MODERADOR,
+      LocalDateTime.now().minusHours(2));
+    ApelacionComunidad apelacion = apelacionComunidadRepository.saveAndFlush(
+      new ApelacionComunidad(eliminar, autor, "No debía eliminarse"));
+    apelacion.resolver(EstadoApelacion.ACEPTADA, usuario("Otra moderadora", rol("Moderador")), "Tiene razón");
+    apelacionComunidadRepository.saveAndFlush(apelacion);
+
+    mockMvc.perform(get("/api/usuarios/me/reincidencia").with(como(autor)))
+      .andExpect(jsonPath("$.faltas").value(1));
+  }
+
+  @Test
+  void listaDeReincidentesCuentaUnaFaltaPorContenido() throws Exception {
+    Usuario admin = usuario("Administradora", rol("Administrador"));
+    faltas(autor, 2);
+    faltasDelForo(autor, AccionModeracionComunidad.RECHAZAR, 1, 1);
+    PublicacionComunidad p = pendiente(autor);
+    auditoria(p, AccionModeracionComunidad.RECHAZAR, LocalDateTime.now().minusHours(4));
+    auditoria(p, AccionModeracionComunidad.OCULTAR, LocalDateTime.now().minusHours(3));
+    auditoria(p, AccionModeracionComunidad.ELIMINAR_MODERADOR, LocalDateTime.now().minusHours(2));
+
+    mockMvc.perform(get("/api/admin/usuarios/reincidentes").with(como(admin)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$[?(@.idUsuario == " + autor.getIdUsuario() + ")].faltas").value(org.hamcrest.Matchers.hasItem(4)));
+  }
+
+  @Test
   void bloqueoNoImpideMeGusta() throws Exception {
     faltasDelForo(autor, AccionModeracionComunidad.RECHAZAR, 3, 1);
     PublicacionComunidad ajena = publicacion(otro);

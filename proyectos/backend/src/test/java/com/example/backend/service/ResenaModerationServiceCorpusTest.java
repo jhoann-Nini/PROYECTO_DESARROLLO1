@@ -42,9 +42,6 @@ class ResenaModerationServiceCorpusTest {
     RiesgoModeracion riesgo = servicio.analizar(texto).riesgo();
     assertEquals(RiesgoModeracion.valueOf(riesgoEsperado.toUpperCase()), riesgo, texto);
 
-    EstadoModeracion estadoEsperado = riesgo == RiesgoModeracion.MEDIO || riesgo == RiesgoModeracion.ALTO
-      ? EstadoModeracion.PENDIENTE
-      : EstadoModeracion.PUBLICADA;
-    assertEquals(estadoEsperado, servicio.determinarEstado(texto), texto);
+    assertEquals(servicio.evaluarParaResena(texto).estado(), servicio.determinarEstado(texto), texto);
   }
 }

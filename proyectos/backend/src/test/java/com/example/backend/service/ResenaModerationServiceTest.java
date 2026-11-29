@@ -166,6 +166,51 @@ class ResenaModerationServiceTest {
     assertEstado("   ", EstadoModeracion.PUBLICADA);
   }
 
+
+  @Test
+  void segundaValidacionLiberaSoloLaExpresionPositivaPermitida() {
+    DecisionModeracionResena decision =
+      moderationService.evaluarParaResena("Este celular está cabrón de bueno");
+
+    assertEquals(RiesgoModeracion.BAJO, decision.riesgo());
+    assertEquals(EstadoModeracion.PUBLICADA, decision.estado());
+    assertEquals("SEGUNDA_VALIDACION_AUTOMATICA", decision.etapa());
+    org.junit.jupiter.api.Assertions.assertTrue(decision.segundaValidacionSuperada());
+    assertEquals(java.util.List.of(), decision.motivos());
+  }
+
+  @Test
+  void segundaValidacionNoLiberaOtrosCasosMedios() {
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("Este producto es una mierda"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("Visita www.ejemplo.com"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("bueno bueno bueno"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("eres una basura"));
+  }
+
+  @Test
+  void exposicionDeTelefonoSeElevaACriticoYNoSePublica() {
+    DecisionModeracionResena decision =
+      moderationService.evaluarParaResena("Escríbeme al 300 123 4567");
+
+    assertEquals(RiesgoModeracion.CRITICO, decision.riesgo());
+    assertEquals(EstadoModeracion.PENDIENTE, decision.estado());
+    assertEquals("CONTENCION_CRITICA", decision.etapa());
+  }
+
+  @Test
+  void editarUnaResenaVuelveAEvaluarElTextoCorregido() {
+    assertEquals(EstadoModeracion.PUBLICADA,
+      moderationService.estadoTrasEdicion(EstadoModeracion.PENDIENTE, "Texto corregido y respetuoso"));
+    assertEquals(EstadoModeracion.PUBLICADA,
+      moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Texto corregido y respetuoso"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Te voy a matar"));
+  }
+
   private void assertRiesgo(String comentario, RiesgoModeracion esperado) {
     assertEquals(esperado, moderationService.analizar(comentario).riesgo(), "Riesgo inesperado para: " + comentario);
   }

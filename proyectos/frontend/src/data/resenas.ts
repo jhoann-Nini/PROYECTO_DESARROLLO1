@@ -230,8 +230,8 @@ export function obtenerPalabrasDetectadas(texto: string): string[] {
 }
 
 /**
- * true si el comentario no se puede publicar desde el formulario (riesgo
- * medio o alto). El backend sigue siendo la autoridad final.
+ * true cuando el texto debe mostrar un aviso preventivo. No bloquea el envío;
+ * el backend aplica la política híbrida y es la autoridad final.
  */
 export function contieneLenguajeNoPermitido(texto: string): boolean {
   const { riesgo } = analizarComentario(texto);

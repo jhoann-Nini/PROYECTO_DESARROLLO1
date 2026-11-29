@@ -380,7 +380,7 @@ describe("ResenasCliente", () => {
       .find((elemento) => (elemento.textContent ?? "").startsWith("Tu opinión tiene lenguaje"))
       ;
     expect(aviso?.textContent).toBe(
-      "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla."
+      "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse."
     );
   });
 
@@ -432,13 +432,24 @@ describe("ResenasCliente", () => {
 
     expect(
       screen.getByText(
-        "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.",
+        "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.",
       ),
     ).toBeDefined();
   });
 
-  it("no borra el texto al rechazar una reseña con términos bloqueados", async () => {
+  it("envía un caso medio al backend y respeta si queda pendiente", async () => {
     sesionMock.usuario = usuarioMock;
+    mockCrear.mockResolvedValueOnce({
+      idResena: 98,
+      idProducto: 1,
+      nombreProducto: "Galaxy S25",
+      idUsuario: 10,
+      nombreUsuario: "Ana Torres",
+      comentario: "esto es una mierda",
+      fechaCreacion: "2026-10-26T12:00:00",
+      estado: true,
+      estadoModeracion: "PENDIENTE",
+    });
 
     render(<ResenasCliente />);
 
@@ -449,19 +460,18 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Producto de la reseña"), {
       target: { value: "1" },
     });
-
-    const area = screen.getByLabelText("Tu reseña") as HTMLTextAreaElement;
-    fireEvent.change(area, { target: { value: "esto es una mierda" } });
+    fireEvent.change(screen.getByLabelText("Tu reseña"), {
+      target: { value: "esto es una mierda" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Publicar reseña" }));
 
     await waitFor(() => {
-      expect(
-        screen.getByText(/No pudimos publicar tu opinión: corrige el lenguaje/i),
-      ).toBeDefined();
+      expect(mockCrear).toHaveBeenCalledWith({
+        idProducto: 1,
+        comentario: "esto es una mierda",
+      });
     });
-
-    expect(area.value).toBe("esto es una mierda");
-    expect(mockCrear).not.toHaveBeenCalled();
+    expect(screen.getByText("Recibimos tu opinión. Quedó en revisión y se publicará cuando un moderador la apruebe.")).toBeDefined();
   });
 
   it("muestra editar y eliminar solo en las reseñas propias", async () => {

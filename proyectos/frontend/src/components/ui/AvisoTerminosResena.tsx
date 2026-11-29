@@ -9,7 +9,7 @@ interface AvisoTerminosResenaProps {
 export const AVISO_RIESGO_BAJO =
   "Algunas palabras pueden sonar ofensivas. Puedes publicar, pero revisa el tono.";
 export const AVISO_RIESGO_BLOQUEO =
-  "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.";
+  "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.";
 
 /**
  * Aviso preventivo mientras se escribe (TEC-98, niveles del Caso 6). No borra

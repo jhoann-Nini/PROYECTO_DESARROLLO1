@@ -221,7 +221,7 @@ public class RespuestaComunidadService {
   }
 
   /** El autor y los moderadores leen lo pendiente u oculto; nadie lee lo eliminado. */
-  private boolean puedeLeer(RespuestaComunidad r, Usuario usuario) {
+  boolean puedeLeer(RespuestaComunidad r, Usuario usuario) {
     if (r.isEliminada()) {
       return false;
     }

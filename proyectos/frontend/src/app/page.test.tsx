@@ -767,7 +767,7 @@ describe("Página principal / (Home)", () => {
       ).toBeNull();
     });
 
-    it("no borra el comentario al rechazar términos bloqueados", async () => {
+    it("envía un caso medio al backend y respeta si la respuesta queda pendiente", async () => {
       mockObtenerProductos.mockResolvedValueOnce([
         {
           idProducto: 45,
@@ -803,6 +803,17 @@ describe("Página principal / (Home)", () => {
       });
 
       mockObtenerResenas.mockResolvedValueOnce([]);
+      mockCrearResena.mockResolvedValueOnce({
+        idResena: 99,
+        idProducto: 45,
+        nombreProducto: "Nothing Phone (2a)",
+        idUsuario: 77,
+        nombreUsuario: "Reviewer Pro",
+        comentario: "esto es una mierda",
+        fechaCreacion: "2026-11-29T12:00:00",
+        estado: true,
+        estadoModeracion: "PENDIENTE",
+      });
 
       render(<Home />);
 
@@ -821,14 +832,8 @@ describe("Página principal / (Home)", () => {
         screen.getByRole("button", { name: /Publicar opinión/i }),
       );
 
-      await waitFor(() => {
-        expect(
-          screen.getByText(/No pudimos publicar tu opinión: corrige el lenguaje/i),
-        ).toBeDefined();
-      });
-
-      expect(inputComentario.value).toBe("esto es una mierda");
-      expect(mockCrearResena).not.toHaveBeenCalled();
+      await waitFor(() => expect(mockCrearResena).toHaveBeenCalled());
+      expect(screen.getByText(/Quedó en revisión y se publicará cuando un moderador la apruebe/)).toBeDefined();
     });
   });
 

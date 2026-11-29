@@ -368,7 +368,13 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
     ).toBeNull();
   });
 
-  it("no borra el texto ni envía al detectar términos bloqueados", async () => {
+  it("envía una reseña de riesgo medio al backend y respeta el estado pendiente", async () => {
+    mockCrear.mockResolvedValueOnce({
+      ...resenaAna,
+      idResena: 51,
+      comentario: "esto es una mierda",
+      estadoModeracion: "PENDIENTE",
+    });
     renderComponente({ usuario: usuarioAutor });
 
     const area = screen.getByLabelText(
@@ -378,14 +384,8 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
     fireEvent.change(area, { target: { value: "esto es una mierda" } });
     fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
 
-    await waitFor(() => {
-      expect(
-        screen.getByText(/No pudimos publicar tu opinión: corrige el lenguaje/i),
-      ).toBeDefined();
-    });
-
-    expect(area.value).toBe("esto es una mierda");
-    expect(mockCrear).not.toHaveBeenCalled();
+    await waitFor(() => expect(mockCrear).toHaveBeenCalled());
+    expect(screen.getByText(/Quedó en revisión y se publicará cuando un moderador la apruebe/)).toBeDefined();
   });
 
   // Caso 6: una palabra ambigua sobre el producto solo genera un aviso suave.

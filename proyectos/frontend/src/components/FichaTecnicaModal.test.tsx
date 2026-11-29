@@ -742,8 +742,19 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
     expect(screen.getByText(/Opiniones de la comunidad:/i)).toBeDefined();
   });
 
-  it("muestra el aviso preventivo y conserva el texto al detectar términos que requieren evaluación", async () => {
+  it("envía un caso medio desde la ficha y respeta la respuesta pendiente del backend", async () => {
     mockObtenerResenas.mockResolvedValueOnce([]);
+    mockCrearResena.mockResolvedValueOnce({
+      idResena: 99,
+      idProducto: productoTablet.idProducto,
+      nombreProducto: productoTablet.nombre,
+      idUsuario: usuarioSesionTest.idUsuario ?? 10,
+      nombreUsuario: usuarioSesionTest.nombre,
+      comentario: "esto es una mierda",
+      fechaCreacion: "2026-11-29T12:00:00",
+      estado: true,
+      estadoModeracion: "PENDIENTE",
+    });
 
     render(
       <FichaTecnicaModal
@@ -763,33 +774,10 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
     )) as HTMLTextAreaElement;
 
     fireEvent.change(textarea, { target: { value: "esto es una mierda" } });
+    fireEvent.click(screen.getByRole("button", { name: /Publicar opinión/i }));
 
-    expect(
-      screen.getByText(
-        "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse."
-      )
-    ).toBeDefined();
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /Publicar opinión/i })
-    );
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/No pudimos publicar tu opinión: corrige el lenguaje/i)
-      ).toBeDefined();
-    });
-
-    expect(textarea.value).toBe("esto es una mierda");
-    expect(mockCrearResena).not.toHaveBeenCalled();
-
-    fireEvent.change(textarea, {
-      target: { value: "la computadora y el último pedido" },
-    });
-
-    expect(
-      screen.queryByText(/Tu opinión tiene lenguaje que no se permite/)
-    ).toBeNull();
+    await waitFor(() => expect(mockCrearResena).toHaveBeenCalled());
+    expect(screen.getByText(/Quedó en revisión y se publicará cuando un moderador la apruebe/)).toBeDefined();
   });
 });
 

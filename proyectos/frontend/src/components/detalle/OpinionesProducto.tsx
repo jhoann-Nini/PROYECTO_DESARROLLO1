@@ -11,8 +11,6 @@ import {
 import {
   agregarResenaCreada,
   aplicarResenaEditada,
-  contieneLenguajeNoPermitido,
-  MENSAJE_LENGUAJE_NO_PERMITIDO,
   esResenaPublica,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
   MENSAJE_RESENA_EN_REVISION,
@@ -156,13 +154,6 @@ export default function OpinionesProducto({
       return;
     }
 
-    if (contieneLenguajeNoPermitido(texto)) {
-      setErrorEnvio(
-        MENSAJE_LENGUAJE_NO_PERMITIDO,
-      );
-      return;
-    }
-
     setEnviando(true);
     setErrorEnvio("");
     setExito("");
@@ -221,13 +212,6 @@ export default function OpinionesProducto({
     const comentarioLimpio = textoEdicion.trim();
     if (!comentarioLimpio) {
       setErrorEdicion("Por favor escribe tu opinión antes de guardar.");
-      return;
-    }
-
-    if (contieneLenguajeNoPermitido(comentarioLimpio)) {
-      setErrorEdicion(
-        MENSAJE_LENGUAJE_NO_PERMITIDO,
-      );
       return;
     }
 

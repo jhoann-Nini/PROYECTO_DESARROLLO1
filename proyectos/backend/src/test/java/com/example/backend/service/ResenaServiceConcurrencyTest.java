@@ -82,6 +82,9 @@ class ResenaServiceConcurrencyTest {
     @MockitoSpyBean
     private ResenaRepository resenaRepository;
 
+    @Autowired
+    private ResenaDecisionAutomaticaAuditoriaRepository decisionAutomaticaRepository;
+
     @MockitoSpyBean
     private ResenaCreateTransaction resenaCreateTransaction;
 

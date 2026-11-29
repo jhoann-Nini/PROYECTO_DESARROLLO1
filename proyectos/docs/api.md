@@ -1993,7 +1993,7 @@ Todo bajo `/api/moderacion/comunidad`, solo para Moderador o Administrador con c
 Contenido retenido por el filtro (PENDIENTE y no eliminado): publicaciones y respuestas, primero el riesgo ALTO y después lo más antiguo. Cada elemento lleva:
 - `tipo` (`PUBLICACION` o `RESPUESTA`), `id`, `idPublicacion` y `titulo` (el de su publicación, en las respuestas);
 - `contenido`, `autor` y `fechaCreacion`;
-- `riesgo` y `motivos`, calculados al leer.
+- `riesgo` y `motivos`, calculados al leer. Incluyen las señales de comportamiento (§34.7), con riesgo `MEDIO` como mínimo.
 
 ### `PUT /{publicaciones|respuestas}/{id}/{aprobar|rechazar|ocultar|restaurar|eliminar}`
 Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres.
@@ -2002,8 +2002,22 @@ Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres.
   - ocultar, si no está oculto;
   - restaurar, si está oculto por moderación;
   - eliminar, que no se puede deshacer.
-- **Respuesta `200`:** `{ tipo, id, estadoModeracion, ocultaPorModeracion, ocultaPorReportes, eliminada }`.
+- **Respuesta `200`:** `{ tipo, id, estadoModeracion, ocultaPorModeracion, ocultaPorReportes, eliminada, cerrada }`. `cerrada` es `null` en las respuestas.
 - **Errores:** `400` sin motivo; `403` contenido propio; `404`; `409` acción que no corresponde al estado actual u otra decisión simultánea.
+
+### `PUT /publicaciones/{id}/{cerrar|reabrir}` (fase 4)
+Cierra o reabre un hilo. Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres. Queda en el historial como `CERRAR` o `REABRIR`.
+- **Reglas:**
+  - cerrar, si no está cerrado ni eliminado;
+  - reabrir, si está cerrado;
+  - no son faltas ni se pueden apelar.
+- **Hilo cerrado:** no admite respuestas nuevas (`409` en `POST …/respuestas`). Se puede seguir editando lo publicado, dar «Me gusta» y reportar.
+- **Respuesta `200`:** la misma que las demás decisiones, con `cerrada`.
+- **Errores:**
+  - `400` sin motivo;
+  - `403` hilo propio o sin rol;
+  - `404` publicación inexistente, y estas rutas sobre `respuestas/{id}`;
+  - `409` transición inválida.
 
 ### `GET /{publicaciones|respuestas}/{id}/historial`
 Decisiones sobre el contenido, de la más reciente a la más antigua: `accion`, `motivo`, `contenidoRevisado`, `moderador` y `fechaEvento`.
@@ -2076,3 +2090,15 @@ Cuerpo opcional: `{ "respuesta": "…" }`, máximo 1000 caracteres.
   - `403` sin rol de moderación, `Tú tomaste la decisión original; debe resolverla otra persona.` o `No puedes resolver una apelación sobre tu propio contenido.`;
   - `404`;
   - `409` `Esta apelación ya fue resuelta.` u otra persona la resolvió a la vez.
+
+## 34.7 Señales de comportamiento automatizado (fase 4, sin migración)
+
+Al crear o editar en el foro, tres señales dejan el contenido en `PENDIENTE`, como el riesgo `MEDIO`. Solo las evalúa el backend (`SenalesComportamientoComunidad`). No son faltas ni bloquean a nadie.
+
+| Señal | Regla | Motivo en la cola |
+|---|---|---|
+| Ráfaga | Solo al crear una respuesta: el autor ya creó 3 o más respuestas en los 60 segundos anteriores. Las eliminadas también cuentan | «Más de 3 respuestas en 60 segundos» |
+| Cuenta nueva con enlace | La cuenta tiene menos de 24 horas y el texto (o el título) trae un enlace. Cualquier enlace ya da `MEDIO`, así que esta señal solo agrega el motivo | «Cuenta de menos de 24 horas que publica un enlace» |
+| Mismo texto en varios hilos | El contenido es igual al de una publicación o respuesta del mismo autor en otro hilo, en los 30 días anteriores (hasta 100 textos de cada tipo, eliminados incluidos). Se compara sin mayúsculas, tildes ni puntuación y desde 8 palabras. Repetir en el mismo hilo no cuenta | «Mismo texto que otro hilo del mismo autor» |
+
+La cola (`GET /api/moderacion/comunidad/en-revision`) las recalcula con la fecha del contenido. La ráfaga usa la fecha de creación; las otras dos, la de la última edición o, si no la hay, la de creación. Así el motivo sigue apareciendo cuando ya pasó el minuto.

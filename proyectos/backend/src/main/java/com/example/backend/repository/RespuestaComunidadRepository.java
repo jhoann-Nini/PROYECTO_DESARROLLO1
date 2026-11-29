@@ -52,4 +52,17 @@ public interface RespuestaComunidadRepository extends JpaRepository<RespuestaCom
   /** Cuota (RN-14): cuenta también las eliminadas. */
   @Query("SELECT COUNT(r) FROM RespuestaComunidad r WHERE r.autor.idUsuario = :idAutor AND r.fechaCreacion >= :desde")
   long contarDelAutorDesde(@Param("idAutor") long idAutor, @Param("desde") LocalDateTime desde);
+
+  /** Señal de ráfaga (fase 4): respuestas del autor entre dos instantes, con id menor que {@code antesDeId}; cuenta las eliminadas. */
+  @Query("SELECT COUNT(r) FROM RespuestaComunidad r WHERE r.autor.idUsuario = :idAutor"
+    + " AND r.fechaCreacion >= :desde AND r.fechaCreacion <= :hasta AND r.idRespuesta < :antesDeId")
+  long contarDelAutorEntre(@Param("idAutor") long idAutor, @Param("desde") LocalDateTime desde,
+    @Param("hasta") LocalDateTime hasta, @Param("antesDeId") long antesDeId);
+
+  /** Señal de texto repetido (fase 4): textos del autor en otros hilos, los más recientes primero; incluye los eliminados. */
+  @Query("SELECT r.contenido FROM RespuestaComunidad r WHERE r.autor.idUsuario = :idAutor"
+    + " AND r.publicacion.idPublicacion <> :idPublicacion AND r.fechaCreacion >= :desde AND r.fechaCreacion <= :hasta"
+    + " ORDER BY r.fechaCreacion DESC")
+  List<String> contenidosDelAutorFueraDe(@Param("idAutor") long idAutor, @Param("idPublicacion") long idPublicacion,
+    @Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta, Pageable pagina);
 }

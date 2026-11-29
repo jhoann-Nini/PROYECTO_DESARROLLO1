@@ -43,6 +43,8 @@ import type {
   AccionAlAceptarReporte,
   ApelacionComunidadModeracion,
   DecisionComunidadApelable,
+  ContenidoModeradoComunidad,
+  DecisionHiloComunidad,
   DecisionModeracionComunidad,
   ElementoRevisionComunidad,
   MotivoReporteComunidad,
@@ -1530,6 +1532,18 @@ export async function decidirModeracionComunidad(
     method: "PUT",
     body: JSON.stringify({ motivo }),
   });
+}
+
+/** Cierra o reabre un hilo (fase 4); exige rol de moderación y motivo. */
+export async function cambiarCierreHilo(
+  idPublicacion: number,
+  decision: DecisionHiloComunidad,
+  motivo: string,
+): Promise<ContenidoModeradoComunidad> {
+  return apiFetchAutenticado<ContenidoModeradoComunidad>(
+    `/api/moderacion/comunidad/publicaciones/${idPublicacion}/${decision}`,
+    { method: "PUT", body: JSON.stringify({ motivo }) },
+  );
 }
 
 export async function obtenerReportesComunidad(estado?: string): Promise<ReporteModeracionComunidad[]> {

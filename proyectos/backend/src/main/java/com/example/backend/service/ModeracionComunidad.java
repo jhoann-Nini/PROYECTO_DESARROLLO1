@@ -1,6 +1,7 @@
 package com.example.backend.service;
 
 import com.example.backend.entity.EstadoModeracion;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
@@ -25,7 +26,12 @@ public class ModeracionComunidad {
   }
 
   public EstadoModeracion estadoInicial(String texto, boolean revisionPrevia) {
-    if (revisionPrevia || analizador.analizar(texto).riesgo().requiereRevision()) {
+    return estadoInicial(texto, revisionPrevia, List.of());
+  }
+
+  /** Igual que {@link #estadoInicial(String, boolean)}; una señal de comportamiento (fase 4) también deja PENDIENTE. */
+  public EstadoModeracion estadoInicial(String texto, boolean revisionPrevia, List<String> senales) {
+    if (revisionPrevia || !senales.isEmpty() || analizador.analizar(texto).riesgo().requiereRevision()) {
       return EstadoModeracion.PENDIENTE;
     }
     return EstadoModeracion.PUBLICADA;
@@ -36,10 +42,16 @@ public class ModeracionComunidad {
    * a revisión y lo PUBLICADO se analiza de nuevo.
    */
   public EstadoModeracion estadoTrasEdicion(EstadoModeracion actual, String texto, boolean revisionPrevia) {
+    return estadoTrasEdicion(actual, texto, revisionPrevia, List.of());
+  }
+
+  /** Igual que {@link #estadoTrasEdicion(EstadoModeracion, String, boolean)}, con las señales de comportamiento. */
+  public EstadoModeracion estadoTrasEdicion(EstadoModeracion actual, String texto, boolean revisionPrevia,
+      List<String> senales) {
     if (actual == EstadoModeracion.PENDIENTE || actual == EstadoModeracion.RECHAZADA) {
       return EstadoModeracion.PENDIENTE;
     }
-    return estadoInicial(texto, revisionPrevia);
+    return estadoInicial(texto, revisionPrevia, senales);
   }
 
   /**

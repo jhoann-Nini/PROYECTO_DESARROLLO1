@@ -25,8 +25,10 @@ import com.example.backend.repository.RespuestaComunidadRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
@@ -59,6 +61,7 @@ public class ModeracionComunidadService {
   private final UsuarioService usuarioService;
   private final PermisosComunidad permisos;
   private final AnalizadorContenido analizador;
+  private final SenalesComportamientoComunidad senales;
 
   @PersistenceContext
   private EntityManager entityManager;
@@ -66,7 +69,8 @@ public class ModeracionComunidadService {
   public ModeracionComunidadService(PublicacionComunidadRepository publicacionRepository,
       RespuestaComunidadRepository respuestaRepository, ModeracionComunidadAuditoriaRepository auditoriaRepository,
       ReporteComunidadRepository reporteRepository, ReporteComunidadHistorialRepository historialRepository,
-      UsuarioService usuarioService, PermisosComunidad permisos, AnalizadorContenido analizador) {
+      UsuarioService usuarioService, PermisosComunidad permisos, AnalizadorContenido analizador,
+      SenalesComportamientoComunidad senales) {
     this.publicacionRepository = publicacionRepository;
     this.respuestaRepository = respuestaRepository;
     this.auditoriaRepository = auditoriaRepository;
@@ -75,6 +79,7 @@ public class ModeracionComunidadService {
     this.usuarioService = usuarioService;
     this.permisos = permisos;
     this.analizador = analizador;
+    this.senales = senales;
   }
 
   // ---------- Cola de revisión ----------
@@ -84,13 +89,17 @@ public class ModeracionComunidadService {
     moderador(jwt);
     List<ElementoRevisionComunidadResponse> cola = new ArrayList<>();
     for (PublicacionComunidad p : publicacionRepository.pendientesDeRevision()) {
-      ResultadoModeracion analisis = analizador.analizar(p.getTitulo() + "\n" + p.getContenido());
+      ResultadoModeracion analisis = conSenales(analizador.analizar(p.getTitulo() + "\n" + p.getContenido()),
+        senales.paraPublicacion(p.getAutor(), p.getTitulo(), p.getContenido(), p.getIdPublicacion(),
+          referencia(p.getFechaCreacion(), p.getFechaEdicion())));
       cola.add(new ElementoRevisionComunidadResponse("PUBLICACION", p.getIdPublicacion(), p.getIdPublicacion(),
         p.getTitulo(), p.getContenido(), p.getAutor().getNombre(), p.getFechaCreacion(),
         analisis.riesgo().name(), analisis.motivos()));
     }
     for (RespuestaComunidad r : respuestaRepository.pendientesDeRevision()) {
-      ResultadoModeracion analisis = analizador.analizar(r.getContenido());
+      ResultadoModeracion analisis = conSenales(analizador.analizar(r.getContenido()),
+        senales.paraRespuesta(r.getAutor(), r.getContenido(), r.getPublicacion().getIdPublicacion(),
+          r.getIdRespuesta(), r.getFechaCreacion(), referencia(r.getFechaCreacion(), r.getFechaEdicion()), true));
       cola.add(new ElementoRevisionComunidadResponse("RESPUESTA", r.getIdRespuesta(),
         r.getPublicacion().getIdPublicacion(), r.getPublicacion().getTitulo(), r.getContenido(),
         r.getAutor().getNombre(), r.getFechaCreacion(), analisis.riesgo().name(), analisis.motivos()));
@@ -99,6 +108,23 @@ public class ModeracionComunidadService {
     cola.sort(Comparator.comparing((ElementoRevisionComunidadResponse e) -> RiesgoModeracion.valueOf(e.riesgo()))
       .reversed().thenComparing(ElementoRevisionComunidadResponse::fechaCreacion));
     return cola;
+  }
+
+  /** Las señales de comportamiento (fase 4) se suman a los motivos y elevan el riesgo a MEDIO como mínimo. */
+  private static ResultadoModeracion conSenales(ResultadoModeracion analisis, List<String> senalesDetectadas) {
+    if (senalesDetectadas.isEmpty()) {
+      return analisis;
+    }
+    LinkedHashSet<String> motivos = new LinkedHashSet<>(analisis.motivos());
+    motivos.addAll(senalesDetectadas);
+    RiesgoModeracion riesgo = analisis.riesgo().compareTo(RiesgoModeracion.MEDIO) >= 0
+      ? analisis.riesgo() : RiesgoModeracion.MEDIO;
+    return new ResultadoModeracion(riesgo, List.copyOf(motivos));
+  }
+
+  /** Instante en que se evaluó el texto: la última edición o, si no hubo, la creación. */
+  private static LocalDateTime referencia(LocalDateTime creacion, LocalDateTime edicion) {
+    return edicion != null ? edicion : creacion;
   }
 
   // ---------- Decisiones sobre el contenido ----------
@@ -178,7 +204,9 @@ public class ModeracionComunidadService {
       case OCULTAR -> !oculta && !eliminada;
       case RESTAURAR -> oculta && !eliminada;
       case ELIMINAR_MODERADOR -> !eliminada;
-      case CERRAR, REABRIR -> false; // Fase 4.
+      // Fase 4: solo las publicaciones se cierran (las mismas reglas que el trigger de la 030).
+      case CERRAR -> p != null && !p.isCerrada() && !eliminada;
+      case REABRIR -> p != null && p.isCerrada();
     };
     if (!valida) {
       throw new ConflictException("La acción no corresponde al estado actual del contenido.");
@@ -210,7 +238,7 @@ public class ModeracionComunidadService {
           r.setEliminadaPor(moderador);
         }
       }
-      default -> throw new IllegalStateException("Acción no soportada: " + accion);
+      case CERRAR, REABRIR -> p.setCerrada(accion == AccionModeracionComunidad.CERRAR);
     }
     if (p != null) publicacionRepository.flush(); else respuestaRepository.flush();
   }
@@ -386,12 +414,12 @@ public class ModeracionComunidadService {
 
   private ContenidoModeradoResponse estado(PublicacionComunidad p) {
     return new ContenidoModeradoResponse("PUBLICACION", p.getIdPublicacion(), p.getEstadoModeracion().name(),
-      p.isOcultaPorModeracion(), p.isOcultaPorReportes(), p.isEliminada());
+      p.isOcultaPorModeracion(), p.isOcultaPorReportes(), p.isEliminada(), p.isCerrada());
   }
 
   private ContenidoModeradoResponse estado(RespuestaComunidad r) {
     return new ContenidoModeradoResponse("RESPUESTA", r.getIdRespuesta(), r.getEstadoModeracion().name(),
-      r.isOcultaPorModeracion(), r.isOcultaPorReportes(), r.isEliminada());
+      r.isOcultaPorModeracion(), r.isOcultaPorReportes(), r.isEliminada(), null);
   }
 
   private AuditoriaModeracionComunidadResponse auditoria(ModeracionComunidadAuditoria a) {

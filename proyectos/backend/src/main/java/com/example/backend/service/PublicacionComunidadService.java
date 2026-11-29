@@ -5,6 +5,7 @@ import com.example.backend.dto.comunidad.EditarPublicacionRequest;
 import com.example.backend.dto.comunidad.PaginaPublicaciones;
 import com.example.backend.dto.comunidad.PublicacionDetalleResponse;
 import com.example.backend.dto.comunidad.PublicacionResumenResponse;
+import com.example.backend.entity.EstadoModeracion;
 import com.example.backend.entity.Producto;
 import com.example.backend.entity.PublicacionComunidad;
 import com.example.backend.entity.TipoPublicacion;
@@ -15,6 +16,7 @@ import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReaccionPublicacionRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,11 +49,13 @@ public class PublicacionComunidadService {
   private final PermisosComunidad permisos;
   private final LimiteContenidoComunidadService limites;
   private final ModeracionComunidad moderacion;
+  private final SenalesComportamientoComunidad senales;
 
   public PublicacionComunidadService(PublicacionComunidadRepository publicacionRepository,
       RespuestaComunidadRepository respuestaRepository, ReaccionPublicacionRepository reaccionRepository,
       ProductoRepository productoRepository, UsuarioService usuarioService, PermisosComunidad permisos,
-      LimiteContenidoComunidadService limites, ModeracionComunidad moderacion) {
+      LimiteContenidoComunidadService limites, ModeracionComunidad moderacion,
+      SenalesComportamientoComunidad senales) {
     this.publicacionRepository = publicacionRepository;
     this.respuestaRepository = respuestaRepository;
     this.reaccionRepository = reaccionRepository;
@@ -60,6 +64,7 @@ public class PublicacionComunidadService {
     this.permisos = permisos;
     this.limites = limites;
     this.moderacion = moderacion;
+    this.senales = senales;
   }
 
   @Transactional
@@ -93,8 +98,10 @@ public class PublicacionComunidadService {
     publicacion.setAutor(autor);
     publicacion.setTitulo(titulo);
     publicacion.setContenido(contenido);
-    publicacion.setEstadoModeracion(
-      moderacion.estadoInicial(titulo + "\n" + contenido, permisos.requiereRevisionPrevia(autor)));
+    LocalDateTime ahora = PublicacionComunidad.ahora();
+    List<String> senalesDetectadas = senales.paraPublicacion(autor, titulo, contenido, null, ahora);
+    publicacion.setEstadoModeracion(moderacion.estadoInicial(titulo + "\n" + contenido,
+      permisos.requiereRevisionPrevia(autor), senalesDetectadas));
     return detalle(publicacionRepository.save(publicacion), autor);
   }
 
@@ -111,11 +118,18 @@ public class PublicacionComunidadService {
     }
     String titulo = ModeracionComunidad.titulo(request.titulo());
     String contenido = ModeracionComunidad.texto(request.contenido(), ModeracionComunidad.PUBLICACION_MAX);
+    // Todo se calcula antes de modificar la entidad: las consultas de la revisión previa y de las
+    // señales vacían los cambios pendientes, y un UPDATE con el texto y otro con el estado harían
+    // que el trigger de la 030 rechace el paso a PENDIENTE (fecha_edicion ya no cambia en el segundo).
+    LocalDateTime ahora = PublicacionComunidad.ahora();
+    List<String> senalesDetectadas = senales.paraPublicacion(usuario, titulo, contenido,
+      publicacion.getIdPublicacion(), ahora);
+    EstadoModeracion nuevoEstado = moderacion.estadoTrasEdicion(publicacion.getEstadoModeracion(),
+      titulo + "\n" + contenido, permisos.requiereRevisionPrevia(usuario), senalesDetectadas);
     publicacion.setTitulo(titulo);
     publicacion.setContenido(contenido);
-    publicacion.setFechaEdicion(PublicacionComunidad.ahora());
-    publicacion.setEstadoModeracion(moderacion.estadoTrasEdicion(publicacion.getEstadoModeracion(),
-      titulo + "\n" + contenido, permisos.requiereRevisionPrevia(usuario)));
+    publicacion.setFechaEdicion(ahora);
+    publicacion.setEstadoModeracion(nuevoEstado);
     return detalle(publicacion, usuario);
   }
 

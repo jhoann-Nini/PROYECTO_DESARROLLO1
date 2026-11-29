@@ -1,6 +1,6 @@
 ---
 name: moderacion-inteligente
-description: Usar cuando en TecReview se trabaje con moderación de reseñas, el filtro automático de contenido, reseñas pendientes o en revisión, reportes de reseñas o de ofertas (precio o enlace incorrecto), colas del panel de moderación, ocultar o restaurar contenido, umbrales de auto-ocultamiento, límites de reportes por hora, historiales de decisiones de moderadores, reincidencia (faltas, revisión previa, bloqueo) o apelaciones de decisiones, tanto en reseñas como en el foro de la comunidad.
+description: Usar cuando en TecReview se trabaje con moderación de reseñas, el filtro automático de contenido, reseñas pendientes o en revisión, reportes de reseñas o de ofertas (precio o enlace incorrecto), colas del panel de moderación, ocultar o restaurar contenido, umbrales de auto-ocultamiento, límites de reportes por hora, historiales de decisiones de moderadores, reincidencia (faltas, revisión previa, bloqueo), apelaciones de decisiones, señales de comportamiento automatizado (ráfagas, cuentas nuevas con enlaces, texto repetido en varios hilos) o el cierre y la reapertura de hilos, tanto en reseñas como en el foro de la comunidad.
 ---
 
 # Moderación TecReview
@@ -85,7 +85,9 @@ Desde `proyectos/backend`:
 
 Las `*PostgresTest` y `*ConcurrenciaPostgresTest` corren con `-Dtecreview.postgres.real=true` contra un
 PostgreSQL local con las migraciones (ver la referencia); las de concurrencia confirman datos y van
-aparte, en una base desechable.
+aparte, en una base desechable. Al apuntar el datasource a ese PostgreSQL, pasa siempre
+`-Dspring.jpa.hibernate.ddl-auto=validate`: las propiedades de prueba usan `create-drop` y, sin
+ese parámetro, Hibernate rehace las tablas de la base local y borra sus triggers.
 
 `ReporteResenaPostgresIntegrationTest` necesita Docker. Desde `proyectos/frontend`:
 

@@ -2,6 +2,8 @@ package com.example.backend.controller;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -20,6 +22,7 @@ import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadHistorialRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import com.example.backend.service.ReincidenciaService;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -39,6 +42,7 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
   @Autowired private ReporteComunidadRepository reporteRepository;
   @Autowired private ReporteComunidadHistorialRepository historialRepository;
   @Autowired private ModeracionComunidadAuditoriaRepository auditoriaRepository;
+  @Autowired private ReincidenciaService reincidenciaService;
 
   private Usuario moderador2;
   private PublicacionComunidad publicada;
@@ -109,6 +113,107 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
   void aprobarPublicada409() throws Exception {
     decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "aprobar", "Correcto")
       .andExpect(status().isConflict());
+  }
+
+  // ---------- Cerrar y reabrir hilos (fase 4) ----------
+
+  @Test
+  void cerrarHiloAuditaYBloqueaRespuestas() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema resuelto")
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.cerrada").value(true));
+
+    mockMvc.perform(get(BASE + "/publicaciones/" + publicada.getIdPublicacion() + "/historial").with(como(moderador2)))
+      .andExpect(jsonPath("$[0].accion").value("CERRAR"))
+      .andExpect(jsonPath("$[0].motivo").value("Tema resuelto"));
+    responder(otro, publicada, "Una respuesta tardía").andExpect(status().isConflict());
+  }
+
+  @Test
+  void reabrirHiloPermiteResponderDeNuevo() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema resuelto").andExpect(status().isOk());
+
+    decidir(moderador2, "publicaciones", publicada.getIdPublicacion(), "reabrir", "Hay novedades")
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.cerrada").value(false));
+    responder(otro, publicada, "Ahora sí respondo").andExpect(status().isCreated());
+  }
+
+  @Test
+  void cerrarHiloYaCerrado409() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema resuelto").andExpect(status().isOk());
+
+    decidir(moderador2, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Otra vez").andExpect(status().isConflict());
+  }
+
+  @Test
+  void reabrirHiloAbierto409() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "reabrir", "x").andExpect(status().isConflict());
+  }
+
+  @Test
+  void cerrarHiloEliminado409() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "eliminar", "Spam").andExpect(status().isOk());
+
+    decidir(moderador2, "publicaciones", publicada.getIdPublicacion(), "cerrar", "x").andExpect(status().isConflict());
+  }
+
+  @Test
+  void cerrarHiloPropio403() throws Exception {
+    PublicacionComunidad delModerador = publicacion(moderador, "Hilo del moderador", "Texto", EstadoModeracion.PUBLICADA);
+
+    decidir(moderador, "publicaciones", delModerador.getIdPublicacion(), "cerrar", "x").andExpect(status().isForbidden());
+  }
+
+  @Test
+  void cerrarSinMotivo400() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "  ").andExpect(status().isBadRequest());
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "x".repeat(501)).andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void cerrarRespuesta404() throws Exception {
+    RespuestaComunidad r = respuesta(otro, publicada, "Una respuesta", EstadoModeracion.PUBLICADA);
+
+    decidir(moderador, "respuestas", r.getIdRespuesta(), "cerrar", "x").andExpect(status().isNotFound());
+    decidir(moderador, "respuestas", r.getIdRespuesta(), "reabrir", "x").andExpect(status().isNotFound());
+  }
+
+  @Test
+  void usuarioSinRolNoCierra403() throws Exception {
+    decidir(otro, "publicaciones", publicada.getIdPublicacion(), "cerrar", "x").andExpect(status().isForbidden());
+  }
+
+  @Test
+  void hiloCerradoAdmiteMeGustaYReporte() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema resuelto").andExpect(status().isOk());
+
+    mockMvc.perform(put("/api/comunidad/publicaciones/" + publicada.getIdPublicacion() + "/me-gusta").with(como(otro)))
+      .andExpect(status().is2xxSuccessful());
+    reportar(otro, publicada);
+  }
+
+  @Test
+  void cerrarNoCuentaComoFaltaNiEsApelable() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema resuelto").andExpect(status().isOk());
+    long idCierre = auditoriaRepository.findByPublicacionIdPublicacionOrderByFechaEventoDesc(publicada.getIdPublicacion())
+      .get(0).getIdAuditoria();
+
+    assertThat(reincidenciaService.contarFaltas(autor.getIdUsuario())).isZero();
+    mockMvc.perform(get("/api/comunidad/apelaciones/mias").with(como(autor)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$[*].idAuditoria", not(hasItem((int) idCierre))));
+    apelar(autor, idCierre).andExpect(status().isConflict());
+  }
+
+  @Test
+  void ocultamientoSigueApelableTrasCerrar() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "ocultar", "Información falsa").andExpect(status().isOk());
+    long idOcultar = auditoriaRepository.findByPublicacionIdPublicacionOrderByFechaEventoDesc(publicada.getIdPublicacion())
+      .get(0).getIdAuditoria();
+    decidir(moderador2, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema cerrado").andExpect(status().isOk());
+
+    apelar(autor, idOcultar).andExpect(status().isCreated());
   }
 
   // ---------- Ocultar, restaurar y eliminar ----------
@@ -350,6 +455,16 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
         .contentType(MediaType.APPLICATION_JSON).content("{\"motivo\":\"spam\"}"))
       .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
     return ((Number) JsonPath.read(cuerpo, "$.idReporte")).longValue();
+  }
+
+  private ResultActions responder(Usuario u, PublicacionComunidad p, String contenido) throws Exception {
+    return mockMvc.perform(post("/api/comunidad/publicaciones/" + p.getIdPublicacion() + "/respuestas").with(como(u))
+      .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":" + json(contenido) + "}"));
+  }
+
+  private ResultActions apelar(Usuario u, long idAuditoria) throws Exception {
+    return mockMvc.perform(post("/api/comunidad/apelaciones").with(como(u)).contentType(MediaType.APPLICATION_JSON)
+      .content("{\"idAuditoria\":" + idAuditoria + ",\"motivo\":\"No estoy de acuerdo\"}"));
   }
 
   private ResultActions decidir(Usuario u, String tipo, long id, String accion, String motivo) throws Exception {

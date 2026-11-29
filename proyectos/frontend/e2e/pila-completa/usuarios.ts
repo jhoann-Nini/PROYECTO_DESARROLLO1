@@ -13,4 +13,6 @@ export const USUARIOS_PILA: Record<string, UsuarioE2E> = {
   // Fase 3 (reincidencia unificada y apelaciones): autora con faltas y una segunda moderadora.
   eva: { sub: uuid(6), email: `eva.${corrida}@e2e.test`, nombre: "Eva E2E" },
   mod2: { sub: uuid(7), email: `mod2.${corrida}@e2e.test`, nombre: "Segunda moderadora E2E" },
+  // Fase 4 (señales de comportamiento y cierre de hilos): autor de la ráfaga de respuestas.
+  bruno: { sub: uuid(8), email: `bruno.${corrida}@e2e.test`, nombre: "Bruno E2E" },
 };

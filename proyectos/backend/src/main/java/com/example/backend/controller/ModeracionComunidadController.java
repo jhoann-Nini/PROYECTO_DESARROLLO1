@@ -37,6 +37,16 @@ public class ModeracionComunidadController {
     "restaurar", AccionModeracionComunidad.RESTAURAR,
     "eliminar", AccionModeracionComunidad.ELIMINAR_MODERADOR);
 
+  /** Las publicaciones admiten además cerrar y reabrir el hilo (fase 4). */
+  private static final Map<String, AccionModeracionComunidad> ACCIONES_PUBLICACION = Map.of(
+    "aprobar", AccionModeracionComunidad.APROBAR,
+    "rechazar", AccionModeracionComunidad.RECHAZAR,
+    "ocultar", AccionModeracionComunidad.OCULTAR,
+    "restaurar", AccionModeracionComunidad.RESTAURAR,
+    "eliminar", AccionModeracionComunidad.ELIMINAR_MODERADOR,
+    "cerrar", AccionModeracionComunidad.CERRAR,
+    "reabrir", AccionModeracionComunidad.REABRIR);
+
   private final ModeracionComunidadService servicio;
 
   public ModeracionComunidadController(ModeracionComunidadService servicio) {
@@ -51,13 +61,13 @@ public class ModeracionComunidadController {
   @PutMapping("/publicaciones/{id}/{accion}")
   public ContenidoModeradoResponse decidirPublicacion(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
       @PathVariable String accion, @RequestBody DecisionModeracionComunidadRequest request) {
-    return servicio.decidirPublicacion(jwt, id, accion(accion), request.motivo());
+    return servicio.decidirPublicacion(jwt, id, accion(ACCIONES_PUBLICACION, accion), request.motivo());
   }
 
   @PutMapping("/respuestas/{id}/{accion}")
   public ContenidoModeradoResponse decidirRespuesta(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
       @PathVariable String accion, @RequestBody DecisionModeracionComunidadRequest request) {
-    return servicio.decidirRespuesta(jwt, id, accion(accion), request.motivo());
+    return servicio.decidirRespuesta(jwt, id, accion(ACCIONES, accion), request.motivo());
   }
 
   @GetMapping("/publicaciones/{id}/historial")
@@ -94,8 +104,8 @@ public class ModeracionComunidadController {
     return servicio.rechazar(jwt, id, request);
   }
 
-  private static AccionModeracionComunidad accion(String valor) {
-    AccionModeracionComunidad accion = ACCIONES.get(valor);
+  private static AccionModeracionComunidad accion(Map<String, AccionModeracionComunidad> acciones, String valor) {
+    AccionModeracionComunidad accion = acciones.get(valor);
     if (accion == null) {
       throw new ResourceNotFoundException("Acción de moderación desconocida: " + valor);
     }

@@ -457,6 +457,21 @@ public class AnalizadorContenido {
    * palabras; textos casi iguales con cambios mínimos no se detectan.
    */
   private static boolean duplicaOtraResena(String comentario, Collection<String> otros) {
+    return mismoTexto(comentario, otros);
+  }
+
+  /** Indica si el texto contiene un enlace o dominio web (la misma regla que da {@link #MOTIVO_ENLACE}). */
+  public static boolean contieneEnlace(String texto) {
+    return texto != null && PATRON_ENLACES.matcher(texto).find();
+  }
+
+  /**
+   * Indica si el texto es igual a alguno de los otros, con la comparación de
+   * la señal de texto duplicado (sin mayúsculas, tildes ni puntuación y desde
+   * {@link #MIN_PALABRAS_DUPLICADO} palabras). La usan también las señales de
+   * la comunidad (fase 4).
+   */
+  public static boolean mismoTexto(String comentario, Collection<String> otros) {
     if (otros == null || otros.isEmpty()) {
       return false;
     }

@@ -21,6 +21,7 @@ const api = vi.hoisted(() => ({
   obtenerRespuestasComunidad: vi.fn(),
   editarPublicacionComunidad: vi.fn(),
   eliminarPublicacionComunidad: vi.fn(),
+  cambiarCierreHilo: vi.fn(),
 }));
 vi.mock("@/services/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/services/api")>()),
@@ -45,7 +46,11 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  sesion.usuario = ANA;
 });
+
+const ANA = sesion.usuario;
+const MODERADORA = { id: "m1", nombre: "Marta", usuario: "marta", email: "marta@test.local", rol: "Moderador", activo: true } as UsuarioSesion;
 
 describe("DetallePublicacionCliente", () => {
   it("muestra la publicación como texto plano, con estado de carga", async () => {
@@ -116,5 +121,44 @@ describe("DetallePublicacionCliente", () => {
     fireEvent.click(screen.getByRole("button", { name: /sí, eliminar/i }));
 
     await waitFor(() => expect(navegacion.push).toHaveBeenCalledWith("/comunidad"));
+  });
+
+  describe("cierre de hilos (fase 4)", () => {
+    it("moderadorVeCerrarHilo", async () => {
+      sesion.usuario = MODERADORA;
+      api.obtenerPublicacionComunidad.mockResolvedValue(detalle());
+      render(<DetallePublicacionCliente idPublicacion={1} />);
+      expect(await screen.findByRole("button", { name: "Cerrar hilo" })).toBeTruthy();
+    });
+
+    it("autorModeradorNoVeCerrarHilo", async () => {
+      sesion.usuario = MODERADORA;
+      api.obtenerPublicacionComunidad.mockResolvedValue(detalle({ esAutor: true }));
+      render(<DetallePublicacionCliente idPublicacion={1} />);
+      await screen.findByRole("heading", { name: "Qué celular compro" });
+      expect(screen.queryByRole("button", { name: "Cerrar hilo" })).toBeNull();
+    });
+
+    it("usuarioSinRolNoVeCerrarHilo", async () => {
+      api.obtenerPublicacionComunidad.mockResolvedValue(detalle());
+      render(<DetallePublicacionCliente idPublicacion={1} />);
+      await screen.findByRole("heading", { name: "Qué celular compro" });
+      expect(screen.queryByRole("button", { name: "Cerrar hilo" })).toBeNull();
+    });
+
+    it("alCerrarDesapareceElFormularioDeRespuesta", async () => {
+      sesion.usuario = MODERADORA;
+      api.obtenerPublicacionComunidad.mockResolvedValue(detalle());
+      api.cambiarCierreHilo.mockResolvedValue({ tipo: "PUBLICACION", id: 1, estadoModeracion: "PUBLICADA",
+        ocultaPorModeracion: false, ocultaPorReportes: false, eliminada: false, cerrada: true });
+      render(<DetallePublicacionCliente idPublicacion={1} />);
+      fireEvent.click(await screen.findByRole("button", { name: "Cerrar hilo" }));
+      fireEvent.change(screen.getByLabelText(/motivo/i), { target: { value: "Tema resuelto" } });
+      fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+
+      expect(await screen.findByText(/está cerrada y no admite respuestas nuevas/i)).toBeTruthy();
+      expect(screen.queryByLabelText(/tu respuesta/i)).toBeNull();
+      expect(screen.getByRole("button", { name: "Reabrir hilo" })).toBeTruthy();
+    });
   });
 });

@@ -92,6 +92,76 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void cerrarYReabrirPasanLosTriggers() throws Exception {
+    String ruta = "/api/moderacion/comunidad/publicaciones/" + publicacion.getIdPublicacion();
+    mockMvc.perform(put(ruta + "/cerrar").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"motivo\":\"Tema resuelto\"}"))
+      .andExpect(status().isOk());
+    confirmarRestricciones();
+    // Responder en el hilo cerrado: 409 del servicio, sin llegar al trigger de la 029.
+    mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
+      .andExpect(status().isConflict());
+    mockMvc.perform(put(ruta + "/reabrir").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"motivo\":\"Hay novedades\"}"))
+      .andExpect(status().isOk());
+
+    confirmarRestricciones();
+  }
+
+  @Test
+  void respuestaEnPublicacionCerradaMientrasTanto409() throws Exception {
+    // Como respuestaEnPublicacionEliminadaMientrasTanto409, pero con un cierre: el trigger de la 029 lo rechaza.
+    publicacionRepository.findById(publicacion.getIdPublicacion()).orElseThrow();
+    entityManager.createNativeQuery("INSERT INTO moderacion_comunidad_auditoria (id_publicacion, id_moderador, accion,"
+        + " motivo, contenido_revisado) VALUES (:p, :m, 'CERRAR', 'Tema resuelto', 'x')")
+      .setParameter("p", publicacion.getIdPublicacion()).setParameter("m", moderador.getIdUsuario()).executeUpdate();
+    entityManager.createNativeQuery("UPDATE publicacion_comunidad SET cerrada = TRUE WHERE id_publicacion = :id")
+      .setParameter("id", publicacion.getIdPublicacion()).executeUpdate();
+
+    mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
+      .andExpect(status().isConflict());
+  }
+
+  @Test
+  void cambiarCerradaSinAuditoriaFalla() {
+    PublicacionComunidad p = recargar();
+    p.setCerrada(true);
+    publicacionRepository.saveAndFlush(p);
+
+    assertThrows(Exception.class, this::confirmarRestricciones);
+  }
+
+  @Test
+  void editarPublicacionQueVuelveAPendientePasaLosTriggers() throws Exception {
+    // Un enlace da riesgo MEDIO: PUBLICADA pasa a PENDIENTE por edición, en un solo UPDATE.
+    mockMvc.perform(put("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion()).with(como(autor))
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("{\"titulo\":\"Publicación editada\",\"contenido\":\"Miren www.ofertas-falsas.com\"}"))
+      .andExpect(status().isOk());
+
+    confirmarRestricciones();
+    assertTrue(recargar().getEstadoModeracion() == com.example.backend.entity.EstadoModeracion.PENDIENTE,
+      "La edición con enlace no dejó la publicación en revisión");
+  }
+
+  @Test
+  void editarRespuestaQueVuelveAPendientePasaLosTriggers() throws Exception {
+    String cuerpo = mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas")
+        .with(como(otro)).contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"Buena pregunta\"}"))
+      .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+    long id = ((Number) JsonPath.read(cuerpo, "$.idRespuesta")).longValue();
+    confirmarRestricciones();
+
+    mockMvc.perform(put("/api/comunidad/respuestas/" + id).with(como(otro)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"contenido\":\"Miren www.ofertas-falsas.com\"}"))
+      .andExpect(status().isOk());
+
+    confirmarRestricciones();
+  }
+
+  @Test
   void moderadorQueOcultaSinAuditoriaFalla() {
     PublicacionComunidad p = recargar();
     p.setOcultaPorModeracion(true);

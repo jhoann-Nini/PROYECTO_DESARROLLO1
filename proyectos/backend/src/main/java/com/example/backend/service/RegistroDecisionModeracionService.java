@@ -6,6 +6,7 @@ import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepositor
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.LocalDateTime;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,12 +18,15 @@ public class RegistroDecisionModeracionService {
 
     private final ResenaDecisionAutomaticaAuditoriaRepository repository;
     private final ObjectMapper objectMapper;
+    private final JdbcTemplate jdbcTemplate;
 
     public RegistroDecisionModeracionService(
             ResenaDecisionAutomaticaAuditoriaRepository repository,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            JdbcTemplate jdbcTemplate) {
         this.repository = repository;
         this.objectMapper = objectMapper;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Transactional
@@ -39,6 +43,7 @@ public class RegistroDecisionModeracionService {
         evento.setMotivosJson(serializarMotivos(decision));
         evento.setSegundaValidacionSuperada(decision.segundaValidacionSuperada());
         evento.setVersionReglas(VERSION_REGLAS);
+        evento.setIdTransaccion(jdbcTemplate.queryForObject("SELECT txid_current()", Long.class));
         evento.setFechaEvento(LocalDateTime.now());
         repository.save(evento);
     }

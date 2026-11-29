@@ -48,6 +48,10 @@ export async function simularApi(
       const cuerpo = peticion.postData() ? JSON.parse(peticion.postData() as string) : undefined;
       return manejador(route, cuerpo);
     }
+    // La campana de la cabecera (fase 5) consulta el contador en cada página con sesión.
+    if (clave === "GET /api/notificaciones/resumen" && perfil) {
+      return json(route, 200, { noLeidas: 0 });
+    }
     if (clave === "GET /api/usuarios/me" && perfil) {
       return json(route, 200, {
         ...perfil, rol: perfil.roles?.[0] ?? "Usuario registrado", activo: true,

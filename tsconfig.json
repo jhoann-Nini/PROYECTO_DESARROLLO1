@@ -7,6 +7,7 @@
     "paths": {
       "@playwright/test": ["./proyectos/frontend/node_modules/@playwright/test"]
     },
+    "typeRoots": ["./proyectos/frontend/node_modules/@types"],
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true

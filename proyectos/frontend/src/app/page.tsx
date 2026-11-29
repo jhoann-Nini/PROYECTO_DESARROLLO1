@@ -682,6 +682,7 @@ export default function Home() {
         onBusquedaCambiar={setBusqueda}
         productosBusqueda={errorProductos ? undefined : vistas}
         cargandoBusqueda={errorProductos ? undefined : cargandoApi}
+        haySesion={usuarioSesion !== null}
       >
         <ResumenSesion
           cargando={cargandoAuth}

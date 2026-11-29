@@ -9,6 +9,7 @@ import { CLASE_FOCO } from "@/components/ui/foco";
 import { buttonClassName } from "@/components/ui/Button";
 import BotonTema from "./BotonTema";
 import BotonBusquedaGlobal from "./BotonBusquedaGlobal";
+import CampanaNotificaciones from "@/components/notificaciones/CampanaNotificaciones";
 
 interface EnlaceNavegacion {
   href?: string;
@@ -27,6 +28,8 @@ const ENLACES: EnlaceNavegacion[] = [
 
 interface SiteHeaderProps {
   children?: ReactNode;
+  /** Si la página ya conoce la sesión, la pasa para la campana de notificaciones. */
+  haySesion?: boolean;
   busquedaAbierta?: boolean;
   onBusquedaAbiertaCambiar?: (abierta: boolean) => void;
   busqueda?: string;
@@ -37,6 +40,7 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({
   children,
+  haySesion,
   busquedaAbierta: busquedaControlada,
   onBusquedaAbiertaCambiar,
   busqueda,
@@ -138,6 +142,7 @@ export default function SiteHeader({
             />
 
             <BotonTema compacto={esInicio} />
+            <CampanaNotificaciones compacto={esInicio} haySesion={haySesion} />
             {children}
             {!children && (
               <Link

@@ -70,4 +70,11 @@ public interface PublicacionComunidadRepository extends JpaRepository<Publicacio
   /** Cuota (RN-14): cuenta también las eliminadas. */
   @Query("SELECT COUNT(p) FROM PublicacionComunidad p WHERE p.autor.idUsuario = :idAutor AND p.fechaCreacion >= :desde")
   long contarDelAutorDesde(@Param("idAutor") long idAutor, @Param("desde") LocalDateTime desde);
+
+  /** Señal de texto repetido (fase 4): contenido de las otras publicaciones del autor, las más recientes primero; incluye las eliminadas. */
+  @Query("SELECT p.contenido FROM PublicacionComunidad p WHERE p.autor.idUsuario = :idAutor"
+    + " AND p.idPublicacion <> :idPublicacion AND p.fechaCreacion >= :desde AND p.fechaCreacion <= :hasta"
+    + " ORDER BY p.fechaCreacion DESC")
+  List<String> contenidosDelAutorFueraDe(@Param("idAutor") long idAutor, @Param("idPublicacion") long idPublicacion,
+    @Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta, Pageable pagina);
 }

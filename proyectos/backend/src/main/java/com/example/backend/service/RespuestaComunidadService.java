@@ -14,6 +14,7 @@ import com.example.backend.exception.ResourceNotFoundException;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReaccionRespuestaRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -44,12 +45,14 @@ public class RespuestaComunidadService {
   private final PermisosComunidad permisos;
   private final LimiteContenidoComunidadService limites;
   private final ModeracionComunidad moderacion;
+  private final SenalesComportamientoComunidad senales;
 
   public RespuestaComunidadService(RespuestaComunidadRepository respuestaRepository,
       ReaccionRespuestaRepository reaccionRepository, PublicacionComunidadRepository publicacionRepository,
       PublicacionComunidadService publicacionService,
       UsuarioService usuarioService, PermisosComunidad permisos, LimiteContenidoComunidadService limites,
-      ModeracionComunidad moderacion) {
+      ModeracionComunidad moderacion,
+      SenalesComportamientoComunidad senales) {
     this.respuestaRepository = respuestaRepository;
     this.reaccionRepository = reaccionRepository;
     this.publicacionRepository = publicacionRepository;
@@ -58,6 +61,7 @@ public class RespuestaComunidadService {
     this.permisos = permisos;
     this.limites = limites;
     this.moderacion = moderacion;
+    this.senales = senales;
   }
 
   @Transactional
@@ -100,7 +104,13 @@ public class RespuestaComunidadService {
     respuesta.setAutor(autor);
     respuesta.setContenido(contenido);
     respuesta.setProfundidad((short) (padre == null ? 0 : padre.getProfundidad() + 1));
-    respuesta.setEstadoModeracion(moderacion.estadoInicial(contenido, permisos.requiereRevisionPrevia(autor)));
+    // Después de la cuota: su bloqueo de la fila del usuario pone en fila las respuestas simultáneas.
+    LocalDateTime ahora = PublicacionComunidad.ahora();
+    List<String> senalesDetectadas = senales.paraRespuesta(autor, contenido, publicacion.getIdPublicacion(), null,
+      ahora, ahora, true);
+    respuesta.setFechaCreacion(ahora);
+    respuesta.setEstadoModeracion(
+      moderacion.estadoInicial(contenido, permisos.requiereRevisionPrevia(autor), senalesDetectadas));
     try {
       respuesta = respuestaRepository.saveAndFlush(respuesta);
     } catch (DataAccessException ex) {
@@ -130,8 +140,11 @@ public class RespuestaComunidadService {
     String contenido = ModeracionComunidad.texto(request.contenido(), ModeracionComunidad.RESPUESTA_MAX);
     respuesta.setContenido(contenido);
     respuesta.setFechaEdicion(PublicacionComunidad.ahora());
+    List<String> senalesDetectadas = senales.paraRespuesta(usuario, contenido,
+      respuesta.getPublicacion().getIdPublicacion(), respuesta.getIdRespuesta(), respuesta.getFechaCreacion(),
+      respuesta.getFechaEdicion(), false);
     respuesta.setEstadoModeracion(moderacion.estadoTrasEdicion(respuesta.getEstadoModeracion(), contenido,
-      permisos.requiereRevisionPrevia(usuario)));
+      permisos.requiereRevisionPrevia(usuario), senalesDetectadas));
     Long idRespuesta = respuesta.getIdRespuesta();
     long hijas = PublicacionComunidadService.conteo(respuestaRepository.contarHijasPorRespuesta(List.of(idRespuesta)))
       .getOrDefault(idRespuesta, 0L);

@@ -15,6 +15,7 @@ import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReaccionPublicacionRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,11 +48,13 @@ public class PublicacionComunidadService {
   private final PermisosComunidad permisos;
   private final LimiteContenidoComunidadService limites;
   private final ModeracionComunidad moderacion;
+  private final SenalesComportamientoComunidad senales;
 
   public PublicacionComunidadService(PublicacionComunidadRepository publicacionRepository,
       RespuestaComunidadRepository respuestaRepository, ReaccionPublicacionRepository reaccionRepository,
       ProductoRepository productoRepository, UsuarioService usuarioService, PermisosComunidad permisos,
-      LimiteContenidoComunidadService limites, ModeracionComunidad moderacion) {
+      LimiteContenidoComunidadService limites, ModeracionComunidad moderacion,
+      SenalesComportamientoComunidad senales) {
     this.publicacionRepository = publicacionRepository;
     this.respuestaRepository = respuestaRepository;
     this.reaccionRepository = reaccionRepository;
@@ -60,6 +63,7 @@ public class PublicacionComunidadService {
     this.permisos = permisos;
     this.limites = limites;
     this.moderacion = moderacion;
+    this.senales = senales;
   }
 
   @Transactional
@@ -93,8 +97,10 @@ public class PublicacionComunidadService {
     publicacion.setAutor(autor);
     publicacion.setTitulo(titulo);
     publicacion.setContenido(contenido);
-    publicacion.setEstadoModeracion(
-      moderacion.estadoInicial(titulo + "\n" + contenido, permisos.requiereRevisionPrevia(autor)));
+    LocalDateTime ahora = PublicacionComunidad.ahora();
+    List<String> senalesDetectadas = senales.paraPublicacion(autor, titulo, contenido, null, ahora);
+    publicacion.setEstadoModeracion(moderacion.estadoInicial(titulo + "\n" + contenido,
+      permisos.requiereRevisionPrevia(autor), senalesDetectadas));
     return detalle(publicacionRepository.save(publicacion), autor);
   }
 
@@ -114,8 +120,10 @@ public class PublicacionComunidadService {
     publicacion.setTitulo(titulo);
     publicacion.setContenido(contenido);
     publicacion.setFechaEdicion(PublicacionComunidad.ahora());
+    List<String> senalesDetectadas = senales.paraPublicacion(usuario, titulo, contenido,
+      publicacion.getIdPublicacion(), publicacion.getFechaEdicion());
     publicacion.setEstadoModeracion(moderacion.estadoTrasEdicion(publicacion.getEstadoModeracion(),
-      titulo + "\n" + contenido, permisos.requiereRevisionPrevia(usuario)));
+      titulo + "\n" + contenido, permisos.requiereRevisionPrevia(usuario), senalesDetectadas));
     return detalle(publicacion, usuario);
   }
 

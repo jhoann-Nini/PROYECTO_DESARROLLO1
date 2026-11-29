@@ -270,3 +270,9 @@ contextual de las reseñas.
 La cola de revisión muestra primero CRITICO, después ALTO y finalmente MEDIO. Los estados
 persistidos siguen siendo `PUBLICADA`, `PENDIENTE` y `RECHAZADA`; no se añadió una migración
 para este cambio.
+
+**Trazabilidad pendiente:** las aprobaciones y rechazos humanos siguen en el historial append-only
+existente. Esta entrega no crea todavía un historial append-only para cada decisión automática;
+se requiere una migración nueva y pruebas PostgreSQL para registrar actor SISTEMA, regla aplicada,
+versión, nivel, etapa y resultado. Hasta entonces, `DecisionModeracionResena` es un resultado en
+memoria, no un evento histórico persistido.

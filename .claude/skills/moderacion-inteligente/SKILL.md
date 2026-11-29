@@ -7,10 +7,11 @@ description: Usar cuando en TecReview se trabaje con moderación de reseñas, el
 
 ## Principio
 
-La moderación de TecReview es **determinista, auditada y con doble control**: reglas
-explícitas en Java, transiciones forzadas por triggers en PostgreSQL, historiales
-append-only y autorización tanto en `SecurityConfig` como en el servicio. Cualquier cambio
-debe conservar las cuatro propiedades.
+La moderación de TecReview es **determinista y con doble control**: reglas explícitas en Java,
+transiciones forzadas por triggers en PostgreSQL y autorización tanto en `SecurityConfig` como
+en el servicio. Las decisiones humanas tienen historiales append-only. Las decisiones automáticas
+son calculadas por reglas, pero todavía no tienen un historial append-only propio; no afirmar que
+están auditadas históricamente hasta implementar esa persistencia.
 
 **No hay IA ni aprendizaje automático en la moderación actual.** La moderación es determinista:
 `AnalizadorContenido` detecta señales y `ResenaModerationService` aplica una política híbrida
@@ -36,7 +37,7 @@ Resumen:
 - **Reseña**: `estado` (borrado lógico del autor) ≠ `estado_moderacion`
   (`PUBLICADA | PENDIENTE | RECHAZADA`) ≠ `oculta_por_reportes` (automático) ≠
   `oculta_por_moderacion` (manual). No mezclar estas cuatro dimensiones.
-- **Política híbrida de reseñas**: `DecisionModeracionResena` registra la decisión efectiva
+- **Política híbrida de reseñas**: `DecisionModeracionResena` expone la decisión efectiva
   (riesgo, etapa, estado, motivos y resultado de la segunda validación). La excepción contextual
   nunca se comparte con el foro; la cola de reseñas prioriza CRITICO, ALTO y MEDIO.
 - **Reporte de reseña / de oferta**: `PENDIENTE → EN_REVISION → ACEPTADO | RECHAZADO`;

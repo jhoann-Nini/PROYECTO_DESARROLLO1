@@ -1532,6 +1532,8 @@ La moderación de reseñas es híbrida y determinista. `AnalizadorContenido` det
 
 La respuesta de crear o editar una reseña (`POST /api/resenas`, `PUT /api/resenas/{id}`) incluye `estadoModeracion`; el frontend la usa para informar si fue publicada o quedó pendiente. Los formularios muestran avisos preventivos y no bloquean el envío por palabras: el backend es la autoridad final.
 
+**Trazabilidad automática pendiente:** las acciones humanas continúan registrándose en `resena_moderacion_auditoria`. Esta política no añade todavía un historial append-only de decisiones automáticas; `DecisionModeracionResena` es un resultado en memoria. Se requiere una migración futura para registrar las decisiones del sistema sin atribuirlas falsamente a un moderador.
+
 ## 30.1 Listar reseñas en revisión
 - **Ruta:** `GET /api/moderacion/resenas/en-revision`
 - **Respuesta `200`:** lista de `ResenaEnRevisionResponse`, ordenada por riesgo efectivo (CRITICO, ALTO, MEDIO) y luego por el orden del repositorio:

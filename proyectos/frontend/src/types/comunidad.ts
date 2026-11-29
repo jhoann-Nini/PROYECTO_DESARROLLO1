@@ -91,6 +91,19 @@ export type MotivoReporteComunidad = "spam" | "lenguaje-ofensivo" | "acoso" | "f
 export type TipoContenidoComunidad = "PUBLICACION" | "RESPUESTA";
 export type AccionAlAceptarReporte = "NINGUNA" | "OCULTAR" | "ELIMINAR";
 export type DecisionModeracionComunidad = "aprobar" | "rechazar" | "ocultar" | "restaurar" | "eliminar";
+/** Fase 4: solo las publicaciones se cierran o reabren. */
+export type DecisionHiloComunidad = "cerrar" | "reabrir";
+
+/** Estado del contenido tras una decisión de moderación; `cerrada` es null en las respuestas. */
+export interface ContenidoModeradoComunidad {
+  tipo: TipoContenidoComunidad;
+  id: number;
+  estadoModeracion: string;
+  ocultaPorModeracion: boolean;
+  ocultaPorReportes: boolean;
+  eliminada: boolean;
+  cerrada: boolean | null;
+}
 
 export const MOTIVOS_REPORTE_COMUNIDAD: { valor: MotivoReporteComunidad; etiqueta: string }[] = [
   { valor: "spam", etiqueta: "Spam o publicidad" },

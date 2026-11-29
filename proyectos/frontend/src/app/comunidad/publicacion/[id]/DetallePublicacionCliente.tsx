@@ -8,6 +8,7 @@ import EstadoVacio from "@/components/ui/EstadoVacio";
 import BotonMeGusta from "@/components/comunidad/BotonMeGusta";
 import FormularioRespuesta from "@/components/comunidad/FormularioRespuesta";
 import HiloRespuestas from "@/components/comunidad/HiloRespuestas";
+import ModerarHilo from "@/components/comunidad/ModerarHilo";
 import ReportarContenidoModal from "@/components/comunidad/ReportarContenidoModal";
 import TextoPlano from "@/components/comunidad/TextoPlano";
 import { CLASE_ALERTA, CLASE_BOTON, CLASE_CAMPO } from "@/components/comunidad/estilos";
@@ -21,6 +22,7 @@ import {
   obtenerPublicacionComunidad,
 } from "@/services/api";
 import { LIMITES_COMUNIDAD, type PublicacionDetalle, type RespuestaComunidad } from "@/types/comunidad";
+import { puedeModerar } from "@/types/producto";
 
 /** Detalle de una publicación con su árbol de respuestas. */
 export default function DetallePublicacionCliente({ idPublicacion }: { idPublicacion: number }) {
@@ -201,6 +203,14 @@ export default function DetallePublicacionCliente({ idPublicacion }: { idPublica
               </>
             )}
           </div>
+        )}
+
+        {!editando && puedeModerar(usuario) && !publicacion.esAutor && (
+          <ModerarHilo
+            idPublicacion={publicacion.idPublicacion}
+            cerrada={publicacion.cerrada}
+            onCambio={(cerrada) => setPublicacion((actual) => (actual ? { ...actual, cerrada } : actual))}
+          />
         )}
       </article>
 

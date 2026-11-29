@@ -12,6 +12,7 @@ import com.example.backend.repository.CategoriaRepository;
 import com.example.backend.repository.MarcaRepository;
 import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaRepository;
+import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import org.hibernate.exception.ConstraintViolationException;
@@ -115,6 +116,7 @@ class ResenaServiceConcurrencyTest {
         jdbcTemplate.execute("CREATE UNIQUE INDEX IF NOT EXISTS uk_resena_usuario_producto_activa ON resena (id_usuario, id_producto) WHERE estado = true;");
 
         // Limpiar datos previos en orden de dependencias
+        decisionAutomaticaRepository.deleteAllInBatch();
         resenaRepository.deleteAll();
         productoRepository.deleteAll();
         categoriaRepository.deleteAll();

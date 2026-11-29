@@ -138,13 +138,16 @@ public class RespuestaComunidadService {
       throw new ConflictException("La respuesta está oculta por moderación y no se puede editar.");
     }
     String contenido = ModeracionComunidad.texto(request.contenido(), ModeracionComunidad.RESPUESTA_MAX);
-    respuesta.setContenido(contenido);
-    respuesta.setFechaEdicion(PublicacionComunidad.ahora());
+    // Todo antes de modificar la entidad, en un solo UPDATE (ver PublicacionComunidadService.editar).
+    LocalDateTime ahora = PublicacionComunidad.ahora();
     List<String> senalesDetectadas = senales.paraRespuesta(usuario, contenido,
       respuesta.getPublicacion().getIdPublicacion(), respuesta.getIdRespuesta(), respuesta.getFechaCreacion(),
-      respuesta.getFechaEdicion(), false);
-    respuesta.setEstadoModeracion(moderacion.estadoTrasEdicion(respuesta.getEstadoModeracion(), contenido,
-      permisos.requiereRevisionPrevia(usuario), senalesDetectadas));
+      ahora, false);
+    EstadoModeracion nuevoEstado = moderacion.estadoTrasEdicion(respuesta.getEstadoModeracion(), contenido,
+      permisos.requiereRevisionPrevia(usuario), senalesDetectadas);
+    respuesta.setContenido(contenido);
+    respuesta.setFechaEdicion(ahora);
+    respuesta.setEstadoModeracion(nuevoEstado);
     Long idRespuesta = respuesta.getIdRespuesta();
     long hijas = PublicacionComunidadService.conteo(respuestaRepository.contarHijasPorRespuesta(List.of(idRespuesta)))
       .getOrDefault(idRespuesta, 0L);

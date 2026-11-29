@@ -5,6 +5,7 @@ import com.example.backend.dto.comunidad.EditarPublicacionRequest;
 import com.example.backend.dto.comunidad.PaginaPublicaciones;
 import com.example.backend.dto.comunidad.PublicacionDetalleResponse;
 import com.example.backend.dto.comunidad.PublicacionResumenResponse;
+import com.example.backend.entity.EstadoModeracion;
 import com.example.backend.entity.Producto;
 import com.example.backend.entity.PublicacionComunidad;
 import com.example.backend.entity.TipoPublicacion;
@@ -117,13 +118,18 @@ public class PublicacionComunidadService {
     }
     String titulo = ModeracionComunidad.titulo(request.titulo());
     String contenido = ModeracionComunidad.texto(request.contenido(), ModeracionComunidad.PUBLICACION_MAX);
+    // Todo se calcula antes de modificar la entidad: las consultas de la revisión previa y de las
+    // señales vacían los cambios pendientes, y un UPDATE con el texto y otro con el estado harían
+    // que el trigger de la 030 rechace el paso a PENDIENTE (fecha_edicion ya no cambia en el segundo).
+    LocalDateTime ahora = PublicacionComunidad.ahora();
+    List<String> senalesDetectadas = senales.paraPublicacion(usuario, titulo, contenido,
+      publicacion.getIdPublicacion(), ahora);
+    EstadoModeracion nuevoEstado = moderacion.estadoTrasEdicion(publicacion.getEstadoModeracion(),
+      titulo + "\n" + contenido, permisos.requiereRevisionPrevia(usuario), senalesDetectadas);
     publicacion.setTitulo(titulo);
     publicacion.setContenido(contenido);
-    publicacion.setFechaEdicion(PublicacionComunidad.ahora());
-    List<String> senalesDetectadas = senales.paraPublicacion(usuario, titulo, contenido,
-      publicacion.getIdPublicacion(), publicacion.getFechaEdicion());
-    publicacion.setEstadoModeracion(moderacion.estadoTrasEdicion(publicacion.getEstadoModeracion(),
-      titulo + "\n" + contenido, permisos.requiereRevisionPrevia(usuario), senalesDetectadas));
+    publicacion.setFechaEdicion(ahora);
+    publicacion.setEstadoModeracion(nuevoEstado);
     return detalle(publicacion, usuario);
   }
 

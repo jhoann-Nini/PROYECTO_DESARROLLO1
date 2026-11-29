@@ -134,6 +134,34 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void editarPublicacionQueVuelveAPendientePasaLosTriggers() throws Exception {
+    // Un enlace da riesgo MEDIO: PUBLICADA pasa a PENDIENTE por edición, en un solo UPDATE.
+    mockMvc.perform(put("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion()).with(como(autor))
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("{\"titulo\":\"Publicación editada\",\"contenido\":\"Miren www.ofertas-falsas.com\"}"))
+      .andExpect(status().isOk());
+
+    confirmarRestricciones();
+    assertTrue(recargar().getEstadoModeracion() == com.example.backend.entity.EstadoModeracion.PENDIENTE,
+      "La edición con enlace no dejó la publicación en revisión");
+  }
+
+  @Test
+  void editarRespuestaQueVuelveAPendientePasaLosTriggers() throws Exception {
+    String cuerpo = mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas")
+        .with(como(otro)).contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"Buena pregunta\"}"))
+      .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+    long id = ((Number) JsonPath.read(cuerpo, "$.idRespuesta")).longValue();
+    confirmarRestricciones();
+
+    mockMvc.perform(put("/api/comunidad/respuestas/" + id).with(como(otro)).contentType(MediaType.APPLICATION_JSON)
+        .content("{\"contenido\":\"Miren www.ofertas-falsas.com\"}"))
+      .andExpect(status().isOk());
+
+    confirmarRestricciones();
+  }
+
+  @Test
   void moderadorQueOcultaSinAuditoriaFalla() {
     PublicacionComunidad p = recargar();
     p.setOcultaPorModeracion(true);

@@ -261,9 +261,10 @@ insultos dirigidos, amenazas, enlaces, teléfonos, spam ni duplicados. Los telé
 retienen siempre; solo son CRITICO si el contexto los identifica como dato de contacto
 personal. Los demás quedan en ALTO.
 
-Crear, editar o reenviar una reseña vuelve a ejecutar la política. Una corrección de riesgo
-bajo puede publicarse automáticamente, salvo que la cuenta esté sujeta a revisión previa
-por reincidencia. La comunidad del foro conserva su propio flujo y no recibe la excepción
+Crear, editar o reenviar una reseña vuelve a ejecutar la política. Las ediciones de reseñas que ya estaban `PENDIENTE` o `RECHAZADA` se vuelven a evaluar, pero
+siguen `PENDIENTE` hasta una aprobación humana porque la migración 020 exige el evento
+`APROBAR` auditado. Una edición de una reseña `PUBLICADA` sí aplica la decisión híbrida.
+La revisión previa por reincidencia prevalece. La comunidad del foro conserva su propio flujo y no recibe la excepción
 contextual de las reseñas.
 
 La cola de revisión muestra primero CRITICO, después ALTO y finalmente MEDIO. Los estados

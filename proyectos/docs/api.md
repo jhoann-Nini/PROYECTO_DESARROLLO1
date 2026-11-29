@@ -1527,14 +1527,14 @@ La moderación de reseñas es híbrida y determinista. `AnalizadorContenido` det
 - Las rutas están bajo `/api/moderacion/**`: requieren cuenta activa y rol activo `Moderador` o `Administrador`.
 - Un moderador no puede revisar su propia reseña (`403`).
 - Cada decisión registra primero un evento `APROBAR` o `RECHAZAR` en `resena_moderacion_auditoria` (moderador, motivo y fecha) y después cambia el estado, en la misma transacción. La migración 020 lo exige en PostgreSQL.
-- Crear, editar o reenviar vuelve a ejecutar la política híbrida. Una corrección de riesgo bajo puede publicarse automáticamente; si el contenido sigue en riesgo medio no resuelto, alto o crítico, queda `PENDIENTE`. La revisión previa por reincidencia prevalece.
-- `RECHAZADA` no puede pasar directamente a `PUBLICADA`, ni `PUBLICADA` a `RECHAZADA`.
+- Crear, editar o reenviar vuelve a ejecutar la política híbrida. Las ediciones de una reseña ya `PENDIENTE` o `RECHAZADA` vuelven a evaluarse, pero permanecen `PENDIENTE` hasta que un moderador las apruebe: la migración 020 exige un evento humano `APROBAR` para salir de ese estado. Una edición de una reseña `PUBLICADA` sí aplica directamente la decisión híbrida; la revisión previa por reincidencia prevalece.
+- `RECHAZADA` no puede pasar directamente a `PUBLICADA`; debe volver a `PENDIENTE` y obtener una aprobación humana auditada. La edición de una reseña `PENDIENTE` no elimina esa obligación.
 
 La respuesta de crear o editar una reseña (`POST /api/resenas`, `PUT /api/resenas/{id}`) incluye `estadoModeracion`; el frontend la usa para informar si fue publicada o quedó pendiente. Los formularios muestran avisos preventivos y no bloquean el envío por palabras: el backend es la autoridad final.
 
 ## 30.1 Listar reseñas en revisión
 - **Ruta:** `GET /api/moderacion/resenas/en-revision`
-- **Respuesta `200`:** lista de `ResenaEnRevisionResponse`, de la más antigua a la más reciente:
+- **Respuesta `200`:** lista de `ResenaEnRevisionResponse`, ordenada por riesgo efectivo (CRITICO, ALTO, MEDIO) y luego por el orden del repositorio:
   ```json
   [{
     "idResena": 7,
@@ -1548,7 +1548,8 @@ La respuesta de crear o editar una reseña (`POST /api/resenas`, `PUT /api/resen
     "estadoModeracion": "PENDIENTE",
     "ocultaPorModeracion": false,
     "ocultaPorReportes": false,
-    "motivosDeteccion": ["Contiene un enlace o dominio web"],\n    "riesgo": "MEDIO"
+    "motivosDeteccion": ["Contiene un enlace o dominio web"],
+    "riesgo": "MEDIO"
   }]
   ```
   `motivosDeteccion` se recalcula sobre el comentario actual; puede incluir lenguaje no permitido, enlace, texto repetido, número de teléfono, texto duplicado o revisión previa. `riesgo` informa el nivel efectivo (`MEDIO`, `ALTO` o `CRITICO`).

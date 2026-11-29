@@ -55,7 +55,7 @@ public class RevisionResenasService {
     public List<ResenaEnRevisionResponse> listarPendientes(Jwt jwt) {
         Usuario actor = usuarioService.obtenerUsuarioDesdeJwt(jwt);
         validarPermisoModeracion(actor);
-        // Caso 6: primero las de riesgo alto; dentro de cada nivel, el orden del repositorio.
+        // Prioridad: riesgo crítico, alto y después medio; conserva el orden del repositorio dentro de cada nivel.
         return resenaRepository.findPendientesDeRevision().stream()
                 .map(this::toResponse)
                 .sorted(java.util.Comparator.comparingInt(r -> switch (r.riesgo()) {

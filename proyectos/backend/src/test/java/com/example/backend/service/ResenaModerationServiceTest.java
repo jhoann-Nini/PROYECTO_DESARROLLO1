@@ -202,6 +202,16 @@ class ResenaModerationServiceTest {
   }
 
   @Test
+  void numeroSinContextoPersonalSeRetieneComoRiesgoAlto() {
+    DecisionModeracionResena decision =
+      moderationService.evaluarParaResena("Llama al (601) 555-1234 para garantía");
+
+    assertEquals(RiesgoModeracion.ALTO, decision.riesgo());
+    assertEquals(EstadoModeracion.PENDIENTE, decision.estado());
+    assertEquals("REVISION_HUMANA", decision.etapa());
+  }
+
+  @Test
   void editarUnaResenaVuelveAEvaluarElTextoCorregido() {
     assertEquals(EstadoModeracion.PUBLICADA,
       moderationService.estadoTrasEdicion(EstadoModeracion.PENDIENTE, "Texto corregido y respetuoso"));

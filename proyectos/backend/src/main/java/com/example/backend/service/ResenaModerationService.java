@@ -26,6 +26,10 @@ public class ResenaModerationService {
   public static final String MOTIVO_TELEFONO = AnalizadorContenido.MOTIVO_TELEFONO;
   public static final String MOTIVO_TEXTO_DUPLICADO = AnalizadorContenido.MOTIVO_TEXTO_DUPLICADO;
 
+  private static final Pattern CONTEXTO_DATO_PERSONAL = Pattern.compile(
+    "\\b(?:mi\\s+(?:numero|celular|telefono|whatsapp)|escribeme\\s+al|llamame\\s+al)\\b"
+  );
+
   private static final Pattern EXPRESION_POSITIVA_CABRON = Pattern.compile(
     "\\b(?:esta|es|quedo|salio|va|funciona)\\s+(?:muy\\s+)?cabron(?:a)?\\s+de\\s+"
       + "(?:bueno|buena|buenisimo|buenisima|genial|excelente|increible)\\b"
@@ -67,13 +71,15 @@ public class ResenaModerationService {
       String comentario, Collection<String> otrosComentariosDelAutor) {
     ResultadoModeracion inicial = analizar(comentario, otrosComentariosDelAutor);
 
-    // Un teléfono puede ser un dato personal expuesto. Nunca se libera
-    // automáticamente desde la política de reseñas.
+    // Un teléfono siempre se retiene. Solo se eleva a CRITICO cuando el
+    // contexto lo identifica explícitamente como dato de contacto personal.
     if (inicial.motivos().contains(MOTIVO_TELEFONO)) {
+      boolean datoPersonal = comentario != null
+        && CONTEXTO_DATO_PERSONAL.matcher(AnalizadorContenido.normalizar(comentario)).find();
       return new DecisionModeracionResena(
-        RiesgoModeracion.CRITICO,
+        datoPersonal ? RiesgoModeracion.CRITICO : RiesgoModeracion.ALTO,
         EstadoModeracion.PENDIENTE,
-        "CONTENCION_CRITICA",
+        datoPersonal ? "CONTENCION_CRITICA" : "REVISION_HUMANA",
         inicial.motivos(),
         false
       );

@@ -628,7 +628,7 @@ class ResenaPropiedadIntegrationTest {
       );
     }
     @Test
-    @DisplayName("[TEC-97] PUT conserva PENDIENTE aunque el comentario corregido sea normal")
+    @DisplayName("PUT reevalúa una reseña pendiente y publica una corrección de riesgo bajo")
     void putResena_pendienteConComentarioNormal_siguePendiente() throws Exception {
       Resena resena = resenaRepository.findById(idResenaAutor).orElseThrow();
       resena.setEstadoModeracion(EstadoModeracion.PENDIENTE);

@@ -26,7 +26,7 @@ export interface ResenaEnRevisionResponse {
   /** Por qué el filtro la retuvo (enlace, lenguaje no permitido, texto repetido). */
   motivosDeteccion: string[];
   /** Caso 6: nivel de riesgo del filtro. ALTO (posible amenaza o acoso) va primero. */
-  riesgo?: "NINGUNO" | "BAJO" | "MEDIO" | "ALTO";
+  riesgo?: "NINGUNO" | "BAJO" | "MEDIO" | "ALTO" | "CRITICO";
 }
 
 export type EstadoReporte =

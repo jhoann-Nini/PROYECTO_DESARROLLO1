@@ -104,9 +104,8 @@ export default function ColaRevisionAutomatica({ onCambio }: { onCambio?: () => 
   return (
     <div>
       <p className="mt-3 rounded-card border border-line bg-canvas p-3 text-xs text-subtle">
-        El filtro automático retuvo estas reseñas antes de publicarlas (enlaces, lenguaje no
-        permitido o texto repetido). No son visibles para nadie hasta que las apruebes. Rechazar
-        exige una justificación; ambas decisiones quedan registradas con tu usuario y la fecha.
+        La automatización retuvo estas reseñas porque detectó señales que requieren criterio humano.
+        Los casos críticos aparecen primero. No son visibles hasta que se tome una decisión.
       </p>
 
       {mensajeExito && (
@@ -171,6 +170,11 @@ export default function ColaRevisionAutomatica({ onCambio }: { onCambio?: () => 
                     </p>
                   </div>
                   <span className="flex flex-wrap gap-1">
+                    {resena.riesgo === "CRITICO" && (
+                      <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-medium text-status-error">
+                        Prioridad crítica
+                      </span>
+                    )}
                     {resena.riesgo === "ALTO" && (
                       <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-medium text-status-error">
                         Prioridad alta

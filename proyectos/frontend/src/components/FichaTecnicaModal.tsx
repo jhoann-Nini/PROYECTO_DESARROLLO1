@@ -12,8 +12,6 @@ import type { FichaTecnicaV2 } from "@/types/fichaTecnica";
 import FichaTecnicaV2Panel from "@/components/FichaTecnicaV2Panel";
 import {
   agregarResenaCreada,
-  contieneLenguajeNoPermitido,
-  MENSAJE_LENGUAJE_NO_PERMITIDO,
   esResenaPublica,
   MENSAJE_RESENA_EN_REVISION,
   analizarComentario,
@@ -209,13 +207,6 @@ export default function FichaTecnicaModal({
     }
     if (!nuevaResenaTexto.trim()) {
       setErrorResena("Por favor escribe tu opinión antes de publicar.");
-      return;
-    }
-
-    if (contieneLenguajeNoPermitido(nuevaResenaTexto)) {
-      setErrorResena(
-        MENSAJE_LENGUAJE_NO_PERMITIDO
-      );
       return;
     }
 

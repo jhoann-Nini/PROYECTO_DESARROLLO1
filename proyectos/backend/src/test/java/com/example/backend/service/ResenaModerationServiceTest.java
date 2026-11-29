@@ -98,7 +98,7 @@ class ResenaModerationServiceTest {
   }
 
   @Test
-  void estadoTrasEdicionNoPublicaSinRevision() {
+  void cadaEdicionVuelveAEvaluarseConLaPoliticaHibrida() {
     assertEquals(EstadoModeracion.PENDIENTE,
       moderationService.estadoTrasEdicion(EstadoModeracion.PENDIENTE, "Texto limpio"));
     assertEquals(EstadoModeracion.PENDIENTE,
@@ -164,6 +164,65 @@ class ResenaModerationServiceTest {
     assertEstado(null, EstadoModeracion.PUBLICADA);
     assertEstado("", EstadoModeracion.PUBLICADA);
     assertEstado("   ", EstadoModeracion.PUBLICADA);
+  }
+
+
+  @Test
+  void segundaValidacionLiberaSoloLaExpresionPositivaPermitida() {
+    DecisionModeracionResena decision =
+      moderationService.evaluarParaResena("Este celular está cabrón de bueno");
+
+    assertEquals(RiesgoModeracion.BAJO, decision.riesgo());
+    assertEquals(EstadoModeracion.PUBLICADA, decision.estado());
+    assertEquals("SEGUNDA_VALIDACION_AUTOMATICA", decision.etapa());
+    org.junit.jupiter.api.Assertions.assertTrue(decision.segundaValidacionSuperada());
+    assertEquals(java.util.List.of(), decision.motivos());
+  }
+
+  @Test
+  void segundaValidacionNoLiberaOtrosCasosMedios() {
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("Este producto es una mierda"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("Visita www.ejemplo.com"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("bueno bueno bueno"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.determinarEstado("eres una basura"));
+  }
+
+  @Test
+  void exposicionDeTelefonoSeElevaACriticoYNoSePublica() {
+    DecisionModeracionResena decision =
+      moderationService.evaluarParaResena("Escríbeme al 300 123 4567");
+
+    assertEquals(RiesgoModeracion.CRITICO, decision.riesgo());
+    assertEquals(EstadoModeracion.PENDIENTE, decision.estado());
+    assertEquals("CONTENCION_CRITICA", decision.etapa());
+  }
+
+  @Test
+  void numeroSinContextoPersonalSeRetieneComoRiesgoAlto() {
+    DecisionModeracionResena decision =
+      moderationService.evaluarParaResena("Llama al (601) 555-1234 para garantía");
+
+    assertEquals(RiesgoModeracion.ALTO, decision.riesgo());
+    assertEquals(EstadoModeracion.PENDIENTE, decision.estado());
+    assertEquals("REVISION_HUMANA", decision.etapa());
+  }
+
+  @Test
+  void editarUnaResenaVuelveAEvaluarElTextoCorregido() {
+    // Lo PENDIENTE o RECHAZADA sigue PENDIENTE aunque el texto quede limpio: la migración 020
+    // exige una decisión humana auditada para salir de ese estado.
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.estadoTrasEdicion(EstadoModeracion.PENDIENTE, "Texto corregido y respetuoso"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Texto corregido y respetuoso"));
+    assertEquals(EstadoModeracion.PENDIENTE,
+      moderationService.estadoTrasEdicion(EstadoModeracion.RECHAZADA, "Te voy a matar"));
+    assertEquals(EstadoModeracion.PUBLICADA,
+      moderationService.estadoTrasEdicion(EstadoModeracion.PUBLICADA, "Texto corregido y respetuoso"));
   }
 
   private void assertRiesgo(String comentario, RiesgoModeracion esperado) {

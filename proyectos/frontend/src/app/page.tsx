@@ -32,8 +32,6 @@ import { rutaCatalogoPresupuesto } from "@/data/presupuesto";
 import { seleccionarDestacados } from "@/data/destacados";
 import {
   aplicarResenaEditada,
-  contieneLenguajeNoPermitido,
-  MENSAJE_LENGUAJE_NO_PERMITIDO,
   esResenaPublica,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
   MENSAJE_RESENA_EN_REVISION,
@@ -626,13 +624,6 @@ export default function Home() {
 
     if (!comentario.trim()) {
       setErrorComentario("Por favor escribe tu opinión antes de publicar.");
-      return;
-    }
-
-    if (contieneLenguajeNoPermitido(comentario)) {
-      setErrorComentario(
-        MENSAJE_LENGUAJE_NO_PERMITIDO,
-      );
       return;
     }
 

@@ -13,13 +13,23 @@ Migraciones en `proyectos/backend/src/main/resources/db/migration/` (copia en `p
   - Términos agregados (`FuenteTerminosModeracion`).
   - Constantes `MOTIVO_*`.
   - `analizar(texto, otrosTextosDelAutor)` devuelve `ResultadoModeracion(riesgo, motivos)`.
-- `service/ResenaModerationService.java`: decisiones de estado de las reseñas
-  (`determinarEstado`, `estadoTrasEdicion`, `detectarMotivos`). Delega el análisis en
-  `AnalizadorContenido` y mantiene sus constantes y estáticos por compatibilidad.
-- Si salta una regla, la reseña queda en `EstadoModeracion.PENDIENTE` con `motivo_moderacion`.
+- `service/ResenaModerationService.java`: aplica la política híbrida de reseñas y mantiene
+  sus constantes y estáticos por compatibilidad. `DecisionModeracionResena` expone el riesgo,
+  la etapa, el estado, los motivos y si la segunda validación superó el caso.
+  - NINGUNO/BAJO: publicación automática.
+  - MEDIO: segunda validación contextual; solo se libera una excepción positiva explícita cuando
+    es la única señal. Las demás señales medias quedan pendientes.
+  - ALTO: revisión humana.
+  - CRITICO: contención prioritaria cuando el texto identifica explícitamente un dato de contacto
+    personal; los teléfonos sin ese contexto siguen retenidos como ALTO.
+  - Toda edición o reenvío vuelve a ejecutar la política. La revisión previa por reincidencia
+    sigue prevaleciendo.
+- El formulario muestra avisos preventivos, pero no bloquea el envío por palabras: el backend
+  es la autoridad final.
 - Revisión humana: `controller/RevisionResenasController.java` (`/api/moderacion/resenas/en-revision`,
   aprobar/rechazar) + `service/RevisionResenasService.java`. Salir de `PENDIENTE` exige un evento
-  `APROBAR` o `RECHAZAR` en `resena_moderacion_auditoria` (migración 020).
+  `APROBAR` o `RECHAZAR` en `resena_moderacion_auditoria` (migración 020). La cola prioriza
+  CRITICO, luego ALTO y después MEDIO.
 - UI: `components/moderacion/ColaRevisionAutomatica.tsx`.
 - Migraciones: 012 (moderación automática), 020 (revisión y estado `RECHAZADA`).
 

@@ -22,6 +22,6 @@ public record ResenaEnRevisionResponse(
         Boolean ocultaPorModeracion,
         Boolean ocultaPorReportes,
         List<String> motivosDeteccion,
-        // Caso 6: MEDIO o ALTO. ALTO (posible amenaza o acoso) va primero en la cola.
+        // Nivel efectivo de la política híbrida: CRITICO precede a ALTO en la cola.
         String riesgo
 ) {}

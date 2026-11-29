@@ -238,3 +238,41 @@ Pruebas: `AdminTerminosModeracion.test.tsx` y la de la pestaña en `AdminPanelMo
 
 TEC-148 (reporte de precio/enlace) no depende de este panel y sigue bloqueada
 por la ausencia del contrato de TEC-147; ver `docs/reportes-precio-enlace.md`.
+
+
+### 3.7 Política híbrida de reseñas (TEC-162)
+
+La decisión final pertenece al backend. Los cuatro formularios de reseñas del frontend
+(Inicio, página de reseñas, ficha técnica y detalle de producto) muestran avisos preventivos,
+pero no bloquean el envío por coincidencias léxicas.
+
+La política aplicada por `ResenaModerationService` es:
+
+| Riesgo efectivo | Acción |
+|---|---|
+| NINGUNO / BAJO | Publicación automática |
+| MEDIO | Segunda validación contextual; si no descarta la señal, revisión humana |
+| ALTO | Retención y revisión humana |
+| CRITICO | Contención prioritaria y revisión humana |
+
+La segunda validación es determinista y acotada: actualmente libera únicamente el uso
+coloquial positivo «está cabrón de bueno» cuando es la única señal detectada. No libera
+insultos dirigidos, amenazas, enlaces, teléfonos, spam ni duplicados. Los teléfonos se
+retienen siempre; solo son CRITICO si el contexto los identifica como dato de contacto
+personal. Los demás quedan en ALTO.
+
+Crear, editar o reenviar una reseña vuelve a ejecutar la política. Las ediciones de reseñas que ya estaban `PENDIENTE` o `RECHAZADA` se vuelven a evaluar, pero
+siguen `PENDIENTE` hasta una aprobación humana porque la migración 020 exige el evento
+`APROBAR` auditado. Una edición de una reseña `PUBLICADA` sí aplica la decisión híbrida.
+La revisión previa por reincidencia prevalece. La comunidad del foro conserva su propio flujo y no recibe la excepción
+contextual de las reseñas.
+
+La cola de revisión muestra primero CRITICO, después ALTO y finalmente MEDIO. Los estados
+persistidos siguen siendo `PUBLICADA`, `PENDIENTE` y `RECHAZADA`; no se añadió una migración
+para este cambio.
+
+**Trazabilidad pendiente:** las aprobaciones y rechazos humanos siguen en el historial append-only
+existente. Esta entrega no crea todavía un historial append-only para cada decisión automática;
+se requiere una migración nueva y pruebas PostgreSQL para registrar actor SISTEMA, regla aplicada,
+versión, nivel, etapa y resultado. Hasta entonces, `DecisionModeracionResena` es un resultado en
+memoria, no un evento histórico persistido.

@@ -45,7 +45,7 @@
     { "texto": "el cabroncito del vendedor", "riesgo": "medio", "nota": "derivación ofensiva" },
     { "texto": "el mierdómetro mide residuos", "riesgo": "ninguno", "nota": "no debe detectar subcadenas" },
     { "texto": "¡idiota!", "riesgo": "medio" },
-    { "texto": "este celular está cabrón de bueno", "riesgo": "medio", "nota": "vulgar aunque sea elogio: lo decide un moderador" },
+    { "texto": "este celular está cabrón de bueno", "riesgo": "medio", "decisionResena": "publicada", "nota": "segunda validación contextual: uso coloquial positivo no dirigido" },
     { "texto": "idiooooota", "riesgo": "medio", "nota": "letras repetidas" },
     { "texto": "mieeerda", "riesgo": "medio" },
     { "texto": "idiotaa", "riesgo": "medio" },

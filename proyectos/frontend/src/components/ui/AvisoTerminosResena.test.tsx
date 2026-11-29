@@ -32,7 +32,7 @@ describe("AvisoTerminosResena", () => {
     );
   });
 
-  it("con riesgo medio o alto pide corregir antes de publicar", () => {
+  it("con riesgo medio o alto informa que el backend puede retener el contenido", () => {
     render(<AvisoTerminosResena riesgo="alto" />);
     expect(screen.getByRole("status").textContent).toMatch(/quedará pendiente/);
   });

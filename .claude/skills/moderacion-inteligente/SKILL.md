@@ -12,10 +12,12 @@ explícitas en Java, transiciones forzadas por triggers en PostgreSQL, historial
 append-only y autorización tanto en `SecurityConfig` como en el servicio. Cualquier cambio
 debe conservar las cuatro propiedades.
 
-**No hay IA ni aprendizaje automático en la moderación actual.** El filtro es una lista de
-reglas (`ResenaModerationService`). Una propuesta con modelos de lenguaje o clasificadores
-es una funcionalidad nueva: se presenta como propuesta con costos, privacidad y pruebas, y
-espera aprobación.
+**No hay IA ni aprendizaje automático en la moderación actual.** La moderación es determinista:
+`AnalizadorContenido` detecta señales y `ResenaModerationService` aplica una política híbrida
+exclusiva para reseñas. NINGUNO/BAJO se publican automáticamente; MEDIO pasa por segunda
+validación contextual; ALTO queda pendiente y CRITICO se contiene para revisión prioritaria.
+El foro conserva su política propia: MEDIO/ALTO quedan pendientes. Una propuesta con modelos
+de lenguaje o clasificadores es una funcionalidad nueva y requiere aprobación.
 
 ## Cuándo usarla / cuándo no
 
@@ -34,6 +36,9 @@ Resumen:
 - **Reseña**: `estado` (borrado lógico del autor) ≠ `estado_moderacion`
   (`PUBLICADA | PENDIENTE | RECHAZADA`) ≠ `oculta_por_reportes` (automático) ≠
   `oculta_por_moderacion` (manual). No mezclar estas cuatro dimensiones.
+- **Política híbrida de reseñas**: `DecisionModeracionResena` registra la decisión efectiva
+  (riesgo, etapa, estado, motivos y resultado de la segunda validación). La excepción contextual
+  nunca se comparte con el foro; la cola de reseñas prioriza CRITICO, ALTO y MEDIO.
 - **Reporte de reseña / de oferta**: `PENDIENTE → EN_REVISION → ACEPTADO | RECHAZADO`;
   los estados finales no cambian.
 - **Límite**: `LimiteReportesService.MAX_REPORTES_POR_HORA = 10`, compartido entre reportes

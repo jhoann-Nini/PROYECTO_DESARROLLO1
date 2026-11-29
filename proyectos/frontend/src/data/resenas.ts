@@ -36,9 +36,9 @@ export const REGLAS_RESENAS: ReglaResenas = {
  * corpus compartido `proyectos/fixtures/moderacion/corpus-moderacion.json`
  * lo comprueba en las dos suites de pruebas. El backend es la autoridad final.
  *
- * Niveles: «ninguno» y «bajo» se publican (bajo = palabra ambigua sobre el
- * producto, solo se avisa); «medio» y «alto» impiden publicar desde el
- * formulario y, si alguien se salta el frontend, el backend las retiene.
+ * Niveles del aviso local: «ninguno» no avisa; «bajo» sugiere revisar el tono;
+ * «medio» y «alto» muestran un aviso preventivo. Ningún nivel bloquea el envío:
+ * el backend aplica la política híbrida y decide si publica o retiene.
  */
 export type RiesgoModeracion = "ninguno" | "bajo" | "medio" | "alto";
 
@@ -51,7 +51,7 @@ export const PALABRAS_AMBIGUAS = [
   "timo", "insulto", "odio", "tonto", "basura", "inutil", "perra", "asqueroso",
 ] as const;
 
-/** Insultos y vulgaridades: siempre impiden publicar. */
+/** Insultos y vulgaridades: generan una señal de riesgo medio para la política del backend. */
 export const PALABRAS_OFENSIVAS = [
   "estupido", "estupida", "idiota", "mierda", "puta", "cabron",
 ] as const;
@@ -230,17 +230,17 @@ export function obtenerPalabrasDetectadas(texto: string): string[] {
 }
 
 /**
- * true si el comentario no se puede publicar desde el formulario (riesgo
- * medio o alto). El backend sigue siendo la autoridad final.
+ * true cuando el texto debe mostrar un aviso preventivo. No bloquea el envío;
+ * el backend aplica la política híbrida y es la autoridad final.
  */
 export function contieneLenguajeNoPermitido(texto: string): boolean {
   const { riesgo } = analizarComentario(texto);
   return riesgo === "medio" || riesgo === "alto";
 }
 
-/** Mensaje cuando el formulario impide publicar. */
+/** Mensaje preventivo cuando el análisis local detecta una señal; no bloquea el envío. */
 export const MENSAJE_LENGUAJE_NO_PERMITIDO =
-  "No pudimos publicar tu opinión: corrige el lenguaje que no se permite.";
+  "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.";
 
 export const MENSAJE_RESENA_EN_REVISION =
   "Recibimos tu opinión. Quedó en revisión y se publicará cuando un moderador la apruebe.";

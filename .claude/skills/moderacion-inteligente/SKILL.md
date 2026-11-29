@@ -7,15 +7,18 @@ description: Usar cuando en TecReview se trabaje con moderación de reseñas, el
 
 ## Principio
 
-La moderación de TecReview es **determinista, auditada y con doble control**: reglas
-explícitas en Java, transiciones forzadas por triggers en PostgreSQL, historiales
-append-only y autorización tanto en `SecurityConfig` como en el servicio. Cualquier cambio
-debe conservar las cuatro propiedades.
+La moderación de TecReview es **determinista y con doble control**: reglas explícitas en Java,
+transiciones forzadas por triggers en PostgreSQL y autorización tanto en `SecurityConfig` como
+en el servicio. Las decisiones humanas tienen historiales append-only. Las decisiones automáticas
+son calculadas por reglas, pero todavía no tienen un historial append-only propio; no afirmar que
+están auditadas históricamente hasta implementar esa persistencia.
 
-**No hay IA ni aprendizaje automático en la moderación actual.** El filtro es una lista de
-reglas (`ResenaModerationService`). Una propuesta con modelos de lenguaje o clasificadores
-es una funcionalidad nueva: se presenta como propuesta con costos, privacidad y pruebas, y
-espera aprobación.
+**No hay IA ni aprendizaje automático en la moderación actual.** La moderación es determinista:
+`AnalizadorContenido` detecta señales y `ResenaModerationService` aplica una política híbrida
+exclusiva para reseñas. NINGUNO/BAJO se publican automáticamente; MEDIO pasa por segunda
+validación contextual; ALTO queda pendiente y CRITICO se contiene para revisión prioritaria.
+El foro conserva su política propia: MEDIO/ALTO quedan pendientes. Una propuesta con modelos
+de lenguaje o clasificadores es una funcionalidad nueva y requiere aprobación.
 
 ## Cuándo usarla / cuándo no
 
@@ -34,6 +37,9 @@ Resumen:
 - **Reseña**: `estado` (borrado lógico del autor) ≠ `estado_moderacion`
   (`PUBLICADA | PENDIENTE | RECHAZADA`) ≠ `oculta_por_reportes` (automático) ≠
   `oculta_por_moderacion` (manual). No mezclar estas cuatro dimensiones.
+- **Política híbrida de reseñas**: `DecisionModeracionResena` expone la decisión efectiva
+  (riesgo, etapa, estado, motivos y resultado de la segunda validación). La excepción contextual
+  nunca se comparte con el foro; la cola de reseñas prioriza CRITICO, ALTO y MEDIO.
 - **Reporte de reseña / de oferta**: `PENDIENTE → EN_REVISION → ACEPTADO | RECHAZADO`;
   los estados finales no cambian.
 - **Límite**: `LimiteReportesService.MAX_REPORTES_POR_HORA = 10`, compartido entre reportes

@@ -17,8 +17,6 @@ import { normalizarTexto } from "@/data/productoViewModel";
 import {
   agregarResenaCreada,
   aplicarResenaEditada,
-  contieneLenguajeNoPermitido,
-  MENSAJE_LENGUAJE_NO_PERMITIDO,
   esResenaPublica,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
   MENSAJE_RESENA_EN_REVISION,
@@ -168,8 +166,8 @@ export default function ResenasCliente() {
     () => new Set(resenas.map((resena) => resena.idUsuario)).size,
     [resenas],
   );
-  // Aviso preventivo (TEC-98): solo informa; el bloqueo clásico al enviar y
-  // la decisión final siguen en manos del backend (TEC-97).
+  // Aviso preventivo: el formulario no bloquea por palabras; el backend aplica
+  // la política híbrida y decide si publica o retiene para revisión.
   const riesgoComentario = useMemo(
     () => analizarComentario(comentario).riesgo,
     [comentario],
@@ -199,11 +197,6 @@ export default function ResenasCliente() {
 
     if (!comentario.trim()) {
       setErrorEnvio("Escribe tu opinión antes de publicar.");
-      return;
-    }
-
-    if (contieneLenguajeNoPermitido(comentario)) {
-      setErrorEnvio(MENSAJE_LENGUAJE_NO_PERMITIDO);
       return;
     }
 

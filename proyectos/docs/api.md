@@ -1519,7 +1519,7 @@ Marca los reportes en estado `EN_REVISION` de una reseña como `RECHAZADO`, regi
 
 # 30. Revisión de reseñas retenidas por el filtro automático (Fase 1, migración 020)
 
-El filtro automático (`ResenaModerationService`) retiene en `estadoModeracion = PENDIENTE` los comentarios con lenguaje no permitido, enlaces o texto repetido. Una reseña retenida no es pública ni cuenta en promedios o rankings hasta que un moderador la revise. Esta cola es distinta de la de reportes: ningún usuario reportó estas reseñas.
+La moderación de reseñas es híbrida y determinista. `AnalizadorContenido` detecta señales y `ResenaModerationService` aplica la decisión: NINGUNO/BAJO se publican automáticamente; MEDIO pasa por una segunda validación contextual; ALTO queda pendiente de revisión humana; CRITICO se contiene y prioriza cuando hay contexto explícito de dato de contacto personal. Los teléfonos se retienen siempre: si no hay contexto personal explícito se clasifican como ALTO. Una reseña pendiente no es pública ni cuenta en promedios o rankings hasta que se apruebe. Esta cola es distinta de la de reportes: ningún usuario reportó estas reseñas.
 
 **Estados de `estadoModeracion`:** `PUBLICADA`, `PENDIENTE` y `RECHAZADA`.
 
@@ -1527,14 +1527,16 @@ El filtro automático (`ResenaModerationService`) retiene en `estadoModeracion =
 - Las rutas están bajo `/api/moderacion/**`: requieren cuenta activa y rol activo `Moderador` o `Administrador`.
 - Un moderador no puede revisar su propia reseña (`403`).
 - Cada decisión registra primero un evento `APROBAR` o `RECHAZAR` en `resena_moderacion_auditoria` (moderador, motivo y fecha) y después cambia el estado, en la misma transacción. La migración 020 lo exige en PostgreSQL.
-- Si el autor edita una reseña `RECHAZADA`, vuelve a `PENDIENTE`: un texto nuevo no se publica sin revisión. Si edita una `PENDIENTE`, sigue `PENDIENTE`.
-- `RECHAZADA` no puede pasar directamente a `PUBLICADA`, ni `PUBLICADA` a `RECHAZADA`.
+- Crear, editar o reenviar vuelve a ejecutar la política híbrida. Las ediciones de una reseña ya `PENDIENTE` o `RECHAZADA` vuelven a evaluarse, pero permanecen `PENDIENTE` hasta que un moderador las apruebe: la migración 020 exige un evento humano `APROBAR` para salir de ese estado. Una edición de una reseña `PUBLICADA` sí aplica directamente la decisión híbrida; la revisión previa por reincidencia prevalece.
+- `RECHAZADA` no puede pasar directamente a `PUBLICADA`; debe volver a `PENDIENTE` y obtener una aprobación humana auditada. La edición de una reseña `PENDIENTE` no elimina esa obligación.
 
-La respuesta de crear o editar una reseña (`POST /api/resenas`, `PUT /api/resenas/{id}`) incluye `estadoModeracion`; el frontend la usa para avisar al autor que su opinión quedó en revisión.
+La respuesta de crear o editar una reseña (`POST /api/resenas`, `PUT /api/resenas/{id}`) incluye `estadoModeracion`; el frontend la usa para informar si fue publicada o quedó pendiente. Los formularios muestran avisos preventivos y no bloquean el envío por palabras: el backend es la autoridad final.
+
+**Trazabilidad automática pendiente:** las acciones humanas continúan registrándose en `resena_moderacion_auditoria`. Esta política no añade todavía un historial append-only de decisiones automáticas; `DecisionModeracionResena` es un resultado en memoria. Se requiere una migración futura para registrar las decisiones del sistema sin atribuirlas falsamente a un moderador.
 
 ## 30.1 Listar reseñas en revisión
 - **Ruta:** `GET /api/moderacion/resenas/en-revision`
-- **Respuesta `200`:** lista de `ResenaEnRevisionResponse`, de la más antigua a la más reciente:
+- **Respuesta `200`:** lista de `ResenaEnRevisionResponse`, ordenada por riesgo efectivo (CRITICO, ALTO, MEDIO) y luego por el orden del repositorio:
   ```json
   [{
     "idResena": 7,
@@ -1548,10 +1550,11 @@ La respuesta de crear o editar una reseña (`POST /api/resenas`, `PUT /api/resen
     "estadoModeracion": "PENDIENTE",
     "ocultaPorModeracion": false,
     "ocultaPorReportes": false,
-    "motivosDeteccion": ["Contiene un enlace o dominio web"]
+    "motivosDeteccion": ["Contiene un enlace o dominio web"],
+    "riesgo": "MEDIO"
   }]
   ```
-  `motivosDeteccion` se recalcula sobre el comentario actual; valores posibles: `Contiene lenguaje no permitido`, `Contiene un enlace o dominio web`, `Contiene texto repetido`.
+  `motivosDeteccion` se recalcula sobre el comentario actual; puede incluir lenguaje no permitido, enlace, texto repetido, número de teléfono, texto duplicado o revisión previa. `riesgo` informa el nivel efectivo (`MEDIO`, `ALTO` o `CRITICO`).
 - **Errores:** `401` sin token, `403` sin rol de moderación.
 
 ## 30.2 Aprobar una reseña en revisión

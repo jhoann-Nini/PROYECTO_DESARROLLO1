@@ -139,16 +139,19 @@ class RevisionResenasIntegrationTest {
     }
 
     @Test
-    @DisplayName("Caso 6: las posibles amenazas van primero en la cola, con riesgo ALTO")
-    void amenazasPrimeroEnLaCola() throws Exception {
+    @DisplayName("La cola prioriza datos personales críticos, luego amenazas y después riesgo medio")
+    void ordenaLaColaPorRiesgoEfectivo() throws Exception {
         Resena insulto = resena("eres un idiota", EstadoModeracion.PENDIENTE);
         Resena amenaza = resena("te voy a matar si no me devuelves el dinero", EstadoModeracion.PENDIENTE);
+        Resena telefono = resena("Escríbeme al 300 123 4567", EstadoModeracion.PENDIENTE);
 
         mockMvc.perform(get(BASE + "/en-revision").with(como(moderador)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].idResena").value(amenaza.getIdResena().intValue()))
-                .andExpect(jsonPath("$[0].riesgo").value("ALTO"))
-                .andExpect(jsonPath("$[0].motivosDeteccion[0]").value("Posible amenaza o acoso"))
+                .andExpect(jsonPath("$[0].idResena").value(telefono.getIdResena().intValue()))
+                .andExpect(jsonPath("$[0].riesgo").value("CRITICO"))
+                .andExpect(jsonPath("$[1].idResena").value(amenaza.getIdResena().intValue()))
+                .andExpect(jsonPath("$[1].riesgo").value("ALTO"))
+                .andExpect(jsonPath("$[1].motivosDeteccion[0]").value("Posible amenaza o acoso"))
                 .andExpect(jsonPath("$[?(@.idResena == " + insulto.getIdResena() + ")].riesgo").value("MEDIO"));
     }
 
@@ -230,7 +233,7 @@ class RevisionResenasIntegrationTest {
     }
 
     @Test
-    @DisplayName("Si el autor edita una reseña rechazada, vuelve a revisión y no se publica sola")
+    @DisplayName("Si el autor corrige una reseña rechazada, vuelve a revisión para aprobación humana")
     void edicionDeRechazadaVuelveARevision() throws Exception {
         Resena rechazada = resena("eres un idiota", EstadoModeracion.RECHAZADA);
 

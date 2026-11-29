@@ -9,12 +9,12 @@ interface AvisoTerminosResenaProps {
 export const AVISO_RIESGO_BAJO =
   "Algunas palabras pueden sonar ofensivas. Puedes publicar, pero revisa el tono.";
 export const AVISO_RIESGO_BLOQUEO =
-  "Tu opinión tiene lenguaje que no se permite. Corrígelo para poder publicarla.";
+  "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.";
 
 /**
- * Aviso preventivo mientras se escribe (TEC-98, niveles del Caso 6). No borra
- * el texto. Riesgo bajo: solo sugiere revisar el tono y se puede publicar.
- * Riesgo medio o alto: pide corregir antes de publicar. El backend decide.
+ * Aviso preventivo mientras se escribe. No borra el texto ni bloquea el envío.
+ * Riesgo bajo: sugiere revisar el tono. Riesgo medio o alto: informa que el
+ * backend puede retener el contenido para revisión humana.
  */
 export default function AvisoTerminosResena({
   riesgo = "medio",

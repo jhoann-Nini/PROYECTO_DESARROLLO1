@@ -31,17 +31,20 @@ class ResenaModerationServiceCorpusTest {
     JsonNode raiz = new ObjectMapper().readTree(Files.readString(CORPUS));
     List<Arguments> argumentos = new ArrayList<>();
     for (JsonNode caso : raiz.path("casos")) {
-      argumentos.add(Arguments.of(caso.path("texto").asString(), caso.path("riesgo").asString()));
+      argumentos.add(Arguments.of(caso.path("texto").asString(), caso.path("riesgo").asString(), caso.path("decisionResena").asString("")));
     }
     return argumentos.stream();
   }
 
   @ParameterizedTest(name = "[{1}] {0}")
   @MethodSource("casos")
-  void clasificaSegunElCorpus(String texto, String riesgoEsperado) {
+  void clasificaSegunElCorpus(String texto, String riesgoEsperado, String decisionEsperada) {
     RiesgoModeracion riesgo = servicio.analizar(texto).riesgo();
     assertEquals(RiesgoModeracion.valueOf(riesgoEsperado.toUpperCase()), riesgo, texto);
 
-    assertEquals(servicio.evaluarParaResena(texto).estado(), servicio.determinarEstado(texto), texto);
+    EstadoModeracion estadoEsperado = decisionEsperada.isBlank()
+      ? (riesgo.requiereRevision() ? EstadoModeracion.PENDIENTE : EstadoModeracion.PUBLICADA)
+      : EstadoModeracion.valueOf(decisionEsperada.toUpperCase());
+    assertEquals(estadoEsperado, servicio.determinarEstado(texto), texto);
   }
 }

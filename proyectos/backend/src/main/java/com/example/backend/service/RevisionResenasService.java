@@ -58,8 +58,11 @@ public class RevisionResenasService {
         // Caso 6: primero las de riesgo alto; dentro de cada nivel, el orden del repositorio.
         return resenaRepository.findPendientesDeRevision().stream()
                 .map(this::toResponse)
-                .sorted(java.util.Comparator.comparing(
-                        (ResenaEnRevisionResponse r) -> !"ALTO".equals(r.riesgo())))
+                .sorted(java.util.Comparator.comparingInt(r -> switch (r.riesgo()) {
+                    case "CRITICO" -> 0;
+                    case "ALTO" -> 1;
+                    default -> 2;
+                }))
                 .toList();
     }
 
@@ -125,8 +128,8 @@ public class RevisionResenasService {
     }
 
     private ResenaEnRevisionResponse toResponse(Resena resena) {
-        ResultadoModeracion analisis =
-                resenaModerationService.analizar(resena.getComentario(),
+        DecisionModeracionResena decision =
+                resenaModerationService.evaluarParaResena(resena.getComentario(),
                         resena.getUsuario() != null
                                 ? resenaRepository.comentariosDeOtrasResenasDelAutor(
                                         resena.getUsuario().getIdUsuario(), resena.getIdResena())
@@ -134,11 +137,12 @@ public class RevisionResenasService {
         // Caso 6: con 2 faltas o más en la ventana, la reseña pudo quedar retenida
         // por revisión previa aunque el texto sea limpio. Se usa el conteo y no la
         // vigencia para que el motivo no desaparezca si la revisión previa vence.
-        if (!analisis.riesgo().requiereRevision() && resena.getUsuario() != null
+        if (!decision.riesgo().requiereRevision() && resena.getUsuario() != null
                 && reincidenciaService.contarFaltas(resena.getUsuario().getIdUsuario())
                         >= ReincidenciaService.MIN_FALTAS_REVISION_PREVIA) {
-            analisis = new ResultadoModeracion(
-                    RiesgoModeracion.MEDIO, java.util.List.of(ReincidenciaService.MOTIVO_REVISION_PREVIA));
+            decision = new DecisionModeracionResena(
+                    RiesgoModeracion.MEDIO, EstadoModeracion.PENDIENTE, "REVISION_PREVIA",
+                    java.util.List.of(ReincidenciaService.MOTIVO_REVISION_PREVIA), false);
         }
         return new ResenaEnRevisionResponse(
                 resena.getIdResena(),
@@ -152,8 +156,8 @@ public class RevisionResenasService {
                 resena.getEstadoModeracion(),
                 resena.getOcultaPorModeracion(),
                 resena.getOcultaPorReportes(),
-                analisis.motivos(),
-                analisis.riesgo().name());
+                decision.motivos(),
+                decision.riesgo().name());
     }
 
     private static String motivoOpcional(AccionModeracionRequest request, String porDefecto) {

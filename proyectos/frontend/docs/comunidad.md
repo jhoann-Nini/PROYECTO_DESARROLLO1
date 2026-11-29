@@ -65,3 +65,16 @@ Los límites de texto (`LIMITES_COMUNIDAD`) coinciden con el backend: título de
 - **E2E:**
   - `e2e/simulada/apelaciones-comunidad.spec.ts`;
   - `e2e/pila-completa/reincidencia-unificada.spec.ts` (`npm run test:e2e:pila`, con `E2E_PG_CONTENEDOR` y `E2E_PG_PASSWORD` del PostgreSQL local con la 031).
+
+## Fase 4: cierre de hilos y señales de comportamiento
+
+- **Cerrar o reabrir un hilo** (`ModerarHilo`), en la página de la publicación:
+  - solo lo ve quien cumple `puedeModerar` y no es el autor;
+  - abre un formulario con «Motivo» (obligatorio, hasta 500 caracteres, con contador), «Confirmar» y «Cancelar»; Escape cancela y el foco vuelve al botón;
+  - al confirmar, anuncia «Hilo cerrado» o «Hilo reabierto» y la página deja de ofrecer (o vuelve a ofrecer) el formulario de respuesta;
+  - un `409` u otro error muestra el mensaje del servidor.
+- **Señales de comportamiento automatizado:** solo las evalúa el backend (`docs/api.md` §34.7). El contenido queda en revisión con el aviso de siempre, y la vista «En revisión» del panel muestra el motivo en `motivos`.
+- **E2E:**
+  - `e2e/simulada/cierre-hilos.spec.ts`;
+  - `e2e/pila-completa/senales-comportamiento.spec.ts` (`npm run test:e2e:pila`).
+

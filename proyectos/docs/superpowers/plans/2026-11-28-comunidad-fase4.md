@@ -63,7 +63,7 @@
 
 ---
 
-### Tarea 1: Señales de comportamiento en el backend
+### Task 1: Señales de comportamiento en el backend
 
 **Archivos:**
 - Crear: `backend/src/main/java/com/example/backend/service/SenalesComportamientoComunidad.java`.
@@ -118,7 +118,7 @@
 - [ ] **Paso 4: comprobar que pasan.** Ejecutar esa suite y la suite H2 completa (`./mvnw test`), incluidos `ResenaModerationServiceCorpusTest` (CA-01) y `ComunidadNoAfectaCalificacionesTest`. Resultado esperado: todo pasa.
 - [ ] **Paso 5: commit** `feat(comunidad): señales de comportamiento automatizado`.
 
-### Tarea 2: Cierre y reapertura de hilos en el backend
+### Task 2: Cierre y reapertura de hilos en el backend
 
 **Archivos:**
 - Modificar:
@@ -162,7 +162,7 @@
 - [ ] **Paso 5: comprobar que pasan.** Ejecutar la suite H2 completa y las `postgres-real` de moderación contra el PostgreSQL local, en la base `limpia` del contenedor de pruebas, como en la fase 3. Resultado esperado: todo pasa.
 - [ ] **Paso 6: commit** `feat(comunidad): cerrar y reabrir hilos`.
 
-### Tarea 3: Frontend
+### Task 3: Frontend
 
 **Archivos:**
 - Crear:
@@ -197,7 +197,7 @@
 - [ ] **Paso 3: ejecutar** `npx tsc --noEmit`, `npm run lint`, `npm test` y `npm run build`. Resultado esperado: todo pasa.
 - [ ] **Paso 4: commit** `feat(comunidad): control de cierre de hilos para moderadores`.
 
-### Tarea 4: Pruebas E2E
+### Task 4: Pruebas E2E
 
 - [ ] **Paso 1: capa simulada** (`frontend/e2e/simulada/cierre-hilos.spec.ts`):
   1. La moderadora abre una publicación de Ana, cierra el hilo con un motivo y ve «Esta publicación está cerrada».
@@ -209,7 +209,7 @@
 - [ ] **Paso 3: ejecutar** `npm run test:e2e` y `npm run test:e2e:pila`, con `E2E_PG_CONTENEDOR` y `E2E_PG_PASSWORD` del contenedor de pruebas. Resultado esperado: todo pasa.
 - [ ] **Paso 4: commit** `test(comunidad): E2E de señales y cierre de hilos`.
 
-### Tarea 5: Documentación, revisión y PR
+### Task 5: Documentación, revisión y PR
 
 - [ ] **Paso 1: documentar.**
   - `docs/api.md`: endpoints de cierre en la sección de moderación de la comunidad, el campo `cerrada` y las señales en la creación de publicaciones y respuestas.
@@ -221,8 +221,8 @@
 
 ## Puntos de atención en la revisión
 
-1. **Un moderador cierra su propio hilo.** Debe dar 403, no 409. Prueba: `cerrarHiloPropio403` (Tarea 2).
-2. **La señal desaparece de la cola cuando pasa el minuto.** No debe pasar: la cola recalcula con la fecha de creación. Prueba: `colaMuestraSenalDeRafagaDespuesDelMinuto` (Tarea 1).
-3. **Un bot borra sus respuestas para esquivar la ráfaga.** Las eliminadas cuentan. Prueba: `rafagaCuentaRespuestasEliminadas` (Tarea 1).
-4. **Frases cortas habituales en muchos hilos** («Gracias, me sirvió mucho»). No deben ir a revisión. Prueba: `textoCortoRepetidoNoEsSenal` (Tarea 1).
-5. **Se cierra un hilo mientras alguien escribe su respuesta.** Al enviar, recibe 409 con «La publicación se cerró o se eliminó mientras respondías.», no un 500. Ya lo cubre el trigger de la 029. Prueba: `cerrarYReabrirPasanLosTriggers` incluye responder después de cerrar (Tarea 2).
+1. **Un moderador cierra su propio hilo.** Debe dar 403, no 409. Prueba: `cerrarHiloPropio403` (Task 2).
+2. **La señal desaparece de la cola cuando pasa el minuto.** No debe pasar: la cola recalcula con la fecha de creación. Prueba: `colaMuestraSenalDeRafagaDespuesDelMinuto` (Task 1).
+3. **Un bot borra sus respuestas para esquivar la ráfaga.** Las eliminadas cuentan. Prueba: `rafagaCuentaRespuestasEliminadas` (Task 1).
+4. **Frases cortas habituales en muchos hilos** («Gracias, me sirvió mucho»). No deben ir a revisión. Prueba: `textoCortoRepetidoNoEsSenal` (Task 1).
+5. **Se cierra un hilo mientras alguien escribe su respuesta.** Al enviar, recibe 409 con «La publicación se cerró o se eliminó mientras respondías.», no un 500. Ya lo cubre el trigger de la 029. Prueba: `cerrarYReabrirPasanLosTriggers` incluye responder después de cerrar (Task 2).

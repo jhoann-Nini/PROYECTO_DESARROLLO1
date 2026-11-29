@@ -91,6 +91,15 @@ Migraciones en `proyectos/backend/src/main/resources/db/migration/` (copia en `p
   - Endpoints: `/api/moderacion/comunidad/**`, en `ModeracionComunidadService`.
   - La cola `en-revision` muestra primero el riesgo ALTO.
   - Acciones `aprobar`, `rechazar`, `ocultar`, `restaurar` y `eliminar`, siempre con motivo.
+  - Fase 4: `cerrar` y `reabrir`, solo sobre publicaciones (`respuestas/{id}/cerrar` da 404). Cerrar exige que
+    no esté cerrado ni eliminado; reabrir, que esté cerrado. No son faltas ni se pueden apelar
+    (`ApelacionComunidadService.APELABLES`). Un hilo cerrado no admite respuestas (servicio y trigger de la 029).
+- **Señales de comportamiento automatizado** (fase 4, `service/SenalesComportamientoComunidad.java`, sin migración):
+  - ráfaga: al crear una respuesta, 3 o más del autor en los 60 segundos anteriores (eliminadas incluidas);
+  - cuenta de menos de 24 horas con un enlace (solo agrega el motivo: cualquier enlace ya da MEDIO);
+  - mismo texto (desde 8 palabras, con `AnalizadorContenido.mismoTexto`) en otro hilo del autor en 30 días.
+
+  Dejan el contenido `PENDIENTE`; no son faltas. La cola las recalcula con la fecha del contenido.
   - Resolver reportes: `en-revision`, `aceptar` (con acción `NINGUNA`, `OCULTAR` o `ELIMINAR`) y `rechazar`.
 - **Auditoría:** `moderacion_comunidad_auditoria`, de solo inserción y con el texto revisado.
   - Al insertar, los triggers exigen rol activo, que no sea el autor y una acción coherente con el estado.

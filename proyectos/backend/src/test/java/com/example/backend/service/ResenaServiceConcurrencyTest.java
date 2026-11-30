@@ -2,6 +2,7 @@ package com.example.backend.service;
 
 import com.example.backend.dto.ResenaRequest;
 import com.example.backend.dto.ResenaResponse;
+import com.example.backend.dto.ResenaUpdateRequest;
 import com.example.backend.entity.Categoria;
 import com.example.backend.entity.Marca;
 import com.example.backend.entity.Producto;
@@ -12,6 +13,7 @@ import com.example.backend.repository.CategoriaRepository;
 import com.example.backend.repository.MarcaRepository;
 import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaRepository;
+import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import org.hibernate.exception.ConstraintViolationException;
@@ -82,6 +84,9 @@ class ResenaServiceConcurrencyTest {
     private ResenaRepository resenaRepository;
 
     @MockitoSpyBean
+    private ResenaDecisionAutomaticaAuditoriaRepository decisionAutomaticaRepository;
+
+    @MockitoSpyBean
     private ResenaCreateTransaction resenaCreateTransaction;
 
     @MockitoSpyBean
@@ -115,6 +120,7 @@ class ResenaServiceConcurrencyTest {
         jdbcTemplate.execute("CREATE UNIQUE INDEX IF NOT EXISTS uk_resena_usuario_producto_activa ON resena (id_usuario, id_producto) WHERE estado = true;");
 
         // Limpiar datos previos en orden de dependencias
+        decisionAutomaticaRepository.deleteAllInBatch();
         resenaRepository.deleteAll();
         productoRepository.deleteAll();
         categoriaRepository.deleteAll();
@@ -268,4 +274,56 @@ class ResenaServiceConcurrencyTest {
             executor.shutdownNow();
         }
     }
+
+    @Test
+    @DisplayName("Fallo al guardar auditoría revierte la creación de la reseña")
+    void auditoriaFallaRevierteCreacionDeResena() {
+        ResenaRequest request = new ResenaRequest(testProducto.getIdProducto(), "Reseña que no debe persistir", 5);
+        Mockito.doThrow(new DataIntegrityViolationException("Fallo inducido al guardar auditoría"))
+                .when(decisionAutomaticaRepository).save(Mockito.any());
+
+        Assertions.assertThrows(DataIntegrityViolationException.class,
+                () -> resenaService.crearOActualizar(request, mockJwt));
+
+        Long resenasPersistidas = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM resena WHERE id_usuario = ? AND id_producto = ?",
+                Long.class, testUser.getIdUsuario(), testProducto.getIdProducto());
+        Long eventosPersistidos = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM resena_decision_automatica_auditoria",
+                Long.class);
+        Assertions.assertEquals(0L, resenasPersistidas,
+                "La reseña debe revertirse cuando falla su auditoría automática");
+        Assertions.assertEquals(0L, eventosPersistidos,
+                "No debe persistir ningún evento de auditoría fallido");
+    }
+
+    @Test
+    @DisplayName("Fallo al guardar auditoría revierte la actualización de la reseña")
+    void auditoriaFallaRevierteActualizacionDeResena() {
+        ResenaRequest inicial = new ResenaRequest(testProducto.getIdProducto(), "Comentario original", 4);
+        ResenaResponse creada = resenaService.crearOActualizar(inicial, mockJwt);
+        Long eventosIniciales = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM resena_decision_automatica_auditoria", Long.class);
+        Assertions.assertEquals(1L, eventosIniciales, "La creación inicial debe tener su auditoría");
+
+        Mockito.doThrow(new DataIntegrityViolationException("Fallo inducido al guardar auditoría"))
+                .when(decisionAutomaticaRepository).save(Mockito.any());
+
+        Assertions.assertThrows(DataIntegrityViolationException.class,
+                () -> resenaService.actualizar(
+                        creada.idResena(),
+                        new ResenaUpdateRequest("Comentario modificado que debe revertirse", 2),
+                        mockJwt));
+
+        String comentarioPersistido = jdbcTemplate.queryForObject(
+                "SELECT comentario FROM resena WHERE id_resena = ?",
+                String.class, creada.idResena());
+        Long eventosPersistidos = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM resena_decision_automatica_auditoria", Long.class);
+        Assertions.assertEquals("Comentario original", comentarioPersistido,
+                "La actualización de la reseña debe revertirse si falla su auditoría");
+        Assertions.assertEquals(1L, eventosPersistidos,
+                "Debe conservarse únicamente el evento correspondiente a la creación inicial");
+    }
+
 }

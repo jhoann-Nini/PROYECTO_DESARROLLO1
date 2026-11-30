@@ -17,15 +17,18 @@ public class ResenaUpdateHelper {
   private final ResenaRepository resenaRepository;
   private final ResenaModerationService resenaModerationService;
   private final ReincidenciaService reincidenciaService;
+  private final RegistroDecisionModeracionService registroDecisionModeracionService;
 
   public ResenaUpdateHelper(
     ResenaRepository resenaRepository,
     ResenaModerationService resenaModerationService,
-    ReincidenciaService reincidenciaService) {
+    ReincidenciaService reincidenciaService,
+    RegistroDecisionModeracionService registroDecisionModeracionService) {
     this.reincidenciaService = reincidenciaService;
 
     this.resenaRepository = resenaRepository;
     this.resenaModerationService = resenaModerationService;
+    this.registroDecisionModeracionService = registroDecisionModeracionService;
   }
 
   @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -46,16 +49,24 @@ public class ResenaUpdateHelper {
     existente.setComentario(comentarioLimpio);
     existente.setPuntuacion(request.puntuacion());
 
-    // PENDIENTE se conserva, RECHAZADA vuelve a revisión
-    // y PUBLICADA se analiza de nuevo.
-    existente.setEstadoModeracion(
-      reincidenciaService.requiereRevisionPrevia(usuario.getIdUsuario()) ? EstadoModeracion.PENDIENTE :
-      resenaModerationService.estadoTrasEdicion(
-        existente.getEstadoModeracion(), comentarioLimpio,
-        resenaRepository.comentariosDeOtrasResenasDelAutor(
-          usuario.getIdUsuario(), existente.getIdResena()))
-    );
+    EstadoModeracion estadoAnterior = existente.getEstadoModeracion();
+    DecisionModeracionResena decision = resenaModerationService.evaluarParaResena(
+      comentarioLimpio,
+      resenaRepository.comentariosDeOtrasResenasDelAutor(
+        usuario.getIdUsuario(), existente.getIdResena()));
+    if (reincidenciaService.requiereRevisionPrevia(usuario.getIdUsuario())) {
+      decision = new DecisionModeracionResena(decision.riesgo(), EstadoModeracion.PENDIENTE,
+        ("CONTENCION_CRITICA".equals(decision.etapa()) ? "CONTENCION_CRITICA" : "REVISION_PREVIA_REINCIDENCIA"),
+          decision.motivos(), decision.segundaValidacionSuperada());
+    } else if (estadoAnterior == EstadoModeracion.PENDIENTE || estadoAnterior == EstadoModeracion.RECHAZADA) {
+      decision = new DecisionModeracionResena(decision.riesgo(), EstadoModeracion.PENDIENTE,
+        ("CONTENCION_CRITICA".equals(decision.etapa()) ? "CONTENCION_CRITICA" : "REVISION_HUMANA"),
+          decision.motivos(), decision.segundaValidacionSuperada());
+    }
+    existente.setEstadoModeracion(decision.estado());
 
-    return resenaRepository.save(existente);
+    Resena guardada = resenaRepository.saveAndFlush(existente);
+    registroDecisionModeracionService.registrar(guardada, decision);
+    return guardada;
   }
 }

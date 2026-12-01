@@ -99,33 +99,44 @@ Migraciones en `proyectos/backend/src/main/resources/db/migration/` (copia en `p
   - Con 3 reportes no rechazados, el trigger de la 030 oculta el contenido; si bajan de 3, lo restaura.
 - **Moderación:**
   - Endpoints: `/api/moderacion/comunidad/**`, en `ModeracionComunidadService`.
-  - La cola `en-revision` muestra primero el riesgo ALTO.
+  - La cola `en-revision` muestra primero el riesgo ALTO. Si al recalcular no encuentra ningún motivo (el autor
+    está en revisión previa o se editó el texto original de una copia), muestra
+    `ModeracionComunidadService.MOTIVO_SIN_SENAL_ACTUAL`.
   - Acciones `aprobar`, `rechazar`, `ocultar`, `restaurar` y `eliminar`, siempre con motivo.
-  - Fase 4: `cerrar` y `reabrir`, solo sobre publicaciones (`respuestas/{id}/cerrar` da 404). Cerrar exige que
-    no esté cerrado ni eliminado; reabrir, que esté cerrado. No son faltas ni se pueden apelar
-    (`ApelacionComunidadService.APELABLES`). Un hilo cerrado no admite respuestas (servicio y trigger de la 029).
-- **Notificaciones** (fase 5, migración 032, `service/NotificacionService.java`): aprobar una respuesta (también al aceptar
-  su apelación) notifica al autor de la contestada o de la publicación (y la actividad del hilo, solo en su primera
-  aprobación sin ediciones), y resolver un reporte (ACEPTADO o RECHAZADO)
-  notifica al reportante, sin decir qué moderador lo resolvió. Se registran en la misma transacción que la decisión:
-  si la decisión falla, no hay notificación. Restaurar un contenido oculto no notifica.
-- **Señales de comportamiento automatizado** (fase 4, `service/SenalesComportamientoComunidad.java`, sin migración):
-  - ráfaga: al crear una respuesta, 3 o más del autor en los 60 segundos anteriores (eliminadas incluidas);
-  - cuenta de menos de 24 horas con un enlace (solo agrega el motivo: cualquier enlace ya da MEDIO);
-  - mismo texto (desde 8 palabras, con `AnalizadorContenido.mismoTexto`) en otro hilo del autor en 30 días.
-
-  Dejan el contenido `PENDIENTE`; no son faltas. La cola las recalcula con la fecha del contenido.
+  - Fase 4: `cerrar` y `reabrir`, solo sobre publicaciones (`respuestas/{id}/cerrar` da 404). Las dos exigen que
+    el hilo no esté eliminado; cerrar, que no esté cerrado, y reabrir, que lo esté. No son faltas ni se pueden
+    apelar (`ApelacionComunidadService.APELABLES`). Un hilo cerrado no admite respuestas (servicio y trigger de
+    la 029).
   - Resolver reportes: `en-revision`, `aceptar` (con acción `NINGUNA`, `OCULTAR` o `ELIMINAR`) y `rechazar`.
+  - La lista de reportes abiertos y el contador del panel no incluyen los de contenido eliminado (ni los de
+    respuestas de un hilo eliminado): ya no piden una decisión, pero conservan su estado.
 - **Auditoría:** `moderacion_comunidad_auditoria`, de solo inserción y con el texto revisado.
   - Al insertar, los triggers exigen rol activo, que no sea el autor y una acción coherente con el estado.
   - Al confirmar, exigen que el estado final coincida.
   - Cambiar el estado, ocultar, eliminar como moderador o cerrar sin su auditoría en la misma
     transacción falla.
   - Historial de reportes: `reporte_comunidad_historial`.
+- **Señales de comportamiento automatizado** (fase 4, `service/SenalesComportamientoComunidad.java`, sin migración):
+  - ráfaga: al crear una respuesta, 3 o más del autor en los 60 segundos anteriores (eliminadas incluidas);
+  - cuenta de menos de 24 horas con un enlace (solo agrega el motivo: cualquier enlace ya da MEDIO);
+  - mismo texto (desde 8 palabras, con `AnalizadorContenido.mismoTexto`) en otro hilo del autor en 30 días; con
+    menos palabras no se consulta la base (`AnalizadorContenido.comparableComoDuplicado`).
+
+  Dejan el contenido `PENDIENTE`; no son faltas. La cola las recalcula con la fecha del contenido, con hasta 3
+  consultas por elemento.
+- **Notificaciones** (fase 5, migración 032, `service/NotificacionService.java`): aprobar una respuesta (también al aceptar
+  su apelación) notifica al autor de la contestada o de la publicación (y la actividad del hilo, solo en su primera
+  aprobación sin ediciones), y resolver un reporte (ACEPTADO o RECHAZADO)
+  notifica al reportante, sin decir qué moderador lo resolvió. Se registran en la misma transacción que la decisión:
+  si la decisión falla, no hay notificación. Restaurar un contenido oculto no notifica. Los destinatarios de la
+  actividad del hilo se registran ordenados por id, para que dos aprobaciones simultáneas no se interbloqueen.
 - **Pruebas:**
   - H2 no ejecuta triggers.
   - `ModeracionComunidadPostgresTest` corre con `-Dtecreview.postgres.real=true` contra un
-    PostgreSQL local con las migraciones.
+    PostgreSQL local con las migraciones. Las pruebas de rechazo comprueban el mensaje del trigger
+    (`ComunidadIntegrationTestBase.rechazadaPorTrigger`), no solo que falle.
+  - `ComunidadIntegrationTestBase.consultasDe` cuenta las sentencias de una petición: las listas del panel y de
+    notificaciones no deben crecer con la cantidad de elementos.
   - Script `docs/sql/tests/030_verificacion_moderacion_comunidad.sql`.
 
 ## Reincidencia y apelaciones (reseñas: 025 y 026; foro: 031)

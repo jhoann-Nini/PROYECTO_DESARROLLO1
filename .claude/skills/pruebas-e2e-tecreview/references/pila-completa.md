@@ -66,10 +66,10 @@ Pocos y críticos: son lentos.
 ## Implementación de referencia (fase 2 de la comunidad)
 
 Ya existe y funciona; úsala como base para recorridos nuevos:
-- **`playwright.config.ts`:** con `E2E_PILA=1` levanta el backend (`./mvnw spring-boot:run` con los `-D`, `cwd: "../backend"`, espera a `/api/health`) y el frontend en el puerto 3101. Variables opcionales:
-  - `E2E_PG_URL`: por defecto `jdbc:postgresql://127.0.0.1:55433/postgres`;
-  - `E2E_PG_PASSWORD`;
-  - `E2E_PG_CONTENEDOR`: por defecto `tecreview-pg030-pruebas`.
+- **`playwright.config.ts`:** con `E2E_PILA=1` levanta el backend (`./mvnw spring-boot:run` con los `-D`, `cwd: "../backend"`, espera a `/api/health`) y el frontend en el puerto 3101. Variables:
+  - `E2E_PG_CONTENEDOR` (obligatoria): el contenedor Docker del PostgreSQL de `E2E_PG_URL`; `sql()` de la preparación corre `psql` ahí, sobre la base de esa URL;
+  - `E2E_PG_URL`: por defecto `jdbc:postgresql://127.0.0.1:55433/postgres` (`e2e/soporte/postgres.ts`);
+  - `E2E_PG_PASSWORD`.
 - **`e2e/pila-completa/preparar.ts`** (`globalSetup`):
   - siembra los roles;
   - sirve el JWKS en `127.0.0.1:54399` durante toda la corrida;

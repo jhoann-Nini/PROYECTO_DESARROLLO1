@@ -55,6 +55,7 @@ public interface ReporteComunidadRepository extends JpaRepository<ReporteComunid
     + " AND r.estado <> com.example.backend.entity.EstadoReporte.RECHAZADO GROUP BY r.respuesta.idRespuesta")
   List<Object[]> contarActivosDeRespuestas(@Param("ids") Collection<Long> ids);
 
+  /** No sirve para el panel: cuenta también los reportes de contenido eliminado (ver contarAbiertosVigentes). */
   long countByEstadoIn(Collection<EstadoReporte> estados);
 
   /** Reportes con su contenido y el hilo de ese contenido, para varios a la vez (la lista de notificaciones). */

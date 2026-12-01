@@ -10,8 +10,8 @@ const MOTIVO_MAX = 500;
 /**
  * Cierre y reapertura de un hilo para moderadores (fase 4). El backend
  * vuelve a comprobar el rol, que no sea el autor y que la transición sea
- * válida (409). Tras un 409 relee el hilo: si otra moderadora ya lo cerró o
- * reabrió, el botón pasa a mostrar el estado real.
+ * válida (409). Tras un 409 relee el hilo: si otra persona ya lo cerró o
+ * reabrió, cierra el formulario, lo anuncia y el botón muestra el estado real.
  */
 export default function ModerarHilo({ idPublicacion, cerrada, onCambio }: {
   idPublicacion: number;
@@ -64,11 +64,21 @@ export default function ModerarHilo({ idPublicacion, cerrada, onCambio }: {
     }
   }
 
-  /** Relee el hilo y avisa del estado real si cambió; si no se puede releer, queda el mensaje del 409. */
+  /**
+   * Relee el hilo tras un 409. Si otra persona ya hizo el cambio, cierra el formulario (si quedara abierto,
+   * «Confirmar» haría la acción contraria con este motivo) y anuncia el estado real. Si no se puede releer,
+   * queda el mensaje del 409.
+   */
   async function sincronizar() {
     try {
       const actual = await obtenerPublicacionComunidad(idPublicacion);
-      if (actual.cerrada !== cerrada) onCambio(actual.cerrada);
+      if (actual.cerrada !== cerrada) {
+        cerrarFormulario();
+        setAviso(actual.cerrada
+          ? "Otra persona de moderación ya cerró el hilo"
+          : "Otra persona de moderación ya reabrió el hilo");
+        onCambio(actual.cerrada);
+      }
     } catch {
       // Sin cambios: el mensaje del servidor ya explica el conflicto.
     }

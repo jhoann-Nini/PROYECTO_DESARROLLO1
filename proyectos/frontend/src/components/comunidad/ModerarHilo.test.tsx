@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useState } from "react";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 const api = vi.hoisted(() => ({ cambiarCierreHilo: vi.fn(), obtenerPublicacionComunidad: vi.fn() }));
@@ -81,7 +82,25 @@ describe("ModerarHilo", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
 
     await waitFor(() => expect(onCambio).toHaveBeenCalledWith(true));
-    expect(screen.getByRole("alert").textContent).toContain("no corresponde al estado actual");
+    expect(screen.getByRole("status").textContent).toBe("Otra persona de moderación ya cerró el hilo");
+  });
+
+  it("tras un 409 con cambio de estado cierra el formulario y anuncia el estado real, sin invertir la acción", async () => {
+    api.cambiarCierreHilo.mockRejectedValue(new ApiError("La acción no corresponde al estado actual del contenido.", 409));
+    api.obtenerPublicacionComunidad.mockResolvedValue({ idPublicacion: 7, cerrada: true });
+    function ConPadre() {
+      const [cerrada, setCerrada] = useState(false);
+      return <ModerarHilo idPublicacion={7} cerrada={cerrada} onCambio={setCerrada} />;
+    }
+    render(<ConPadre />);
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar hilo" }));
+    fireEvent.change(screen.getByLabelText(/motivo/i), { target: { value: "Tema resuelto" } });
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+
+    expect(await screen.findByRole("button", { name: "Reabrir hilo" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Confirmar" })).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("Otra persona de moderación ya cerró el hilo");
+    expect(api.cambiarCierreHilo).toHaveBeenCalledTimes(1);
   });
 
   it("si releer tras el 409 falla, se queda con el mensaje y no cambia nada", async () => {

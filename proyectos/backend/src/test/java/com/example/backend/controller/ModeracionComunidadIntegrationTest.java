@@ -71,6 +71,8 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$[0].motivos").isNotEmpty());
   }
 
+  // Con textos cortos: las señales de comportamiento sí consultan por elemento cuando el texto es comparable
+  // (8 palabras o más) o es una respuesta (ráfaga). Esta prueba solo cubre las cargas de autor e hilo.
   @Test
   void colaNoCargaAutorNiHiloPorElemento() throws Exception {
     long conUno = consultasDe(get(BASE + "/en-revision").with(como(moderador)));
@@ -369,6 +371,35 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$.comunidadReportes").value(0));
     // El reporte no cambia de estado: solo deja de pedir una decisión.
     assertThat(reporteRepository.findById(idReporte).orElseThrow().getEstado()).isEqualTo(EstadoReporte.PENDIENTE);
+  }
+
+  @Test
+  void reportesDeRespuestasDeUnHiloEliminadoSalenDeLaColaAbierta() throws Exception {
+    RespuestaComunidad r = respuesta(otro, publicada, "Respuesta reportada", EstadoModeracion.PUBLICADA);
+    String cuerpo = mockMvc.perform(post("/api/comunidad/respuestas/" + r.getIdRespuesta() + "/reportes").with(como(autor))
+        .contentType(MediaType.APPLICATION_JSON).content("{\"motivo\":\"spam\"}"))
+      .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+    long idReporte = ((Number) JsonPath.read(cuerpo, "$.idReporte")).longValue();
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "eliminar", "Hilo de spam")
+      .andExpect(status().isOk());
+
+    mockMvc.perform(get(BASE + "/reportes").with(como(moderador)))
+      .andExpect(jsonPath("$[*].idReporte", not(hasItem((int) idReporte))));
+    mockMvc.perform(get("/api/moderacion/pendientes/resumen").with(como(moderador)))
+      .andExpect(jsonPath("$.comunidadReportes").value(0));
+  }
+
+  @Test
+  void reportesResueltosDeContenidoEliminadoSiguenEnSuHistorial() throws Exception {
+    long idReporte = reportar(otro, publicada);
+    resolver(moderador, idReporte, "aceptar", "{\"justificacion\":\"Es spam\",\"accion\":\"NINGUNA\"}")
+      .andExpect(status().isOk());
+    mockMvc.perform(delete("/api/comunidad/publicaciones/" + publicada.getIdPublicacion()).with(como(autor)))
+      .andExpect(status().isNoContent());
+
+    mockMvc.perform(get(BASE + "/reportes").param("estado", "ACEPTADO").with(como(moderador)))
+      .andExpect(jsonPath("$[*].idReporte", hasItem((int) idReporte)))
+      .andExpect(jsonPath("$[?(@.idReporte == " + idReporte + ")].eliminada").value(hasItem(true)));
   }
 
   @Test

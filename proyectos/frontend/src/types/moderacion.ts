@@ -55,6 +55,8 @@ export interface ResenaReportadaResponse {
   puntuacion?: number | null;
   fechaCreacion: string;
   estado: boolean;
+  estadoModeracion: EstadoModeracionResena;
+  /** @deprecated Los reportes ya no determinan la visibilidad. */
   ocultaPorReportes: boolean;
   ocultaPorModeracion?: boolean;
   totalReportes: number;

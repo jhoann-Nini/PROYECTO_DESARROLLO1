@@ -141,20 +141,21 @@ class ResenaOcultamientoIntegrationTest {
         productoB = productoRepository.save(productoB);
     }
 
-    private Resena crearResena(Producto prod, Usuario user, String comentario, int puntuacion, boolean estado, boolean ocultaPorReportes) {
+    private Resena crearResena(Producto prod, Usuario user, String comentario, int puntuacion, boolean estado, boolean ocultaPorModeracion) {
         Resena r = new Resena();
         r.setProducto(prod);
         r.setUsuario(user);
         r.setComentario(comentario);
         r.setPuntuacion(puntuacion);
         r.setEstado(estado);
-        r.setOcultaPorReportes(ocultaPorReportes);
+        r.setOcultaPorReportes(false);
+        r.setOcultaPorModeracion(ocultaPorModeracion);
         r.setFechaCreacion(LocalDateTime.now());
         return resenaRepository.save(r);
     }
 
     @Test
-    @DisplayName("Listado público excluye reseñas con oculta_por_reportes = true y con estado = false")
+    @DisplayName("Listado público excluye reseñas con oculta_por_moderacion = true y con estado = false")
     void listadoPublicoExcluyeResenasOcultasYEliminadas() throws Exception {
         // 1. Reseña visible
         Resena visible = crearResena(productoA, usuario1, "Reseña visible pública", 5, true, false);
@@ -183,7 +184,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Promedio de puntuación y conteo excluyen reseñas ocultas por reportes")
+    @DisplayName("Promedio de puntuación y conteo excluyen reseñas ocultas por moderación")
     void promedioYConteoExcluyenResenasOcultas() throws Exception {
         // Inicialmente dos reseñas activas: 5 y 1 (promedio = 3.0)
         crearResena(productoA, usuario1, "Excelente producto", 5, true, false);
@@ -194,8 +195,8 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(2))
                 .andExpect(jsonPath("$.promedioPuntuacion").value(3.0));
 
-        // Se oculta la reseña por moderación (ocultaPorReportes = true)
-        resenaSpam.setOcultaPorReportes(true);
+        // Se oculta la reseña por moderación (ocultaPorModeracion = true)
+        resenaSpam.setOcultaPorModeracion(true);
         resenaRepository.saveAndFlush(resenaSpam);
 
         // El promedio ahora debe calcularse solo con la reseña visible (promedio = 5.0, cantidad = 1)
@@ -206,7 +207,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Rankings de mejor valorados y más comentados ignoran reseñas ocultas por reportes")
+    @DisplayName("Rankings de mejor valorados y más comentados ignoran reseñas ocultas por moderación")
     void rankingsIgnoranResenasOcultas() throws Exception {
         // Producto B recibe reseña 5 estrellas pero oculta por moderación
         crearResena(productoB, usuario1, "Excelente falso", 5, true, true);
@@ -232,7 +233,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Recuperación de visibilidad: cuando oculta_por_reportes vuelve a false, la reseña reaparece")
+    @DisplayName("Recuperación de visibilidad: al restaurar el ocultamiento manual, la reseña reaparece")
     void recuperacionDeVisibilidadAlDesocultar() throws Exception {
         Resena resena = crearResena(productoA, usuario1, "Reseña reportada injustamente", 5, true, true);
 
@@ -245,8 +246,8 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        // Administrador rechaza reportes: ocultaPorReportes pasa a false
-        resena.setOcultaPorReportes(false);
+        // El moderador restaura la reseña: ocultaPorModeracion pasa a false
+        resena.setOcultaPorModeracion(false);
         resenaRepository.saveAndFlush(resena);
 
         // Ahora reaparece públicamente
@@ -263,9 +264,9 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Preservación del borrado lógico: una reseña con estado = false nunca reaparece aunque oculta_por_reportes sea false")
+    @DisplayName("Preservación del borrado lógico: una reseña eliminada no reaparece aunque no esté oculta por moderación")
     void preservacionDeBorradoLogico() throws Exception {
-        // Reseña eliminada por el autor pero no oculta por reportes
+        // Reseña eliminada por el autor pero no oculta por moderación
         Resena resena = crearResena(productoA, usuario1, "Reseña que el autor borró", 5, false, false);
 
         // No aparece en listados públicos
@@ -277,8 +278,8 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        // Aunque se confirme ocultaPorReportes = false explícitamente
-        resena.setOcultaPorReportes(false);
+        // Aunque se confirme ocultaPorModeracion = false explícitamente
+        resena.setOcultaPorModeracion(false);
         resenaRepository.saveAndFlush(resena);
 
         mockMvc.perform(get("/api/resenas"))
@@ -287,9 +288,9 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Upsert con POST: un usuario con reseña oculta por reportes puede actualizarla conservando idResena, sin duplicar y manteniendo el ocultamiento")
+    @DisplayName("Upsert con POST: un usuario con reseña oculta por moderación puede actualizarla conservando idResena, sin duplicar y manteniendo el ocultamiento")
     void upsertConPostSobreResenaOcultaConservaIdYPermaneceOculta() throws Exception {
-        // Reseña previa que fue ocultada por acumulación de reportes
+        // Reseña previa que fue ocultada por decisión de moderación
         Resena resenaOculta = crearResena(productoA, usuario1, "Opinión inicial que fue reportada", 2, true, true);
         Long idResenaOriginal = resenaOculta.getIdResena();
         long totalInicialEnBd = resenaRepository.count();
@@ -320,7 +321,7 @@ class ResenaOcultamientoIntegrationTest {
         assertEquals("Comentario rectificado por el autor", resenaEnBd.getComentario());
         assertEquals(5, resenaEnBd.getPuntuacion());
         assertTrue(resenaEnBd.getEstado(), "El estado debe permanecer activo (true)");
-        assertTrue(resenaEnBd.getOcultaPorReportes(), "La reseña debe continuar oculta por reportes tras la actualización");
+        assertTrue(resenaEnBd.getOcultaPorModeracion(), "La reseña debe continuar oculta por moderación tras la actualización");
 
         // 3. Confirmar que sigue sin aparecer en consultas públicas
         mockMvc.perform(get("/api/resenas"))
@@ -333,7 +334,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("PUT por el autor: puede actualizar su reseña oculta por reportes y esta continúa oculta")
+    @DisplayName("PUT por el autor: puede actualizar su reseña oculta por moderación y esta continúa oculta")
     void putPorAutorSobreResenaOcultaActualizaYConservaOcultamiento() throws Exception {
         Resena resenaOculta = crearResena(productoA, usuario1, "Reseña original oculta para PUT", 1, true, true);
         Long idResenaOriginal = resenaOculta.getIdResena();
@@ -357,7 +358,7 @@ class ResenaOcultamientoIntegrationTest {
         Resena resenaEnBd = resenaRepository.findById(idResenaOriginal).orElseThrow();
         assertEquals("Comentario mejorado mediante PUT del autor", resenaEnBd.getComentario());
         assertEquals(4, resenaEnBd.getPuntuacion());
-        assertTrue(resenaEnBd.getOcultaPorReportes(), "La reseña debe permanecer oculta por reportes tras el PUT");
+        assertTrue(resenaEnBd.getOcultaPorModeracion(), "La reseña debe permanecer oculta por moderación tras el PUT");
 
         // Permanece excluida del listado público
         mockMvc.perform(get("/api/resenas"))
@@ -400,7 +401,7 @@ class ResenaOcultamientoIntegrationTest {
         Resena resenaEnBd = resenaRepository.findById(idResenaOriginal).orElseThrow();
         assertEquals("Reseña del autor protegida", resenaEnBd.getComentario());
         assertEquals(3, resenaEnBd.getPuntuacion());
-        assertTrue(resenaEnBd.getOcultaPorReportes());
+        assertTrue(resenaEnBd.getOcultaPorModeracion());
     }
 
     @Test

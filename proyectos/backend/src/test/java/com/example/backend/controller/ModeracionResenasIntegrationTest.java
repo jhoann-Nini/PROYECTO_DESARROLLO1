@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.example.backend.entity.Categoria;
@@ -211,7 +213,8 @@ class ModeracionResenasIntegrationTest {
         resenaReportada2.setComentario("Comentario con insultos y lenguaje inapropiado");
         resenaReportada2.setPuntuacion(2);
         resenaReportada2.setEstado(true);
-        resenaReportada2.setOcultaPorReportes(true);
+        resenaReportada2.setOcultaPorReportes(false);
+        resenaReportada2.setOcultaPorModeracion(true);
         resenaReportada2.setFechaCreacion(LocalDateTime.now().minusHours(1));
         resenaReportada2 = resenaRepository.save(resenaReportada2);
 
@@ -384,7 +387,7 @@ class ModeracionResenasIntegrationTest {
     @Test
     @DisplayName("9. El filtro oculta funciona")
     void filtroOcultaFunciona() throws Exception {
-        // resenaReportada2 tiene ocultaPorReportes=true
+        // resenaReportada2 está oculta por una decisión humana.
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("oculta", "true")
                         .with(jwt().jwt(builder -> builder
@@ -394,7 +397,7 @@ class ModeracionResenasIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].idResena").value(resenaReportada2.getIdResena()))
-                .andExpect(jsonPath("$[0].ocultaPorReportes").value(true));
+                .andExpect(jsonPath("$[0].ocultaPorModeracion").value(true));
 
         // resenaReportada1 tiene ocultaPorReportes=false
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
@@ -651,5 +654,122 @@ class ModeracionResenasIntegrationTest {
                 .andExpect(jsonPath("$[1].totalReportes").value(1))
                 .andExpect(jsonPath("$[1].reportesPendientes").value(0));
     }
+
+    @Test
+    @DisplayName("TEC-163: tres reportes mantienen la reseña pública; ocultar/restaurar por moderador queda auditado y se refleja en la cola")
+    void tresReportesVisibilidadModeracionYColaConAuditoria() throws Exception {
+        Usuario reportante3 = crearUsuario("Reportante TEC-163", rolUsuario, true);
+
+        // Los dos primeros reportes controlados ya existen desde setUp().
+        assertEquals(2, reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(
+                resenaReportada1.getIdResena()).size());
+
+        // Tercer reporte creado mediante el endpoint real de la aplicación.
+        mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(reportante3.getSupabaseUid())
+                                .claim("email", reportante3.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "motivo": "spam",
+                                    "descripcion": "Tercer reporte controlado para TEC-163"
+                                }
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.estado").value("PENDIENTE"));
+
+        // 1. Tres reportes no ocultan automáticamente: la reseña continúa en el listado público.
+        Resena despuesDeTresReportes = resenaRepository.findById(resenaReportada1.getIdResena()).orElseThrow();
+        assertEquals(3, reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(
+                resenaReportada1.getIdResena()).size());
+        assertFalse(despuesDeTresReportes.getOcultaPorReportes());
+        assertFalse(despuesDeTresReportes.getOcultaPorModeracion());
+
+        mockMvc.perform(get("/api/resenas"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())));
+
+        // 2. La cola agrupa los tres reportes y muestra el estado de publicación real.
+        mockMvc.perform(get("/api/moderacion/resenas/reportadas")
+                        .param("estado", "PENDIENTE")
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].totalReportes").value(3))
+                .andExpect(jsonPath("$[0].reportesPendientes").value(3))
+                .andExpect(jsonPath("$[0].estadoModeracion").value("PUBLICADA"))
+                .andExpect(jsonPath("$[0].ocultaPorModeracion").value(false));
+
+        long auditoriasAntes = resenaModeracionAuditoriaRepository.count();
+
+        // Ocultamiento humano explícito: deja de ser pública y se registra el motivo.
+        mockMvc.perform(put("/api/moderacion/resenas/{idResena}/ocultar", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"motivo":"Ocultamiento manual de prueba TEC-163"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ocultaPorModeracion").value(true))
+                .andExpect(jsonPath("$.ocultaPorReportes").value(false));
+
+        mockMvc.perform(get("/api/resenas"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.idResena == %d)]".formatted(
+                        resenaReportada1.getIdResena())).doesNotExist());
+
+        mockMvc.perform(get("/api/moderacion/resenas/reportadas")
+                        .param("oculta", "true")
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())))
+                .andExpect(jsonPath("$[*].ocultaPorModeracion", hasItem(true)));
+
+        // Restauración humana explícita: vuelve al listado público y queda el segundo evento auditado.
+        mockMvc.perform(put("/api/moderacion/resenas/{idResena}/publicar", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"motivo":"Restauración manual de prueba TEC-163"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ocultaPorModeracion").value(false))
+                .andExpect(jsonPath("$.ocultaPorReportes").value(false));
+
+        mockMvc.perform(get("/api/resenas"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())));
+
+        mockMvc.perform(get("/api/moderacion/resenas/reportadas")
+                        .param("oculta", "false")
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())));
+
+        var historial = resenaModeracionAuditoriaRepository
+                .findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(resenaReportada1.getIdResena());
+        assertEquals(auditoriasAntes + 2, resenaModeracionAuditoriaRepository.count());
+        assertEquals(2, historial.size());
+        assertEquals("RESTAURAR", historial.get(0).getAccion());
+        assertEquals("Restauración manual de prueba TEC-163", historial.get(0).getMotivo());
+        assertEquals("OCULTAR", historial.get(1).getAccion());
+        assertEquals("Ocultamiento manual de prueba TEC-163", historial.get(1).getMotivo());
+        assertEquals(usuarioModerador.getIdUsuario(), historial.get(0).getModerador().getIdUsuario());
+        assertEquals(usuarioModerador.getIdUsuario(), historial.get(1).getModerador().getIdUsuario());
+    }
+
 }
 

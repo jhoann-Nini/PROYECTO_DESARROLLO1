@@ -230,7 +230,7 @@ export default function PanelModeracionModal({
               resenas: previo.resenas
                 .map((item) => item.idResena === actualizada.idResena ? actualizada : item)
                 .filter((item) =>
-                  (!soloOcultas || item.ocultaPorReportes || item.ocultaPorModeracion) &&
+                  (!soloOcultas || item.ocultaPorModeracion) &&
                   (!filtroEstado || item.reportes.some((reporte) => reporte.estado === filtroEstado)),
                 ),
             }
@@ -491,12 +491,14 @@ export default function PanelModeracionModal({
                           ` · ${resena.puntuacion}/5`}
                       </p>
                     </div>
-                    <Tag variant={resena.ocultaPorModeracion ? "pending" : resena.ocultaPorReportes ? "danger" : "verified"}>
+                    <Tag variant={resena.ocultaPorModeracion || resena.estadoModeracion === "PENDIENTE" ? "pending" : resena.estadoModeracion === "RECHAZADA" ? "danger" : "verified"}>
                       {resena.ocultaPorModeracion
                         ? "Oculta por moderación"
-                        : resena.ocultaPorReportes
-                          ? "Oculta por reportes"
-                          : "Visible"}
+                        : resena.estadoModeracion === "PENDIENTE"
+                          ? "Pendiente de moderación"
+                          : resena.estadoModeracion === "RECHAZADA"
+                            ? "Rechazada por moderación"
+                            : "Reportada · visible"}
                     </Tag>
                   </div>
 

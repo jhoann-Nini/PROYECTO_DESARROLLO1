@@ -57,7 +57,7 @@ import org.springframework.web.context.WebApplicationContext;
  * - Conflicto de interés y no automoderación: 403 Forbidden al moderar reseñas propias o resolver reportes propios.
  * - Independencia de flags: ocultaPorModeracion no altera ocultaPorReportes ni borrado lógico.
  * - Máquina de estados de reportes: PENDIENTE -> EN_REVISION -> ACEPTADO/RECHAZADO (409 ante saltos directos).
- * - Umbral de reportes: restablecimiento de ocultaPorReportes al bajar de 3 reportes activos.
+ * - Los reportes no alteran la visibilidad; solo la decisión humana puede ocultar.
  * - Auditoría transaccional append-only conforme a migraciones 010 y 011.
  */
 @SpringBootTest
@@ -555,15 +555,15 @@ class ModeracionAccionesIntegrationTest {
         }
 
         @Test
-        @DisplayName("Rechazar reporte individual restablece ocultaPorReportes a false cuando activos bajan a menos de 3")
-        void rechazarReporteIndividualRestableceVisibilidadAlBajarDe3() throws Exception {
-            // Reseña oculta por reportes con 3 reportes (2 en revisión, 1 en revisión)
-            Resena resena = crearResena("Reseña oculta por 3 reportes", true, true, false);
+        @DisplayName("Rechazar un reporte no altera la visibilidad de la reseña")
+        void rechazarReporteIndividualNoAlteraVisibilidad() throws Exception {
+            // Tres reportes no ocultan automáticamente una reseña que sigue publicada.
+            Resena resena = crearResena("Reseña reportada y visible", true, false, false);
             ReporteResena rep1 = crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioAdmin);
             ReporteResena rep2 = crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
             ReporteResena rep3 = crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
 
-            // Admin rechaza rep1 -> quedan 2 reportes activos (rep2, rep3), por lo que se desoculta
+            // Admin rechaza rep1; el estado del reporte cambia, no la visibilidad de la reseña.
             mockMvc.perform(put("/api/moderacion/reportes/" + rep1.getIdReporte() + "/rechazar")
                             .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
                             .contentType(MediaType.APPLICATION_JSON)
@@ -572,13 +572,13 @@ class ModeracionAccionesIntegrationTest {
                     .andExpect(jsonPath("$.estado").value("RECHAZADO"));
 
             Resena enBd = resenaRepository.findById(resena.getIdResena()).orElseThrow();
-            assertFalse(enBd.getOcultaPorReportes(), "La reseña debe volver a mostrarse al bajar de 3 reportes activos");
+            assertFalse(enBd.getOcultaPorReportes(), "Rechazar reportes no debe modificar la visibilidad.");
         }
 
         @Test
-        @DisplayName("Rechazar reportes en lote desestima los reportes EN_REVISION y restablece visibilidad")
+        @DisplayName("Rechazar reportes en lote no altera la visibilidad")
         void rechazarReportesEnLoteExitoso() throws Exception {
-            Resena resena = crearResena("Reseña con reportes en revisión", true, true, false);
+            Resena resena = crearResena("Reseña reportada y visible en revisión", true, false, false);
             ReporteResena rep1 = crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioAdmin);
             ReporteResena rep2 = crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
             ReporteResena rep3 = crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
@@ -595,7 +595,7 @@ class ModeracionAccionesIntegrationTest {
                     .andExpect(jsonPath("$.reportes[2].estado").value("RECHAZADO"));
 
             Resena enBd = resenaRepository.findById(resena.getIdResena()).orElseThrow();
-            assertFalse(enBd.getOcultaPorReportes());
+            assertFalse(enBd.getOcultaPorReportes(), "Resolver reportes no debe cambiar la visibilidad.");
         }
 
         @Test

@@ -142,7 +142,7 @@ class Migracion033ReportesResenasPostgresTest {
     }
 
     private static String jdbcUrl() {
-        return "jdbc:postgresql://%s:%d/tecreview_migration_test"
+        return "jdbc:postgresql://%s:%d/tecreview_migration_test?sslmode=disable"
                 .formatted(postgres.getHost(), postgres.getMappedPort(5432));
     }
 

@@ -2,6 +2,7 @@ package com.example.backend.controller;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.example.backend.entity.Categoria;
 import com.example.backend.entity.EstadoModeracion;
@@ -21,14 +22,19 @@ import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
 import com.example.backend.service.GeneralRateLimiterService;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,6 +55,8 @@ abstract class ComunidadIntegrationTestBase {
   @Autowired protected ResenaRepository resenaRepository;
   @Autowired protected ResenaModeracionAuditoriaRepository auditoriaRepository;
   @Autowired protected GeneralRateLimiterService limitadorGeneral;
+
+  @PersistenceContext private EntityManager entityManagerComun;
 
   protected MockMvc mockMvc;
   protected Usuario autor;
@@ -71,6 +79,21 @@ abstract class ComunidadIntegrationTestBase {
   @AfterEach
   void liberarLimiteGeneral() {
     limitadorGeneral.reset();
+  }
+
+  /** Sentencias SQL de la petición, con la caché de la transacción vacía (como en una petición real). */
+  protected long consultasDe(MockHttpServletRequestBuilder peticion) throws Exception {
+    entityManagerComun.flush();
+    entityManagerComun.clear();
+    Statistics estadisticas = entityManagerComun.getEntityManagerFactory().unwrap(SessionFactory.class).getStatistics();
+    estadisticas.setStatisticsEnabled(true);
+    estadisticas.clear();
+    try {
+      mockMvc.perform(peticion).andExpect(status().isOk());
+      return estadisticas.getPrepareStatementCount();
+    } finally {
+      estadisticas.setStatisticsEnabled(false);
+    }
   }
 
   protected static String json(String valor) {

@@ -58,8 +58,9 @@ public interface PublicacionComunidadRepository extends JpaRepository<Publicacio
     + " WHERE p.idPublicacion = :id AND p.fechaUltimaActividad < :fecha")
   int registrarActividad(@Param("id") long id, @Param("fecha") LocalDateTime fecha);
 
-  /** Cola de revisión: lo retenido por el filtro y no eliminado. */
-  @Query("SELECT p FROM PublicacionComunidad p WHERE p.estadoModeracion = com.example.backend.entity.EstadoModeracion.PENDIENTE"
+  /** Cola de revisión: lo retenido por el filtro y no eliminado, con su autor (una sola consulta). */
+  @Query("SELECT p FROM PublicacionComunidad p JOIN FETCH p.autor"
+    + " WHERE p.estadoModeracion = com.example.backend.entity.EstadoModeracion.PENDIENTE"
     + " AND p.eliminada = false ORDER BY p.fechaCreacion ASC")
   List<PublicacionComunidad> pendientesDeRevision();
 

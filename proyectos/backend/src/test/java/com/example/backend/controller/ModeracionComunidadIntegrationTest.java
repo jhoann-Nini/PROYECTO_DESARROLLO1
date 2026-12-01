@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -15,6 +16,7 @@ import com.example.backend.entity.EstadoReporte;
 import com.example.backend.entity.PublicacionComunidad;
 import com.example.backend.entity.ReporteComunidad;
 import com.example.backend.entity.RespuestaComunidad;
+import com.example.backend.entity.Rol;
 import com.example.backend.entity.TipoPublicacion;
 import com.example.backend.entity.Usuario;
 import com.example.backend.repository.ModeracionComunidadAuditoriaRepository;
@@ -66,6 +68,19 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$[0].id").value(pendiente.getIdPublicacion()))
       .andExpect(jsonPath("$[0].riesgo").value("MEDIO"))
       .andExpect(jsonPath("$[0].motivos").isNotEmpty());
+  }
+
+  @Test
+  void colaNoCargaAutorNiHiloPorElemento() throws Exception {
+    long conUno = consultasDe(get(BASE + "/en-revision").with(como(moderador)));
+
+    Rol registrado = rol("Usuario registrado");
+    for (int i = 0; i < 4; i++) {
+      publicacion(usuario("Retenido " + i, registrado), "Aviso " + i, "eres un idiota", EstadoModeracion.PENDIENTE);
+    }
+    long conCinco = consultasDe(get(BASE + "/en-revision").with(como(moderador)));
+
+    assertThat(conCinco).isEqualTo(conUno);
   }
 
   @Test
@@ -328,6 +343,40 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$[0].reportante").value("Otro comunidad"))
       .andExpect(jsonPath("$[0].reportesActivos").value(1))
       .andExpect(jsonPath("$[0].estado").value("PENDIENTE"));
+  }
+
+  @Test
+  void reportesDeContenidoEliminadoSalenDeLaColaAbierta() throws Exception {
+    long idReporte = reportar(otro, publicada);
+    mockMvc.perform(delete("/api/comunidad/publicaciones/" + publicada.getIdPublicacion()).with(como(autor)))
+      .andExpect(status().isNoContent());
+
+    mockMvc.perform(get(BASE + "/reportes").with(como(moderador)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$[*].idReporte", not(hasItem((int) idReporte))));
+    mockMvc.perform(get("/api/moderacion/pendientes/resumen").with(como(moderador)))
+      .andExpect(jsonPath("$.comunidadReportes").value(0));
+    // El reporte no cambia de estado: solo deja de pedir una decisión.
+    assertThat(reporteRepository.findById(idReporte).orElseThrow().getEstado()).isEqualTo(EstadoReporte.PENDIENTE);
+  }
+
+  @Test
+  void listaDeReportesNoHaceConsultasPorElemento() throws Exception {
+    reportar(otro, publicada);
+    long conUno = consultasDe(get(BASE + "/reportes").with(como(moderador)));
+
+    Rol registrado = rol("Usuario registrado");
+    for (int i = 0; i < 4; i++) {
+      PublicacionComunidad p = publicacion(usuario("Autor " + i, registrado), "Hilo " + i, "Texto", EstadoModeracion.PUBLICADA);
+      RespuestaComunidad r = respuesta(usuario("Autor resp " + i, registrado), p, "Respuesta", EstadoModeracion.PUBLICADA);
+      reportar(usuario("Reportante " + i, registrado), p);
+      mockMvc.perform(post("/api/comunidad/respuestas/" + r.getIdRespuesta() + "/reportes").with(como(otro))
+          .contentType(MediaType.APPLICATION_JSON).content("{\"motivo\":\"spam\"}"))
+        .andExpect(status().isCreated());
+    }
+    long conNueve = consultasDe(get(BASE + "/reportes").with(como(moderador)));
+
+    assertThat(conNueve).isEqualTo(conUno);
   }
 
   @Test

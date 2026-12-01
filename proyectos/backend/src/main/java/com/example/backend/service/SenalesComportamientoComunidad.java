@@ -93,6 +93,9 @@ public class SenalesComportamientoComunidad {
   }
 
   private boolean textoEnOtroHilo(Usuario autor, String contenido, Long idPublicacion, LocalDateTime referencia) {
+    if (!AnalizadorContenido.comparableComoDuplicado(contenido)) {
+      return false;
+    }
     long excluida = idPublicacion == null ? NINGUNA : idPublicacion;
     LocalDateTime desde = referencia.minusDays(DIAS_TEXTO_REPETIDO);
     PageRequest pagina = PageRequest.of(0, MAX_TEXTOS_COMPARADOS);

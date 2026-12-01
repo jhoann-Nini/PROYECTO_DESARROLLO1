@@ -11,7 +11,9 @@ import com.example.backend.entity.Rol;
 import com.example.backend.entity.TipoPublicacion;
 import com.example.backend.entity.Usuario;
 import com.example.backend.entity.UsuarioRol;
+import com.example.backend.dto.comunidad.CrearRespuestaRequest;
 import com.example.backend.exception.ConflictException;
+import com.example.backend.exception.ResourceNotFoundException;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
 import com.example.backend.repository.RolRepository;
@@ -40,6 +42,8 @@ class ModeracionComunidadConcurrenciaPostgresTest {
 
   @Autowired ReporteComunidadService reporteService;
   @Autowired ModeracionComunidadService moderacionService;
+  @Autowired RespuestaComunidadService respuestaService;
+  @Autowired PublicacionComunidadService publicacionService;
   @Autowired PublicacionComunidadRepository publicacionRepository;
   @Autowired ReporteComunidadRepository reporteRepository;
   @Autowired UsuarioRepository usuarioRepository;
@@ -93,6 +97,36 @@ class ModeracionComunidadConcurrenciaPostgresTest {
     long conflictos = resultados.stream().filter(ConflictException.class::isInstance).count();
     assertEquals(1, exitos, "resultados: " + resultados);
     assertEquals(1, conflictos, "resultados: " + resultados);
+  }
+
+  @Test
+  @DisplayName("El autor elimina la publicación mientras alguien responde: 409 o éxito, nunca 500")
+  void eliminarMientrasSeResponde() throws Exception {
+    for (int ronda = 0; ronda < 10; ronda++) {
+      Usuario autor = usuario("Autor", "Usuario registrado");
+      Usuario respondedor = usuario("Respondedor", "Usuario registrado");
+      Long id = publicacion(autor);
+      int[] siguiente = {0};
+
+      List<Object> resultados = ComunidadPostgresIntegrationTest.simultaneos(2, () -> {
+        int turno;
+        synchronized (siguiente) {
+          turno = siguiente[0]++;
+        }
+        if (turno == 0) {
+          return respuestaService.crear(ComunidadPostgresIntegrationTest.jwt(respondedor), id,
+            new CrearRespuestaRequest("Respuesta en carrera", null));
+        }
+        publicacionService.eliminar(ComunidadPostgresIntegrationTest.jwt(autor), id);
+        return "eliminada";
+      });
+
+      for (Object r : resultados) {
+        boolean esperado = !(r instanceof Throwable) || r instanceof ConflictException
+          || r instanceof ResourceNotFoundException;
+        assertTrue(esperado, "ronda " + ronda + ", resultado inesperado: " + r);
+      }
+    }
   }
 
   private Long publicacion(Usuario autor) {

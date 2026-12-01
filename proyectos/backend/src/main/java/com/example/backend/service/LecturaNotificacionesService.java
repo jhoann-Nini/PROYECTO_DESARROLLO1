@@ -17,6 +17,7 @@ import com.example.backend.repository.NotificacionRepository;
 import com.example.backend.repository.PreferenciaNotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
+import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
 import java.util.List;
 import org.springframework.data.domain.PageRequest;
@@ -46,12 +47,13 @@ public class LecturaNotificacionesService {
   private final RespuestaComunidadService respuestaService;
   private final NotificacionService notificacionService;
   private final UsuarioService usuarioService;
+  private final UsuarioRepository usuarioRepository;
 
   public LecturaNotificacionesService(NotificacionRepository notificacionRepository,
       PreferenciaNotificacionRepository preferenciaRepository, PublicacionComunidadRepository publicacionRepository,
       RespuestaComunidadRepository respuestaRepository, ReporteComunidadRepository reporteRepository,
       PublicacionComunidadService publicacionService, RespuestaComunidadService respuestaService,
-      NotificacionService notificacionService, UsuarioService usuarioService) {
+      NotificacionService notificacionService, UsuarioService usuarioService, UsuarioRepository usuarioRepository) {
     this.notificacionRepository = notificacionRepository;
     this.preferenciaRepository = preferenciaRepository;
     this.publicacionRepository = publicacionRepository;
@@ -61,6 +63,7 @@ public class LecturaNotificacionesService {
     this.respuestaService = respuestaService;
     this.notificacionService = notificacionService;
     this.usuarioService = usuarioService;
+    this.usuarioRepository = usuarioRepository;
   }
 
   @Transactional(readOnly = true)
@@ -116,6 +119,9 @@ public class LecturaNotificacionesService {
         || cambios.reacciones() == null || cambios.actividadHilo() == null || cambios.reporteResuelto() == null) {
       throw ModeracionComunidad.invalido("Indica las cinco preferencias de notificación.");
     }
+    // La fila del usuario pone en fila los guardados simultáneos: el primero crea la preferencia y el
+    // segundo la ve y la actualiza (sin el bloqueo, los dos la insertan y el segundo choca con la PK).
+    usuarioRepository.findByIdForUpdate(usuario.getIdUsuario());
     PreferenciaNotificacion p = preferenciaRepository.findById(usuario.getIdUsuario())
       .orElseGet(() -> new PreferenciaNotificacion(usuario.getIdUsuario()));
     p.actualizar(cambios.respuestaPublicacion(), cambios.respuestaRespuesta(), cambios.reacciones(),

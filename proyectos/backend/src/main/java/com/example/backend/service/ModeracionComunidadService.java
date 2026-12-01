@@ -208,7 +208,7 @@ public class ModeracionComunidadService {
       case ELIMINAR_MODERADOR -> !eliminada;
       // Fase 4: solo las publicaciones se cierran (las mismas reglas que el trigger de la 030).
       case CERRAR -> p != null && !p.isCerrada() && !eliminada;
-      case REABRIR -> p != null && p.isCerrada();
+      case REABRIR -> p != null && p.isCerrada() && !eliminada;
     };
     if (!valida) {
       throw new ConflictException("La acción no corresponde al estado actual del contenido.");

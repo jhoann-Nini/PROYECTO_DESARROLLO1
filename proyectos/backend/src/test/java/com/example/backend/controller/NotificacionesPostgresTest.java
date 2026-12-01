@@ -10,7 +10,10 @@ import com.example.backend.entity.ReporteComunidad;
 import com.example.backend.entity.RespuestaComunidad;
 import com.example.backend.entity.TipoPublicacion;
 import com.example.backend.entity.Usuario;
+import com.example.backend.entity.PreferenciaNotificacion;
+import com.example.backend.entity.Rol;
 import com.example.backend.repository.NotificacionRepository;
+import com.example.backend.repository.PreferenciaNotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
@@ -38,6 +41,7 @@ class NotificacionesPostgresTest extends ComunidadIntegrationTestBase {
   @Autowired private PublicacionComunidadRepository publicacionRepository;
   @Autowired private RespuestaComunidadRepository respuestaRepository;
   @Autowired private ReporteComunidadRepository reporteRepository;
+  @Autowired private PreferenciaNotificacionRepository preferenciaRepository;
   @PersistenceContext private EntityManager entityManager;
 
   private PublicacionComunidad hilo;
@@ -50,6 +54,23 @@ class NotificacionesPostgresTest extends ComunidadIntegrationTestBase {
     p.setTitulo("Hilo de notificaciones");
     p.setContenido("Contenido");
     hilo = publicacionRepository.saveAndFlush(p);
+  }
+
+  @Test
+  @DisplayName("Los participantes con actividad del hilo salen ordenados: dos aprobaciones simultáneas"
+    + " registran en el mismo orden y no se interbloquean")
+  void participantesConActividadOrdenados() {
+    Rol registrado = rol("Usuario registrado");
+    List<Usuario> u = List.of(usuario("P1", registrado), usuario("P2", registrado), usuario("P3", registrado));
+    for (Usuario x : List.of(u.get(2), u.get(0), u.get(1))) {
+      PreferenciaNotificacion pref = new PreferenciaNotificacion(x.getIdUsuario());
+      pref.actualizar(true, true, true, true, true);
+      preferenciaRepository.saveAndFlush(pref);
+    }
+
+    List<Long> ids = preferenciaRepository.conActividadHilo(u.stream().map(Usuario::getIdUsuario).toList());
+
+    assertThat(ids).containsExactly(u.get(0).getIdUsuario(), u.get(1).getIdUsuario(), u.get(2).getIdUsuario());
   }
 
   @Test

@@ -159,6 +159,14 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void reabrirHiloCerradoYEliminado409() throws Exception {
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "cerrar", "Tema resuelto").andExpect(status().isOk());
+    decidir(moderador, "publicaciones", publicada.getIdPublicacion(), "eliminar", "Spam").andExpect(status().isOk());
+
+    decidir(moderador2, "publicaciones", publicada.getIdPublicacion(), "reabrir", "x").andExpect(status().isConflict());
+  }
+
+  @Test
   void cerrarHiloPropio403() throws Exception {
     PublicacionComunidad delModerador = publicacion(moderador, "Hilo del moderador", "Texto", EstadoModeracion.PUBLICADA);
 

@@ -321,7 +321,7 @@ public class ReporteResenaService {
             }
 
             if (ocultaFiltro != null) {
-                boolean esOculta = Boolean.TRUE.equals(resena.getOcultaPorReportes());
+                boolean esOculta = Boolean.TRUE.equals(resena.getOcultaPorModeracion());
                 if (ocultaFiltro != esOculta) {
                     continue;
                 }
@@ -358,6 +358,7 @@ public class ReporteResenaService {
                     resena.getPuntuacion(),
                     resena.getFechaCreacion(),
                     resena.getEstado(),
+                    resena.getEstadoModeracion(),
                     resena.getOcultaPorReportes(),
                     resena.getOcultaPorModeracion(),
                     totalReportes,
@@ -637,6 +638,7 @@ public class ReporteResenaService {
                 resena.getPuntuacion(),
                 resena.getFechaCreacion(),
                 resena.getEstado(),
+                resena.getEstadoModeracion(),
                 resena.getOcultaPorReportes(),
                 resena.getOcultaPorModeracion(),
                 totalReportes,

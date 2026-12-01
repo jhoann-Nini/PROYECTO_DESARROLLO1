@@ -10,14 +10,20 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
+import { urlPostgresE2E } from "../soporte/postgres";
 import { firmarToken, generarClave, type UsuarioE2E } from "../soporte/sesion";
 import { USUARIOS_PILA } from "./usuarios";
 
 const EMISOR = "http://127.0.0.1:54399/auth/v1";
 
 export function sql(consulta: string): string {
-  const contenedor = process.env.E2E_PG_CONTENEDOR ?? "tecreview-pg030-pruebas";
-  return execFileSync("docker", ["exec", "-i", contenedor, "psql", "-U", "postgres", "-qtA", "-v", "ON_ERROR_STOP=1", "-c", consulta],
+  const contenedor = process.env.E2E_PG_CONTENEDOR;
+  if (!contenedor) {
+    throw new Error("Define E2E_PG_CONTENEDOR: el contenedor Docker del PostgreSQL al que apunta E2E_PG_URL.");
+  }
+  const base = /\/([^/?]+)(?:\?|$)/.exec(urlPostgresE2E())?.[1] ?? "postgres";
+  return execFileSync("docker",
+    ["exec", "-i", contenedor, "psql", "-U", "postgres", "-d", base, "-qtA", "-v", "ON_ERROR_STOP=1", "-c", consulta],
     { encoding: "utf8" }).trim();
 }
 

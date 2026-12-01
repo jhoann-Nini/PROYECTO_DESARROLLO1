@@ -23,6 +23,7 @@ const api = vi.hoisted(() => ({
   marcarTodasNotificacionesLeidas: vi.fn(),
   obtenerPreferenciasNotificacion: vi.fn(),
   guardarPreferenciasNotificacion: vi.fn(),
+  obtenerResumenNotificaciones: vi.fn(),
 }));
 vi.mock("@/services/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/services/api")>()),
@@ -46,6 +47,7 @@ beforeEach(() => {
   sesion.usuario = ANA;
   api.obtenerPreferenciasNotificacion.mockResolvedValue(PREFS);
   api.marcarNotificacionLeida.mockResolvedValue(undefined);
+  api.obtenerResumenNotificaciones.mockResolvedValue({ noLeidas: 0 });
 });
 afterEach(() => {
   cleanup();
@@ -109,6 +111,16 @@ describe("NotificacionesCliente", () => {
     fireEvent.click(screen.getByRole("button", { name: "Marcar todas como leídas" }));
     await waitFor(() => expect(screen.queryAllByText("Sin leer")).toHaveLength(0));
     expect(screen.getByRole("button", { name: "Marcar todas como leídas" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("marcarTodasSeActivaSiHayNoLeidasEnPaginasSinCargar", async () => {
+    api.obtenerNotificaciones.mockResolvedValue({ items: [n(1, { leida: true })], nextCursor: "c1" });
+    api.obtenerResumenNotificaciones.mockResolvedValue({ noLeidas: 3 });
+    render(<NotificacionesCliente />);
+    await screen.findByText("Cargar más");
+
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Marcar todas como leídas" }).hasAttribute("disabled")).toBe(false));
   });
 
   it("marcar avisa a la campana para que se actualice", async () => {

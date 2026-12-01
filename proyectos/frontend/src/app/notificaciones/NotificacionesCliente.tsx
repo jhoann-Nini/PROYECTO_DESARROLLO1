@@ -8,7 +8,7 @@ import { CLASE_ALERTA, CLASE_BOTON, CLASE_BOTON_PRINCIPAL } from "@/components/c
 import { formatearFecha, mensajeError } from "@/components/comunidad/errores";
 import { enlaceNotificacion, textoNotificacion } from "@/components/notificaciones/textoNotificacion";
 import { CLASE_FOCO } from "@/components/ui/foco";
-import { avisarCambioNotificaciones } from "@/hooks/useResumenNotificaciones";
+import { avisarCambioNotificaciones, useResumenNotificaciones } from "@/hooks/useResumenNotificaciones";
 import { useSesionTecReview } from "@/hooks/useSesionTecReview";
 import {
   guardarPreferenciasNotificacion,
@@ -39,6 +39,8 @@ export default function NotificacionesCliente() {
   const [cargandoMas, setCargandoMas] = useState(false);
   const [modalAuth, setModalAuth] = useState(false);
   const idSesion = usuario?.id ?? null;
+  // El contador del servidor cuenta también las no leídas de páginas que aún no se cargaron.
+  const { resumen } = useResumenNotificaciones(idSesion);
 
   useEffect(() => {
     if (!idSesion) return;
@@ -130,7 +132,7 @@ export default function NotificacionesCliente() {
     );
   }
 
-  const hayNoLeidas = items?.some((n) => !n.leida) ?? false;
+  const hayNoLeidas = (items?.some((n) => !n.leida) ?? false) || (resumen?.noLeidas ?? 0) > 0;
 
   return (
     <div className="space-y-8">

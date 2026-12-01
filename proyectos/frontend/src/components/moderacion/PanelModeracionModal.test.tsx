@@ -252,6 +252,7 @@ describe("PanelModeracionModal", () => {
       screen.getByText("Texto de la reseña reportada por la comunidad."),
     ).toBeDefined();
     expect(screen.getByText("Reportada · visible")).toBeDefined();
+    expect(RESENA_REPORTADA.estadoModeracion).toBe("PUBLICADA");
     expect(
       screen.getByText(/2 reportes · 2 pendientes/),
     ).toBeDefined();

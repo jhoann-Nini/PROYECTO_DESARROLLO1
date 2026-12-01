@@ -84,6 +84,7 @@ const RESENA_REPORTADA: ResenaReportadaResponse = {
   puntuacion: 1,
   fechaCreacion: "2026-11-10T20:00:00",
   estado: true,
+  estadoModeracion: "PUBLICADA",
   ocultaPorReportes: false,
   ocultaPorModeracion: false,
   totalReportes: 2,
@@ -110,7 +111,7 @@ const RESENA_REPORTADA: ResenaReportadaResponse = {
   ],
 };
 
-const RESENA_OCULTA_REPORTES: ResenaReportadaResponse = {
+const RESENA_CON_FLAG_LEGADO_REPORTES: ResenaReportadaResponse = {
   ...RESENA_REPORTADA,
   ocultaPorReportes: true,
 };
@@ -250,7 +251,8 @@ describe("PanelModeracionModal", () => {
     expect(
       screen.getByText("Texto de la reseña reportada por la comunidad."),
     ).toBeDefined();
-    expect(screen.getByText("Visible")).toBeDefined();
+    expect(screen.getByText("Reportada · visible")).toBeDefined();
+    expect(RESENA_REPORTADA.estadoModeracion).toBe("PUBLICADA");
     expect(
       screen.getByText(/2 reportes · 2 pendientes/),
     ).toBeDefined();
@@ -368,11 +370,11 @@ describe("PanelModeracionModal", () => {
     expect(
       await screen.findByText("Reseña de Usuario Autor publicada de nuevo."),
     ).toBeDefined();
-    expect(screen.getByText("Visible")).toBeDefined();
+    expect(screen.getByText("Reportada · visible")).toBeDefined();
   });
 
-  it("mantiene la acción de ocultar cuando la reseña solo está oculta por reportes", async () => {
-    mockObtener.mockResolvedValue([RESENA_OCULTA_REPORTES]);
+  it("ignora la bandera histórica de ocultamiento por reportes y mantiene la reseña visible", async () => {
+    mockObtener.mockResolvedValue([RESENA_CON_FLAG_LEGADO_REPORTES]);
 
     render(
       <PanelModeracionModal isOpen onClose={vi.fn()} usuarioSesion={ADMIN} />,
@@ -380,7 +382,7 @@ describe("PanelModeracionModal", () => {
 
     await screen.findByText("Smartphone Pro");
 
-    expect(screen.getByText("Oculta por reportes")).toBeDefined();
+    expect(screen.getByText("Reportada · visible")).toBeDefined();
     expect(
       screen.getByRole("button", {
         name: "Ocultar reseña de Usuario Autor",

@@ -255,10 +255,6 @@ public class ReporteResenaService {
         reporte.setFechaActualizacion(ahora);
         ReporteResena guardado = reporteResenaRepository.saveAndFlush(reporte);
 
-        if (nuevoEstado == EstadoReporte.RECHAZADO || nuevoEstado == EstadoReporte.ACEPTADO) {
-            recalcularOcultamientoPorReportes(reporte.getResena());
-        }
-
         return toResponse(guardado);
     }
 
@@ -321,7 +317,7 @@ public class ReporteResenaService {
             }
 
             if (ocultaFiltro != null) {
-                boolean esOculta = Boolean.TRUE.equals(resena.getOcultaPorReportes());
+                boolean esOculta = Boolean.TRUE.equals(resena.getOcultaPorModeracion());
                 if (ocultaFiltro != esOculta) {
                     continue;
                 }
@@ -358,6 +354,7 @@ public class ReporteResenaService {
                     resena.getPuntuacion(),
                     resena.getFechaCreacion(),
                     resena.getEstado(),
+                    resena.getEstadoModeracion(),
                     resena.getOcultaPorReportes(),
                     resena.getOcultaPorModeracion(),
                     totalReportes,
@@ -524,7 +521,7 @@ public class ReporteResenaService {
 
     /**
      * S2-43: Rechaza un reporte individual específico en estado EN_REVISION.
-     * Recalcula automáticamente el umbral de reportes activos y visibilidad de la reseña.
+     * Cambia el estado del reporte y registra la decisión; no altera la visibilidad de la reseña.
      */
     @Transactional
     public ReporteResenaResponse rechazarReporteIndividual(Long idReporte, AccionModeracionRequest request, Jwt jwt) {
@@ -538,7 +535,7 @@ public class ReporteResenaService {
     /**
      * S2-43: Rechaza en lote los reportes en revisión asociados a una reseña.
      * En cumplimiento de la máquina de estados, no se permite rechazar reportes en estado PENDIENTE.
-     * Si los reportes no rechazados bajan de 3, restablece ocultaPorReportes = false.
+     * La resolución de reportes no altera la visibilidad de la reseña.
      */
     @Transactional
     public ResenaReportadaResponse rechazarReportesDeResena(Long idResena, AccionModeracionRequest request, Jwt jwt) {
@@ -603,22 +600,9 @@ public class ReporteResenaService {
             }
         }
 
-        recalcularOcultamientoPorReportes(resena);
         return toResenaReportadaResponse(resena, reportes);
     }
 
-    private void recalcularOcultamientoPorReportes(Resena resena) {
-        if (resena == null || resena.getIdResena() == null) {
-            return;
-        }
-        long reportesActivos = reporteResenaRepository.countByResenaIdResenaAndEstadoNot(
-                resena.getIdResena(), EstadoReporte.RECHAZADO);
-        boolean debeOcultar = reportesActivos >= 3;
-        if (!Boolean.valueOf(debeOcultar).equals(resena.getOcultaPorReportes())) {
-            resena.setOcultaPorReportes(debeOcultar);
-            resenaRepository.saveAndFlush(resena);
-        }
-    }
 
     private ResenaReportadaResponse toResenaReportadaResponse(Resena resena, List<ReporteResena> reportes) {
         long totalReportes = reportes != null ? reportes.size() : 0;
@@ -650,6 +634,7 @@ public class ReporteResenaService {
                 resena.getPuntuacion(),
                 resena.getFechaCreacion(),
                 resena.getEstado(),
+                resena.getEstadoModeracion(),
                 resena.getOcultaPorReportes(),
                 resena.getOcultaPorModeracion(),
                 totalReportes,

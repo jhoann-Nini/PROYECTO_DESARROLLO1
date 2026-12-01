@@ -43,8 +43,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 /**
  * Prueba de integración con PostgreSQL real mediante Testcontainers.
  * Valida el comportamiento de las restricciones únicas reales (uq_reporte_usuario_resena),
- * triggers de autoreporte y el trigger de recálculo automático de ocultamiento
- * tras alcanzar el umbral de 3 reportes no rechazados.
+ * triggers de autoreporte y que los reportes no alteran la visibilidad de la reseña.
  */
 @SpringBootTest
 @ActiveProfiles("test")
@@ -131,46 +130,7 @@ class ReporteResenaPostgresIntegrationTest {
             END $$;
         """);
 
-        // Instalar triggers de 006_reportes_resenas en PostgreSQL
-        jdbcTemplate.execute("""
-            CREATE OR REPLACE FUNCTION fn_recalcular_ocultamiento_resena()
-            RETURNS TRIGGER LANGUAGE plpgsql AS $$
-            DECLARE
-                v_id_resena BIGINT;
-                v_reportes_activos BIGINT;
-            BEGIN
-                IF TG_OP = 'DELETE' THEN
-                    v_id_resena := OLD.id_resena;
-                ELSE
-                    v_id_resena := NEW.id_resena;
-                END IF;
-
-                PERFORM 1 FROM resena WHERE id_resena = v_id_resena FOR NO KEY UPDATE;
-
-                SELECT COUNT(*) INTO v_reportes_activos
-                FROM reporte_resena
-                WHERE id_resena = v_id_resena AND estado <> 'RECHAZADO';
-
-                IF v_reportes_activos >= 3 THEN
-                    UPDATE resena SET oculta_por_reportes = TRUE
-                    WHERE id_resena = v_id_resena AND oculta_por_reportes = FALSE;
-                ELSE
-                    UPDATE resena SET oculta_por_reportes = FALSE
-                    WHERE id_resena = v_id_resena AND oculta_por_reportes = TRUE;
-                END IF;
-                RETURN NULL;
-            END;
-            $$;
-        """);
-
-        jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_recalcular_ocultamiento_reporte ON reporte_resena;");
-        jdbcTemplate.execute("""
-            CREATE TRIGGER trg_recalcular_ocultamiento_reporte
-            AFTER INSERT OR UPDATE OF estado OR DELETE
-            ON reporte_resena
-            FOR EACH ROW
-            EXECUTE FUNCTION fn_recalcular_ocultamiento_resena();
-        """);
+        // No instalar el trigger histórico de 006: TEC-163 elimina ese comportamiento.
 
         reporteResenaRepository.deleteAll();
         resenaRepository.deleteAll();
@@ -244,8 +204,8 @@ class ReporteResenaPostgresIntegrationTest {
     }
 
     @Test
-    @DisplayName("PostgreSQL: Tres reportes de usuarios distintos activan trigger y ocultan reseña automáticamente")
-    void tresReportesActivanTriggerOcultamientoEnPostgres() {
+    @DisplayName("PostgreSQL: Tres reportes de usuarios distintos no ocultan automáticamente la reseña")
+    void tresReportesNoOcultanAutomaticamenteEnPostgres() {
         assertFalse(resenaRepository.findById(resena.getIdResena()).orElseThrow().getOcultaPorReportes());
 
         // Reporte 1
@@ -256,12 +216,22 @@ class ReporteResenaPostgresIntegrationTest {
         reporteResenaService.crearReporte(resena.getIdResena(), new ReporteResenaRequest("falso", null), mockJwt(user2));
         assertFalse(resenaRepository.findById(resena.getIdResena()).orElseThrow().getOcultaPorReportes());
 
-        // Reporte 3 -> Alcanza el umbral de 3 reportes
+        // Reporte 3: alcanzar el antiguo umbral no debe ocultar la reseña.
         reporteResenaService.crearReporte(resena.getIdResena(), new ReporteResenaRequest("lenguaje-ofensivo", null), mockJwt(user3));
 
-        // Verificar que el trigger en PostgreSQL actualizó oculta_por_reportes = TRUE
-        Resena resenaOculta = resenaRepository.findById(resena.getIdResena()).orElseThrow();
-        assertTrue(resenaOculta.getOcultaPorReportes(), "La reseña debe quedar oculta automáticamente por el trigger de PostgreSQL");
+        Resena resenaVisible = resenaRepository.findById(resena.getIdResena()).orElseThrow();
+        assertFalse(resenaVisible.getOcultaPorReportes(), "Los reportes solo priorizan la revisión humana.");
+
+        // Resolver reportes tampoco debe modificar la visibilidad.
+        jdbcTemplate.update("UPDATE reporte_resena SET estado = 'RECHAZADO' WHERE id_resena = ?", resena.getIdResena());
+        assertFalse(resenaRepository.findById(resena.getIdResena()).orElseThrow().getOcultaPorReportes());
+
+        // La bandera de ocultamiento humano se conserva independientemente.
+        jdbcTemplate.update("UPDATE resena SET oculta_por_moderacion = TRUE WHERE id_resena = ?", resena.getIdResena());
+        jdbcTemplate.update("UPDATE reporte_resena SET estado = 'ACEPTADO' WHERE id_resena = ?", resena.getIdResena());
+        Resena resenaModerada = resenaRepository.findById(resena.getIdResena()).orElseThrow();
+        assertFalse(resenaModerada.getOcultaPorReportes());
+        assertTrue(resenaModerada.getOcultaPorModeracion());
     }
 
     @Test

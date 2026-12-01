@@ -40,8 +40,13 @@ public interface RespuestaComunidadRepository extends JpaRepository<RespuestaCom
     + " WHERE r.padre.idRespuesta IN :ids GROUP BY r.padre.idRespuesta")
   List<Object[]> contarHijasPorRespuesta(@Param("ids") Collection<Long> ids);
 
-  /** Cola de revisión: lo retenido por el filtro y no eliminado. */
-  @Query("SELECT r FROM RespuestaComunidad r WHERE r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PENDIENTE"
+  /** Respuestas con su autor y su hilo, para varias a la vez (la lista de notificaciones). */
+  @Query("SELECT r FROM RespuestaComunidad r JOIN FETCH r.autor JOIN FETCH r.publicacion WHERE r.idRespuesta IN :ids")
+  List<RespuestaComunidad> conAutorYHilo(@Param("ids") Collection<Long> ids);
+
+  /** Cola de revisión: lo retenido por el filtro y no eliminado, con su autor y su hilo (una sola consulta). */
+  @Query("SELECT r FROM RespuestaComunidad r JOIN FETCH r.autor JOIN FETCH r.publicacion"
+    + " WHERE r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PENDIENTE"
     + " AND r.eliminada = false ORDER BY r.fechaCreacion ASC")
   List<RespuestaComunidad> pendientesDeRevision();
 

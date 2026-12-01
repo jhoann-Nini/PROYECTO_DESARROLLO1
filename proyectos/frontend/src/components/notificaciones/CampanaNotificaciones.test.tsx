@@ -4,7 +4,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import type { UsuarioSesion } from "@/types/producto";
 
 const sesion = vi.hoisted(() => ({ usuario: null as UsuarioSesion | null }));
-vi.mock("@/hooks/useHaySesion", () => ({ useHaySesion: () => sesion.usuario !== null }));
+vi.mock("@/hooks/useHaySesion", () => ({ useIdSesion: () => sesion.usuario?.id ?? null }));
 const api = vi.hoisted(() => ({ obtenerResumenNotificaciones: vi.fn() }));
 vi.mock("@/services/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/services/api")>()),
@@ -15,6 +15,7 @@ import CampanaNotificaciones from "./CampanaNotificaciones";
 import { avisarCambioNotificaciones, INTERVALO_RESUMEN_NOTIFICACIONES_MS } from "@/hooks/useResumenNotificaciones";
 
 const ANA = { id: "u1", nombre: "Ana", usuario: "ana", email: "ana@test.local" } as UsuarioSesion;
+const BRUNO = { id: "u2", nombre: "Bruno", usuario: "bruno", email: "bruno@test.local" } as UsuarioSesion;
 
 beforeEach(() => {
   api.obtenerResumenNotificaciones.mockResolvedValue({ noLeidas: 3 });
@@ -85,6 +86,29 @@ describe("CampanaNotificaciones", () => {
     act(() => { avisarCambioNotificaciones(); });
 
     expect(await screen.findByRole("link", { name: "Notificaciones" })).toBeTruthy();
+  });
+
+  it("al cambiar de cuenta no muestra el contador de la anterior mientras carga el nuevo", async () => {
+    sesion.usuario = ANA;
+    const { rerender } = render(<CampanaNotificaciones />);
+    await screen.findByRole("link", { name: "Notificaciones, 3 sin leer" });
+    api.obtenerResumenNotificaciones.mockReturnValue(new Promise(() => {}));
+
+    sesion.usuario = BRUNO;
+    rerender(<CampanaNotificaciones />);
+
+    expect(screen.getByRole("link").getAttribute("aria-label")).toBe("Notificaciones");
+  });
+
+  it("con la sesión de la página, cerrar y volver a abrir sesión no muestra el contador anterior", async () => {
+    const { rerender } = render(<CampanaNotificaciones haySesion={true} />);
+    await screen.findByRole("link", { name: "Notificaciones, 3 sin leer" });
+    api.obtenerResumenNotificaciones.mockReturnValue(new Promise(() => {}));
+
+    rerender(<CampanaNotificaciones haySesion={false} />);
+    rerender(<CampanaNotificaciones haySesion={true} />);
+
+    expect(screen.getByRole("link").getAttribute("aria-label")).toBe("Notificaciones");
   });
 
   it("con haySesion de la página no usa su propia suscripción", async () => {

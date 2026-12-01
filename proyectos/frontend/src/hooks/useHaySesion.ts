@@ -10,7 +10,12 @@ import { createClient } from "@/lib/supabase/client";
  * páginas junto a otros componentes que ya lo usan.
  */
 export function useHaySesion(): boolean {
-  const [haySesion, setHaySesion] = useState(false);
+  return useIdSesion() !== null;
+}
+
+/** La cuenta de la sesión (id de Supabase), o null sin sesión: cambia al cambiar de cuenta. */
+export function useIdSesion(): string | null {
+  const [idSesion, setIdSesion] = useState<string | null>(null);
 
   useEffect(() => {
     let montado = true;
@@ -18,16 +23,16 @@ export function useHaySesion(): boolean {
     try {
       const supabase = createClient();
       const { data } = supabase.auth.onAuthStateChange((_evento, session) => {
-        if (montado) setHaySesion(Boolean(session?.access_token));
+        if (montado) setIdSesion(cuenta(session));
       });
       suscripcion = data.subscription;
       supabase.auth
         .getSession()
         .then(({ data: { session } }) => {
-          if (montado) setHaySesion(Boolean(session?.access_token));
+          if (montado) setIdSesion(cuenta(session));
         })
         .catch(() => {
-          if (montado) setHaySesion(false);
+          if (montado) setIdSesion(null);
         });
     } catch {
       // Sin cliente de Supabase no hay sesión: se queda en false.
@@ -38,5 +43,10 @@ export function useHaySesion(): boolean {
     };
   }, []);
 
-  return haySesion;
+  return idSesion;
+}
+
+function cuenta(session: { access_token?: string; user?: { id?: string } } | null): string | null {
+  if (!session?.access_token) return null;
+  return session.user?.id ?? "sesion";
 }

@@ -28,8 +28,10 @@ import jakarta.persistence.PersistenceContext;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -86,6 +88,10 @@ public class ModeracionComunidadService {
 
   // ---------- Cola de revisión ----------
 
+  /** Retenido sin que el recálculo encuentre hoy un motivo (texto original editado, revisión previa del autor). */
+  public static final String MOTIVO_SIN_SENAL_ACTUAL =
+    "Retenido para revisión; hoy no se detecta un motivo (el autor está en revisión previa o se editó el texto original)";
+
   @Transactional(readOnly = true)
   public List<ElementoRevisionComunidadResponse> colaEnRevision(Jwt jwt) {
     moderador(jwt);
@@ -115,7 +121,9 @@ public class ModeracionComunidadService {
   /** Las señales de comportamiento (fase 4) se suman a los motivos y elevan el riesgo a MEDIO como mínimo. */
   private static ResultadoModeracion conSenales(ResultadoModeracion analisis, List<String> senalesDetectadas) {
     if (senalesDetectadas.isEmpty()) {
-      return analisis;
+      // Sigue retenido: la cola no debe mostrarlo sin explicación.
+      return analisis.motivos().isEmpty()
+        ? new ResultadoModeracion(analisis.riesgo(), List.of(MOTIVO_SIN_SENAL_ACTUAL)) : analisis;
     }
     LinkedHashSet<String> motivos = new LinkedHashSet<>(analisis.motivos());
     motivos.addAll(senalesDetectadas);
@@ -208,7 +216,7 @@ public class ModeracionComunidadService {
       case ELIMINAR_MODERADOR -> !eliminada;
       // Fase 4: solo las publicaciones se cierran (las mismas reglas que el trigger de la 030).
       case CERRAR -> p != null && !p.isCerrada() && !eliminada;
-      case REABRIR -> p != null && p.isCerrada();
+      case REABRIR -> p != null && p.isCerrada() && !eliminada;
     };
     if (!valida) {
       throw new ConflictException("La acción no corresponde al estado actual del contenido.");
@@ -268,7 +276,23 @@ public class ModeracionComunidadService {
         throw ModeracionComunidad.invalido("Estado de reporte desconocido.");
       }
     }
-    return reporteRepository.findByEstadoInOrderByFechaCreacionAsc(estados).stream().map(this::reporte).toList();
+    List<ReporteComunidad> reportes = reporteRepository.paraPanel(estados, !ABIERTOS.containsAll(estados));
+    // Los conteos de reportes activos, en dos consultas para toda la lista (no una por reporte).
+    Map<Long, Long> activosPorPublicacion = conteos(reporteRepository.contarActivosDePublicaciones(
+      reportes.stream().filter(r -> r.getPublicacion() != null).map(r -> r.getPublicacion().getIdPublicacion()).toList()));
+    Map<Long, Long> activosPorRespuesta = conteos(reporteRepository.contarActivosDeRespuestas(
+      reportes.stream().filter(r -> r.getRespuesta() != null).map(r -> r.getRespuesta().getIdRespuesta()).toList()));
+    return reportes.stream().map(r -> reporte(r, r.getPublicacion() != null
+      ? activosPorPublicacion.getOrDefault(r.getPublicacion().getIdPublicacion(), 0L)
+      : activosPorRespuesta.getOrDefault(r.getRespuesta().getIdRespuesta(), 0L))).toList();
+  }
+
+  private static Map<Long, Long> conteos(List<Object[]> filas) {
+    Map<Long, Long> conteos = new HashMap<>();
+    for (Object[] fila : filas) {
+      conteos.put(((Number) fila[0]).longValue(), ((Number) fila[1]).longValue());
+    }
+    return conteos;
   }
 
   @Transactional
@@ -353,14 +377,11 @@ public class ModeracionComunidadService {
     return reporte;
   }
 
-  private ReporteModeracionComunidadResponse reporte(ReporteComunidad r) {
+  private ReporteModeracionComunidadResponse reporte(ReporteComunidad r, long activos) {
     PublicacionComunidad p = r.getPublicacion();
     RespuestaComunidad rc = r.getRespuesta();
     boolean esPublicacion = p != null;
     PublicacionComunidad publicacionDeContexto = esPublicacion ? p : rc.getPublicacion();
-    long activos = esPublicacion
-      ? reporteRepository.contarActivosDePublicacion(p.getIdPublicacion())
-      : reporteRepository.contarActivosDeRespuesta(rc.getIdRespuesta());
     return new ReporteModeracionComunidadResponse(r.getIdReporte(),
       esPublicacion ? "PUBLICACION" : "RESPUESTA",
       esPublicacion ? p.getIdPublicacion() : rc.getIdRespuesta(),
@@ -382,7 +403,7 @@ public class ModeracionComunidadService {
 
   @Transactional(readOnly = true)
   public long contarReportesAbiertos() {
-    return reporteRepository.countByEstadoIn(ABIERTOS);
+    return reporteRepository.contarAbiertosVigentes();
   }
 
   // ---------- Ayudas ----------

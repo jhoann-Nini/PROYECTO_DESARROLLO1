@@ -1890,6 +1890,8 @@ Foro general y comunidades por producto, separados de reseñas y valoraciones: *
 
 ## 34.1 Publicaciones
 
+Las lecturas (`GET`) son públicas y aceptan el token si hay sesión. Con un token caducado o inválido, Spring Security responde `401` aunque la ruta sea pública; el frontend repite entonces la lectura sin token y la muestra como sin sesión.
+
 ### `GET /api/comunidad/publicaciones?orden=actividad|recientes&cursor=&limite=`
 Publicaciones generales visibles. `actividad` (por defecto) ordena por la fecha de la respuesta visible más reciente que se haya publicado, que no retrocede si esa respuesta se elimina después; `recientes`, por fecha de creación.
 - **Respuesta `200`:** `{ items, nextCursor, total }`.
@@ -1906,7 +1908,7 @@ Detalle, con `contenido`, `fechaEdicion`, `meGustaPropio` y `esAutor`. Si la pub
 
 ### `POST /api/comunidad/publicaciones`
 Cuerpo: `{ "tipo": "GENERAL" | "PRODUCTO", "idProducto": 12 | null, "titulo": "…", "contenido": "…" }`.
-- **Respuesta `201`:** el detalle, con `estadoModeracion`.
+- **Respuesta `201`:** el detalle, con `estadoModeracion`. Queda `PENDIENTE` si lo retiene el filtro automático (§33.1), una señal de comportamiento (§34.7) o la revisión previa del autor (§33.5).
 - **Errores:**
   - `400`:
     - tipo desconocido;
@@ -1917,7 +1919,7 @@ Cuerpo: `{ "tipo": "GENERAL" | "PRODUCTO", "idProducto": 12 | null, "titulo": "�
   - `429` cuota.
 
 ### `PUT /api/comunidad/publicaciones/{id}`
-Cuerpo: `{ "titulo": "…", "contenido": "…" }`. Solo el autor.
+Cuerpo: `{ "titulo": "…", "contenido": "…" }`. Solo el autor. El texto nuevo pasa otra vez por el filtro y las señales (§34.7): si lo retienen, vuelve a `PENDIENTE`.
 - **Errores:**
   - `403` si no es el autor;
   - `404` si está eliminada;
@@ -1946,7 +1948,7 @@ Cada respuesta lleva:
 Si quien mira no puede leerla, `contenido` y `autor` llegan nulos. La respuesta conserva su lugar y sus hijas.
 
 ### `POST /api/comunidad/publicaciones/{id}/respuestas`
-Cuerpo: `{ "contenido": "…", "idRespuestaPadre": 34 | null }`. Responder a una respuesta de nivel 2 crea una hermana en el nivel 2, con la misma madre, que la cita (`enRespuestaA`). La fecha de última actividad de la publicación solo cambia si la respuesta queda visible.
+Cuerpo: `{ "contenido": "…", "idRespuestaPadre": 34 | null }`. Responder a una respuesta de nivel 2 crea una hermana en el nivel 2, con la misma madre, que la cita (`enRespuestaA`). La fecha de última actividad de la publicación solo cambia si la respuesta queda visible. El estado inicial lo deciden el filtro, las señales de comportamiento (§34.7, incluida la ráfaga) y la revisión previa.
 - **Respuesta `201`.**
 - **Errores:**
   - `400` si la madre no es de esa publicación;
@@ -1955,6 +1957,7 @@ Cuerpo: `{ "contenido": "…", "idRespuestaPadre": 34 | null }`. Responder a una
     - publicación cerrada;
     - producto desactivado;
     - madre eliminada o no legible;
+    - la publicación se cerró o se eliminó mientras se respondía;
   - `429` cuota.
 
 ### `PUT /api/comunidad/respuestas/{id}` y `DELETE /api/comunidad/respuestas/{id}`
@@ -1993,7 +1996,7 @@ Todo bajo `/api/moderacion/comunidad`, solo para Moderador o Administrador con c
 Contenido retenido por el filtro (PENDIENTE y no eliminado): publicaciones y respuestas, primero el riesgo ALTO y después lo más antiguo. Cada elemento lleva:
 - `tipo` (`PUBLICACION` o `RESPUESTA`), `id`, `idPublicacion` y `titulo` (el de su publicación, en las respuestas);
 - `contenido`, `autor` y `fechaCreacion`;
-- `riesgo` y `motivos`, calculados al leer. Incluyen las señales de comportamiento (§34.7), con riesgo `MEDIO` como mínimo.
+- `riesgo` y `motivos`, calculados al leer. Incluyen las señales de comportamiento (§34.7), con riesgo `MEDIO` como mínimo. Si hoy no se detecta ningún motivo (el autor está en revisión previa o se editó el texto original de una copia), `motivos` trae «Retenido para revisión; hoy no se detecta un motivo…».
 
 ### `PUT /{publicaciones|respuestas}/{id}/{aprobar|rechazar|ocultar|restaurar|eliminar}`
 Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres.
@@ -2009,7 +2012,7 @@ Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres.
 Cierra o reabre un hilo. Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres. Queda en el historial como `CERRAR` o `REABRIR`.
 - **Reglas:**
   - cerrar, si no está cerrado ni eliminado;
-  - reabrir, si está cerrado;
+  - reabrir, si está cerrado y no eliminado;
   - no son faltas ni se pueden apelar.
 - **Hilo cerrado:** no admite respuestas nuevas (`409` en `POST …/respuestas`). Se puede seguir editando lo publicado, dar «Me gusta» y reportar.
 - **Respuesta `200`:** la misma que las demás decisiones, con `cerrada`.
@@ -2023,7 +2026,7 @@ Cierra o reabre un hilo. Cuerpo: `{ "motivo": "…" }`, de 1 a 500 caracteres. Q
 Decisiones sobre el contenido, de la más reciente a la más antigua: `accion`, `motivo`, `contenidoRevisado`, `moderador` y `fechaEvento`.
 
 ### `GET /reportes?estado=`
-Por defecto, los abiertos (PENDIENTE y EN_REVISION). `estado` va en mayúsculas (`ACEPTADO`); otro valor da `400`. Cada reporte lleva:
+Por defecto, los abiertos (PENDIENTE y EN_REVISION). `estado` va en mayúsculas (`ACEPTADO`); otro valor da `400`. Los estados abiertos no incluyen los reportes de contenido eliminado, ni los de respuestas de un hilo eliminado: ya no piden una decisión, aunque conservan su estado. Los resueltos sí los incluyen. Cada reporte lleva:
 - el contenido reportado: `tipo`, `idContenido`, `idPublicacion`, `titulo` y `contenido`;
 - `autorContenido`, `reportante`, `motivo` y `descripcion`;
 - `estado` y `reportesActivos` (los no rechazados del mismo contenido);
@@ -2037,7 +2040,7 @@ Por defecto, los abiertos (PENDIENTE y EN_REVISION). `estado` va en mayúsculas 
 - **Errores:** `400`; `403` (reporte propio o sobre contenido propio); `404`; `409` si el reporte ya está resuelto, otra persona lo resolvió a la vez o la acción no corresponde al estado del contenido.
 
 ### Contador del panel
-`GET /api/moderacion/pendientes/resumen` suma `comunidadRevision` (contenido PENDIENTE), `comunidadReportes` (reportes abiertos) y `comunidadApelaciones` (apelaciones del foro pendientes, §34.6) al `total`.
+`GET /api/moderacion/pendientes/resumen` suma `comunidadRevision` (contenido PENDIENTE), `comunidadReportes` (reportes abiertos de contenido no eliminado, como la lista) y `comunidadApelaciones` (apelaciones del foro pendientes, §34.6) al `total`.
 
 ## 34.6 Apelaciones del foro (fase 3, migración 031)
 
@@ -2069,6 +2072,7 @@ Requiere sesión (también es `GET`, pero no es público). Decisiones `RECHAZAR`
 - `contenidoRevisado`, `accion`, `motivoDecision`, `fechaDecision` y `plazoHasta`;
 - `apelable`, que indica si todavía puede apelarla;
 - `contenidoEliminado`;
+- `publicacionDisponible`: si quien consulta puede abrir el hilo. Es `false`, por ejemplo, si un moderador eliminó la publicación de una respuesta; el perfil no ofrece entonces «Ver la publicación»;
 - `apelacion`, con el formato de la respuesta de `POST`, o `null`.
 
 ### `GET /api/moderacion/comunidad/apelaciones?estado=PENDIENTE|ACEPTADA|RECHAZADA`

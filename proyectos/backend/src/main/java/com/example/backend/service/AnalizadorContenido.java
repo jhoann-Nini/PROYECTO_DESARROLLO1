@@ -472,16 +472,19 @@ public class AnalizadorContenido {
    * la comunidad (fase 4).
    */
   public static boolean mismoTexto(String comentario, Collection<String> otros) {
-    if (otros == null || otros.isEmpty()) {
+    if (otros == null || otros.isEmpty() || !comparableComoDuplicado(comentario)) {
       return false;
     }
     String clave = claveComparacion(comentario);
-    if (clave.isEmpty() || clave.split(" ").length < MIN_PALABRAS_DUPLICADO) {
-      return false;
-    }
     return otros.stream()
       .filter(otro -> otro != null && !otro.isBlank())
       .anyMatch(otro -> clave.equals(claveComparacion(otro)));
+  }
+
+  /** Si el texto es lo bastante largo para compararlo con otros: así se evita buscarlos cuando no lo es. */
+  public static boolean comparableComoDuplicado(String texto) {
+    String clave = claveComparacion(texto);
+    return !clave.isEmpty() && clave.split(" ").length >= MIN_PALABRAS_DUPLICADO;
   }
 
   private static String claveComparacion(String texto) {

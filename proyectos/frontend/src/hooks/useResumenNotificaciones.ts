@@ -16,35 +16,46 @@ export function avisarCambioNotificaciones(): void {
 
 /**
  * Fase 5: contador de notificaciones sin leer, como el de pendientes de
- * moderación. Solo consulta con `habilitado` (hay sesión): al habilitarse,
- * cada minuto, al llamar a `recargar` y cuando una página dispara
- * EVENTO_NOTIFICACIONES_CAMBIARON (por ejemplo, tras marcar como leídas). Devuelve null mientras carga, si
- * falla o si está deshabilitado: el contador es una ayuda y su fallo no
- * bloquea nada.
+ * moderación. `cuenta` identifica la sesión (null sin sesión). Solo consulta
+ * con sesión: al empezar, cada minuto, al llamar a `recargar` y cuando una
+ * página dispara EVENTO_NOTIFICACIONES_CAMBIARON (por ejemplo, tras marcar
+ * como leídas). Devuelve null mientras carga, si falla o sin sesión: el
+ * contador es una ayuda y su fallo no bloquea nada. El número se guarda con
+ * su cuenta, así que al cambiar de cuenta, o al cerrar y abrir sesión, no se
+ * muestra el de antes.
  */
-export function useResumenNotificaciones(habilitado: boolean): {
+export function useResumenNotificaciones(cuenta: string | null): {
   resumen: ResumenNotificaciones | null;
   recargar: () => void;
 } {
-  const [resumen, setResumen] = useState<ResumenNotificaciones | null>(null);
+  const [estado, setEstado] = useState<{ cuenta: string; resumen: ResumenNotificaciones } | null>(null);
   const [version, setVersion] = useState(0);
+  const habilitado = cuenta !== null;
 
   const recargar = useCallback(() => setVersion((v) => v + 1), []);
 
+  // Al cerrar sesión se olvida el número (ajuste durante el render, como recomienda React, no en un efecto):
+  // si después vuelve la misma cuenta de la página, no reaparece el de antes.
+  const [cuentaAnterior, setCuentaAnterior] = useState(cuenta);
+  if (cuenta !== cuentaAnterior) {
+    setCuentaAnterior(cuenta);
+    if (cuenta === null) setEstado(null);
+  }
+
   useEffect(() => {
-    if (!habilitado) return;
+    if (cuenta === null) return;
     let activo = true;
     obtenerResumenNotificaciones()
       .then((datos) => {
-        if (activo) setResumen(datos);
+        if (activo) setEstado({ cuenta, resumen: datos });
       })
       .catch(() => {
-        if (activo) setResumen(null);
+        if (activo) setEstado(null);
       });
     return () => {
       activo = false;
     };
-  }, [habilitado, version]);
+  }, [cuenta, version]);
 
   useEffect(() => {
     if (!habilitado) return;
@@ -56,5 +67,5 @@ export function useResumenNotificaciones(habilitado: boolean): {
     };
   }, [habilitado, recargar]);
 
-  return { resumen: habilitado ? resumen : null, recargar };
+  return { resumen: estado !== null && estado.cuenta === cuenta ? estado.resumen : null, recargar };
 }

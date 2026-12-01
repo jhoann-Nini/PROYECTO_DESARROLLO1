@@ -135,6 +135,31 @@ describe("api.ts - Cliente API del frontend", () => {
     });
   });
 
+  describe("Lecturas públicas de la comunidad con la sesión caducada", () => {
+    it("si el token caducó (401), repite la lectura sin token y la muestra como sin sesión", async () => {
+      const { obtenerPublicacionComunidad } = await loadApi(DEFAULT_API_URL);
+      mockGetSession.mockResolvedValue({ data: { session: { access_token: "token-caducado" } }, error: null });
+      const detalle = { idPublicacion: 7, titulo: "Hilo" };
+      fetchMock
+        .mockResolvedValueOnce(new Response(JSON.stringify({ message: "Token inválido" }), { status: 401 }))
+        .mockResolvedValueOnce(new Response(JSON.stringify(detalle), { status: 200 }));
+
+      await expect(obtenerPublicacionComunidad(7)).resolves.toEqual(detalle);
+
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      const cabecerasReintento = new Headers((fetchMock.mock.calls[1][1] as RequestInit).headers);
+      expect(cabecerasReintento.has("Authorization")).toBe(false);
+    });
+
+    it("sin token, un 401 no se reintenta", async () => {
+      const { obtenerPublicacionesComunidad } = await loadApi(DEFAULT_API_URL);
+      fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ message: "No" }), { status: 401 }));
+
+      await expect(obtenerPublicacionesComunidad()).rejects.toMatchObject({ status: 401 });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("Respuesta HTTP exitosa", () => {
     it("acepta respuestas 201 sin cuerpo", async () => {
       const { asignarRolUsuario } = await loadApi(DEFAULT_API_URL);

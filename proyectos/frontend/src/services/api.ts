@@ -1404,10 +1404,22 @@ export async function revocarRepresentante(
 /**
  * Lecturas públicas de la comunidad: envían el token si hay sesión, para que
  * el backend informe meGustaPropio, esAutor y el contenido propio en revisión.
+ * Si el token caducó, el backend responde 401 aunque la ruta sea pública: se
+ * repite la lectura sin token y se muestra como sin sesión.
  */
 async function apiFetchConSesionOpcional<T>(endpoint: string): Promise<T> {
   const token = await obtenerTokenAcceso();
-  return apiFetch<T>(endpoint, token ? { method: "GET", headers: { Authorization: `Bearer ${token}` } } : { method: "GET" });
+  if (!token) {
+    return apiFetch<T>(endpoint, { method: "GET" });
+  }
+  try {
+    return await apiFetch<T>(endpoint, { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      return apiFetch<T>(endpoint, { method: "GET" });
+    }
+    throw error;
+  }
 }
 
 function consulta(parametros: Record<string, string | number | undefined | null>): string {

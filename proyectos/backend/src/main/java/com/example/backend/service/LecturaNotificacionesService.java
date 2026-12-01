@@ -17,8 +17,13 @@ import com.example.backend.repository.NotificacionRepository;
 import com.example.backend.repository.PreferenciaNotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
+import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
@@ -46,12 +51,13 @@ public class LecturaNotificacionesService {
   private final RespuestaComunidadService respuestaService;
   private final NotificacionService notificacionService;
   private final UsuarioService usuarioService;
+  private final UsuarioRepository usuarioRepository;
 
   public LecturaNotificacionesService(NotificacionRepository notificacionRepository,
       PreferenciaNotificacionRepository preferenciaRepository, PublicacionComunidadRepository publicacionRepository,
       RespuestaComunidadRepository respuestaRepository, ReporteComunidadRepository reporteRepository,
       PublicacionComunidadService publicacionService, RespuestaComunidadService respuestaService,
-      NotificacionService notificacionService, UsuarioService usuarioService) {
+      NotificacionService notificacionService, UsuarioService usuarioService, UsuarioRepository usuarioRepository) {
     this.notificacionRepository = notificacionRepository;
     this.preferenciaRepository = preferenciaRepository;
     this.publicacionRepository = publicacionRepository;
@@ -61,6 +67,7 @@ public class LecturaNotificacionesService {
     this.respuestaService = respuestaService;
     this.notificacionService = notificacionService;
     this.usuarioService = usuarioService;
+    this.usuarioRepository = usuarioRepository;
   }
 
   @Transactional(readOnly = true)
@@ -77,7 +84,8 @@ public class LecturaNotificacionesService {
       Notificacion ultima = pagina.get(tamano - 1);
       siguiente = CursorComunidad.codificar(ORDEN, ultima.getFecha(), ultima.getIdNotificacion());
     }
-    return new PaginaNotificaciones(pagina.stream().map(n -> vista(n, usuario)).toList(), siguiente);
+    Contexto contexto = contexto(pagina);
+    return new PaginaNotificaciones(pagina.stream().map(n -> vista(n, usuario, contexto)).toList(), siguiente);
   }
 
   @Transactional(readOnly = true)
@@ -116,6 +124,9 @@ public class LecturaNotificacionesService {
         || cambios.reacciones() == null || cambios.actividadHilo() == null || cambios.reporteResuelto() == null) {
       throw ModeracionComunidad.invalido("Indica las cinco preferencias de notificación.");
     }
+    // La fila del usuario pone en fila los guardados simultáneos: el primero crea la preferencia y el
+    // segundo la ve y la actualiza (sin el bloqueo, los dos la insertan y el segundo choca con la PK).
+    usuarioRepository.findByIdForUpdate(usuario.getIdUsuario());
     PreferenciaNotificacion p = preferenciaRepository.findById(usuario.getIdUsuario())
       .orElseGet(() -> new PreferenciaNotificacion(usuario.getIdUsuario()));
     p.actualizar(cambios.respuestaPublicacion(), cambios.respuestaRespuesta(), cambios.reacciones(),
@@ -125,12 +136,43 @@ public class LecturaNotificacionesService {
 
   // ---------- Vista ----------
 
-  private NotificacionResponse vista(Notificacion n, Usuario usuario) {
+  /** Lo que muestran las notificaciones de una página, cargado en tres consultas (no tres por notificación). */
+  private record Contexto(Map<Long, PublicacionComunidad> publicaciones, Map<Long, RespuestaComunidad> respuestas,
+      Map<Long, ReporteComunidad> reportes) {}
+
+  private Contexto contexto(List<Notificacion> pagina) {
+    Set<Long> idsPublicacion = new HashSet<>();
+    Set<Long> idsRespuesta = new HashSet<>();
+    Set<Long> idsReporte = new HashSet<>();
+    for (Notificacion n : pagina) {
+      if (n.getTipo() == TipoNotificacion.REPORTE_RESUELTO) {
+        idsReporte.add(n.getIdReporte());
+      } else {
+        if (n.getIdPublicacion() != null) idsPublicacion.add(n.getIdPublicacion());
+        if (n.getIdRespuesta() != null) idsRespuesta.add(n.getIdRespuesta());
+      }
+    }
+    Map<Long, PublicacionComunidad> publicaciones = new HashMap<>();
+    if (!idsPublicacion.isEmpty()) {
+      publicacionRepository.findAllById(idsPublicacion).forEach(p -> publicaciones.put(p.getIdPublicacion(), p));
+    }
+    Map<Long, RespuestaComunidad> respuestas = new HashMap<>();
+    if (!idsRespuesta.isEmpty()) {
+      respuestaRepository.conAutorYHilo(idsRespuesta).forEach(r -> respuestas.put(r.getIdRespuesta(), r));
+    }
+    Map<Long, ReporteComunidad> reportes = new HashMap<>();
+    if (!idsReporte.isEmpty()) {
+      reporteRepository.conContenido(idsReporte).forEach(r -> reportes.put(r.getIdReporte(), r));
+    }
+    return new Contexto(publicaciones, respuestas, reportes);
+  }
+
+  private NotificacionResponse vista(Notificacion n, Usuario usuario, Contexto contexto) {
     PublicacionComunidad hilo = null;
     RespuestaComunidad respuesta = null;
     String resultado = null;
     if (n.getTipo() == TipoNotificacion.REPORTE_RESUELTO) {
-      ReporteComunidad reporte = reporteRepository.findById(n.getIdReporte()).orElse(null);
+      ReporteComunidad reporte = contexto.reportes().get(n.getIdReporte());
       if (reporte != null) {
         resultado = reporte.getEstado().name();
         respuesta = reporte.getRespuesta();
@@ -138,8 +180,8 @@ public class LecturaNotificacionesService {
           : respuesta != null ? respuesta.getPublicacion() : null;
       }
     } else {
-      respuesta = n.getIdRespuesta() == null ? null : respuestaRepository.findById(n.getIdRespuesta()).orElse(null);
-      hilo = n.getIdPublicacion() != null ? publicacionRepository.findById(n.getIdPublicacion()).orElse(null)
+      respuesta = n.getIdRespuesta() == null ? null : contexto.respuestas().get(n.getIdRespuesta());
+      hilo = n.getIdPublicacion() != null ? contexto.publicaciones().get(n.getIdPublicacion())
         : respuesta != null ? respuesta.getPublicacion() : null;
     }
     boolean disponible = hilo != null && publicacionService.puedeVer(hilo, usuario)

@@ -194,6 +194,21 @@ class ApelacionesComunidadIntegrationTest extends ComunidadIntegrationTestBase {
   }
 
   @Test
+  void misDecisionesIndicaSiElHiloSigueDisponible() throws Exception {
+    PublicacionComunidad hiloAjeno = publicacion(otro);
+    long ocultar = decidirRespuesta(respuesta(autor, hiloAjeno), "ocultar");
+    long rechazo = decidir(pendiente(autor), "rechazar");
+    decidir(hiloAjeno, "eliminar");
+
+    mockMvc.perform(get("/api/comunidad/apelaciones/mias").with(como(autor)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$[?(@.idAuditoria == " + ocultar + ")].contenidoEliminado").value(false))
+      .andExpect(jsonPath("$[?(@.idAuditoria == " + ocultar + ")].publicacionDisponible").value(false))
+      // El autor ve su propia publicación rechazada.
+      .andExpect(jsonPath("$[?(@.idAuditoria == " + rechazo + ")].publicacionDisponible").value(true));
+  }
+
+  @Test
   void misDecisionesExigeSesion() throws Exception {
     mockMvc.perform(get("/api/comunidad/apelaciones/mias")).andExpect(status().isUnauthorized());
   }

@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -11,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.example.backend.entity.Notificacion;
 import com.example.backend.entity.PublicacionComunidad;
 import com.example.backend.entity.TipoNotificacion;
+import com.example.backend.entity.Rol;
 import com.example.backend.entity.Usuario;
 import com.example.backend.repository.NotificacionRepository;
 import com.jayway.jsonpath.JsonPath;
@@ -51,6 +53,21 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
     mockMvc.perform(get(BASE + "/preferencias")).andExpect(status().isUnauthorized());
     mockMvc.perform(put(BASE + "/preferencias").contentType(MediaType.APPLICATION_JSON).content(preferencias(true)))
       .andExpect(status().isUnauthorized());
+  }
+
+  @Test
+  void listaNoHaceConsultasPorNotificacion() throws Exception {
+    idRespuesta(otro, hilo, "Primera respuesta");
+    long conUna = consultasDe(get(BASE).with(como(autor)).param("limite", "25"));
+
+    Rol registrado = rol("Usuario registrado");
+    long otroHilo = idPublicacion(autor, "Otro hilo de Ana", "Más preguntas");
+    for (int i = 0; i < 4; i++) {
+      idRespuesta(usuario("Respondedor " + i, registrado), i % 2 == 0 ? hilo : otroHilo, "Respuesta " + i);
+    }
+    long conCinco = consultasDe(get(BASE).with(como(autor)).param("limite", "25"));
+
+    assertThat(conCinco).isEqualTo(conUna);
   }
 
   @Test

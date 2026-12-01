@@ -163,6 +163,8 @@ export interface DecisionComunidadApelable {
   apelable: boolean;
   /** Eliminado (por moderación o por su autor): no se ofrece «Ver publicación». */
   contenidoEliminado: boolean;
+  /** Si quien consulta puede abrir el hilo (false, p. ej., si un moderador lo eliminó). */
+  publicacionDisponible: boolean;
   apelacion: Apelacion | null;
 }
 

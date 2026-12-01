@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import { useResumenNotificaciones } from "@/hooks/useResumenNotificaciones";
-import { useHaySesion } from "@/hooks/useHaySesion";
+import { useIdSesion } from "@/hooks/useHaySesion";
 
 interface PropsCampana {
   compacto?: boolean;
@@ -21,16 +21,19 @@ interface PropsCampana {
 export default function CampanaNotificaciones({ compacto = false, haySesion }: PropsCampana) {
   return haySesion === undefined
     ? <CampanaConSesionPropia compacto={compacto} />
-    : <Campana compacto={compacto} haySesion={haySesion} />;
+    : <Campana compacto={compacto} cuenta={haySesion ? CUENTA_DE_LA_PAGINA : null} />;
 }
+
+/** La página solo dice si hay sesión: al cerrarla, el contador se vacía y no reaparece el número anterior. */
+const CUENTA_DE_LA_PAGINA = "pagina";
 
 function CampanaConSesionPropia({ compacto }: { compacto: boolean }) {
-  return <Campana compacto={compacto} haySesion={useHaySesion()} />;
+  return <Campana compacto={compacto} cuenta={useIdSesion()} />;
 }
 
-function Campana({ compacto, haySesion }: { compacto: boolean; haySesion: boolean }) {
-  const { resumen } = useResumenNotificaciones(haySesion);
-  if (!haySesion) return null;
+function Campana({ compacto, cuenta }: { compacto: boolean; cuenta: string | null }) {
+  const { resumen } = useResumenNotificaciones(cuenta);
+  if (cuenta === null) return null;
 
   const noLeidas = resumen?.noLeidas ?? 0;
   const nombre = noLeidas > 0 ? `Notificaciones, ${noLeidas} sin leer` : "Notificaciones";

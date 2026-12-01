@@ -155,6 +155,12 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
                     ? "Si apelas y te dan la razón, la falta deja de contar, pero el contenido eliminado no se puede recuperar."
                     : "El contenido eliminado no se puede recuperar."}
                 </p>
+              ) : !decision.publicacionDisponible ? (
+                <p className="mt-2 text-xs text-subtle">
+                  {decision.tipo === "RESPUESTA"
+                    ? "La publicación de esta respuesta ya no está disponible."
+                    : "La publicación ya no está disponible."}
+                </p>
               ) : (
                 <Link
                   href={`/comunidad/publicacion/${decision.idPublicacion}`}

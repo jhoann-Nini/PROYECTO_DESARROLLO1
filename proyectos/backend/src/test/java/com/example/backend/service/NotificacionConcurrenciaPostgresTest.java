@@ -2,6 +2,7 @@ package com.example.backend.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.example.backend.entity.Notificacion;
 import com.example.backend.entity.PublicacionComunidad;
@@ -11,6 +12,9 @@ import com.example.backend.entity.Usuario;
 import com.example.backend.entity.UsuarioRol;
 import com.example.backend.repository.NotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
+import com.example.backend.repository.PreferenciaNotificacionRepository;
+import com.example.backend.dto.notificaciones.PreferenciasNotificacionDto;
+import org.springframework.security.oauth2.jwt.Jwt;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
@@ -35,6 +39,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 class NotificacionConcurrenciaPostgresTest {
 
   @Autowired NotificacionService notificaciones;
+  @Autowired LecturaNotificacionesService lectura;
+  @Autowired PreferenciaNotificacionRepository preferenciaRepository;
   @Autowired NotificacionRepository notificacionRepository;
   @Autowired PublicacionComunidadRepository publicacionRepository;
   @Autowired UsuarioRepository usuarioRepository;
@@ -66,6 +72,21 @@ class NotificacionConcurrenciaPostgresTest {
       .filter(n -> n.getIdDestinatario().equals(autor.getIdUsuario())).toList();
     assertEquals(1, deAutor.size());
     assertEquals(2, deAutor.get(0).getCantidad());
+  }
+
+  @Test
+  @DisplayName("Guardar las preferencias por primera vez desde dos pestañas a la vez no da 500")
+  void primerasPreferenciasSimultaneas() throws Exception {
+    for (int ronda = 0; ronda < 10; ronda++) {
+      Usuario u = usuario("Preferencias");
+      Jwt jwt = ComunidadPostgresIntegrationTest.jwt(u);
+
+      List<Object> resultados = ComunidadPostgresIntegrationTest.simultaneos(2, () ->
+        lectura.guardarPreferencias(jwt, new PreferenciasNotificacionDto(true, true, false, true, true)));
+
+      resultados.forEach(r -> assertTrue(r instanceof PreferenciasNotificacionDto, "resultado inesperado: " + r));
+      assertTrue(preferenciaRepository.findById(u.getIdUsuario()).isPresent());
+    }
   }
 
   private Long publicacion(Usuario autor) {

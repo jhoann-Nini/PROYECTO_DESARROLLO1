@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { urlPostgresE2E } from "./e2e/soporte/postgres";
 
 /**
  * Pruebas end to end (skill .claude/skills/pruebas-e2e-tecreview).
@@ -22,7 +23,7 @@ const ENV_SIMULADA = {
 };
 
 const ENV_PILA = { ...ENV_SIMULADA, NEXT_PUBLIC_API_URL: "http://127.0.0.1:8081" };
-const PG_URL = process.env.E2E_PG_URL ?? "jdbc:postgresql://127.0.0.1:55433/postgres";
+const PG_URL = urlPostgresE2E();
 const ARGUMENTOS_BACKEND = [
   `-Dspring.datasource.url=${PG_URL}`,
   "-Dspring.datasource.username=postgres",

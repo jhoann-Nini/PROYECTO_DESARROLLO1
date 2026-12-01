@@ -1,21 +1,24 @@
 ---
 name: moderacion-inteligente
-description: Usar cuando en TecReview se trabaje con moderación de reseñas, el filtro automático de contenido, reseñas pendientes o en revisión, reportes de reseñas o de ofertas (precio o enlace incorrecto), colas del panel de moderación, ocultar o restaurar contenido, umbrales de auto-ocultamiento, límites de reportes por hora, historiales de decisiones de moderadores, reincidencia (faltas, revisión previa, bloqueo) o apelaciones de decisiones, tanto en reseñas como en el foro de la comunidad.
+description: Usar cuando en TecReview se trabaje con moderación de reseñas, el filtro automático de contenido, reseñas pendientes o en revisión, reportes de reseñas o de ofertas (precio o enlace incorrecto), colas del panel de moderación, ocultar o restaurar contenido, umbrales de auto-ocultamiento, límites de reportes por hora, historiales de decisiones de moderadores, reincidencia (faltas, revisión previa, bloqueo), apelaciones de decisiones, señales de comportamiento automatizado (ráfagas, cuentas nuevas con enlaces, texto repetido en varios hilos) o el cierre y la reapertura de hilos, tanto en reseñas como en el foro de la comunidad.
 ---
 
 # Moderación TecReview
 
 ## Principio
 
-La moderación de TecReview es **determinista, auditada y con doble control**: reglas
-explícitas en Java, transiciones forzadas por triggers en PostgreSQL, historiales
-append-only y autorización tanto en `SecurityConfig` como en el servicio. Cualquier cambio
-debe conservar las cuatro propiedades.
+La moderación de TecReview es **determinista y con doble control**: reglas explícitas en Java,
+transiciones forzadas por triggers en PostgreSQL y autorización tanto en `SecurityConfig` como
+en el servicio. Las decisiones humanas tienen historiales append-only. Las decisiones automáticas
+son calculadas por reglas, pero todavía no tienen un historial append-only propio; no afirmar que
+están auditadas históricamente hasta implementar esa persistencia.
 
-**No hay IA ni aprendizaje automático en la moderación actual.** El filtro es una lista de
-reglas (`ResenaModerationService`). Una propuesta con modelos de lenguaje o clasificadores
-es una funcionalidad nueva: se presenta como propuesta con costos, privacidad y pruebas, y
-espera aprobación.
+**No hay IA ni aprendizaje automático en la moderación actual.** La moderación es determinista:
+`AnalizadorContenido` detecta señales y `ResenaModerationService` aplica una política híbrida
+exclusiva para reseñas. NINGUNO/BAJO se publican automáticamente; MEDIO pasa por segunda
+validación contextual; ALTO queda pendiente y CRITICO se contiene para revisión prioritaria.
+El foro conserva su política propia: MEDIO/ALTO quedan pendientes. Una propuesta con modelos
+de lenguaje o clasificadores es una funcionalidad nueva y requiere aprobación.
 
 ## Cuándo usarla / cuándo no
 
@@ -34,6 +37,9 @@ Resumen:
 - **Reseña**: `estado` (borrado lógico del autor) ≠ `estado_moderacion`
   (`PUBLICADA | PENDIENTE | RECHAZADA`) ≠ `oculta_por_reportes` (automático) ≠
   `oculta_por_moderacion` (manual). No mezclar estas cuatro dimensiones.
+- **Política híbrida de reseñas**: `DecisionModeracionResena` expone la decisión efectiva
+  (riesgo, etapa, estado, motivos y resultado de la segunda validación). La excepción contextual
+  nunca se comparte con el foro; la cola de reseñas prioriza CRITICO, ALTO y MEDIO.
 - **Reporte de reseña / de oferta**: `PENDIENTE → EN_REVISION → ACEPTADO | RECHAZADO`;
   los estados finales no cambian.
 - **Límite**: `LimiteReportesService.MAX_REPORTES_POR_HORA = 10`, compartido entre reportes
@@ -79,7 +85,9 @@ Desde `proyectos/backend`:
 
 Las `*PostgresTest` y `*ConcurrenciaPostgresTest` corren con `-Dtecreview.postgres.real=true` contra un
 PostgreSQL local con las migraciones (ver la referencia); las de concurrencia confirman datos y van
-aparte, en una base desechable.
+aparte, en una base desechable. Al apuntar el datasource a ese PostgreSQL, pasa siempre
+`-Dspring.jpa.hibernate.ddl-auto=validate`: las propiedades de prueba usan `create-drop` y, sin
+ese parámetro, Hibernate rehace las tablas de la base local y borra sus triggers.
 
 `ReporteResenaPostgresIntegrationTest` necesita Docker. Desde `proyectos/frontend`:
 

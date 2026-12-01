@@ -306,7 +306,9 @@ class ReincidenciaIntegrationTest {
     /** Crea {@code cantidad} faltas (RECHAZAR) del usuario; la más reciente hace {@code diasUltima} días. */
     private void faltas(Usuario usuario, int cantidad, int diasUltima) {
         for (int i = 0; i < cantidad; i++) {
-            Resena rechazada = resena(usuario, producto(), "Contenido rechazado", EstadoModeracion.RECHAZADA, true);
+            // Orden de los triggers de la 020: la reseña está PENDIENTE cuando se audita el rechazo y pasa a
+            // RECHAZADA después (como en ComunidadIntegrationTestBase.faltas).
+            Resena rechazada = resena(usuario, producto(), "Contenido rechazado", EstadoModeracion.PENDIENTE, true);
             ResenaModeracionAuditoria e = new ResenaModeracionAuditoria();
             e.setResena(rechazada);
             e.setModerador(moderador);
@@ -315,6 +317,8 @@ class ReincidenciaIntegrationTest {
             e.setComentarioRevisado(rechazada.getComentario());
             e.setFechaEvento(LocalDateTime.now().minusDays(diasUltima + i));
             auditoriaRepository.saveAndFlush(e);
+            rechazada.setEstadoModeracion(EstadoModeracion.RECHAZADA);
+            resenaRepository.saveAndFlush(rechazada);
         }
     }
 

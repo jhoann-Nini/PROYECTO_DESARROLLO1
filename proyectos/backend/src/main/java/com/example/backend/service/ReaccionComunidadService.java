@@ -29,18 +29,20 @@ public class ReaccionComunidadService {
   private final RespuestaComunidadService respuestaService;
   private final UsuarioService usuarioService;
   private final PermisosComunidad permisos;
+  private final NotificacionService notificaciones;
   private final boolean postgres;
 
   public ReaccionComunidadService(ReaccionPublicacionRepository reaccionPublicacionRepository,
       ReaccionRespuestaRepository reaccionRespuestaRepository, PublicacionComunidadService publicacionService,
       RespuestaComunidadService respuestaService, UsuarioService usuarioService, PermisosComunidad permisos,
-      @Value("${spring.datasource.url:}") String urlBaseDatos) {
+      NotificacionService notificaciones, @Value("${spring.datasource.url:}") String urlBaseDatos) {
     this.reaccionPublicacionRepository = reaccionPublicacionRepository;
     this.reaccionRespuestaRepository = reaccionRespuestaRepository;
     this.publicacionService = publicacionService;
     this.respuestaService = respuestaService;
     this.usuarioService = usuarioService;
     this.permisos = permisos;
+    this.notificaciones = notificaciones;
     this.postgres = urlBaseDatos.startsWith("jdbc:postgresql");
   }
 
@@ -48,10 +50,18 @@ public class ReaccionComunidadService {
   public MeGustaResponse darMeGustaPublicacion(Jwt jwt, Long id) {
     Usuario usuario = lector(jwt);
     publicacionService.visibleParaEscribir(id, usuario);
+    boolean nuevo;
     if (postgres) {
-      reaccionPublicacionRepository.darSiNoExiste(id, usuario.getIdUsuario());
-    } else if (!reaccionPublicacionRepository.existsById(new ReaccionPublicacion.Clave(id, usuario.getIdUsuario()))) {
-      reaccionPublicacionRepository.saveAndFlush(new ReaccionPublicacion(id, usuario.getIdUsuario()));
+      nuevo = reaccionPublicacionRepository.darSiNoExiste(id, usuario.getIdUsuario()) > 0;
+    } else {
+      nuevo = !reaccionPublicacionRepository.existsById(new ReaccionPublicacion.Clave(id, usuario.getIdUsuario()));
+      if (nuevo) {
+        reaccionPublicacionRepository.saveAndFlush(new ReaccionPublicacion(id, usuario.getIdUsuario()));
+      }
+    }
+    // Solo un «Me gusta» que de verdad se insertó notifica: dar dos veces no suma.
+    if (nuevo) {
+      notificaciones.meGustaPublicacion(usuario, id);
     }
     return new MeGustaResponse(reaccionPublicacionRepository.countByIdPublicacion(id), true);
   }
@@ -68,10 +78,17 @@ public class ReaccionComunidadService {
   public MeGustaResponse darMeGustaRespuesta(Jwt jwt, Long id) {
     Usuario usuario = lector(jwt);
     respuestaService.visibleParaReaccionar(id, usuario);
+    boolean nuevo;
     if (postgres) {
-      reaccionRespuestaRepository.darSiNoExiste(id, usuario.getIdUsuario());
-    } else if (!reaccionRespuestaRepository.existsById(new ReaccionRespuesta.Clave(id, usuario.getIdUsuario()))) {
-      reaccionRespuestaRepository.saveAndFlush(new ReaccionRespuesta(id, usuario.getIdUsuario()));
+      nuevo = reaccionRespuestaRepository.darSiNoExiste(id, usuario.getIdUsuario()) > 0;
+    } else {
+      nuevo = !reaccionRespuestaRepository.existsById(new ReaccionRespuesta.Clave(id, usuario.getIdUsuario()));
+      if (nuevo) {
+        reaccionRespuestaRepository.saveAndFlush(new ReaccionRespuesta(id, usuario.getIdUsuario()));
+      }
+    }
+    if (nuevo) {
+      notificaciones.meGustaRespuesta(usuario, id);
     }
     return new MeGustaResponse(reaccionRespuestaRepository.countByIdRespuesta(id), true);
   }

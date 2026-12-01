@@ -725,6 +725,16 @@ A la fecha de esta actualización, el repositorio contiene las migraciones 001�
   - Reincidencia: las faltas del foro suman a las de reseñas; no cuentan las decisiones con apelación ACEPTADA.
   - RLS sin políticas y sin privilegios para `anon` ni `authenticated`. Aplicada y verificada en Supabase el 26 de noviembre de 2026.
   - Verificación: `docs/sql/tests/031_verificacion_apelaciones_comunidad.sql` y `031_verificacion_transacciones.sh`.
+- Notificaciones de la comunidad (migración 032, fase 5):
+  - `notificacion`: un aviso por fila, solo con identificadores; los textos se arman al leer.
+    - Columnas: `id_destinatario`, `tipo` (RESPUESTA_PUBLICACION, RESPUESTA_RESPUESTA, REACCION_AGRUPADA, ACTIVIDAD_HILO o REPORTE_RESUELTO), `id_publicacion`, `id_respuesta`, `id_reporte`, `id_actor`, `cantidad`, `leida`, `fecha`, `fecha_lectura` y `clave_deduplicacion`.
+    - `CHECK`: el actor es obligatorio y distinto del destinatario, salvo en REPORTE_RESUELTO, que no lo guarda; la clave se deriva del tipo (`RESP:{id_respuesta}`, `MG_PUB:{id}`, `MG_RESP:{id}`, `HILO:{id_publicacion}`, `REPORTE:{id_reporte}`); `leida` va con `fecha_lectura`.
+    - FK compuesta `(id_respuesta, id_publicacion)`: la respuesta es del hilo de la notificación.
+    - Índice único parcial `uq_notificacion_sin_leer (id_destinatario, clave_deduplicacion) WHERE NOT leida`: una sola sin leer por clave. El backend agrupa con `INSERT … ON CONFLICT … WHERE NOT leida DO UPDATE SET cantidad = cantidad + 1`.
+    - Trigger: sin leer, solo cambian `cantidad` (sin bajar), `id_actor`, `leida` y `fecha_lectura`; una leída ya no cambia.
+  - `preferencia_notificacion`: una fila por usuario con un booleano por tipo; sin fila, todo activado salvo `actividad_hilo`.
+  - RLS sin políticas y sin privilegios para `anon` ni `authenticated`.
+  - Verificación: `docs/sql/tests/032_verificacion_notificaciones.sql`.
 
 ## 25.1 Modelo conceptual frente al esquema implementado
 

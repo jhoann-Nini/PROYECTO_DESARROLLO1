@@ -80,4 +80,7 @@ public interface ModeracionComunidadAuditoriaRepository extends JpaRepository<Mo
     + " WHERE a.fechaEvento >= :desde AND " + FALTA
     + " GROUP BY COALESCE(p.autor.idUsuario, r.autor.idUsuario)")
   List<Object[]> contarFaltasPorAutorDesde(@Param("desde") LocalDateTime desde);
+
+  /** Notificaciones (fase 5): cuántas veces se aprobó una respuesta. */
+  long countByRespuestaIdRespuestaAndAccion(Long idRespuesta, com.example.backend.entity.AccionModeracionComunidad accion);
 }

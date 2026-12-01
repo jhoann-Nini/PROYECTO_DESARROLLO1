@@ -15,4 +15,7 @@ export const USUARIOS_PILA: Record<string, UsuarioE2E> = {
   mod2: { sub: uuid(7), email: `mod2.${corrida}@e2e.test`, nombre: "Segunda moderadora E2E" },
   // Fase 4 (señales de comportamiento y cierre de hilos): autor de la ráfaga de respuestas.
   bruno: { sub: uuid(8), email: `bruno.${corrida}@e2e.test`, nombre: "Bruno E2E" },
+  // Fase 5 (notificaciones): autora del hilo y quien responde, sin historial de otras pruebas.
+  flor: { sub: uuid(9), email: `flor.${corrida}@e2e.test`, nombre: "Flor E2E" },
+  gael: { sub: uuid(10), email: `gael.${corrida}@e2e.test`, nombre: "Gael E2E" },
 };

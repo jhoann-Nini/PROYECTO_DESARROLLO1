@@ -28,6 +28,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
+import com.example.backend.repository.NotificacionRepository;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,10 +85,24 @@ class ComunidadPostgresIntegrationTest {
   @Autowired RespuestaComunidadRepository respuestaRepository;
   @Autowired ReaccionPublicacionRepository reaccionPublicacionRepository;
 
+  @Autowired JdbcTemplate jdbc;
+  @Autowired NotificacionRepository notificacionRepository;
+
   private final List<Long> publicacionesCreadas = new ArrayList<>();
+
+  /**
+   * Aquí el esquema lo genera Hibernate, que no crea índices parciales: se
+   * crea el de la 032 que usa el ON CONFLICT de las notificaciones.
+   */
+  @BeforeEach
+  void indiceDeNotificaciones() {
+    jdbc.execute("CREATE UNIQUE INDEX IF NOT EXISTS uq_notificacion_sin_leer"
+      + " ON notificacion (id_destinatario, clave_deduplicacion) WHERE NOT leida");
+  }
 
   @AfterEach
   void limpiar() {
+    notificacionRepository.deleteAll();
     reaccionPublicacionRepository.deleteAll();
     respuestaRepository.deleteAll();
     publicacionRepository.deleteAllById(publicacionesCreadas);

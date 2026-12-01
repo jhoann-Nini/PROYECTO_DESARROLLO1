@@ -65,4 +65,11 @@ public interface RespuestaComunidadRepository extends JpaRepository<RespuestaCom
     + " ORDER BY r.fechaCreacion DESC")
   List<String> contenidosDelAutorFueraDe(@Param("idAutor") long idAutor, @Param("idPublicacion") long idPublicacion,
     @Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta, Pageable pagina);
+
+  /** Notificaciones (fase 5): autores de respuestas visibles del hilo, sin el actor. */
+  @Query("SELECT DISTINCT r.autor.idUsuario FROM RespuestaComunidad r WHERE r.publicacion.idPublicacion = :idPublicacion"
+    + " AND r.autor.idUsuario <> :actor AND r.eliminada = FALSE"
+    + " AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA"
+    + " AND r.ocultaPorModeracion = FALSE AND r.ocultaPorReportes = FALSE")
+  List<Long> autoresVisiblesDelHilo(@Param("idPublicacion") long idPublicacion, @Param("actor") long actor);
 }

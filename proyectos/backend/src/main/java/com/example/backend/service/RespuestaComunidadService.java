@@ -46,13 +46,14 @@ public class RespuestaComunidadService {
   private final LimiteContenidoComunidadService limites;
   private final ModeracionComunidad moderacion;
   private final SenalesComportamientoComunidad senales;
+  private final NotificacionService notificaciones;
 
   public RespuestaComunidadService(RespuestaComunidadRepository respuestaRepository,
       ReaccionRespuestaRepository reaccionRepository, PublicacionComunidadRepository publicacionRepository,
       PublicacionComunidadService publicacionService,
       UsuarioService usuarioService, PermisosComunidad permisos, LimiteContenidoComunidadService limites,
       ModeracionComunidad moderacion,
-      SenalesComportamientoComunidad senales) {
+      SenalesComportamientoComunidad senales, NotificacionService notificaciones) {
     this.respuestaRepository = respuestaRepository;
     this.reaccionRepository = reaccionRepository;
     this.publicacionRepository = publicacionRepository;
@@ -62,6 +63,7 @@ public class RespuestaComunidadService {
     this.limites = limites;
     this.moderacion = moderacion;
     this.senales = senales;
+    this.notificaciones = notificaciones;
   }
 
   @Transactional
@@ -122,6 +124,7 @@ public class RespuestaComunidadService {
     }
     if (respuesta.getEstadoModeracion() == EstadoModeracion.PUBLICADA) {
       publicacionRepository.registrarActividad(publicacion.getIdPublicacion(), respuesta.getFechaCreacion());
+      notificaciones.respuestaVisible(respuesta);
     }
     return respuesta(respuesta, autor, 0L, 0L, false);
   }
@@ -218,7 +221,7 @@ public class RespuestaComunidadService {
   }
 
   /** El autor y los moderadores leen lo pendiente u oculto; nadie lee lo eliminado. */
-  private boolean puedeLeer(RespuestaComunidad r, Usuario usuario) {
+  boolean puedeLeer(RespuestaComunidad r, Usuario usuario) {
     if (r.isEliminada()) {
       return false;
     }

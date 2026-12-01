@@ -1,5 +1,10 @@
 import { createClient } from "@/lib/supabase/client";
 import type {
+  PaginaNotificaciones,
+  PreferenciasNotificacion,
+  ResumenNotificaciones,
+} from "@/types/notificaciones";
+import type {
   UsuarioSesion,
   ProductoRequest,
   ProductoResponse,
@@ -1593,3 +1598,37 @@ export async function resolverApelacionComunidad(
     { method: "PUT", body: JSON.stringify(limpia ? { respuesta: limpia } : {}) },
   );
 }
+
+// ---------- Notificaciones de la comunidad (fase 5) ----------
+
+export async function obtenerNotificaciones(cursor?: string | null): Promise<PaginaNotificaciones> {
+  const query = new URLSearchParams({ limite: "20" });
+  if (cursor) query.set("cursor", cursor);
+  return apiFetchAutenticado<PaginaNotificaciones>(`/api/notificaciones?${query.toString()}`, { method: "GET" });
+}
+
+export async function obtenerResumenNotificaciones(): Promise<ResumenNotificaciones> {
+  return apiFetchAutenticado<ResumenNotificaciones>("/api/notificaciones/resumen", { method: "GET" });
+}
+
+export async function marcarNotificacionLeida(idNotificacion: number): Promise<void> {
+  await apiFetchAutenticado<void>(`/api/notificaciones/${idNotificacion}/leida`, { method: "PUT" });
+}
+
+export async function marcarTodasNotificacionesLeidas(): Promise<{ marcadas: number }> {
+  return apiFetchAutenticado<{ marcadas: number }>("/api/notificaciones/leidas", { method: "PUT" });
+}
+
+export async function obtenerPreferenciasNotificacion(): Promise<PreferenciasNotificacion> {
+  return apiFetchAutenticado<PreferenciasNotificacion>("/api/notificaciones/preferencias", { method: "GET" });
+}
+
+export async function guardarPreferenciasNotificacion(
+  preferencias: PreferenciasNotificacion,
+): Promise<PreferenciasNotificacion> {
+  return apiFetchAutenticado<PreferenciasNotificacion>("/api/notificaciones/preferencias", {
+    method: "PUT",
+    body: JSON.stringify(preferencias),
+  });
+}
+

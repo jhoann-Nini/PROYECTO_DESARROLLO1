@@ -839,7 +839,7 @@ class ResenaSecurityIntegrationTest {
         org.junit.jupiter.api.Assertions.assertEquals(moderador.getIdUsuario(), oculta.getModeradaPor().getIdUsuario());
         mockMvc.perform(get("/api/resenas"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].idResena", org.hamcrest.Matchers.hasItem(idResena.intValue())));
+                .andExpect(jsonPath("$[?(@.idResena == " + idResena + ")]").doesNotExist());
 
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch(
                         "/api/moderacion/resenas/" + idResena + "/ocultamiento")
@@ -904,7 +904,7 @@ class ResenaSecurityIntegrationTest {
         org.junit.jupiter.api.Assertions.assertTrue(restaurada.getOcultaPorReportes());
         mockMvc.perform(get("/api/resenas"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[?(@.idResena == " + idResena + ")]").doesNotExist());
+                .andExpect(jsonPath("$[*].idResena", org.hamcrest.Matchers.hasItem(idResena.intValue())));
     }
 
     @Test

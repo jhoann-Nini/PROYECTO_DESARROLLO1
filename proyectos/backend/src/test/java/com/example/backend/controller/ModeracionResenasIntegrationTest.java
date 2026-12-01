@@ -211,7 +211,8 @@ class ModeracionResenasIntegrationTest {
         resenaReportada2.setComentario("Comentario con insultos y lenguaje inapropiado");
         resenaReportada2.setPuntuacion(2);
         resenaReportada2.setEstado(true);
-        resenaReportada2.setOcultaPorReportes(true);
+        resenaReportada2.setOcultaPorReportes(false);
+        resenaReportada2.setOcultaPorModeracion(true);
         resenaReportada2.setFechaCreacion(LocalDateTime.now().minusHours(1));
         resenaReportada2 = resenaRepository.save(resenaReportada2);
 
@@ -384,7 +385,7 @@ class ModeracionResenasIntegrationTest {
     @Test
     @DisplayName("9. El filtro oculta funciona")
     void filtroOcultaFunciona() throws Exception {
-        // resenaReportada2 tiene ocultaPorReportes=true
+        // resenaReportada2 está oculta por una decisión humana.
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("oculta", "true")
                         .with(jwt().jwt(builder -> builder
@@ -394,7 +395,7 @@ class ModeracionResenasIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].idResena").value(resenaReportada2.getIdResena()))
-                .andExpect(jsonPath("$[0].ocultaPorReportes").value(true));
+                .andExpect(jsonPath("$[0].ocultaPorModeracion").value(true));
 
         // resenaReportada1 tiene ocultaPorReportes=false
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")

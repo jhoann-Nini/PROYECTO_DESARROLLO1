@@ -99,7 +99,7 @@ describe("AdminPanelModal - CRUD Integral (Fase 3.3)", () => {
     idResena: 15, idProducto: 101, nombreProducto: "Nothing Phone (2)",
     idAutor: 3, nombreAutor: "Persona autora", comentario: "Comentario reportado",
     puntuacion: 2, fechaCreacion: "2026-11-10T20:00:00",
-    estado: true, ocultaPorReportes: false, ocultaPorModeracion: false,
+    estado: true, estadoModeracion: "PUBLICADA", ocultaPorReportes: false, ocultaPorModeracion: false,
     totalReportes: 1, reportesPendientes: 1,
     reportes: [{ idReporte: 7, idUsuarioReportante: 8, nombreReportante: "Usuario",
       motivo: "spam", descripcion: null, estado: "PENDIENTE", fechaCreacion: "2026-11-10T21:00:00" }],

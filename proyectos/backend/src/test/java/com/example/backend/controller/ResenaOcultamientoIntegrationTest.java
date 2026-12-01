@@ -401,7 +401,7 @@ class ResenaOcultamientoIntegrationTest {
         Resena resenaEnBd = resenaRepository.findById(idResenaOriginal).orElseThrow();
         assertEquals("Reseña del autor protegida", resenaEnBd.getComentario());
         assertEquals(3, resenaEnBd.getPuntuacion());
-        assertTrue(resenaEnBd.getOcultaPorReportes());
+        assertTrue(resenaEnBd.getOcultaPorModeracion());
     }
 
     @Test

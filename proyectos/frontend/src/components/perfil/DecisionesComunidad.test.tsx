@@ -27,6 +27,7 @@ const APELABLE: DecisionComunidadApelable = {
   plazoHasta: "2026-12-05T10:00:00",
   apelable: true,
   contenidoEliminado: false,
+  publicacionDisponible: true,
   apelacion: null,
 };
 
@@ -126,6 +127,14 @@ describe("DecisionesComunidad", () => {
 
     expect(await screen.findByText(/Eliminada por moderación/)).toBeDefined();
     expect(screen.getByText(/el contenido eliminado no se puede recuperar/i)).toBeDefined();
+    expect(screen.queryByRole("link", { name: /ver la publicación/i })).toBeNull();
+  });
+
+  it("si el hilo ya no está disponible, no ofrece un enlace que lleve a «no disponible»", async () => {
+    mockDecisiones.mockResolvedValue([{ ...APELABLE, publicacionDisponible: false }]);
+    render(<DecisionesComunidad idUsuario={1} />);
+
+    expect(await screen.findByText(/la publicación de esta respuesta ya no está disponible/i)).toBeDefined();
     expect(screen.queryByRole("link", { name: /ver la publicación/i })).toBeNull();
   });
 });

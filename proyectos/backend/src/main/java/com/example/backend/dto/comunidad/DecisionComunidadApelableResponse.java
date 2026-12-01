@@ -21,5 +21,7 @@ public record DecisionComunidadApelableResponse(
     LocalDateTime plazoHasta,
     boolean apelable,
     boolean contenidoEliminado,
+    /** Si quien consulta puede abrir el hilo; con false no se ofrece el enlace (p. ej., un moderador lo eliminó). */
+    boolean publicacionDisponible,
     ApelacionResponse apelacion
 ) {}

@@ -14,7 +14,7 @@ const ocultada: DecisionComunidadApelable = {
   idAuditoria: 41, tipo: "RESPUESTA", idContenido: 12, idPublicacion: 4, titulo: "Mala atención",
   contenidoRevisado: "el vendedor fue grosero conmigo", accion: "OCULTAR", motivoDecision: "Lenguaje ofensivo",
   fechaDecision: "2026-11-25T10:00:00", plazoHasta: "2026-12-10T10:00:00", apelable: true,
-  contenidoEliminado: false, apelacion: null,
+  contenidoEliminado: false, publicacionDisponible: true, apelacion: null,
 };
 
 test("Ana ve en su perfil una respuesta ocultada y la apela", async ({ page }) => {

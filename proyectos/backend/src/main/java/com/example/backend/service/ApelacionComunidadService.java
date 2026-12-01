@@ -72,18 +72,20 @@ public class ApelacionComunidadService {
   private final ModeracionComunidadService moderacionService;
   private final UsuarioService usuarioService;
   private final PermisosComunidad permisos;
+  private final PublicacionComunidadService publicacionService;
 
   @PersistenceContext
   private EntityManager entityManager;
 
   public ApelacionComunidadService(ApelacionComunidadRepository apelacionRepository,
       ModeracionComunidadAuditoriaRepository auditoriaRepository, ModeracionComunidadService moderacionService,
-      UsuarioService usuarioService, PermisosComunidad permisos) {
+      UsuarioService usuarioService, PermisosComunidad permisos, PublicacionComunidadService publicacionService) {
     this.apelacionRepository = apelacionRepository;
     this.auditoriaRepository = auditoriaRepository;
     this.moderacionService = moderacionService;
     this.usuarioService = usuarioService;
     this.permisos = permisos;
+    this.publicacionService = publicacionService;
   }
 
   // ---------- Autor ----------
@@ -168,7 +170,7 @@ public class ApelacionComunidadService {
       PublicacionComunidad hilo = hilo(d);
       return new DecisionComunidadApelableResponse(d.getIdAuditoria(), tipo(d), idContenido(d),
         hilo.getIdPublicacion(), hilo.getTitulo(), d.getContenidoRevisado(), d.getAccion().name(), d.getMotivo(),
-        d.getFechaEvento(), plazo, apelable, eliminado(d),
+        d.getFechaEvento(), plazo, apelable, eliminado(d), publicacionService.puedeVer(hilo, autor),
         apelacion != null ? toResponse(apelacion) : null);
     }).toList();
   }

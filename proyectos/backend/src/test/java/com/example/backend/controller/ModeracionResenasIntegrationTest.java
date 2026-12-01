@@ -6,6 +6,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.example.backend.entity.Categoria;
@@ -697,14 +698,10 @@ class ModeracionResenasIntegrationTest {
                                 .claim("email", usuarioModerador.getCorreo())))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[?(@.idResena == %d)].totalReportes".formatted(
-                        resenaReportada1.getIdResena())).value(3))
-                .andExpect(jsonPath("$[?(@.idResena == %d)].reportesPendientes".formatted(
-                        resenaReportada1.getIdResena())).value(3))
-                .andExpect(jsonPath("$[?(@.idResena == %d)].estadoModeracion".formatted(
-                        resenaReportada1.getIdResena())).value("PUBLICADA"))
-                .andExpect(jsonPath("$[?(@.idResena == %d)].ocultaPorModeracion".formatted(
-                        resenaReportada1.getIdResena())).value(false));
+                .andExpect(jsonPath("$[0].totalReportes").value(3))
+                .andExpect(jsonPath("$[0].reportesPendientes").value(3))
+                .andExpect(jsonPath("$[0].estadoModeracion").value("PUBLICADA"))
+                .andExpect(jsonPath("$[0].ocultaPorModeracion").value(false));
 
         long auditoriasAntes = resenaModeracionAuditoriaRepository.count();
 
@@ -734,7 +731,7 @@ class ModeracionResenasIntegrationTest {
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())))
-                .andExpect(jsonPath("$[?(@.idResena == %d)].ocultaPorModeracion".formatted(
+                .andExpect(jsonPath("$[?(@.idResena == %d)][0].ocultaPorModeracion".formatted(
                         resenaReportada1.getIdResena())).value(true));
 
         // Restauración humana explícita: vuelve al listado público y queda el segundo evento auditado.

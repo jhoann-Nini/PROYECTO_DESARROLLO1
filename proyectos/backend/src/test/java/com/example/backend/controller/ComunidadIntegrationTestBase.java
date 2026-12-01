@@ -96,6 +96,16 @@ abstract class ComunidadIntegrationTestBase {
     }
   }
 
+  /** La acción falla por el RAISE EXCEPTION del trigger esperado (no por otro error). */
+  protected static void rechazadaPorTrigger(org.junit.jupiter.api.function.Executable accion, String fragmento) {
+    Throwable error = org.junit.jupiter.api.Assertions.assertThrows(Throwable.class, accion);
+    StringBuilder mensajes = new StringBuilder();
+    for (Throwable t = error; t != null; t = t.getCause()) {
+      mensajes.append(t.getMessage()).append('\n');
+    }
+    org.assertj.core.api.Assertions.assertThat(mensajes.toString()).contains(fragmento);
+  }
+
   protected static String json(String valor) {
     return "\"" + valor.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
   }

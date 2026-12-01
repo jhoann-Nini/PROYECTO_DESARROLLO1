@@ -1,9 +1,9 @@
 package com.example.backend.controller;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.example.backend.entity.EstadoReporte;
@@ -101,7 +101,8 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
     // Responder en el hilo cerrado: 409 del servicio, sin llegar al trigger de la 029.
     mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
         .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
-      .andExpect(status().isConflict());
+      .andExpect(status().isConflict())
+      .andExpect(jsonPath("$.message").value("La publicación está cerrada y no admite respuestas nuevas."));
     mockMvc.perform(put(ruta + "/reabrir").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
         .content("{\"motivo\":\"Hay novedades\"}"))
       .andExpect(status().isOk());
@@ -121,7 +122,8 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
 
     mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
         .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
-      .andExpect(status().isConflict());
+      .andExpect(status().isConflict())
+      .andExpect(jsonPath("$.message").value("La publicación se cerró o se eliminó mientras respondías."));
   }
 
   @Test
@@ -130,7 +132,7 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
     p.setCerrada(true);
     publicacionRepository.saveAndFlush(p);
 
-    assertThrows(Exception.class, this::confirmarRestricciones);
+    rechazadaPorTrigger(this::confirmarRestricciones, "CERRAR exige su auditoria en la misma transaccion");
   }
 
   @Test
@@ -167,7 +169,7 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
     p.setOcultaPorModeracion(true);
     publicacionRepository.saveAndFlush(p);
 
-    assertThrows(Exception.class, this::confirmarRestricciones);
+    rechazadaPorTrigger(this::confirmarRestricciones, "OCULTAR exige su auditoria en la misma transaccion");
   }
 
   @Test
@@ -177,7 +179,7 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
     r.setEstado(EstadoReporte.EN_REVISION);
     reporteRepository.saveAndFlush(r);
 
-    assertThrows(Exception.class, this::confirmarRestricciones);
+    rechazadaPorTrigger(this::confirmarRestricciones, "no tiene historial en la misma transaccion");
   }
 
   @Test
@@ -191,7 +193,8 @@ class ModeracionComunidadPostgresTest extends ComunidadIntegrationTestBase {
 
     mockMvc.perform(post("/api/comunidad/publicaciones/" + publicacion.getIdPublicacion() + "/respuestas").with(como(otro))
         .contentType(MediaType.APPLICATION_JSON).content("{\"contenido\":\"llego tarde\"}"))
-      .andExpect(status().isConflict());
+      .andExpect(status().isConflict())
+      .andExpect(jsonPath("$.message").value("La publicación se cerró o se eliminó mientras respondías."));
   }
 
   @Test

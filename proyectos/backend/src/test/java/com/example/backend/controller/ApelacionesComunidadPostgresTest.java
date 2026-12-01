@@ -104,7 +104,7 @@ class ApelacionesComunidadPostgresTest extends ComunidadIntegrationTestBase {
     p.setEstadoModeracion(EstadoModeracion.PUBLICADA);
     publicacionRepository.saveAndFlush(p);
 
-    assertThrows(Exception.class, this::confirmarRestricciones);
+    rechazadaPorTrigger(this::confirmarRestricciones, "Publicar algo rechazado exige aceptar su apelacion");
   }
 
   @Test

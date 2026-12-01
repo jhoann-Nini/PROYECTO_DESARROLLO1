@@ -84,6 +84,7 @@ const RESENA_REPORTADA: ResenaReportadaResponse = {
   puntuacion: 1,
   fechaCreacion: "2026-11-10T20:00:00",
   estado: true,
+  estadoModeracion: "PUBLICADA",
   ocultaPorReportes: false,
   ocultaPorModeracion: false,
   totalReportes: 2,
@@ -112,7 +113,7 @@ const RESENA_REPORTADA: ResenaReportadaResponse = {
 
 const RESENA_OCULTA_REPORTES: ResenaReportadaResponse = {
   ...RESENA_REPORTADA,
-  ocultaPorReportes: true,
+  ocultaPorModeracion: true,
 };
 
 const RESENA_OCULTA_MODERACION: ResenaReportadaResponse = {

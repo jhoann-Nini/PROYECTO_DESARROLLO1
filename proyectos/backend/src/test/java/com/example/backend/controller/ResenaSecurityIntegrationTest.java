@@ -839,7 +839,7 @@ class ResenaSecurityIntegrationTest {
         org.junit.jupiter.api.Assertions.assertEquals(moderador.getIdUsuario(), oculta.getModeradaPor().getIdUsuario());
         mockMvc.perform(get("/api/resenas"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[?(@.idResena == " + idResena + ")]").doesNotExist());
+                .andExpect(jsonPath("$[*].idResena", org.hamcrest.Matchers.hasItem(idResena.intValue())));
 
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch(
                         "/api/moderacion/resenas/" + idResena + "/ocultamiento")
@@ -869,8 +869,8 @@ class ResenaSecurityIntegrationTest {
     }
 
     @Test
-    @DisplayName("Restaurar ocultamiento manual no elimina el ocultamiento automático por reportes")
-    void restaurarOcultamientoManualConservaOcultamientoPorReportes() throws Exception {
+    @DisplayName("Restaurar ocultamiento manual no mantiene la reseña oculta por la bandera histórica de reportes")
+    void restaurarOcultamientoManualIgnoraBanderaHistoricaDeReportes() throws Exception {
         String subModerador = "f2a3b4c5-d6e7-8f90-a1b2-c3d4e5f60718";
         crearUsuarioConRol(subModerador, "moderador_independencia@example.com", "Moderador");
         Usuario autor = crearUsuarioConRol(

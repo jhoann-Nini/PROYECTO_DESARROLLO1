@@ -16,6 +16,8 @@ import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaModeracionAuditoriaRepository;
 import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
+import com.example.backend.repository.UsuarioRolRepository;
+import com.example.backend.entity.UsuarioRol;
 import com.example.backend.repository.UsuarioRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -38,6 +40,7 @@ class ReincidenciaRepositoryTest {
   @Autowired private MarcaRepository marcaRepository;
   @Autowired private UsuarioRepository usuarioRepository;
   @Autowired private RolRepository rolRepository;
+  @Autowired private UsuarioRolRepository usuarioRolRepository;
 
   private final LocalDateTime ahora = LocalDateTime.now();
   private Usuario autor;
@@ -64,7 +67,20 @@ class ReincidenciaRepositoryTest {
       return rolRepository.save(r);
     });
     autor = usuario("Autor", rol);
-    moderador = usuario("Moderador", rol);
+    // El trigger de auditoría exige que el actor tenga cuenta y rol activo de moderación.
+    Rol rolModerador = rolRepository.findByNombre("Moderador").orElseGet(() -> {
+      Rol r = new Rol();
+      r.setNombre("Moderador");
+      r.setDescripcion("Moderador");
+      return rolRepository.save(r);
+    });
+    moderador = usuario("Moderador", rolModerador);
+    UsuarioRol asignacion = new UsuarioRol();
+    asignacion.setUsuario(moderador);
+    asignacion.setRol(rolModerador);
+    asignacion.setEstado(true);
+    asignacion.setFechaAsignacion(LocalDateTime.now());
+    usuarioRolRepository.save(asignacion);
   }
 
   private long faltas() {
@@ -137,12 +153,45 @@ class ReincidenciaRepositoryTest {
     r.setComentario("Comentario de prueba");
     r.setPuntuacion(3);
     r.setEstado(activa);
-    r.setEstadoModeracion(EstadoModeracion.RECHAZADA);
+    r.setEstadoModeracion(EstadoModeracion.PENDIENTE);
     r.setFechaCreacion(ahora.minusDays(100));
     return resenaRepository.saveAndFlush(r);
   }
 
+  /**
+   * Registra la decisión como lo hace la aplicación, en el orden que exigen los triggers de reseñas: la reseña
+   * está en el estado previo de la acción al auditar (PENDIENTE para aprobar o rechazar, visible para ocultar,
+   * oculta para restaurar) y pasa al estado resultante después.
+   */
   private void evento(Resena r, String accion, LocalDateTime fecha) {
+    if (("APROBAR".equals(accion) || "RECHAZAR".equals(accion)) && r.getEstadoModeracion() != EstadoModeracion.PENDIENTE) {
+      r.setEstadoModeracion(EstadoModeracion.PENDIENTE);
+      r = resenaRepository.saveAndFlush(r);
+    }
+    if ("RESTAURAR".equals(accion) && !Boolean.TRUE.equals(r.getOcultaPorModeracion())) {
+      r = ocultar(r, true);
+    }
+    registrar(r, accion, fecha);
+    switch (accion) {
+      case "APROBAR" -> r.setEstadoModeracion(EstadoModeracion.PUBLICADA);
+      case "RECHAZAR" -> r.setEstadoModeracion(EstadoModeracion.RECHAZADA);
+      case "OCULTAR" -> r = ocultar(r, true);
+      case "RESTAURAR" -> r = ocultar(r, false);
+      default -> { }
+    }
+    resenaRepository.saveAndFlush(r);
+  }
+
+  /** Ocultamiento humano completo (chk_resena_ocultamiento_manual_coherente), o su reversión. */
+  private Resena ocultar(Resena r, boolean oculta) {
+    r.setOcultaPorModeracion(oculta);
+    r.setModeradaPor(oculta ? moderador : null);
+    r.setFechaModeracion(oculta ? LocalDateTime.now() : null);
+    r.setMotivoModeracion(oculta ? "Prueba" : null);
+    return resenaRepository.saveAndFlush(r);
+  }
+
+  private void registrar(Resena r, String accion, LocalDateTime fecha) {
     ResenaModeracionAuditoria e = new ResenaModeracionAuditoria();
     e.setResena(r);
     e.setModerador(moderador);

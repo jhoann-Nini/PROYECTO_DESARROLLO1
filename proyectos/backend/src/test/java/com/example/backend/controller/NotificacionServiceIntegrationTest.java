@@ -17,12 +17,17 @@ import com.example.backend.repository.PreferenciaNotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import com.example.backend.dto.comunidad.ResolverReporteComunidadRequest;
+import com.example.backend.service.ModeracionComunidadService;
 import com.example.backend.service.NotificacionService;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 /** Comunidad, fase 5: registro de notificaciones, agrupación y preferencias (CA-16). */
 @DisplayName("Comunidad: registro de notificaciones")
@@ -34,6 +39,8 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
   @Autowired private PublicacionComunidadRepository publicacionRepository;
   @Autowired private RespuestaComunidadRepository respuestaRepository;
   @Autowired private ReporteComunidadRepository reporteRepository;
+  @Autowired private ModeracionComunidadService moderacionService;
+  @PersistenceContext private EntityManager entityManager;
 
   private Usuario carla;
   private PublicacionComunidad hilo;
@@ -94,7 +101,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(r);
 
-    assertThat(notificacionRepository.findAll()).isEmpty();
+    assertThat(deLaPrueba()).isEmpty();
   }
 
   @Test
@@ -103,7 +110,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(r);
 
-    assertThat(notificacionRepository.findAll()).isEmpty();
+    assertThat(deLaPrueba()).isEmpty();
   }
 
   @Test
@@ -113,7 +120,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(r);
 
-    assertThat(notificacionRepository.findAll()).isEmpty();
+    assertThat(deLaPrueba()).isEmpty();
   }
 
   @Test
@@ -155,6 +162,9 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
     Notificacion primera = de(autor).get(0);
     notificaciones.meGusta(carla, hilo, null);
     notificaciones.meGusta(moderador, hilo, null);
+    // En PostgreSQL la agrupación es un INSERT … ON CONFLICT nativo: hay que releer de la base, no de la caché.
+    entityManager.flush();
+    entityManager.clear();
 
     List<Notificacion> deAutor = de(autor);
     assertThat(deAutor).hasSize(1);
@@ -193,7 +203,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
   void meGustaDelAutorNoNotifica() {
     notificaciones.meGusta(autor, hilo, null);
 
-    assertThat(notificacionRepository.findAll()).isEmpty();
+    assertThat(deLaPrueba()).isEmpty();
   }
 
   @Test
@@ -202,7 +212,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.meGusta(moderador, pendiente, null);
 
-    assertThat(notificacionRepository.findAll()).isEmpty();
+    assertThat(deLaPrueba()).isEmpty();
   }
 
   // ---------- Reportes ----------
@@ -311,12 +321,33 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
     return respuestaRepository.saveAndFlush(r);
   }
 
+  /**
+   * Un reporte resuelto por el camino real: nace PENDIENTE (lo exige el trigger de la 030) y lo resuelve el
+   * servicio, que deja el historial y, como en producción, ya notifica a quien reportó.
+   */
   private ReporteComunidad reporte(Usuario u, EstadoReporte estado) {
     ReporteComunidad r = new ReporteComunidad();
     r.setUsuario(u);
     r.setPublicacion(hilo);
     r.setMotivo("spam");
-    r.setEstado(estado);
-    return reporteRepository.saveAndFlush(r);
+    r.setEstado(EstadoReporte.PENDIENTE);
+    r = reporteRepository.saveAndFlush(r);
+    Jwt jwtModerador = Jwt.withTokenValue("prueba").header("alg", "none")
+      .subject(moderador.getSupabaseUid()).claim("email", moderador.getCorreo()).build();
+    if (estado == EstadoReporte.ACEPTADO) {
+      moderacionService.aceptar(jwtModerador, r.getIdReporte(),
+        new ResolverReporteComunidadRequest("Es spam", "NINGUNA", null));
+    } else {
+      moderacionService.rechazar(jwtModerador, r.getIdReporte(),
+        new ResolverReporteComunidadRequest("No incumple", null, null));
+    }
+    return reporteRepository.findById(r.getIdReporte()).orElseThrow();
+  }
+
+  /** Las notificaciones de los usuarios de esta prueba (la base puede tener otras, de corridas anteriores). */
+  private List<Notificacion> deLaPrueba() {
+    List<Long> usuarios = List.of(autor.getIdUsuario(), otro.getIdUsuario(), moderador.getIdUsuario(),
+      carla.getIdUsuario());
+    return notificacionRepository.findAll().stream().filter(n -> usuarios.contains(n.getIdDestinatario())).toList();
   }
 }

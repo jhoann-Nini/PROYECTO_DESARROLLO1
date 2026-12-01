@@ -91,7 +91,7 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
   @Test
   void marcarAjena404() throws Exception {
     idRespuesta(otro, hilo, "Buena pregunta");
-    long id = notificacionRepository.findAll().get(0).getIdNotificacion();
+    long id = primeraDe(autor);
 
     mockMvc.perform(put(BASE + "/" + id + "/leida").with(como(otro))).andExpect(status().isNotFound());
     mockMvc.perform(put(BASE + "/999999/leida").with(como(autor))).andExpect(status().isNotFound());
@@ -103,9 +103,11 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
   void paginaPorCursorSinRepetir() throws Exception {
     LocalDateTime base = PublicacionComunidad.ahora().minusDays(1);
     for (int i = 0; i < 60; i++) {
-      // Fechas repetidas de tres en tres: el cursor desempata por id.
-      notificacionRepository.save(new Notificacion(autor.getIdUsuario(), TipoNotificacion.ACTIVIDAD_HILO, hilo, null,
-        null, otro.getIdUsuario(), "HILO:" + hilo + ":" + i, base.plusMinutes(i / 3)));
+      // Fechas repetidas de tres en tres: el cursor desempata por id. La clave es la válida para el tipo (la exige
+      // el CHECK de la 032) y solo puede haber una sin leer por clave: se marcan leídas antes de crear la siguiente.
+      notificacionRepository.marcarTodasLeidas(autor.getIdUsuario(), PublicacionComunidad.ahora());
+      notificacionRepository.saveAndFlush(new Notificacion(autor.getIdUsuario(), TipoNotificacion.ACTIVIDAD_HILO, hilo,
+        null, null, otro.getIdUsuario(), "HILO:" + hilo, base.plusMinutes(i / 3)));
     }
     Set<Integer> vistos = new HashSet<>();
     String cursor = null;
@@ -193,7 +195,7 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
     idRespuesta(otro, hilo, "Primera");
     idRespuesta(otro, hilo, "Segunda");
     resumen(autor).andExpect(jsonPath("$.noLeidas").value(2));
-    long id = notificacionRepository.findAll().get(0).getIdNotificacion();
+    long id = primeraDe(autor);
 
     mockMvc.perform(put(BASE + "/" + id + "/leida").with(como(autor))).andExpect(status().isNoContent());
     mockMvc.perform(put(BASE + "/" + id + "/leida").with(como(autor))).andExpect(status().isNoContent());
@@ -265,6 +267,12 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
     var peticion = get(BASE).with(como(u)).param("limite", "25");
     if (cursor != null) peticion = peticion.param("cursor", cursor);
     return mockMvc.perform(peticion).andExpect(status().isOk());
+  }
+
+  /** Una notificación de {@code u}: la base puede tener de otras personas (PostgreSQL local). */
+  private long primeraDe(Usuario u) {
+    return notificacionRepository.findAll().stream().filter(n -> n.getIdDestinatario().equals(u.getIdUsuario()))
+      .findFirst().orElseThrow().getIdNotificacion();
   }
 
   private ResultActions resumen(Usuario u) throws Exception {

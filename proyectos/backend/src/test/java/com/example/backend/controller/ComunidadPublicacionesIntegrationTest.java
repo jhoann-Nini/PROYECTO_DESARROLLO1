@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
@@ -379,15 +380,19 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
 
   @Test
   void listaGeneralNoIncluyeLasDeProducto() throws Exception {
+    // La base puede tener publicaciones de antes (PostgreSQL local): se compara con lo que había.
+    Set<Long> previas = visiblesEnLaListaGeneral();
     long general = idCreada(autor, "Pregunta general", "Contenido");
     crear(autor, "PRODUCTO", producto.getIdProducto(), "Sobre el producto", "Contenido")
       .andExpect(status().isCreated());
 
+    Set<Long> esperadas = new HashSet<>(previas);
+    esperadas.add(general);
+    assertEquals(esperadas, visiblesEnLaListaGeneral());
     mockMvc.perform(get(RUTA))
       .andExpect(status().isOk())
-      .andExpect(jsonPath("$.items", hasSize(1)))
       .andExpect(jsonPath("$.items[0].idPublicacion").value(general))
-      .andExpect(jsonPath("$.total").value(1));
+      .andExpect(jsonPath("$.total").value(esperadas.size()));
     mockMvc.perform(get("/api/productos/" + producto.getIdProducto() + "/comunidad/publicaciones"))
       .andExpect(status().isOk())
       .andExpect(jsonPath("$.items", hasSize(1)))
@@ -397,6 +402,7 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
 
   @Test
   void paginaConCursorNoRepiteNiSaltaConPublicacionesNuevas() throws Exception {
+    Set<Long> previas = visiblesEnLaListaGeneral();
     List<Long> creadas = new ArrayList<>();
     LocalDateTime base = LocalDateTime.now().minusMinutes(30);
     for (int i = 0; i < 5; i++) {
@@ -410,7 +416,7 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
       .andReturn().getResponse().getContentAsString();
     Set<Long> vistas = new HashSet<>(ids(primera));
 
-    publicacionDirecta("Nueva entre páginas", LocalDateTime.now());
+    long nueva = publicacionDirecta("Nueva entre páginas", LocalDateTime.now());
 
     String cursor = JsonPath.read(primera, "$.nextCursor");
     while (cursor != null) {
@@ -423,8 +429,11 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
       }
       cursor = JsonPath.read(pagina, "$.nextCursor");
     }
-    if (!vistas.containsAll(creadas) || vistas.size() != 5) {
-      throw new AssertionError("Se saltaron publicaciones: " + vistas + " frente a " + creadas);
+    // Todas las que había al empezar, ninguna saltada y sin la nueva (que entra por arriba, antes del cursor).
+    Set<Long> esperadas = new HashSet<>(previas);
+    esperadas.addAll(creadas);
+    if (!vistas.equals(esperadas) || vistas.contains(nueva)) {
+      throw new AssertionError("Se saltaron publicaciones: " + vistas + " frente a " + esperadas);
     }
   }
 
@@ -501,6 +510,20 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
     p.setFechaCreacion(fecha);
     p.setFechaUltimaActividad(fecha);
     return publicacionRepository.saveAndFlush(p).getIdPublicacion();
+  }
+
+  /** Los ids de toda la lista general, recorriendo sus páginas. */
+  private Set<Long> visiblesEnLaListaGeneral() throws Exception {
+    Set<Long> ids = new HashSet<>();
+    String cursor = null;
+    do {
+      var peticion = get(RUTA).param("limite", "50");
+      if (cursor != null) peticion = peticion.param("cursor", cursor);
+      String pagina = mockMvc.perform(peticion).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+      ids.addAll(ids(pagina));
+      cursor = JsonPath.read(pagina, "$.nextCursor");
+    } while (cursor != null);
+    return ids;
   }
 
   private static List<Long> ids(String json) {

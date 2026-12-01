@@ -89,6 +89,16 @@ aparte, en una base desechable. Al apuntar el datasource a ese PostgreSQL, pasa 
 `-Dspring.jpa.hibernate.ddl-auto=validate`: las propiedades de prueba usan `create-drop` y, sin
 ese parámetro, Hibernate rehace las tablas de la base local y borra sus triggers.
 
+Las suites de integración de la comunidad (`Comunidad*IntegrationTest`, `ModeracionComunidad*`,
+`ApelacionesComunidad*`, `Notificacion*`, `Senales*`) también pasan contra ese PostgreSQL con la misma
+propiedad; conviene correrlas allí cuando un cambio toca triggers. Dos reglas para que sigan pasando:
+- **No suponer la base vacía:** filtrar por los datos de la prueba (sus usuarios, sus publicaciones) o
+  comparar con lo que había antes; nunca `findAll().isEmpty()` ni `findAll().get(0)`.
+- **Crear los datos por caminos que los triggers aceptan:** un reporte nace PENDIENTE y lo resuelve el
+  servicio; la fecha pasada de una respuesta se pone al insertarla (no se puede cambiar después); las
+  notificaciones usan la clave de su tipo. Tras un `INSERT … ON CONFLICT` nativo, vaciar la caché de JPA
+  antes de releer.
+
 `ReporteResenaPostgresIntegrationTest` necesita Docker. Desde `proyectos/frontend`:
 
 ```bash

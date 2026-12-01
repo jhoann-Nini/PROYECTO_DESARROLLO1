@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.example.backend.entity.EstadoModeracion;
 import com.example.backend.entity.PublicacionComunidad;
+import com.example.backend.entity.RespuestaComunidad;
 import com.example.backend.entity.TipoPublicacion;
 import com.example.backend.entity.Usuario;
 import com.example.backend.repository.PublicacionComunidadRepository;
@@ -70,10 +71,9 @@ class SenalesComportamientoIntegrationTest extends ComunidadIntegrationTestBase 
 
   @Test
   void cuartaRespuestaPasadoElMinutoSePublica() throws Exception {
-    long r1 = idRespuesta(otro, hiloA, "Primera respuesta");
-    long r2 = idRespuesta(otro, hiloA, "Segunda respuesta");
-    long r3 = idRespuesta(otro, hiloA, "Tercera respuesta");
-    atrasar(61, r1, r2, r3);
+    respuestaAnterior(otro, hiloA, "Primera respuesta", 61, EstadoModeracion.PUBLICADA);
+    respuestaAnterior(otro, hiloA, "Segunda respuesta", 61, EstadoModeracion.PUBLICADA);
+    respuestaAnterior(otro, hiloA, "Tercera respuesta", 61, EstadoModeracion.PUBLICADA);
 
     long r4 = idRespuesta(otro, hiloA, "Cuarta respuesta");
 
@@ -95,11 +95,11 @@ class SenalesComportamientoIntegrationTest extends ComunidadIntegrationTestBase 
 
   @Test
   void colaMuestraSenalDeRafagaDespuesDelMinuto() throws Exception {
-    long r1 = idRespuesta(otro, hiloA, "Primera respuesta");
-    long r2 = idRespuesta(otro, hiloA, "Segunda respuesta");
-    long r3 = idRespuesta(otro, hiloA, "Tercera respuesta");
-    long r4 = idRespuesta(otro, hiloA, "Cuarta respuesta");
-    atrasar(120, r1, r2, r3, r4);
+    // La ráfaga de hace dos minutos: la cuarta quedó retenida al publicarse.
+    respuestaAnterior(otro, hiloA, "Primera respuesta", 123, EstadoModeracion.PUBLICADA);
+    respuestaAnterior(otro, hiloA, "Segunda respuesta", 122, EstadoModeracion.PUBLICADA);
+    respuestaAnterior(otro, hiloA, "Tercera respuesta", 121, EstadoModeracion.PUBLICADA);
+    long r4 = respuestaAnterior(otro, hiloA, "Cuarta respuesta", 120, EstadoModeracion.PENDIENTE);
 
     String elemento = "$[?(@.tipo == 'RESPUESTA' && @.id == " + r4 + ")]";
     cola()
@@ -213,14 +213,20 @@ class SenalesComportamientoIntegrationTest extends ComunidadIntegrationTestBase 
     usuarioRepository.saveAndFlush(usuario);
   }
 
-  private void atrasar(long segundos, long... ids) {
-    for (long id : ids) {
-      entityManager.createQuery("UPDATE RespuestaComunidad r SET r.fechaCreacion = :f WHERE r.idRespuesta = :id")
-        .setParameter("f", LocalDateTime.now().minusSeconds(segundos))
-        .setParameter("id", id)
-        .executeUpdate();
-    }
-    entityManager.clear();
+  /**
+   * Una respuesta creada hace {@code segundos}. La fecha se pone al insertar: el trigger de la 029 impide cambiar
+   * fecha_creacion después, así que no se puede atrasar una respuesta ya creada.
+   */
+  private long respuestaAnterior(Usuario u, PublicacionComunidad p, String contenido, long segundos,
+      EstadoModeracion estado) {
+    RespuestaComunidad r = new RespuestaComunidad();
+    r.setPublicacion(p);
+    r.setAutor(u);
+    r.setContenido(contenido);
+    r.setProfundidad((short) 0);
+    r.setEstadoModeracion(estado);
+    r.setFechaCreacion(PublicacionComunidad.ahora().minusSeconds(segundos));
+    return respuestaRepository.saveAndFlush(r).getIdRespuesta();
   }
 
   private EstadoModeracion estado(long idRespuesta) {

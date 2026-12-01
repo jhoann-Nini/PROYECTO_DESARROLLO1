@@ -370,7 +370,7 @@ describe("PanelModeracionModal", () => {
     expect(
       await screen.findByText("Reseña de Usuario Autor publicada de nuevo."),
     ).toBeDefined();
-    expect(screen.getByText("Visible")).toBeDefined();
+    expect(screen.getByText("Reportada · visible")).toBeDefined();
   });
 
   it("ignora la bandera histórica de ocultamiento por reportes y mantiene la reseña visible", async () => {

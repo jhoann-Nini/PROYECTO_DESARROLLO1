@@ -25,28 +25,25 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   Optional<Resena> findByUsuarioIdUsuarioAndProductoIdProductoAndEstadoTrue(
     Long idUsuario, Long idProducto);
 
-  // Listado público general.
+  // Listado público general: la visibilidad depende del estado, moderación automática y ocultamiento humano.
   @EntityGraph(attributePaths = {"usuario", "producto"})
   @Query("SELECT r FROM Resena r WHERE r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "ORDER BY r.fechaCreacion DESC")
   List<Resena> findByEstadoTrueOrderByFechaCreacionDesc();
 
-  // Alias conservado por compatibilidad con TEC-97.
+  // Alias conservado por compatibilidad con TEC-97; ya no filtra por el flag histórico de reportes.
   @EntityGraph(attributePaths = {"usuario", "producto"})
   @Query("SELECT r FROM Resena r WHERE r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "ORDER BY r.fechaCreacion DESC")
   List<Resena> findByEstadoTrueAndOcultaPorReportesFalseOrderByFechaCreacionDesc();
 
-  // Alias conservado por compatibilidad con origin/main.
+  // Alias conservado por compatibilidad; ya no filtra por el flag histórico de reportes.
   @EntityGraph(attributePaths = {"usuario", "producto"})
   @Query("SELECT r FROM Resena r WHERE r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "ORDER BY r.fechaCreacion DESC")
@@ -56,18 +53,16 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @EntityGraph(attributePaths = {"usuario", "producto"})
   @Query("SELECT r FROM Resena r WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "ORDER BY r.fechaCreacion DESC")
   List<Resena> findByProductoIdProductoAndEstadoTrueOrderByFechaCreacionDesc(
     @Param("idProducto") Long idProducto);
 
-  // Alias conservado por compatibilidad con TEC-97.
+  // Alias conservado por compatibilidad con TEC-97; ya no filtra por el flag histórico de reportes.
   @EntityGraph(attributePaths = {"usuario", "producto"})
   @Query("SELECT r FROM Resena r WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "ORDER BY r.fechaCreacion DESC")
@@ -78,7 +73,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @EntityGraph(attributePaths = {"usuario", "producto"})
   @Query("SELECT r FROM Resena r WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "ORDER BY r.fechaCreacion DESC")
@@ -131,7 +125,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @Query("SELECT new com.example.backend.dto.ResenaStats(r.producto.idProducto, COUNT(r.idResena)) " +
     "FROM Resena r " +
     "WHERE r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "AND r.producto.estado = true " +
@@ -144,7 +137,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
     "FROM Resena r " +
     "WHERE r.producto.estado = true " +
     "AND r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
     "GROUP BY r.producto.idProducto " +
@@ -155,7 +147,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @Query("SELECT AVG(r.puntuacion) FROM Resena r " +
     "WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA")
   Double findPromedioByProducto(@Param("idProducto") Long idProducto);
@@ -164,7 +155,6 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @Query("SELECT COUNT(r) FROM Resena r " +
     "WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
-    "AND r.ocultaPorReportes = false " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA")
   Long countByProducto(@Param("idProducto") Long idProducto);

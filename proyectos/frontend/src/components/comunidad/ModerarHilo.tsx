@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { CLASE_ALERTA, CLASE_BOTON, CLASE_CAMPO } from "@/components/comunidad/estilos";
 import { mensajeError } from "@/components/comunidad/errores";
-import { cambiarCierreHilo } from "@/services/api";
+import { ApiError, cambiarCierreHilo, obtenerPublicacionComunidad } from "@/services/api";
 
 const MOTIVO_MAX = 500;
 
 /**
  * Cierre y reapertura de un hilo para moderadores (fase 4). El backend
  * vuelve a comprobar el rol, que no sea el autor y que la transición sea
- * válida (409).
+ * válida (409). Tras un 409 relee el hilo: si otra moderadora ya lo cerró o
+ * reabrió, el botón pasa a mostrar el estado real.
  */
 export default function ModerarHilo({ idPublicacion, cerrada, onCambio }: {
   idPublicacion: number;
@@ -55,10 +56,26 @@ export default function ModerarHilo({ idPublicacion, cerrada, onCambio }: {
       onCambio(nuevo);
     } catch (err) {
       setError(mensajeError(err, "No fue posible cambiar el estado del hilo."));
+      if (err instanceof ApiError && err.status === 409) {
+        await sincronizar();
+      }
     } finally {
       setEnviando(false);
     }
   }
+
+  /** Relee el hilo y avisa del estado real si cambió; si no se puede releer, queda el mensaje del 409. */
+  async function sincronizar() {
+    try {
+      const actual = await obtenerPublicacionComunidad(idPublicacion);
+      if (actual.cerrada !== cerrada) onCambio(actual.cerrada);
+    } catch {
+      // Sin cambios: el mensaje del servidor ya explica el conflicto.
+    }
+  }
+
+  const idCampo = `motivo-hilo-${idPublicacion}`;
+  const idError = `${idCampo}-error`;
 
   return (
     <div className="space-y-2">
@@ -67,18 +84,20 @@ export default function ModerarHilo({ idPublicacion, cerrada, onCambio }: {
           onClick={() => { setAviso(null); setAbierto(true); }}>
           {cerrada ? "Reabrir hilo" : "Cerrar hilo"}
         </button>
-        {aviso && <span role="status" className="text-xs text-emerald-700">{aviso}</span>}
+        {/* Siempre montada: una región viva que aparece junto con el texto puede no anunciarse. */}
+        <span role="status" className="text-xs text-emerald-700">{aviso ?? ""}</span>
       </div>
       {abierto && (
         <form onSubmit={confirmar} noValidate className="space-y-2"
           onKeyDown={(e) => { if (e.key === "Escape") cerrarFormulario(); }}>
-          <label htmlFor={`motivo-hilo-${idPublicacion}`} className="block text-xs font-medium text-[var(--color-subtle)]">
+          <label htmlFor={idCampo} className="block text-xs font-medium text-[var(--color-subtle)]">
             Motivo
-            <textarea id={`motivo-hilo-${idPublicacion}`} rows={2} value={motivo} maxLength={MOTIVO_MAX} autoFocus
+            <textarea id={idCampo} rows={2} value={motivo} maxLength={MOTIVO_MAX} autoFocus
+              aria-invalid={error ? true : undefined} aria-describedby={error ? idError : undefined}
               onChange={(e) => setMotivo(e.target.value)} className={CLASE_CAMPO} />
           </label>
           <p className="text-right text-xs text-[var(--color-subtle)]">{`${motivo.length}/${MOTIVO_MAX}`}</p>
-          {error && <p role="alert" className={CLASE_ALERTA}>{error}</p>}
+          {error && <p id={idError} role="alert" className={CLASE_ALERTA}>{error}</p>}
           <div className="flex gap-2">
             <button type="submit" disabled={enviando} className={CLASE_BOTON}>Confirmar</button>
             <button type="button" onClick={cerrarFormulario} className={CLASE_BOTON}>Cancelar</button>

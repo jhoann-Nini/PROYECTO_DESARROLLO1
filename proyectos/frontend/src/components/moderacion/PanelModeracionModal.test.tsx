@@ -264,6 +264,24 @@ describe("PanelModeracionModal", () => {
     expect(screen.getByText("Información falsa · En revisión")).toBeDefined();
   });
 
+  it("distingue una reseña pendiente de moderación automática en la cola", async () => {
+    mockObtener.mockResolvedValue([{
+      ...RESENA_REPORTADA,
+      estadoModeracion: "PENDIENTE",
+      ocultaPorReportes: false,
+      ocultaPorModeracion: false,
+    }]);
+
+    render(
+      <PanelModeracionModal isOpen onClose={vi.fn()} usuarioSesion={ADMIN} />,
+    );
+
+    expect(await screen.findByText("Smartphone Pro")).toBeDefined();
+    expect(screen.getByText("Pendiente de moderación")).toBeDefined();
+    expect(screen.queryByText("Reportada · visible")).toBeNull();
+    expect(screen.queryByText("Oculta por reportes")).toBeNull();
+  });
+
   it("permite a un moderador ocultar una reseña con justificación", async () => {
     render(
       <PanelModeracionModal

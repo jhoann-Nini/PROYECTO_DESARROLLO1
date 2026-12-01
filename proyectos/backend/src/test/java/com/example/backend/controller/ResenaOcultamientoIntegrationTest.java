@@ -207,7 +207,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Rankings de mejor valorados y más comentados ignoran reseñas ocultas por reportes")
+    @DisplayName("Rankings de mejor valorados y más comentados ignoran reseñas ocultas por moderación")
     void rankingsIgnoranResenasOcultas() throws Exception {
         // Producto B recibe reseña 5 estrellas pero oculta por moderación
         crearResena(productoB, usuario1, "Excelente falso", 5, true, true);
@@ -233,7 +233,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Recuperación de visibilidad: cuando oculta_por_reportes vuelve a false, la reseña reaparece")
+    @DisplayName("Recuperación de visibilidad: al restaurar el ocultamiento manual, la reseña reaparece")
     void recuperacionDeVisibilidadAlDesocultar() throws Exception {
         Resena resena = crearResena(productoA, usuario1, "Reseña reportada injustamente", 5, true, true);
 
@@ -246,7 +246,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        // Administrador rechaza reportes: ocultaPorReportes pasa a false
+        // El moderador restaura la reseña: ocultaPorModeracion pasa a false
         resena.setOcultaPorModeracion(false);
         resenaRepository.saveAndFlush(resena);
 
@@ -264,7 +264,7 @@ class ResenaOcultamientoIntegrationTest {
     }
 
     @Test
-    @DisplayName("Preservación del borrado lógico: una reseña con estado = false nunca reaparece aunque oculta_por_reportes sea false")
+    @DisplayName("Preservación del borrado lógico: una reseña eliminada no reaparece aunque no esté oculta por moderación")
     void preservacionDeBorradoLogico() throws Exception {
         // Reseña eliminada por el autor pero no oculta por moderación
         Resena resena = crearResena(productoA, usuario1, "Reseña que el autor borró", 5, false, false);
@@ -278,7 +278,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        // Aunque se confirme ocultaPorReportes = false explícitamente
+        // Aunque se confirme ocultaPorModeracion = false explícitamente
         resena.setOcultaPorReportes(false);
         resenaRepository.saveAndFlush(resena);
 

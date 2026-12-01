@@ -256,7 +256,7 @@ public class ReporteResenaService {
         ReporteResena guardado = reporteResenaRepository.saveAndFlush(reporte);
 
         if (nuevoEstado == EstadoReporte.RECHAZADO || nuevoEstado == EstadoReporte.ACEPTADO) {
-            recalcularOcultamientoPorReportes(reporte.getResena());
+
         }
 
         return toResponse(guardado);
@@ -603,22 +603,9 @@ public class ReporteResenaService {
             }
         }
 
-        recalcularOcultamientoPorReportes(resena);
         return toResenaReportadaResponse(resena, reportes);
     }
 
-    private void recalcularOcultamientoPorReportes(Resena resena) {
-        if (resena == null || resena.getIdResena() == null) {
-            return;
-        }
-        long reportesActivos = reporteResenaRepository.countByResenaIdResenaAndEstadoNot(
-                resena.getIdResena(), EstadoReporte.RECHAZADO);
-        boolean debeOcultar = reportesActivos >= 3;
-        if (!Boolean.valueOf(debeOcultar).equals(resena.getOcultaPorReportes())) {
-            resena.setOcultaPorReportes(debeOcultar);
-            resenaRepository.saveAndFlush(resena);
-        }
-    }
 
     private ResenaReportadaResponse toResenaReportadaResponse(Resena resena, List<ReporteResena> reportes) {
         long totalReportes = reportes != null ? reportes.size() : 0;

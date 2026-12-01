@@ -36,7 +36,7 @@ public class ModeracionResenasController {
 
     /**
      * S2-42: Lista las reseñas reportadas con sus métricas y detalle de reportes asociados.
-     * Admite filtrado opcional por estado de reporte (ej. PENDIENTE), ocultaPorReportes y producto.
+     * Admite filtrado opcional por estado de reporte (ej. PENDIENTE), ocultamiento humano y producto.
      */
     @GetMapping("/api/moderacion/resenas/reportadas")
     public List<ResenaReportadaResponse> listarResenasReportadas(
@@ -100,7 +100,7 @@ public class ModeracionResenasController {
 
     /**
      * S2-43: Rechaza en lote los reportes en revisión de una reseña.
-     * Si los reportes no rechazados bajan de 3, restablece ocultaPorReportes = false.
+     * Resolver reportes no altera la visibilidad; ocultar requiere una acción humana explícita.
      */
     @RequestMapping(
             value = {

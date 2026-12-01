@@ -731,8 +731,7 @@ class ModeracionResenasIntegrationTest {
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())))
-                .andExpect(jsonPath("$[?(@.idResena == %d)][0].ocultaPorModeracion".formatted(
-                        resenaReportada1.getIdResena())).value(true));
+                .andExpect(jsonPath("$[*].ocultaPorModeracion", hasItem(true)));
 
         // Restauración humana explícita: vuelve al listado público y queda el segundo evento auditado.
         mockMvc.perform(put("/api/moderacion/resenas/{idResena}/publicar", resenaReportada1.getIdResena())

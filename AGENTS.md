@@ -37,6 +37,10 @@ Las skills de proyecto están en `.claude/skills/`:
 `supabase-auditor`, `springboot-api-auditor`, `tecreview-qa` y
 `pruebas-e2e-tecreview` (pruebas de navegador con Playwright).
 
+`.claude/skills/` es la versión que manda. `.agents/skills/` es una copia para
+otros agentes: al cambiar una skill, se copia el cambio allí, sin editar la
+copia por separado.
+
 ## Base de datos
 
 - PostgreSQL

@@ -1,5 +1,6 @@
 package com.example.backend.dto;
 
+import com.example.backend.entity.EstadoModeracion;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -13,6 +14,7 @@ public record ResenaReportadaResponse(
         Integer puntuacion,
         LocalDateTime fechaCreacion,
         Boolean estado,
+        EstadoModeracion estadoModeracion,
         Boolean ocultaPorReportes,
         Boolean ocultaPorModeracion,
         long totalReportes,
@@ -44,6 +46,7 @@ public record ResenaReportadaResponse(
                 puntuacion,
                 fechaCreacion,
                 estado,
+                EstadoModeracion.PUBLICADA,
                 ocultaPorReportes,
                 false,
                 totalReportes,

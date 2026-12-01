@@ -279,7 +279,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
         // Aunque se confirme ocultaPorModeracion = false explícitamente
-        resena.setOcultaPorReportes(false);
+        resena.setOcultaPorModeracion(false);
         resenaRepository.saveAndFlush(resena);
 
         mockMvc.perform(get("/api/resenas"))
@@ -358,7 +358,7 @@ class ResenaOcultamientoIntegrationTest {
         Resena resenaEnBd = resenaRepository.findById(idResenaOriginal).orElseThrow();
         assertEquals("Comentario mejorado mediante PUT del autor", resenaEnBd.getComentario());
         assertEquals(4, resenaEnBd.getPuntuacion());
-        assertTrue(resenaEnBd.getOcultaPorReportes(), "La reseña debe permanecer oculta por moderación tras el PUT");
+        assertTrue(resenaEnBd.getOcultaPorModeracion(), "La reseña debe permanecer oculta por moderación tras el PUT");
 
         // Permanece excluida del listado público
         mockMvc.perform(get("/api/resenas"))

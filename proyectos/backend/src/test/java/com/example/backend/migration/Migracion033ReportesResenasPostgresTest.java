@@ -30,7 +30,10 @@ class Migracion033ReportesResenasPostgresTest {
             .withEnv("POSTGRES_DB", "tecreview_migration_test")
             .withEnv("POSTGRES_USER", "test")
             .withEnv("POSTGRES_PASSWORD", "test")
-            .waitingFor(Wait.forLogMessage(".*database system is ready to accept connections.*", 1));
+            // La imagen oficial inicia un servidor temporal durante la inicialización
+            // y luego arranca el servidor definitivo. Esperar la segunda señal evita
+            // conectarse al servidor temporal justo antes de que se detenga.
+            .waitingFor(Wait.forLogMessage(".*database system is ready to accept connections.*", 2));
 
     @Test
     void migracion033RetiraTriggerYFuncionYPreservaEstadosHumanosYBorradoLogico() throws Exception {

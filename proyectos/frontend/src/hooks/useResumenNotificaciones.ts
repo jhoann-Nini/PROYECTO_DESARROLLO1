@@ -34,11 +34,16 @@ export function useResumenNotificaciones(cuenta: string | null): {
 
   const recargar = useCallback(() => setVersion((v) => v + 1), []);
 
+  // Al cerrar sesión se olvida el número (ajuste durante el render, como recomienda React, no en un efecto):
+  // si después vuelve la misma cuenta de la página, no reaparece el de antes.
+  const [cuentaAnterior, setCuentaAnterior] = useState(cuenta);
+  if (cuenta !== cuentaAnterior) {
+    setCuentaAnterior(cuenta);
+    if (cuenta === null) setEstado(null);
+  }
+
   useEffect(() => {
-    if (cuenta === null) {
-      setEstado(null);
-      return;
-    }
+    if (cuenta === null) return;
     let activo = true;
     obtenerResumenNotificaciones()
       .then((datos) => {

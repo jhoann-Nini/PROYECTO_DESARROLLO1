@@ -24,6 +24,7 @@ import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadHistorialRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
+import com.example.backend.service.ModeracionComunidadService;
 import com.example.backend.service.ReincidenciaService;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.BeforeEach;
@@ -81,6 +82,16 @@ class ModeracionComunidadIntegrationTest extends ComunidadIntegrationTestBase {
     long conCinco = consultasDe(get(BASE + "/en-revision").with(como(moderador)));
 
     assertThat(conCinco).isEqualTo(conUno);
+  }
+
+  @Test
+  void colaExplicaLoRetenidoAunqueElMotivoYaNoSeDetecte() throws Exception {
+    // Por ejemplo, la copia de un texto cuyo original el autor editó después, o lo retenido por revisión previa.
+    PublicacionComunidad sinMotivo = publicacion(otro, "Consulta", "Hola a todos", EstadoModeracion.PENDIENTE);
+
+    mockMvc.perform(get(BASE + "/en-revision").with(como(moderador)))
+      .andExpect(jsonPath("$[?(@.id == " + sinMotivo.getIdPublicacion() + ")].motivos[0]")
+        .value(hasItem(ModeracionComunidadService.MOTIVO_SIN_SENAL_ACTUAL)));
   }
 
   @Test

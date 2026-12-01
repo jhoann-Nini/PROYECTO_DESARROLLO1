@@ -88,6 +88,10 @@ public class ModeracionComunidadService {
 
   // ---------- Cola de revisión ----------
 
+  /** Retenido sin que el recálculo encuentre hoy un motivo (texto original editado, revisión previa del autor). */
+  public static final String MOTIVO_SIN_SENAL_ACTUAL =
+    "Retenido para revisión; hoy no se detecta un motivo (el autor está en revisión previa o se editó el texto original)";
+
   @Transactional(readOnly = true)
   public List<ElementoRevisionComunidadResponse> colaEnRevision(Jwt jwt) {
     moderador(jwt);
@@ -117,7 +121,9 @@ public class ModeracionComunidadService {
   /** Las señales de comportamiento (fase 4) se suman a los motivos y elevan el riesgo a MEDIO como mínimo. */
   private static ResultadoModeracion conSenales(ResultadoModeracion analisis, List<String> senalesDetectadas) {
     if (senalesDetectadas.isEmpty()) {
-      return analisis;
+      // Sigue retenido: la cola no debe mostrarlo sin explicación.
+      return analisis.motivos().isEmpty()
+        ? new ResultadoModeracion(analisis.riesgo(), List.of(MOTIVO_SIN_SENAL_ACTUAL)) : analisis;
     }
     LinkedHashSet<String> motivos = new LinkedHashSet<>(analisis.motivos());
     motivos.addAll(senalesDetectadas);

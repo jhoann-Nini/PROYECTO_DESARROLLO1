@@ -31,7 +31,18 @@ falló y lo que no se pudo probar.
    Si `node_modules` falta o está desactualizado, **pide permiso** antes de `npm ci`.
 4. **Huecos conocidos**: si el cambio toca triggers o funciones SQL, indica que H2 no los
    ejecuta y que hace falta Docker (`ReporteResenaPostgresIntegrationTest`) o una prueba
-   manual en un PostgreSQL local.
+   en un PostgreSQL local. Toda la suite del backend pasa también contra un PostgreSQL local
+   con las migraciones (base desechable creada con `pg_dump -s`); para correrla:
+   `./mvnw test '-Dtest=!*Concurrencia*' -Dspring.datasource.url=jdbc:postgresql://127.0.0.1:<puerto>/<base>
+   -Dspring.datasource.username=postgres -Dspring.datasource.password=… -Dspring.datasource.driver-class-name=org.postgresql.Driver
+   -Dspring.jpa.hibernate.ddl-auto=validate -Dspring.datasource.hikari.maximum-pool-size=2
+   -Dspring.datasource.hikari.minimum-idle=0`.
+   - `ddl-auto=validate` es obligatorio: sin él, Hibernate rehace las tablas y borra los triggers.
+   - El pool pequeño evita agotar las 100 conexiones del PostgreSQL local: cada contexto de
+     Spring en caché abre el suyo («too many clients already» hace fallar suites enteras).
+   - Las `*Concurrencia*` confirman datos: van aparte, en otra base desechable.
+   - Una prueba nueva no debe suponer la base vacía ni crear datos que los triggers rechacen
+     (ver la skill `moderacion-inteligente`).
 5. **Documentación**: comprueba que se actualizó lo afectado (`proyectos/docs/api.md`,
    `proyectos/docs/modelo-datos.md`, `proyectos/frontend/docs/*.md`, documentos de fase).
 6. **Ruido de herramientas**: si aparece en el diff el bloque que `next dev` regenera en

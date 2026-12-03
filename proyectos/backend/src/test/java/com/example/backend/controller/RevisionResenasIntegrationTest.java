@@ -277,9 +277,13 @@ class RevisionResenasIntegrationTest {
         return usuarioRepository.save(u);
     }
 
+    /** Reseñas creadas en esta prueba: la primera va en {@code producto} y las demás en productos nuevos. */
+    private int resenasCreadas;
+
     private Resena resena(String comentario, EstadoModeracion estado) {
         Resena r = new Resena();
-        r.setProducto(producto);
+        // En PostgreSQL, uk_resena_usuario_producto_activa admite una sola reseña activa por usuario y producto.
+        r.setProducto(resenasCreadas++ == 0 ? producto : otroProducto());
         r.setUsuario(autor);
         r.setComentario(comentario);
         r.setPuntuacion(4);
@@ -287,5 +291,16 @@ class RevisionResenasIntegrationTest {
         r.setEstadoModeracion(estado);
         r.setFechaCreacion(LocalDateTime.now());
         return resenaRepository.saveAndFlush(r);
+    }
+
+    private Producto otroProducto() {
+        Producto otro = new Producto();
+        otro.setNombre("Producto revision " + UUID.randomUUID());
+        otro.setDescripcion("Producto de prueba");
+        otro.setCategoria(producto.getCategoria());
+        otro.setMarca(producto.getMarca());
+        otro.setPrecioReferencia(new BigDecimal("1000000"));
+        otro.setEstado(true);
+        return productoRepository.save(otro);
     }
 }

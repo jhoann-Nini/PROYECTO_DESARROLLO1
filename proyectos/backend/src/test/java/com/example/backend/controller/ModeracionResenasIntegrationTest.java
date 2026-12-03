@@ -214,13 +214,19 @@ class ModeracionResenasIntegrationTest {
         resenaReportada2.setPuntuacion(2);
         resenaReportada2.setEstado(true);
         resenaReportada2.setOcultaPorReportes(false);
+        // Ocultamiento humano completo: chk_resena_ocultamiento_manual_coherente exige moderador, fecha y motivo.
         resenaReportada2.setOcultaPorModeracion(true);
+        resenaReportada2.setModeradaPor(usuarioModerador);
+        resenaReportada2.setFechaModeracion(LocalDateTime.now().minusMinutes(30));
+        resenaReportada2.setMotivoModeracion("Lenguaje inapropiado");
         resenaReportada2.setFechaCreacion(LocalDateTime.now().minusHours(1));
         resenaReportada2 = resenaRepository.save(resenaReportada2);
 
         resenaLimpiaSinReportes = new Resena();
         resenaLimpiaSinReportes.setProducto(producto1);
-        resenaLimpiaSinReportes.setUsuario(autor);
+        // Otra persona: en PostgreSQL, uk_resena_usuario_producto_activa admite una sola reseña activa por
+        // usuario y producto, y el autor ya tiene resenaReportada1 en producto1.
+        resenaLimpiaSinReportes.setUsuario(usuarioNormal);
         resenaLimpiaSinReportes.setComentario("Excelente producto, sin ningun reporte ni queja");
         resenaLimpiaSinReportes.setPuntuacion(5);
         resenaLimpiaSinReportes.setEstado(true);
@@ -265,10 +271,29 @@ class ModeracionResenasIntegrationTest {
         r.setUsuario(reportante);
         r.setMotivo(motivo);
         r.setDescripcion(descripcion);
+        // Máquina de estados de la 010/011 (PostgreSQL): el reporte nace PENDIENTE, pasa a EN_REVISION con
+        // responsable y fecha de inicio, y la decisión final lleva fecha y notas.
+        r.setEstado(EstadoReporte.PENDIENTE);
+        LocalDateTime inicio = LocalDateTime.now().minusMinutes(10);
+        r.setFechaCreacion(inicio.minusMinutes(5));
+        r.setFechaActualizacion(inicio.minusMinutes(5));
+        r = reporteResenaRepository.saveAndFlush(r);
+        if (estado == EstadoReporte.PENDIENTE) {
+            return r;
+        }
+        r.setEstado(EstadoReporte.EN_REVISION);
+        r.setResponsable(usuarioModerador);
+        r.setFechaInicioRevision(inicio);
+        r.setFechaActualizacion(inicio);
+        r = reporteResenaRepository.saveAndFlush(r);
+        if (estado == EstadoReporte.EN_REVISION) {
+            return r;
+        }
         r.setEstado(estado);
-        r.setFechaCreacion(LocalDateTime.now());
-        r.setFechaActualizacion(LocalDateTime.now());
-        return reporteResenaRepository.save(r);
+        r.setFechaRevision(inicio.plusMinutes(1));
+        r.setNotasRevision("Revisado por moderación");
+        r.setFechaActualizacion(inicio.plusMinutes(1));
+        return reporteResenaRepository.saveAndFlush(r);
     }
 
     // =========================================================================
@@ -603,7 +628,7 @@ class ModeracionResenasIntegrationTest {
         // resenaReportada1 ya tiene 2 reportes PENDIENTE en setUp().
         // Agregamos un tercer reporte con estado ACEPTADO a la misma resenaReportada1.
         Usuario reportante3 = crearUsuario("Reportante 3", rolUsuario, true);
-        crearReporte(resenaReportada1, reportante3, "contenido-inapropiado", "Reporte ya evaluado y aceptado", EstadoReporte.ACEPTADO);
+        crearReporte(resenaReportada1, reportante3, "otro", "Reporte ya evaluado y aceptado", EstadoReporte.ACEPTADO);
 
         // 1. Consulta con filtro estado=PENDIENTE
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")

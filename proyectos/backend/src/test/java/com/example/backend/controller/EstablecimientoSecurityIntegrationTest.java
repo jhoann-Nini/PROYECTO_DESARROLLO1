@@ -1,6 +1,7 @@
 package com.example.backend.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItems;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -329,10 +330,15 @@ class EstablecimientoSecurityIntegrationTest {
     @DisplayName("Administrador activo puede consultar todos los establecimientos activos")
     void administradorPuedeConsultarTodosLosEstablecimientos() throws Exception {
         Usuario admin = crearUsuario("admin_establecimientos@test.com", rolAdmin, true);
+        // La base puede tener otros establecimientos activos (PostgreSQL local): todos, incluidos los dos de la prueba.
+        long activos = establecimientoRepository.findAll().stream().filter(e -> Boolean.TRUE.equals(e.getEstado())).count();
 
         mockMvc.perform(get("/api/representante/establecimientos")
                         .header("Authorization", "Bearer " + generarToken(admin)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2));
+                .andExpect(jsonPath("$.length()").value((int) activos))
+                .andExpect(jsonPath("$[*].idEstablecimiento", hasItems(
+                        establecimientoUno.getIdEstablecimiento().intValue(),
+                        establecimientoDos.getIdEstablecimiento().intValue())));
     }
 }

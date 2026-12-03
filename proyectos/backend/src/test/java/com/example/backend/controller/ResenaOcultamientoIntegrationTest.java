@@ -149,9 +149,30 @@ class ResenaOcultamientoIntegrationTest {
         r.setPuntuacion(puntuacion);
         r.setEstado(estado);
         r.setOcultaPorReportes(false);
-        r.setOcultaPorModeracion(ocultaPorModeracion);
         r.setFechaCreacion(LocalDateTime.now());
+        if (ocultaPorModeracion) {
+            ocultarManualmente(r);
+        }
         return resenaRepository.save(r);
+    }
+
+    /**
+     * Ocultamiento humano completo: chk_resena_ocultamiento_manual_coherente (PostgreSQL) exige moderador, fecha y
+     * motivo junto con la bandera.
+     */
+    /** Reversión completa: la restricción exige limpiar moderador, fecha y motivo junto con la bandera. */
+    private void desocultar(Resena r) {
+        r.setOcultaPorModeracion(false);
+        r.setModeradaPor(null);
+        r.setFechaModeracion(null);
+        r.setMotivoModeracion(null);
+    }
+
+    private void ocultarManualmente(Resena r) {
+        r.setOcultaPorModeracion(true);
+        r.setModeradaPor(usuario2);
+        r.setFechaModeracion(LocalDateTime.now());
+        r.setMotivoModeracion("Incumple las normas de la comunidad");
     }
 
     @Test
@@ -196,7 +217,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.promedioPuntuacion").value(3.0));
 
         // Se oculta la reseña por moderación (ocultaPorModeracion = true)
-        resenaSpam.setOcultaPorModeracion(true);
+        ocultarManualmente(resenaSpam);
         resenaRepository.saveAndFlush(resenaSpam);
 
         // El promedio ahora debe calcularse solo con la reseña visible (promedio = 5.0, cantidad = 1)
@@ -247,7 +268,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
         // El moderador restaura la reseña: ocultaPorModeracion pasa a false
-        resena.setOcultaPorModeracion(false);
+        desocultar(resena);
         resenaRepository.saveAndFlush(resena);
 
         // Ahora reaparece públicamente
@@ -279,7 +300,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
         // Aunque se confirme ocultaPorModeracion = false explícitamente
-        resena.setOcultaPorModeracion(false);
+        desocultar(resena);
         resenaRepository.saveAndFlush(resena);
 
         mockMvc.perform(get("/api/resenas"))

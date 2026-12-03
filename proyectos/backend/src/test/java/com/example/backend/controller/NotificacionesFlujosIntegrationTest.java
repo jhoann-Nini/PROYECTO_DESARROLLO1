@@ -61,7 +61,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
 
     decidirRespuesta(moderador, r, "aprobar").andExpect(status().isOk());
 
-    assertThat(de(autor)).singleElement().extracting(Notificacion::getIdRespuesta).isEqualTo(r);
+    assertThat(de(autor)).singleElement().extracting(n -> n.getIdRespuesta()).isEqualTo(r);
   }
 
   @Test
@@ -80,7 +80,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
     mockMvc.perform(put("/api/moderacion/comunidad/apelaciones/" + apelacion + "/aceptar").with(como(moderadora2)))
       .andExpect(status().isOk());
 
-    assertThat(de(autor)).singleElement().extracting(Notificacion::getIdRespuesta).isEqualTo(r);
+    assertThat(de(autor)).singleElement().extracting(n -> n.getIdRespuesta()).isEqualTo(r);
   }
 
   @Test
@@ -88,7 +88,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
     // Carla participa en el hilo y activó la actividad del hilo.
     idRespuesta(usuarioConActividad(), hilo, "Yo también tengo esa duda");
     long r = idRespuesta(otro, hilo, "Buena pregunta");
-    assertThat(deCarla()).singleElement().extracting(Notificacion::getCantidad).isEqualTo(1);
+    assertThat(deCarla()).singleElement().extracting(n -> n.getCantidad()).isEqualTo(1);
 
     // Editarla con un insulto la devuelve a revisión; aprobarla otra vez no es una respuesta nueva.
     mockMvc.perform(put("/api/comunidad/respuestas/" + r).with(como(otro)).contentType(MediaType.APPLICATION_JSON)
@@ -96,7 +96,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(status().isOk());
     decidirRespuesta(moderador, r, "aprobar").andExpect(status().isOk());
 
-    assertThat(deCarla()).singleElement().extracting(Notificacion::getCantidad).isEqualTo(1);
+    assertThat(deCarla()).singleElement().extracting(n -> n.getCantidad()).isEqualTo(1);
   }
 
   @Test
@@ -127,7 +127,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
     meGusta(otro, true);
     meGusta(otro, true);
 
-    assertThat(de(autor)).singleElement().extracting(Notificacion::getCantidad).isEqualTo(1);
+    assertThat(de(autor)).singleElement().extracting(n -> n.getCantidad()).isEqualTo(1);
   }
 
   @Test
@@ -136,7 +136,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
     meGusta(otro, false);
     meGusta(otro, true);
 
-    assertThat(de(autor)).singleElement().extracting(Notificacion::getCantidad).isEqualTo(2);
+    assertThat(de(autor)).singleElement().extracting(n -> n.getCantidad()).isEqualTo(2);
   }
 
   @Test
@@ -163,7 +163,7 @@ class NotificacionesFlujosIntegrationTest extends ComunidadIntegrationTestBase {
     resolver(moderador, r1, "aceptar", "{\"justificacion\":\"Es spam\",\"accion\":\"NINGUNA\"}");
     resolver(moderador, r2, "rechazar", "{\"justificacion\":\"No incumple\"}");
 
-    assertThat(de(otro)).extracting(Notificacion::getIdReporte).containsExactlyInAnyOrder(r1, r2);
+    assertThat(de(otro)).extracting(n -> n.getIdReporte()).containsExactlyInAnyOrder(r1, r2);
     assertThat(de(otro)).allSatisfy(n -> {
       assertThat(n.getTipo()).isEqualTo(TipoNotificacion.REPORTE_RESUELTO);
       assertThat(n.getIdActor()).isNull();

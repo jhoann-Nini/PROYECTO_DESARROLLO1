@@ -560,8 +560,8 @@ class ModeracionAccionesIntegrationTest {
             // Tres reportes no ocultan automáticamente una reseña que sigue publicada.
             Resena resena = crearResena("Reseña reportada y visible", true, false, false);
             ReporteResena rep1 = crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioAdmin);
-            ReporteResena rep2 = crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
-            ReporteResena rep3 = crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
+            crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
+            crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
 
             // Admin rechaza rep1; el estado del reporte cambia, no la visibilidad de la reseña.
             mockMvc.perform(put("/api/moderacion/reportes/" + rep1.getIdReporte() + "/rechazar")
@@ -579,9 +579,9 @@ class ModeracionAccionesIntegrationTest {
         @DisplayName("Rechazar reportes en lote no altera la visibilidad")
         void rechazarReportesEnLoteExitoso() throws Exception {
             Resena resena = crearResena("Reseña reportada y visible en revisión", true, false, false);
-            ReporteResena rep1 = crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioAdmin);
-            ReporteResena rep2 = crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
-            ReporteResena rep3 = crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
+            crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioAdmin);
+            crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
+            crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/rechazar-reportes")
                             .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))

@@ -51,6 +51,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class ReporteResenaPostgresIntegrationTest {
 
     @Container
+    @SuppressWarnings("resource")
     static GenericContainer<?> postgres = new GenericContainer<>("postgres:latest")
             .withExposedPorts(5432)
             .withEnv("POSTGRES_DB", "testdb_reportes")

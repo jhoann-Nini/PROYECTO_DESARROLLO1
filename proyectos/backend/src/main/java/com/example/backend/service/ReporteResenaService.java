@@ -557,6 +557,9 @@ public class ReporteResenaService {
         if (resena.getEstadoModeracion() != EstadoModeracion.PUBLICADA) {
             throw new ConflictException("Solo se pueden retirar reseñas publicadas.");
         }
+        if (reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(idResena).isEmpty()) {
+            throw new ConflictException("Solo se puede retirar una reseña que tenga reportes asociados.");
+        }
 
         LocalDateTime ahora = LocalDateTime.now();
         ResenaModeracionAuditoria evento = new ResenaModeracionAuditoria();

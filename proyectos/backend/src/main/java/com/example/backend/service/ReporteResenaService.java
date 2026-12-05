@@ -7,6 +7,7 @@ import com.example.backend.dto.ReporteResenaDecisionAuditoriaResponse;
 import com.example.backend.dto.ReporteResenaItemResponse;
 import com.example.backend.dto.ResenaReportadaResponse;
 import com.example.backend.entity.EstadoReporte;
+import com.example.backend.entity.EstadoModeracion;
 import com.example.backend.entity.ReporteResena;
 import com.example.backend.entity.ReporteResenaDecisionAuditoria;
 import com.example.backend.entity.Resena;
@@ -517,6 +518,62 @@ public class ReporteResenaService {
 
         List<ReporteResena> reportes = reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(idResena);
         return toResenaReportadaResponse(resena, reportes);
+    }
+
+    /**
+     * TEC-163: Retira logicamente una reseña publicada por decisión humana.
+     * La acción es irreversible desde el flujo de moderación; conserva la fila,
+     * los reportes y el historial, y registra motivo, moderador y texto revisado.
+     */
+    @Transactional
+    public void retirarResena(Long idResena, AccionModeracionRequest request, Jwt jwt) {
+        if (idResena == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El ID de la reseña es obligatorio.");
+        }
+        String motivo = request != null && request.motivo() != null ? request.motivo().trim() : "";
+        if (motivo.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "La justificación es obligatoria para retirar una reseña.");
+        }
+        if (motivo.length() > 2000) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "La justificación no puede superar 2000 caracteres.");
+        }
+
+        Usuario actor = usuarioService.obtenerUsuarioDesdeJwt(jwt);
+        validarUsuarioActivo(actor);
+        validarPermisoModeracion(actor);
+
+        Resena resena = resenaRepository.findByIdForModeration(idResena)
+                .orElseThrow(() -> new ResourceNotFoundException("Reseña no encontrada con id " + idResena));
+
+        if (resena.getUsuario().getIdUsuario().equals(actor.getIdUsuario())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "No puedes retirar tu propia reseña.");
+        }
+        if (!Boolean.TRUE.equals(resena.getEstado())) {
+            throw new ConflictException("La reseña ya fue retirada o eliminada y no puede retirarse nuevamente.");
+        }
+        if (resena.getEstadoModeracion() != EstadoModeracion.PUBLICADA) {
+            throw new ConflictException("Solo se pueden retirar reseñas publicadas.");
+        }
+
+        LocalDateTime ahora = LocalDateTime.now();
+        ResenaModeracionAuditoria evento = new ResenaModeracionAuditoria();
+        evento.setComentarioRevisado(resena.getComentario());
+        evento.setResena(resena);
+        evento.setModerador(actor);
+        evento.setAccion("RETIRAR");
+        evento.setMotivo(motivo);
+        evento.setFechaEvento(ahora);
+        moderacionAuditoriaRepository.saveAndFlush(evento);
+
+        // Borrado lógico: no se elimina físicamente la fila ni su trazabilidad.
+        resena.setEstado(false);
+        resena.setModeradaPor(actor);
+        resena.setFechaModeracion(ahora);
+        resena.setMotivoModeracion(motivo);
+        resenaRepository.saveAndFlush(resena);
     }
 
     /**

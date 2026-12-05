@@ -842,7 +842,7 @@ class ModeracionResenasIntegrationTest {
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""{"motivo":"Segundo intento"}"""))
+                        .content("{\"motivo\":\"Segundo intento\"}"))
                 .andExpect(status().isConflict());
         assertEquals(1, resenaModeracionAuditoriaRepository
                 .findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(resenaReportada1.getIdResena()).size());
@@ -856,7 +856,7 @@ class ModeracionResenasIntegrationTest {
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""{"motivo":"   "}"""))
+                        .content("{\"motivo\":\"   \"}"))
                 .andExpect(status().isBadRequest());
 
         mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
@@ -864,7 +864,7 @@ class ModeracionResenasIntegrationTest {
                                 .subject(usuarioNormal.getSupabaseUid())
                                 .claim("email", usuarioNormal.getCorreo())))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("""{"motivo":"No tengo permiso"}"""))
+                        .content("{\"motivo\":\"No tengo permiso\"}"))
                 .andExpect(status().isForbidden());
 
         assertTrue(resenaRepository.findById(resenaReportada1.getIdResena()).orElseThrow().getEstado());

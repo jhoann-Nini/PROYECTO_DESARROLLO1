@@ -77,7 +77,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(hija);
 
-    assertThat(de(autor)).extracting(Notificacion::getTipo).containsExactly(TipoNotificacion.RESPUESTA_RESPUESTA);
+    assertThat(de(autor)).extracting(n -> n.getTipo()).containsExactly(TipoNotificacion.RESPUESTA_RESPUESTA);
   }
 
   @Test
@@ -90,9 +90,9 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(hermana);
 
-    assertThat(de(carla)).extracting(Notificacion::getTipo).containsExactly(TipoNotificacion.RESPUESTA_RESPUESTA);
+    assertThat(de(carla)).extracting(n -> n.getTipo()).containsExactly(TipoNotificacion.RESPUESTA_RESPUESTA);
     assertThat(de(otro)).isEmpty();
-    assertThat(de(autor)).extracting(Notificacion::getTipo).containsExactly(TipoNotificacion.RESPUESTA_PUBLICACION);
+    assertThat(de(autor)).extracting(n -> n.getTipo()).containsExactly(TipoNotificacion.RESPUESTA_PUBLICACION);
   }
 
   @Test
@@ -196,7 +196,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     assertThat(de(autor)).hasSize(2);
     assertThat(de(autor)).filteredOn(n -> !n.isLeida()).singleElement()
-      .extracting(Notificacion::getCantidad).isEqualTo(1);
+      .extracting(n -> n.getCantidad()).isEqualTo(1);
   }
 
   @Test
@@ -268,7 +268,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(respuesta(otro, null, null, EstadoModeracion.PUBLICADA));
 
-    assertThat(de(autor)).extracting(Notificacion::getTipo).containsExactly(TipoNotificacion.ACTIVIDAD_HILO);
+    assertThat(de(autor)).extracting(n -> n.getTipo()).containsExactly(TipoNotificacion.ACTIVIDAD_HILO);
   }
 
   @Test
@@ -278,7 +278,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
 
     notificaciones.respuestaVisible(respuesta(otro, madre, null, EstadoModeracion.PUBLICADA));
 
-    assertThat(de(autor)).extracting(Notificacion::getTipo).containsExactly(TipoNotificacion.RESPUESTA_PUBLICACION);
+    assertThat(de(autor)).extracting(n -> n.getTipo()).containsExactly(TipoNotificacion.RESPUESTA_PUBLICACION);
   }
 
   // ---------- Ayudas ----------

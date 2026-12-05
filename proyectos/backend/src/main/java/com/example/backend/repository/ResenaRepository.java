@@ -143,21 +143,16 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
     "ORDER BY AVG(r.puntuacion) DESC, COUNT(r.idResena) DESC, r.producto.idProducto ASC")
   List<ValoracionStats> findMejorValoradosStats(Pageable pageable);
 
-  // Promedio público de valoraciones.
-  @Query("SELECT AVG(r.puntuacion) FROM Resena r " +
+  // Promedio y cantidad públicos en una sola sentencia: ambos valores comparten
+  // el mismo snapshot de la base de datos durante transiciones de moderación.
+  @Query("SELECT new com.example.backend.dto.ValoracionPublicaStats(:idProducto, AVG(r.puntuacion), COUNT(r.idResena)) " +
+    "FROM Resena r " +
     "WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA")
-  Double findPromedioByProducto(@Param("idProducto") Long idProducto);
-
-  // Cantidad de reseñas públicas.
-  @Query("SELECT COUNT(r) FROM Resena r " +
-    "WHERE r.producto.idProducto = :idProducto " +
-    "AND r.estado = true " +
-    "AND r.ocultaPorModeracion = false " +
-    "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA")
-  Long countByProducto(@Param("idProducto") Long idProducto);
+  com.example.backend.dto.ValoracionPublicaStats findStatsPublicasByProducto(
+    @Param("idProducto") Long idProducto);
 
   // Control de límite por hora: cuenta también las reseñas pendientes.
   @Query("SELECT COUNT(r) FROM Resena r " +

@@ -262,6 +262,63 @@ class RevisionResenasIntegrationTest {
     }
 
     @Test
+    @DisplayName("Ocultar, restaurar y retirar una reseña recalcula indicadores sin duplicarla")
+    void ocultarRestaurarYRetirarActualizaIndicadores() throws Exception {
+        Resena publicada = resena("Muy buen producto", EstadoModeracion.PUBLICADA);
+        String statsUrl = "/api/productos/" + producto.getIdProducto() + "/valoracion-stats";
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
+
+        mockMvc.perform(put("/api/moderacion/resenas/" + publicada.getIdResena() + "/ocultar")
+                        .with(como(moderador))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\\"motivo\\":\\"Ocultamiento de prueba TEC-207\\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(0));
+
+        mockMvc.perform(put("/api/moderacion/resenas/" + publicada.getIdResena() + "/publicar")
+                        .with(como(moderador))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\\"motivo\\":\\"Restauración de prueba TEC-207\\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1));
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .delete("/api/resenas/" + publicada.getIdResena()).with(como(autor)))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(0));
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
     @DisplayName("Rechazar exige justificación, marca RECHAZADA y audita")
     void rechazarExigeJustificacion() throws Exception {
         Resena pendiente = resena("eres un idiota", EstadoModeracion.PENDIENTE);

@@ -796,5 +796,90 @@ class ModeracionResenasIntegrationTest {
         assertEquals(usuarioModerador.getIdUsuario(), historial.get(1).getModerador().getIdUsuario());
     }
 
+    @Test
+    @DisplayName("TEC-163: retirar una reseña publicada aplica borrado lógico y registra motivo, moderador y texto revisado")
+    void retirarResenaPublicadaQuedaAuditadoYSaleDeEstadisticas() throws Exception {
+        long cantidadPublicaAntes = resenaRepository.countByProducto(producto1.getIdProducto());
+        long auditoriasAntes = resenaModeracionAuditoriaRepository.count();
+        int reportesAntes = reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(
+                resenaReportada1.getIdResena()).size();
+
+        mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"motivo":"Incumplimiento confirmado de las normas de la comunidad"}
+                                """))
+                .andExpect(status().isNoContent());
+
+        Resena retirada = resenaRepository.findById(resenaReportada1.getIdResena()).orElseThrow();
+        assertFalse(retirada.getEstado(), "El retiro debe ser un borrado lógico.");
+        assertEquals(usuarioModerador.getIdUsuario(), retirada.getModeradaPor().getIdUsuario());
+        assertEquals("Incumplimiento confirmado de las normas de la comunidad", retirada.getMotivoModeracion());
+
+        mockMvc.perform(get("/api/resenas"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idResena",
+                        not(hasItem(resenaReportada1.getIdResena().intValue()))));
+        assertEquals(cantidadPublicaAntes - 1,
+                resenaRepository.countByProducto(producto1.getIdProducto()));
+
+        assertEquals(reportesAntes, reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(
+                resenaReportada1.getIdResena()).size());
+        var historial = resenaModeracionAuditoriaRepository
+                .findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(resenaReportada1.getIdResena());
+        assertEquals(1, historial.size());
+        assertEquals(auditoriasAntes + 1, resenaModeracionAuditoriaRepository.count());
+        assertEquals("RETIRAR", historial.get(0).getAccion());
+        assertEquals("Incumplimiento confirmado de las normas de la comunidad", historial.get(0).getMotivo());
+        assertEquals(usuarioModerador.getIdUsuario(), historial.get(0).getModerador().getIdUsuario());
+        assertEquals(resenaReportada1.getComentario(), historial.get(0).getComentarioRevisado());
+
+        mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"motivo\":\"Segundo intento\"}"))
+                .andExpect(status().isConflict());
+        assertEquals(1, resenaModeracionAuditoriaRepository
+                .findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(resenaReportada1.getIdResena()).size());
+    }
+
+    @Test
+    @DisplayName("TEC-163: retirar una reseña exige motivo y rol de moderación activo")
+    void retirarResenaExigeMotivoYPermisoModeracion() throws Exception {
+        mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"motivo\":\"   \"}"))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioNormal.getSupabaseUid())
+                                .claim("email", usuarioNormal.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"motivo\":\"No tengo permiso\"}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaLimpiaSinReportes.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"motivo\":\"No está reportada\"}"))
+                .andExpect(status().isConflict());
+
+        assertTrue(resenaRepository.findById(resenaReportada1.getIdResena()).orElseThrow().getEstado());
+        assertTrue(resenaRepository.findById(resenaLimpiaSinReportes.getIdResena()).orElseThrow().getEstado());
+        assertEquals(0, resenaModeracionAuditoriaRepository
+                .findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(resenaReportada1.getIdResena()).size());
+    }
+
 }
 

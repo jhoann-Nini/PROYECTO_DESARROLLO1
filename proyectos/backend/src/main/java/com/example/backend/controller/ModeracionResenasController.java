@@ -99,6 +99,22 @@ public class ModeracionResenasController {
     }
 
     /**
+     * TEC-163: Retira logicamente una reseña publicada por incumplimiento confirmado.
+     * Requiere motivo obligatorio; la decisión queda en el historial append-only.
+     */
+    @RequestMapping(
+            value = "/api/moderacion/resenas/{idResena}/retirar",
+            method = {RequestMethod.POST}
+    )
+    public org.springframework.http.ResponseEntity<Void> retirarResena(
+            @PathVariable Long idResena,
+            @Valid @RequestBody(required = false) AccionModeracionRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        reporteResenaService.retirarResena(idResena, request, jwt);
+        return org.springframework.http.ResponseEntity.noContent().build();
+    }
+
+    /**
      * S2-43: Rechaza en lote los reportes en revisión de una reseña.
      * Resolver reportes no altera la visibilidad; ocultar requiere una acción humana explícita.
      */

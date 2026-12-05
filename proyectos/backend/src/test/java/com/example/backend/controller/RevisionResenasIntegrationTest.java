@@ -179,6 +179,89 @@ class RevisionResenasIntegrationTest {
     }
 
     @Test
+    @DisplayName("Aprobar una reseña actualiza promedio, conteo y rankings sin duplicarla")
+    void aprobarActualizaEstadisticasSinDuplicar() throws Exception {
+        Resena pendiente = resena("Visita www.ejemplo.com", EstadoModeracion.PENDIENTE);
+        String statsUrl = "/api/productos/" + producto.getIdProducto() + "/valoracion-stats";
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(0));
+
+        mockMvc.perform(put(BASE + "/" + pendiente.getIdResena() + "/revision/aprobar").with(como(moderador)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estadoModeracion").value("PUBLICADA"));
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idProducto").value(producto.getIdProducto()))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$[0].promedioPuntuacion").value(4.0));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idProducto").value(producto.getIdProducto()))
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1));
+
+        // Una segunda aprobación debe ser rechazada y no sumar otra valoración.
+        mockMvc.perform(put(BASE + "/" + pendiente.getIdResena() + "/revision/aprobar").with(como(moderador)))
+                .andExpect(status().isConflict());
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
+    }
+
+    @Test
+    @DisplayName("Editar una reseña publicada la devuelve a pendiente y la excluye hasta su aprobación")
+    void editarPublicadaLaExcluyeHastaNuevaAprobacion() throws Exception {
+        Resena publicada = resena("Muy buen producto", EstadoModeracion.PUBLICADA);
+        String statsUrl = "/api/productos/" + producto.getIdProducto() + "/valoracion-stats";
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
+
+        mockMvc.perform(put("/api/resenas/" + publicada.getIdResena()).with(como(autor))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\\"comentario\\":\\"Visita www.ejemplo.com\\",\\"puntuacion\\":3}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(0));
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+
+        mockMvc.perform(put(BASE + "/" + publicada.getIdResena() + "/revision/aprobar").with(como(moderador)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estadoModeracion").value("PUBLICADA"));
+
+        mockMvc.perform(get(statsUrl))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(3.0));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1));
+    }
+
+    @Test
     @DisplayName("Rechazar exige justificación, marca RECHAZADA y audita")
     void rechazarExigeJustificacion() throws Exception {
         Resena pendiente = resena("eres un idiota", EstadoModeracion.PENDIENTE);

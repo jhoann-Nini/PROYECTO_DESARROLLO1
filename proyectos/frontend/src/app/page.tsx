@@ -319,6 +319,12 @@ export default function Home() {
     }
   }, []);
 
+  // Los rankings públicos dependen de las reseñas publicadas; refrescarlos tras
+  // cualquier mutación evita conservar posiciones calculadas con datos anteriores.
+  const recargarRankingsResenas = useCallback(async () => {
+    await Promise.all([cargarMejorValorados(), cargarMasComentados()]);
+  }, [cargarMejorValorados, cargarMasComentados]);
+
   const cargarOfertas = useCallback(async () => {
     setCargandoOfertas(true);
     setErrorOfertas(null);
@@ -642,7 +648,7 @@ export default function Home() {
           ? "Tu opinión fue publicada."
           : MENSAJE_RESENA_EN_REVISION,
       );
-      await cargarResenas();
+      await Promise.all([cargarResenas(), recargarRankingsResenas()]);
     } catch (err) {
       setErrorComentario(
         err instanceof Error
@@ -856,12 +862,14 @@ export default function Home() {
             if (!esResenaPublica(actualizada)) {
               setAvisoComentario(MENSAJE_RESENA_EDITADA_EN_REVISION);
             }
+            void recargarRankingsResenas();
           }}
-          onResenaEliminada={(idResena) =>
+          onResenaEliminada={(idResena) => {
             setResenas((previas) =>
               previas.filter((previa) => previa.idResena !== idResena),
-            )
-          }
+            );
+            void recargarRankingsResenas();
+          }}
         />
 
       </main>

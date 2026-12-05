@@ -799,7 +799,7 @@ class ModeracionResenasIntegrationTest {
     @Test
     @DisplayName("TEC-163: retirar una reseña publicada aplica borrado lógico y registra motivo, moderador y texto revisado")
     void retirarResenaPublicadaQuedaAuditadoYSaleDeEstadisticas() throws Exception {
-        long cantidadPublicaAntes = resenaRepository.countByProducto(producto1.getIdProducto());
+        long cantidadPublicaAntes = resenaRepository.findStatsPublicasByProducto(producto1.getIdProducto()).cantidadValoraciones();
         long auditoriasAntes = resenaModeracionAuditoriaRepository.count();
         int reportesAntes = reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(
                 resenaReportada1.getIdResena()).size();
@@ -824,7 +824,7 @@ class ModeracionResenasIntegrationTest {
                 .andExpect(jsonPath("$[*].idResena",
                         not(hasItem(resenaReportada1.getIdResena().intValue()))));
         assertEquals(cantidadPublicaAntes - 1,
-                resenaRepository.countByProducto(producto1.getIdProducto()));
+                resenaRepository.findStatsPublicasByProducto(producto1.getIdProducto()).cantidadValoraciones());
 
         assertEquals(reportesAntes, reporteResenaRepository.findByResenaIdResenaOrderByFechaCreacionDesc(
                 resenaReportada1.getIdResena()).size());

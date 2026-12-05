@@ -867,7 +867,16 @@ class ModeracionResenasIntegrationTest {
                         .content("{\"motivo\":\"No tengo permiso\"}"))
                 .andExpect(status().isForbidden());
 
+        mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaLimpiaSinReportes.getIdResena())
+                        .with(jwt().jwt(builder -> builder
+                                .subject(usuarioModerador.getSupabaseUid())
+                                .claim("email", usuarioModerador.getCorreo())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"motivo\":\"No está reportada\"}"))
+                .andExpect(status().isConflict());
+
         assertTrue(resenaRepository.findById(resenaReportada1.getIdResena()).orElseThrow().getEstado());
+        assertTrue(resenaRepository.findById(resenaLimpiaSinReportes.getIdResena()).orElseThrow().getEstado());
         assertEquals(0, resenaModeracionAuditoriaRepository
                 .findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(resenaReportada1.getIdResena()).size());
     }

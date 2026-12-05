@@ -231,7 +231,7 @@ class RevisionResenasIntegrationTest {
 
         mockMvc.perform(put("/api/resenas/" + publicada.getIdResena()).with(como(autor))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\\"comentario\\":\\"Visita www.ejemplo.com\\",\\"puntuacion\\":3}"))
+                        .content("{\"comentario\":\"Visita www.ejemplo.com\",\"puntuacion\":3}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
 
@@ -275,7 +275,7 @@ class RevisionResenasIntegrationTest {
         mockMvc.perform(put("/api/moderacion/resenas/" + publicada.getIdResena() + "/ocultar")
                         .with(como(moderador))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\\"motivo\\":\\"Ocultamiento de prueba TEC-207\\"}"))
+                        .content("{\"motivo\":\"Ocultamiento de prueba TEC-207\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(get(statsUrl))
@@ -285,7 +285,7 @@ class RevisionResenasIntegrationTest {
         mockMvc.perform(put("/api/moderacion/resenas/" + publicada.getIdResena() + "/publicar")
                         .with(como(moderador))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\\"motivo\\":\\"Restauración de prueba TEC-207\\"}"))
+                        .content("{\"motivo\":\"Restauración de prueba TEC-207\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(get(statsUrl))

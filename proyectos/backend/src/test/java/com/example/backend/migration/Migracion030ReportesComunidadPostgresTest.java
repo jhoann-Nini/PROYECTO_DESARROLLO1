@@ -91,6 +91,12 @@ class Migracion030ReportesComunidadPostgresTest {
      * sus triggers en el test.
      */
     private static void prepararEsquemaBase(Statement statement) throws Exception {
+        // El contenedor se comparte entre los métodos de prueba: cada uno parte
+        // de un esquema limpio y vuelve a ejecutar la migración real.
+        statement.execute("DROP SCHEMA public CASCADE");
+        statement.execute("CREATE SCHEMA public");
+        statement.execute("DROP ROLE IF EXISTS anon");
+        statement.execute("DROP ROLE IF EXISTS authenticated");
         statement.execute("CREATE ROLE anon");
         statement.execute("CREATE ROLE authenticated");
         statement.execute("""

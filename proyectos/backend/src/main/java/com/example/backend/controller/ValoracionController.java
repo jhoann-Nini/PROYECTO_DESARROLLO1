@@ -62,17 +62,16 @@ public class ValoracionController {
      */
     @GetMapping("/api/productos/{idProducto}/valoracion-stats")
     public ValoracionPublicaStats obtenerValoracionStats(@PathVariable Long idProducto) {
-        Double promedio = resenaRepository.findPromedioByProducto(idProducto);
-        Long cantidad = resenaRepository.countByProducto(idProducto);
-
-        Double promedioRedondeado = (promedio != null)
-                ? BigDecimal.valueOf(promedio).setScale(2, RoundingMode.HALF_UP).doubleValue()
+        ValoracionPublicaStats stats = resenaRepository.findStatsPublicasByProducto(idProducto);
+        Double promedioRedondeado = (stats.promedioPuntuacion() != null)
+                ? BigDecimal.valueOf(stats.promedioPuntuacion())
+                        .setScale(2, RoundingMode.HALF_UP).doubleValue()
                 : null;
 
         return new ValoracionPublicaStats(
                 idProducto,
                 promedioRedondeado,
-                cantidad != null ? cantidad : 0L
+                stats.cantidadValoraciones()
         );
     }
 }

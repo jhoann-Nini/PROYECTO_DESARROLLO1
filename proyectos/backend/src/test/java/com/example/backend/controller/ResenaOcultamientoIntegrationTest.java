@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.example.backend.entity.Categoria;
+import com.example.backend.entity.EstadoModeracion;
 import com.example.backend.entity.Marca;
 import com.example.backend.entity.Producto;
 import com.example.backend.entity.Resena;
@@ -225,6 +226,70 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(1))
                 .andExpect(jsonPath("$.promedioPuntuacion").value(5.0));
+    }
+
+    @Test
+    @DisplayName("Estadísticas y rankings excluyen reseñas pendientes y rechazadas")
+    void estadisticasYRankingsExcluyenResenasPendientesYRechazadas() throws Exception {
+        crearResena(productoA, usuario1, "Reseña publicada", 5, true, false);
+
+        Resena pendiente = crearResena(
+                productoA, usuario2, "Reseña pendiente", 1, true, false);
+        pendiente.setEstadoModeracion(EstadoModeracion.PENDIENTE);
+        resenaRepository.saveAndFlush(pendiente);
+
+        Resena rechazada = crearResena(
+                productoA, usuario3, "Reseña rechazada", 3, true, false);
+        rechazada.setEstadoModeracion(EstadoModeracion.RECHAZADA);
+        resenaRepository.saveAndFlush(rechazada);
+
+        mockMvc.perform(get("/api/productos/{id}/valoracion-stats", productoA.getIdProducto()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(5.0));
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
+                .andExpect(jsonPath("$[0].promedioPuntuacion").value(5.0))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1));
+    }
+
+    @Test
+    @DisplayName("Una reseña reportada pero no oculta sigue contando en las estadísticas públicas")
+    void resenaReportadaVisibleConservaAporteEstadistico() throws Exception {
+        Resena reportada = crearResena(
+                productoA, usuario1, "Reseña reportada pero visible", 2, true, false);
+        crearResena(productoA, usuario2, "Reseña visible sin reportes", 4, true, false);
+
+        // La marca histórica de reportes no equivale a una decisión humana de ocultamiento.
+        reportada.setOcultaPorReportes(true);
+        resenaRepository.saveAndFlush(reportada);
+
+        mockMvc.perform(get("/api/productos/{id}/valoracion-stats", productoA.getIdProducto()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(2))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(3.0));
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
+                .andExpect(jsonPath("$[0].promedioPuntuacion").value(3.0))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(2));
+
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
+                .andExpect(jsonPath("$[0].cantidadResenas").value(2));
     }
 
     @Test

@@ -333,7 +333,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
     r.setEstado(EstadoReporte.PENDIENTE);
     r = reporteRepository.saveAndFlush(r);
     Jwt jwtModerador = Jwt.withTokenValue("prueba").header("alg", "none")
-      .subject(moderador.getSupabaseUid()).claim("email", moderador.getCorreo()).build();
+      .subject(moderador.getSupabaseUid()).claim("email", moderador.getCorreo()).claim("email_verified", true).build();
     if (estado == EstadoReporte.ACEPTADO) {
       moderacionService.aceptar(jwtModerador, r.getIdReporte(),
         new ResolverReporteComunidadRequest("Es spam", "NINGUNA", null));

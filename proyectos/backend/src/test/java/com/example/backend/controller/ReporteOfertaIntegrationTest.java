@@ -138,8 +138,7 @@ class ReporteOfertaIntegrationTest {
     mockMvc.perform(post("/api/reportes/ofertas")
         .with(jwt().jwt(builder -> builder
           .subject(subject)
-          .claim("email", usuario.getCorreo())))
-          .claim("email_verified", true)
+          .claim("email", usuario.getCorreo()).claim("email_verified", true)))
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {
@@ -189,8 +188,7 @@ class ReporteOfertaIntegrationTest {
     mockMvc.perform(post("/api/reportes/ofertas")
         .with(jwt().jwt(builder -> builder
           .subject(subject)
-          .claim("email", usuario.getCorreo())))
-          .claim("email_verified", true)
+          .claim("email", usuario.getCorreo()).claim("email_verified", true)))
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {
@@ -210,8 +208,7 @@ class ReporteOfertaIntegrationTest {
     mockMvc.perform(post("/api/reportes/ofertas")
         .with(jwt().jwt(builder -> builder
           .subject(subject)
-          .claim("email", usuario.getCorreo())))
-          .claim("email_verified", true)
+          .claim("email", usuario.getCorreo()).claim("email_verified", true)))
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {

@@ -196,6 +196,7 @@ class ResenaSecurityIntegrationTest {
                 .subject(sub)
                 .audience(TEST_AUDIENCE)
                 .claim("email", email)
+                .claim("email_verified", true)
                 .claim("user_metadata", Map.of("full_name", "Usuario Resenas Test"))
                 .issueTime(new Date())
                 .expirationTime(new Date(System.currentTimeMillis() + 3600000))

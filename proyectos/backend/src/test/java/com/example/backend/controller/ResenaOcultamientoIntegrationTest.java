@@ -386,6 +386,7 @@ class ResenaOcultamientoIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuario1.getSupabaseUid())
                                 .claim("email", usuario1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -429,6 +430,7 @@ class ResenaOcultamientoIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuario1.getSupabaseUid())
                                 .claim("email", usuario1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -463,6 +465,7 @@ class ResenaOcultamientoIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuario2.getSupabaseUid())
                                 .claim("email", usuario2.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

@@ -544,7 +544,7 @@ describe("RankingsHome", () => {
     const { rerender } = render(<RankingsHome {...props} />);
 
     expect(screen.getByText("Mejor valorados.")).toBeDefined();
-    expect(screen.getByText("Más comentados.")).toBeDefined();
+    expect(screen.getByText("Más reseñados.")).toBeDefined();
     expect(screen.getByText("Los más deseados.")).toBeDefined();
     expect(screen.getByText("Mejor Uno")).toBeDefined();
     expect(screen.getByText("Comentado Uno")).toBeDefined();
@@ -602,7 +602,7 @@ describe("RankingsHome", () => {
       <RankingsHome
         {...props}
         errorMejorValorados="Falló valoraciones"
-        errorMasComentados="Falló comentarios"
+        errorMasComentados="Falló reseñas"
         errorMasDeseados="Falló deseos"
       />,
     );
@@ -611,7 +611,7 @@ describe("RankingsHome", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reintentar valoraciones" }));
     expect(props.onReintentarMejorValorados).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: "Reintentar comentarios" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reintentar reseñas" }));
     expect(props.onReintentarMasComentados).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Reintentar deseos" }));

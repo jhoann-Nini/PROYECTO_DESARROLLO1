@@ -262,64 +262,68 @@ REVOKE ALL ON FUNCTION public.fn_validar_insert_resena_etiqueta() FROM PUBLIC, a
 REVOKE ALL ON FUNCTION public.fn_proteger_update_resena_etiqueta() FROM PUBLIC, anon, authenticated;
 
 -- 5. Etiquetas aprobadas (D2). La carga inicial no tiene autor: se desactiva
--- el trigger de alta solo durante este INSERT, dentro de la transaccion.
-ALTER TABLE public.etiqueta_experiencia DISABLE TRIGGER trg_validar_insert_etiqueta_experiencia;
-
-CREATE TEMP TABLE tmp_039_etiquetas (
-  categoria VARCHAR(100), aspecto VARCHAR(30), posicion SMALLINT, positiva VARCHAR(60), negativa VARCHAR(60)
-) ON COMMIT DROP;
-
-INSERT INTO tmp_039_etiquetas (categoria, aspecto, posicion, positiva, negativa)
-VALUES
-    ('Móviles', 'BATERIA', 1, 'Buena duración de batería', 'La batería dura poco'),
-    ('Móviles', 'CAMARA', 2, 'Buena cámara', 'Cámara decepcionante'),
-    ('Móviles', 'RENDIMIENTO', 3, 'Buen rendimiento', 'Se pone lento'),
-    ('Móviles', 'TEMPERATURA', 4, 'Se mantiene fresco', 'Se calienta'),
-    ('Móviles', 'CARGA', 5, 'Carga rápida', 'Carga lenta'),
-    ('Móviles', 'CONSTRUCCION', 6, 'Se siente resistente', 'Se siente frágil'),
-    ('Laptops / Portátiles', 'RENDIMIENTO', 1, 'Buen rendimiento', 'Se queda corto'),
-    ('Laptops / Portátiles', 'REFRIGERACION', 2, 'Buena refrigeración', 'Se calienta'),
-    ('Laptops / Portátiles', 'BATERIA', 3, 'Batería duradera', 'La batería dura poco'),
-    ('Laptops / Portátiles', 'TECLADO', 4, 'Teclado cómodo', 'Teclado incómodo'),
-    ('Laptops / Portátiles', 'RUIDO', 5, 'Silencioso', 'Ruidoso'),
-    ('Laptops / Portátiles', 'CONSTRUCCION', 6, 'Bien construido', 'Se siente frágil'),
-    ('Tablets', 'BATERIA', 1, 'Buena duración de batería', 'La batería dura poco'),
-    ('Tablets', 'PANTALLA', 2, 'Pantalla de calidad', 'Pantalla mejorable'),
-    ('Tablets', 'RENDIMIENTO', 3, 'Buen rendimiento', 'Se pone lenta'),
-    ('Tablets', 'SONIDO', 4, 'Buenos altavoces', 'Altavoces pobres'),
-    ('Tablets', 'COMODIDAD', 5, 'Cómoda de sostener', 'Incómoda o pesada'),
-    ('Tablets', 'CONSTRUCCION', 6, 'Bien construida', 'Se siente frágil'),
-    ('Auriculares', 'SONIDO', 1, 'Buen sonido', 'Sonido decepcionante'),
-    ('Auriculares', 'CANCELACION_RUIDO', 2, 'Buena cancelación de ruido', 'Cancelación de ruido débil'),
-    ('Auriculares', 'COMODIDAD', 3, 'Cómodos', 'Incómodos tras un rato'),
-    ('Auriculares', 'BATERIA', 4, 'Buena autonomía', 'Poca autonomía'),
-    ('Auriculares', 'CONEXION', 5, 'Conexión estable', 'Se desconectan'),
-    ('Auriculares', 'MICROFONO', 6, 'Buen micrófono', 'Micrófono deficiente');
-
-DO $$
+-- el trigger de alta solo durante este INSERT.
+-- Todo va en un unico bloque DO (una sola sentencia): el editor SQL de
+-- Supabase no garantiza la misma sesion ni transaccion entre sentencias
+-- sueltas, y asi el trigger nunca queda desactivado si algo falla.
+DO $carga$
 DECLARE
     v_faltantes TEXT;
 BEGIN
+    ALTER TABLE public.etiqueta_experiencia DISABLE TRIGGER trg_validar_insert_etiqueta_experiencia;
+
+    CREATE TEMP TABLE IF NOT EXISTS pg_temp.etiquetas_039 (
+      categoria VARCHAR(100), aspecto VARCHAR(30), posicion SMALLINT, positiva VARCHAR(60), negativa VARCHAR(60)
+    ) ON COMMIT DROP;
+    DELETE FROM pg_temp.etiquetas_039;
+    INSERT INTO pg_temp.etiquetas_039 (categoria, aspecto, posicion, positiva, negativa) VALUES
+      ('Móviles', 'BATERIA', 1, 'Buena duración de batería', 'La batería dura poco'),
+      ('Móviles', 'CAMARA', 2, 'Buena cámara', 'Cámara decepcionante'),
+      ('Móviles', 'RENDIMIENTO', 3, 'Buen rendimiento', 'Se pone lento'),
+      ('Móviles', 'TEMPERATURA', 4, 'Se mantiene fresco', 'Se calienta'),
+      ('Móviles', 'CARGA', 5, 'Carga rápida', 'Carga lenta'),
+      ('Móviles', 'CONSTRUCCION', 6, 'Se siente resistente', 'Se siente frágil'),
+      ('Laptops / Portátiles', 'RENDIMIENTO', 1, 'Buen rendimiento', 'Se queda corto'),
+      ('Laptops / Portátiles', 'REFRIGERACION', 2, 'Buena refrigeración', 'Se calienta'),
+      ('Laptops / Portátiles', 'BATERIA', 3, 'Batería duradera', 'La batería dura poco'),
+      ('Laptops / Portátiles', 'TECLADO', 4, 'Teclado cómodo', 'Teclado incómodo'),
+      ('Laptops / Portátiles', 'RUIDO', 5, 'Silencioso', 'Ruidoso'),
+      ('Laptops / Portátiles', 'CONSTRUCCION', 6, 'Bien construido', 'Se siente frágil'),
+      ('Tablets', 'BATERIA', 1, 'Buena duración de batería', 'La batería dura poco'),
+      ('Tablets', 'PANTALLA', 2, 'Pantalla de calidad', 'Pantalla mejorable'),
+      ('Tablets', 'RENDIMIENTO', 3, 'Buen rendimiento', 'Se pone lenta'),
+      ('Tablets', 'SONIDO', 4, 'Buenos altavoces', 'Altavoces pobres'),
+      ('Tablets', 'COMODIDAD', 5, 'Cómoda de sostener', 'Incómoda o pesada'),
+      ('Tablets', 'CONSTRUCCION', 6, 'Bien construida', 'Se siente frágil'),
+      ('Auriculares', 'SONIDO', 1, 'Buen sonido', 'Sonido decepcionante'),
+      ('Auriculares', 'CANCELACION_RUIDO', 2, 'Buena cancelación de ruido', 'Cancelación de ruido débil'),
+      ('Auriculares', 'COMODIDAD', 3, 'Cómodos', 'Incómodos tras un rato'),
+      ('Auriculares', 'BATERIA', 4, 'Buena autonomía', 'Poca autonomía'),
+      ('Auriculares', 'CONEXION', 5, 'Conexión estable', 'Se desconectan'),
+      ('Auriculares', 'MICROFONO', 6, 'Buen micrófono', 'Micrófono deficiente');
+
     SELECT string_agg(DISTINCT t.categoria, ', ') INTO v_faltantes
-      FROM tmp_039_etiquetas t
+      FROM pg_temp.etiquetas_039 t
      WHERE (SELECT count(*) FROM public.categoria c WHERE c.nombre = t.categoria) <> 1;
     IF v_faltantes IS NOT NULL THEN
         RAISE EXCEPTION 'Preflight fallido: no hay exactamente una categoria con el nombre: %.', v_faltantes;
     END IF;
-END $$;
 
-INSERT INTO public.etiqueta_experiencia (id_categoria, clave, nombre, aspecto, polaridad, orden)
-SELECT c.id_categoria,
-       replace(lower(t.aspecto), '_', '-') || '-' || lower(p.polaridad),
-       CASE p.polaridad WHEN 'POSITIVA' THEN t.positiva ELSE t.negativa END,
-       t.aspecto,
-       p.polaridad,
-       (t.posicion - 1) * 2 + p.desplazamiento
-  FROM tmp_039_etiquetas t
-  JOIN public.categoria c ON c.nombre = t.categoria
- CROSS JOIN (VALUES ('POSITIVA', 0), ('NEGATIVA', 1)) AS p (polaridad, desplazamiento);
+    INSERT INTO public.etiqueta_experiencia (id_categoria, clave, nombre, aspecto, polaridad, orden)
+    SELECT c.id_categoria,
+           replace(lower(t.aspecto), '_', '-') || '-' || lower(p.polaridad),
+           CASE p.polaridad WHEN 'POSITIVA' THEN t.positiva ELSE t.negativa END,
+           t.aspecto,
+           p.polaridad,
+           (t.posicion - 1) * 2 + p.desplazamiento
+      FROM pg_temp.etiquetas_039 t
+      JOIN public.categoria c ON c.nombre = t.categoria
+     CROSS JOIN (VALUES ('POSITIVA', 0), ('NEGATIVA', 1)) AS p (polaridad, desplazamiento);
 
-ALTER TABLE public.etiqueta_experiencia ENABLE TRIGGER trg_validar_insert_etiqueta_experiencia;
+    DROP TABLE pg_temp.etiquetas_039;
+    ALTER TABLE public.etiqueta_experiencia ENABLE TRIGGER trg_validar_insert_etiqueta_experiencia;
+END $carga$;
+
 
 INSERT INTO public.schema_version (version, descripcion)
 VALUES ('039_etiquetas_experiencia', 'Etiquetas de experiencia por categoria y etiquetas de cada reseña');

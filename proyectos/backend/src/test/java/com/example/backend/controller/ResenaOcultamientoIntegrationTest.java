@@ -385,8 +385,7 @@ class ResenaOcultamientoIntegrationTest {
         mockMvc.perform(post("/api/resenas")
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuario1.getSupabaseUid())
-                                .claim("email", usuario1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuario1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -429,8 +428,7 @@ class ResenaOcultamientoIntegrationTest {
         mockMvc.perform(put("/api/resenas/" + idResenaOriginal)
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuario1.getSupabaseUid())
-                                .claim("email", usuario1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuario1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -464,8 +462,7 @@ class ResenaOcultamientoIntegrationTest {
         mockMvc.perform(put("/api/resenas/" + idResenaOriginal)
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuario2.getSupabaseUid())
-                                .claim("email", usuario2.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuario2.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

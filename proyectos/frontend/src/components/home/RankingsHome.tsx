@@ -191,10 +191,10 @@ export default function RankingsHome({
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         <ColumnaRanking
           titulo="Mejor valorados."
-          subtitulo="Puntuación real de usuarios registrados"
+          subtitulo="Promedio de valoraciones registradas por usuarios"
           cantidad={mejorValorados.length}
           cargando={cargandoMejorValorados}
-          mensajeCargando="Cargando valoraciones reales..."
+          mensajeCargando="Cargando valoraciones registradas..."
           error={errorMejorValorados}
           onReintentar={onReintentarMejorValorados}
           etiquetaReintento="Reintentar valoraciones"
@@ -237,7 +237,7 @@ export default function RankingsHome({
 
         <ColumnaRanking
           titulo="Más comentados."
-          subtitulo="Interacción real de reseñas comunitarias"
+          subtitulo="Cantidad de reseñas publicadas por la comunidad"
           cantidad={masComentados.length}
           cargando={cargandoMasComentados}
           mensajeCargando="Cargando reseñas de la comunidad..."

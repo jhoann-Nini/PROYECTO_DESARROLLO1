@@ -19,6 +19,50 @@ export interface RolAdmin {
   descripcion: string | null;
 }
 
+/** Aspecto de una etiqueta de experiencia (fase 2 del comparador, migración 039). */
+export type AspectoExperiencia =
+  | "BATERIA" | "CAMARA" | "RENDIMIENTO" | "PANTALLA" | "TEMPERATURA" | "CARGA" | "SONIDO"
+  | "CANCELACION_RUIDO" | "COMODIDAD" | "CONEXION" | "MICROFONO" | "TECLADO"
+  | "REFRIGERACION" | "RUIDO" | "CONSTRUCCION";
+
+export type PolaridadEtiqueta = "POSITIVA" | "NEGATIVA";
+
+/** `GET /api/admin/etiquetas-experiencia`. `creadaPor` null = carga inicial de la migración 039. */
+export interface EtiquetaExperienciaAdmin {
+  idEtiqueta: number;
+  idCategoria: number;
+  nombreCategoria: string;
+  clave: string;
+  nombre: string;
+  aspecto: AspectoExperiencia;
+  etiquetaAspecto: string;
+  polaridad: PolaridadEtiqueta;
+  orden: number;
+  activa: boolean;
+  creadaPor: string | null;
+  fechaCreacion: string;
+  desactivadaPor: string | null;
+  fechaDesactivacion: string | null;
+}
+
+/** `GET /api/categorias/{id}/etiquetas-experiencia` (público): etiquetas activas para el formulario. */
+export interface EtiquetaExperienciaPublica {
+  idEtiqueta: number;
+  clave: string;
+  nombre: string;
+  aspecto: AspectoExperiencia;
+  etiquetaAspecto: string;
+  polaridad: PolaridadEtiqueta;
+  orden: number;
+}
+
+export interface CrearEtiquetaExperienciaRequest {
+  idCategoria: number;
+  aspecto: AspectoExperiencia;
+  polaridad: PolaridadEtiqueta;
+  nombre: string;
+}
+
 /** Categoría de un término de moderación agregado (Caso 6, migración 027). */
 export type CategoriaTerminoModeracion = "AMENAZA" | "ACOSO" | "DISCRIMINACION" | "INSULTO" | "SPAM";
 

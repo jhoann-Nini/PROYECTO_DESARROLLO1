@@ -44,6 +44,9 @@ import type {
 import type { RolAdmin, UsuarioAdmin,
   CategoriaTerminoModeracion,
   TerminoModeracion,
+  CrearEtiquetaExperienciaRequest,
+  EtiquetaExperienciaAdmin,
+  EtiquetaExperienciaPublica,
 } from "@/types/administracion";
 import type {
   AccionAlAceptarReporte,
@@ -601,6 +604,46 @@ export async function crearTerminoModeracion(
     method: "POST",
     body: JSON.stringify({ termino: termino.trim(), categoria }),
   });
+}
+
+/** Fase 2 (experiencia): etiquetas de experiencia para administradores. */
+export async function obtenerEtiquetasExperienciaAdmin(
+  idCategoria: number,
+  estado: "ACTIVAS" | "INACTIVAS" | "TODAS" = "ACTIVAS",
+): Promise<EtiquetaExperienciaAdmin[]> {
+  return apiFetchAutenticado<EtiquetaExperienciaAdmin[]>(
+    `/api/admin/etiquetas-experiencia?idCategoria=${idCategoria}&estado=${estado}`,
+    { method: "GET" },
+  );
+}
+
+/** Fase 2 (experiencia): crea una etiqueta; el servidor genera la clave. */
+export async function crearEtiquetaExperiencia(
+  datos: CrearEtiquetaExperienciaRequest,
+): Promise<EtiquetaExperienciaAdmin> {
+  return apiFetchAutenticado<EtiquetaExperienciaAdmin>("/api/admin/etiquetas-experiencia", {
+    method: "POST",
+    body: JSON.stringify({ ...datos, nombre: datos.nombre.trim() }),
+  });
+}
+
+/** Fase 2 (experiencia): desactiva una etiqueta (no se borra ni se renombra). */
+export async function desactivarEtiquetaExperiencia(idEtiqueta: number): Promise<EtiquetaExperienciaAdmin> {
+  return apiFetchAutenticado<EtiquetaExperienciaAdmin>(`/api/admin/etiquetas-experiencia/${idEtiqueta}/desactivar`, {
+    method: "PUT",
+  });
+}
+
+/** Fase 2 (experiencia): etiquetas activas de una categoría (público), para el formulario de reseñas. */
+export async function obtenerEtiquetasExperienciaCategoria(idCategoria: number): Promise<EtiquetaExperienciaPublica[]> {
+  if (!Number.isSafeInteger(idCategoria) || idCategoria <= 0) {
+    throw new ApiError("El identificador de la categoría no es válido.", 400);
+  }
+  const datos = await apiFetch<unknown>(`/api/categorias/${idCategoria}/etiquetas-experiencia`);
+  if (!Array.isArray(datos)) {
+    throw new ApiError("La respuesta del servidor no tiene el formato esperado (etiquetas de experiencia).");
+  }
+  return datos as EtiquetaExperienciaPublica[];
 }
 
 /** Caso 6: desactiva un término (no se borra). */

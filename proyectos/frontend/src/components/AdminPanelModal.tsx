@@ -17,6 +17,7 @@ import { esAdministrador } from "@/types/producto";
 import { detectarCategoria, formatearCOP, INFO_CATEGORIAS } from "@/data/specsHelper";
 import AdminUsuariosRoles from "@/components/admin/AdminUsuariosRoles";
 import AdminTerminosModeracion from "@/components/admin/AdminTerminosModeracion";
+import AdminEtiquetasExperiencia from "@/components/admin/AdminEtiquetasExperiencia";
 import AdminEstablecimientos from "@/components/admin/AdminEstablecimientos";
 import AdminOfertas from "@/components/admin/AdminOfertas";
 import AdminFichaTecnicaModal from "@/components/admin/AdminFichaTecnicaModal";
@@ -53,7 +54,7 @@ export interface AdminPanelModalProps {
   onProductoCambiado?: () => void;
 }
 
-type TabAdministracion = "productos" | "categorias" | "marcas" | "reportes" | "usuarios" | "establecimientos" | "ofertas" | "terminos";
+type TabAdministracion = "productos" | "categorias" | "marcas" | "reportes" | "usuarios" | "establecimientos" | "ofertas" | "terminos" | "etiquetas";
 type ModoFormulario = "ninguno" | "crear" | "editar";
 
 interface ErroresFormularioProducto {
@@ -1202,6 +1203,7 @@ export default function AdminPanelModal({
             <option value="establecimientos">Establecimientos</option>
             <option value="ofertas">Ofertas por tienda</option>
             <option value="terminos">Palabras de moderación</option>
+            <option value="etiquetas">Etiquetas de experiencia</option>
           </select>
         </label>
         {/* Navegación lateral en escritorio, selector compacto en móvil */}
@@ -1354,6 +1356,24 @@ export default function AdminPanelModal({
             }`}
           >
             🚫 Palabras de moderación
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tabActiva === "etiquetas"}
+            onClick={() => {
+              setTabActiva("etiquetas");
+              setModoFormulario("ninguno");
+              setModoFormularioCat("ninguno");
+              setModoFormularioMarca("ninguno");
+            }}
+            className={`w-full text-left uppercase tracking-normal px-3.5 py-3 text-xs font-medium rounded-card border transition-all cursor-pointer ${
+              tabActiva === "etiquetas"
+                ? "border-line bg-surface-2 text-ink"
+                : "border-transparent bg-transparent text-subtle hover:bg-surface-muted hover:text-ink"
+            }`}
+          >
+            🏷️ Etiquetas de experiencia
           </button>
         </div>
 
@@ -2654,6 +2674,7 @@ export default function AdminPanelModal({
 
           {/* PESTAÑA: PALABRAS DE MODERACIÓN (Caso 6) */}
           {tabActiva === "terminos" && <AdminTerminosModeracion />}
+          {tabActiva === "etiquetas" && <AdminEtiquetasExperiencia categorias={categorias} />}
         </div>
         </div>
 

@@ -1,0 +1,1534 @@
+{
+  "version_esquema": 3,
+  "categoria": "tablets",
+  "variantes": [
+    {
+      "id": "8gb-128gb",
+      "modelo": "Pixel Tablet",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "8 GB",
+        "almacenamiento": "128 GB"
+      }
+    },
+    {
+      "id": "8gb-256gb",
+      "modelo": "Pixel Tablet",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "8 GB",
+        "almacenamiento": "256 GB"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-google-pixel-tablet-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "10.95-inch display",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 10.95,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "LCD",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "LCD"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "2560x1600 resolution",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2560,
+          "alto": 1600,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo pico",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Solo publica 500 nits de brillo típico.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-06-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Google Tensor G2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Google Tensor G2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-07-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "8 GB LPDDR5 RAM",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 8,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "ram-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-08-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "8gb-128gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "128 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 128,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-09-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "8gb-256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "256 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 256,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-10-camera.rear",
+      "clave": "camera.rear",
+      "nombre": "Cámara trasera",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Rear camera: 8 megapixels (MP)",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 8,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-11-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara frontal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Front camera: 8 megapixels (MP)",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 8,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-12-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Built-in 27-watt-hour battery",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 27,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-13-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "15W max charging rate",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 15 W con la base; también por USB-C"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-14-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Up to 12 hours of video streaming",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 12 h de video en línea"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-15-protection.body",
+      "clave": "protection.body",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "aren't water-resistant or waterproof",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sin resistencia al agua"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-16-accessory.keyboard",
+      "clave": "accessory.keyboard",
+      "nombre": "Teclado compatible",
+      "grupo": "accesorios",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "You can use a third-party Bluetooth keyboard",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Teclados Bluetooth de otras marcas"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-17-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "Pixel Tablet no admite datos móviles ni SIM.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-18-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "Pixel Tablet no admite datos móviles ni SIM.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-19-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-20-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth v5.2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-21-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "USB® Type C 3.2 Gen 1 port",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C 3.2 Gen 1"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-22-accessory.stylus",
+      "clave": "accessory.stylus",
+      "nombre": "Lápiz compatible",
+      "grupo": "accesorios",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Supports USI 2.0 stylus pens",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Lápices USI 2.0"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-23-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Quad-speaker audio system",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cuatro altavoces"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-24-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "258 width x 169 height x 8.1 depth (mm)",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "alto",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 169,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 258,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 8.1,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-25-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "17.39 oz (493 g)",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 493,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-tablet-26-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo de fábrica",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Operating system: Android",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Android (versión no indicada)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-tablet-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "google",
+      "tipo": "fabricante",
+      "nombre": "Google Ayuda — Pixel Tablet, especificaciones técnicas",
+      "url": "https://support.google.com/googlepixeltablet/answer/13555146?hl=en",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "faq",
+      "tipo": "fabricante",
+      "nombre": "Google Ayuda — Pixel Tablet, preguntas frecuentes",
+      "url": "https://support.google.com/googlepixeltablet/answer/13555449?hl=en",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-google-pixel-tablet-01",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "10.95-inch display",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-02",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "LCD",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-03",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "2560x1600 resolution",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-06",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Processors",
+      "extracto": "Google Tensor G2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-07",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Memory and storage",
+      "extracto": "8 GB LPDDR5 RAM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-08",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "8gb-128gb"
+      },
+      "localizador": "Memory and storage",
+      "extracto": "128 & 256 GB UFS 3.1 storage",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-09",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "8gb-256gb"
+      },
+      "localizador": "Memory and storage",
+      "extracto": "128 & 256 GB UFS 3.1 storage",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-10",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Rear camera",
+      "extracto": "Rear camera 8 megapixels (MP)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-11",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Front camera",
+      "extracto": "Front camera 8 megapixels (MP)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-12",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Battery",
+      "extracto": "Built-in 27-watt-hour battery",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-13",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Charging Speaker Dock",
+      "extracto": "15W max charging rate",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-14",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Battery",
+      "extracto": "Up to 12 hours of video streaming",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-15",
+      "fuente_id": "faq",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "FAQ",
+      "extracto": "aren't water-resistant or waterproof",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-16",
+      "fuente_id": "faq",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "FAQ",
+      "extracto": "You can use a third-party Bluetooth keyboard",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-17",
+      "fuente_id": "faq",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "FAQ",
+      "extracto": "doesn't support mobile data or SIM cards",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-18",
+      "fuente_id": "faq",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "FAQ",
+      "extracto": "doesn't support mobile data or SIM cards",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-19",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Connectivity",
+      "extracto": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-20",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Connectivity",
+      "extracto": "Bluetooth v5.2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-21",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Buttons and ports",
+      "extracto": "USB® Type C 3.2 Gen 1 port",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-22",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "Supports USI 2.0 stylus pens",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-23",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Media and audio",
+      "extracto": "Quad-speaker audio system",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-24",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Dimensions",
+      "extracto": "258 width x 169 height x 8.1 depth (mm)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-25",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Weight",
+      "extracto": "17.39 oz (493 g)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-tablet-26",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "8gb-128gb",
+          "8gb-256gb"
+        ]
+      },
+      "localizador": "Operating system",
+      "extracto": "Operating system Android",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

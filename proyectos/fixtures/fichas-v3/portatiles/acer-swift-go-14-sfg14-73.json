@@ -1,0 +1,1351 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "oled-2-8k-90hz",
+      "modelo": "Acer Swift Go 14 (SFG14-73-79PW)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "pantalla": "OLED 2880 x 1800 a 90 Hz",
+        "modelo_exacto": "SFG14-73-79PW",
+        "numero_de_parte": "NX.KSGEK.00R"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "35.6 cm (14\")",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 14,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Display Screen Type OLED",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Screen Resolution 2880 x 1800",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2880,
+          "alto": 1800,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Standard Refresh Rate 90 Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 90,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-05-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Touchscreen No",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No táctil"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-06-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La página de especificaciones no da el brillo máximo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-07-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Processor Type Core™ Ultra 7 / Processor Model 155H",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Core Ultra 7 155H"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-08-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Graphics Controller Model Arc™ Graphics",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Arc (integrada)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-09-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "NPU Name AI Boost / NPU Performance 11 TOPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel AI Boost, 11 TOPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-10-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Standard Memory 32 GB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "32 GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-11-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "System Memory Technology LPDDR5X / System Memory Speed (MT/s) 6.40 GT/s",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "LPDDR5X a 6400 MT/s"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-12-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La página de Acer no dice si la memoria se puede ampliar.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-13-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Total Solid State Drive Capacity 1 TB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD de 1 TB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-14-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Battery Energy 65 Wh",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 65,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-15-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Maximum Power Supply Wattage 100 W",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador de hasta 100 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-16-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Maximum Battery Run Time 10 Hours",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h (Acer no dice con qué prueba)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-17-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wireless LAN Model Killer Wi-Fi 6E AX1675i",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E (Killer AX1675i)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-18-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth Standard Bluetooth 5.3 or above",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3 o superior"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-19-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Number of USB4 Ports 2 / Number of Thunderbolt Ports 2 / Number of USB 3.2 Gen 1 Type-A Ports 2 / Number of HDMI Outputs 1 / Memory Card Supported microSD",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "2 USB4/Thunderbolt, 2 USB-A 3.2 Gen 1, HDMI y lector microSD"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-20-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La página de Acer de este modelo no describe la cámara.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-21-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Number of Speakers 2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Dos altavoces"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-22-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Width 312.9 mm / Depth 217.9 mm / Height 14.90 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 312.9,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "profundidad",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 217.9,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 14.9,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-23-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Weight (Approximate) 1.32 kg",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "1,32 kg aproximados (no se compara)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-acer-swift-go-14-sfg14-73-24-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Operating System Windows 11 Home",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Home"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-acer-swift-go-14-sfg14-73-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "om",
+      "tipo": "fabricante",
+      "nombre": "Acer Reino Unido — Swift Go 14 SFG14-73-79PW (NX.KSGEK.00R), Tech Specs",
+      "url": "https://www.acer.com/gb-en/laptops/swift/swift-go/pdp/NX.KSGEK.00R",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-01",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "35.6 cm (14\")",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-02",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Display Screen Type OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-03",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Screen Resolution 2880 x 1800",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-04",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Standard Refresh Rate 90 Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-05",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Touchscreen No",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-07",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Processor Type Core™ Ultra 7 / Processor Model 155H",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-08",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Graphics Controller Model Arc™ Graphics",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-09",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "NPU Name AI Boost / NPU Performance 11 TOPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-10",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Standard Memory 32 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-11",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "System Memory Technology LPDDR5X / System Memory Speed (MT/s) 6.40 GT/s",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-13",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Total Solid State Drive Capacity 1 TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-14",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Battery Energy 65 Wh",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-15",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Maximum Power Supply Wattage 100 W",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-16",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Maximum Battery Run Time 10 Hours",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-17",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Wireless LAN Model Killer Wi-Fi 6E AX1675i",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-18",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Bluetooth Standard Bluetooth 5.3 or above",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-19",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Number of USB4 Ports 2 / Number of Thunderbolt Ports 2 / Number of USB 3.2 Gen 1 Type-A Ports 2 / Number of HDMI Outputs 1 / Memory Card Supported microSD",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-21",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Number of Speakers 2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-22",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Width 312.9 mm / Depth 217.9 mm / Height 14.90 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-23",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Weight (Approximate) 1.32 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-acer-swift-go-14-sfg14-73-24",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "oled-2-8k-90hz"
+        ]
+      },
+      "localizador": "Tech Specs, SFG14-73-79PW (NX.KSGEK.00R)",
+      "extracto": "Operating System Windows 11 Home",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

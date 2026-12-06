@@ -1,0 +1,2537 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "graficos-integrados",
+      "modelo": "Dell Inspiron 16 Plus 7640",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "graficos": "Intel integrados",
+        "modelo_regulatorio": "P132F001/P132F003"
+      }
+    },
+    {
+      "id": "nvidia-rtx",
+      "modelo": "Dell Inspiron 16 Plus 7640",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "graficos": "NVIDIA GeForce RTX 4050/4060",
+        "modelo_regulatorio": "P132F002"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "406.46 mm (16",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 16.0,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-02-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "406.46 mm (16 in.)",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 16.0,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-03-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16-inch, Full High / 16-inch, 2.5K / Wide-viewing",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "WVA: FHD+ o 2.5K con Dolby Vision, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-04-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16-inch, 2.5K with Dolby Vision / Wide-viewing angle (WVA)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "WVA 2.5K con Dolby Vision"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-05-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1920 x 1200 / 2560 x 1600",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "1920 x 1200 (FHD+) o 2560 x 1600 (2.5K), según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-06-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Display-panel native resolution 2560 x 1600",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2560,
+          "alto": 1600,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-07-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Refresh rate 60 Hz 60 Hz 60 Hz 120 Hz 60 Hz 120 Hz",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "60 Hz (FHD+) o 120 Hz (2.5K), según la versión (no se compara: depende de la pantalla)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-08-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Refresh rate 120 Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-09-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Touch options Not supported Not supported Supported Not supported / Anti-glare Anti-glare Glossy",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No táctil, salvo una versión FHD+ táctil con acabado brillante"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-10-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Touch options Not supported",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No táctil"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-11-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Dell solo publica brillo típico, no brillo máximo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-12-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Dell solo publica brillo típico, no brillo máximo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-13-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Intel Core Ultra 5 125H / Intel Core Ultra 7 155H / Intel Core Ultra 9 185H / Core i5-12450H / Core i5-13420H / Core i7-13620H / Intel Core 5 210H / Intel Core 7 240H",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Core Ultra 5 125H, Ultra 7 155H o Ultra 9 185H; también Core i5-12450H, i5-13420H, i7-13620H, Core 5 210H o Core 7 240H, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-14-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14th Generation Intel Ultra 7 155H",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Core Ultra 7 155H (el manual lo escribe «Intel Ultra 7 155H»)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-15-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Intel Arc Graphics / Intel UHD Graphics / Intel Graphics",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Integrada: Intel Arc (Core Ultra), Intel UHD (Core i5/i7) o Intel Graphics (Core 5/7)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-16-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "NVIDIA GeForce RTX 4050 6 GB GDDR6 / NVIDIA GeForce RTX 4060 8 GB GDDR6 / Intel Arc Graphics",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "NVIDIA GeForce RTX 4050 (6 GB) o RTX 4060 (8 GB), además de Intel Arc integrada"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-17-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. El manual de Dell no menciona la NPU.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-18-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. El manual de Dell no menciona la NPU.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-19-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16 GB: 2 x 8 GB / 32 GB: 2 x 16 GB,",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "16 GB; 32 GB solo con Intel Core Ultra"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-20-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16 GB, 2 x 8 GB, DDR5 / 32 GB, 2 x 16 GB, DDR5 / 64 GB, 2 x 32 GB, DDR5",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "16, 32 o 64 GB, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-21-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Dual-channel LPDDR5x",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "LPDDR5x (4800 a 6400 MT/s, según el procesador)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-22-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Memory type DDR5 / Memory speed 5600 MT/s",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "DDR5-5600"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-23-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Onboard memory (no slots)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No: memoria integrada en la placa"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-24-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Memory slots Two DIMM slots",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí: dos ranuras DIMM"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-25-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "M.2 2230 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 1 TB / M.2 2280 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 2 TB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD de hasta 2 TB (M.2 2280) o 1 TB (M.2 2230)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-26-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "M.2 2230 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 1 TB / M.2 2280 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 2 TB / One M.2 slot for a M.2 2230 solid-state drive",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD de hasta 2 TB (M.2 2280) o 1 TB (M.2 2230); ranura adicional para un SSD M.2 2230"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-27-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "4-cell, 54 Wh \"smart\" / 4-cell, 64 Wh \"smart\" / 6-cell, 90 Wh \"smart\"",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "54, 64 o 90 Wh, según la versión (no se compara: depende del procesador)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-27"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-28-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "6-cell, 90 Wh \"smart\" lithium-ion",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 90,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-28"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-29-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "65 W AC, 4.50 mm barrel / 90 W AC, 4.50 mm barrel / 100 W, USB Type-C / (ExpressCharge)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador de 65 W o 90 W (conector redondo de 4,5 mm) o de 100 W USB-C, según la versión; ExpressCharge"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-29"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-30-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "130 W AC, 4.50 mm barrel / 130 W USB Type-C / (ExpressCharge)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador de 130 W (conector redondo de 4,5 mm o USB-C, según la versión); ExpressCharge"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-30"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-31-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Dell solo dice que la autonomía varía según las condiciones de uso.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-32-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Dell solo dice que la autonomía varía según las condiciones de uso.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-33-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Realtek RTL8852BE / Intel AX211 / Intel BE200 / Wi-Fi 6 (WiFi 802.11ax) / Wi-Fi 6E (WiFi 802.11ax) / Wi-Fi 7 (WiFi 802.11be)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6 (Realtek RTL8852BE), Wi-Fi 6E (Intel AX211) o Wi-Fi 7 (Intel BE200), según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-33"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-34-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Intel AX211 / Intel BE200 / Wi-Fi 6E (WiFi 802.11ax) / Wi-Fi 7 (WiFi 802.11be)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E (Intel AX211) o Wi-Fi 7 (Intel BE200), según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-34"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-35-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth 5.3 wireless card / Bluetooth 5.4 wireless card",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3 o 5.4, según el módulo Wi-Fi"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-35"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-36-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth 5.3 / Bluetooth 5.4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3 o 5.4, según el módulo Wi-Fi"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-36"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-37-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Two USB 3.2 Gen 1 (5 Gbps) ports / One Thunderbolt 4 port with DisplayPort Alt Mode and / One HDMI 1.4 port / One SD-card slot / One universal audio jack",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "1 Thunderbolt 4, 2 USB 3.2 Gen 1, HDMI 1.4, lector SD y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-37"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-38-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Two USB 3.2 Gen 1 (5 Gbps) ports / One Thunderbolt 4 (40 Gbps) port with DisplayPort Alt / One HDMI 2.1 port / One microSD-card slot / One universal audio jack",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "1 Thunderbolt 4, 2 USB 3.2 Gen 1, HDMI 2.1, lector microSD y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-38"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-39-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "FHD camera / 1920 x 1080 (FHD) at 30 fps",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "FHD 1080p"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-39"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-40-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "FHD camera / 1920 x 1080 (FHD) at 30 fps",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "FHD 1080p"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-40"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-41-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Number of speakers 2 / 2Wx2=4W",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Dos altavoces (2 x 2 W)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-41"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-42-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Number of speakers 4 / 2Wx4=8W",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cuatro altavoces (4 x 2 W)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-42"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-43-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Front height 16.70 mm / Rear height 18.20 mm / Width 356.78 mm / Depth 250.60 mm",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "356,78 x 250,6 x 16,7-18,2 mm (grosor variable; no se compara)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-43"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-44-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Front height 17.40 mm / Rear height 18.30 mm / Width 356.78 mm / Depth 250.60 mm",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "356,78 x 250,6 x 17,4-18,3 mm (grosor variable; no se compara)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-44"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-45-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "2.16 kg (4.76 lb), maximum",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 2,16 kg (no se compara: es un máximo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-45"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-46-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5.07 lb (2.30 kg), maximum",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 2,30 kg (no se compara: es un máximo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-46"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-47-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": "graficos-integrados",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Windows 11 Pro, 64-bit / Windows 11 Home, 64-bit",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Pro o Home"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-47"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-dell-inspiron-16-plus-7640-48-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": "nvidia-rtx",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Windows 11 Pro, 64-bit / Windows 11 Home, 64-bit",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Pro o Home"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-dell-inspiron-16-plus-7640-48"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "om",
+      "tipo": "fabricante",
+      "nombre": "Dell — Inspiron 16 Plus 7640, Owner's Manual (Rev. A08, marzo de 2026)",
+      "url": "https://dl.dell.com/content/manual21448455-inspiron-16-plus-7640-owner-s-manual.pdf?language=en-us",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": "graficos-integrados",
+      "mercado": null
+    },
+    {
+      "id": "omg",
+      "tipo": "fabricante",
+      "nombre": "Dell — Inspiron 16 Plus 7640 con NVIDIA GeForce RTX 4050/4060, Owner's Manual (Rev. A06, mayo de 2026)",
+      "url": "https://dl.dell.com/content/manual39996048-inspiron-16-plus-7640-owner-s-manual-nvidia-geforce-rtx-4050-4060-and-intel-graphics.pdf?language=en-us",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": "nvidia-rtx",
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-01",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Table 22. Display specifications",
+      "extracto": "406.46 mm (16",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-02",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Table 21. Display specifications",
+      "extracto": "406.46 mm (16 in.)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-03",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "16-inch, Full High / 16-inch, 2.5K / Wide-viewing",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-04",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "16-inch, 2.5K with Dolby Vision / Wide-viewing angle (WVA)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-05",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "1920 x 1200 / 2560 x 1600",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-06",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Table 21. Display specifications",
+      "extracto": "Display-panel native resolution 2560 x 1600",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-07",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Refresh rate 60 Hz 60 Hz 60 Hz 120 Hz 60 Hz 120 Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-08",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Table 21. Display specifications",
+      "extracto": "Refresh rate 120 Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-09",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Touch options Not supported Not supported Supported Not supported / Anti-glare Anti-glare Glossy",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-10",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Touch options Not supported",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-13",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Intel Core Ultra 5 125H / Intel Core Ultra 7 155H / Intel Core Ultra 9 185H / Core i5-12450H / Core i5-13420H / Core i7-13620H / Intel Core 5 210H / Intel Core 7 240H",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-14",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "14th Generation Intel Ultra 7 155H",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-15",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Intel Arc Graphics / Intel UHD Graphics / Intel Graphics",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-16",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "NVIDIA GeForce RTX 4050 6 GB GDDR6 / NVIDIA GeForce RTX 4060 8 GB GDDR6 / Intel Arc Graphics",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-19",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "16 GB: 2 x 8 GB / 32 GB: 2 x 16 GB,",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-20",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "16 GB, 2 x 8 GB, DDR5 / 32 GB, 2 x 16 GB, DDR5 / 64 GB, 2 x 32 GB, DDR5",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-21",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Dual-channel LPDDR5x",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-22",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Memory type DDR5 / Memory speed 5600 MT/s",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-23",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Onboard memory (no slots)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-24",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Memory slots Two DIMM slots",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-25",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "M.2 2230 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 1 TB / M.2 2280 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 2 TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-26",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "M.2 2230 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 1 TB / M.2 2280 solid-state drive PCIe NVMe Gen4 x4, up to 64 Gbps Up to 2 TB / One M.2 slot for a M.2 2230 solid-state drive",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-27",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "4-cell, 54 Wh \"smart\" / 4-cell, 64 Wh \"smart\" / 6-cell, 90 Wh \"smart\"",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-28",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Table 20. Battery specifications",
+      "extracto": "6-cell, 90 Wh \"smart\" lithium-ion",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-29",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "65 W AC, 4.50 mm barrel / 90 W AC, 4.50 mm barrel / 100 W, USB Type-C / (ExpressCharge)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-30",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "130 W AC, 4.50 mm barrel / 130 W USB Type-C / (ExpressCharge)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-33",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Realtek RTL8852BE / Intel AX211 / Intel BE200 / Wi-Fi 6 (WiFi 802.11ax) / Wi-Fi 6E (WiFi 802.11ax) / Wi-Fi 7 (WiFi 802.11be)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-34",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Intel AX211 / Intel BE200 / Wi-Fi 6E (WiFi 802.11ax) / Wi-Fi 7 (WiFi 802.11be)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-35",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Bluetooth 5.3 wireless card / Bluetooth 5.4 wireless card",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-36",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Bluetooth 5.3 / Bluetooth 5.4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-37",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Two USB 3.2 Gen 1 (5 Gbps) ports / One Thunderbolt 4 port with DisplayPort Alt Mode and / One HDMI 1.4 port / One SD-card slot / One universal audio jack",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-38",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Two USB 3.2 Gen 1 (5 Gbps) ports / One Thunderbolt 4 (40 Gbps) port with DisplayPort Alt / One HDMI 2.1 port / One microSD-card slot / One universal audio jack",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-39",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "FHD camera / 1920 x 1080 (FHD) at 30 fps",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-40",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "FHD camera / 1920 x 1080 (FHD) at 30 fps",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-41",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Number of speakers 2 / 2Wx2=4W",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-42",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Number of speakers 4 / 2Wx4=8W",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-43",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Front height 16.70 mm / Rear height 18.20 mm / Width 356.78 mm / Depth 250.60 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-44",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Front height 17.40 mm / Rear height 18.30 mm / Width 356.78 mm / Depth 250.60 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-45",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "2.16 kg (4.76 lb), maximum",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-46",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "5.07 lb (2.30 kg), maximum",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-47",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "graficos-integrados"
+      },
+      "localizador": "Specifications",
+      "extracto": "Windows 11 Pro, 64-bit / Windows 11 Home, 64-bit",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-dell-inspiron-16-plus-7640-48",
+      "fuente_id": "omg",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "nvidia-rtx"
+      },
+      "localizador": "Specifications",
+      "extracto": "Windows 11 Pro, 64-bit / Windows 11 Home, 64-bit",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

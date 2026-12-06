@@ -1,0 +1,2897 @@
+{
+  "version_esquema": 3,
+  "categoria": "tablets",
+  "variantes": [
+    {
+      "id": "128gb-wifi",
+      "modelo": "iPad mini (A17 Pro)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "128 GB",
+        "conectividad": "Wi-Fi"
+      }
+    },
+    {
+      "id": "128gb-cellular",
+      "modelo": "iPad mini (A17 Pro)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "128 GB",
+        "conectividad": "Wi-Fi + Cellular"
+      }
+    },
+    {
+      "id": "256gb-wifi",
+      "modelo": "iPad mini (A17 Pro)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "256 GB",
+        "conectividad": "Wi-Fi"
+      }
+    },
+    {
+      "id": "256gb-cellular",
+      "modelo": "iPad mini (A17 Pro)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "256 GB",
+        "conectividad": "Wi-Fi + Cellular"
+      }
+    },
+    {
+      "id": "512gb-wifi",
+      "modelo": "iPad mini (A17 Pro)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "512 GB",
+        "conectividad": "Wi-Fi"
+      }
+    },
+    {
+      "id": "512gb-cellular",
+      "modelo": "iPad mini (A17 Pro)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "512 GB",
+        "conectividad": "Wi-Fi + Cellular"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "8.3 pulgadas",
+        "unidad": "pulgadas"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 8.3,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Pantalla Liquid Retina / retroiluminada por LED con tecnología IPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Liquid Retina (LCD IPS con retroiluminación LED)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Resolución de 2266 x 1488",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2266,
+          "alto": 1488,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo pico",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Brillo de 500 nits",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 500,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-06-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Chip A17 Pro",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Apple A17 Pro"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-07-camera.rear",
+      "clave": "camera.rear",
+      "nombre": "Cámara trasera",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara gran angular de 12 MP, apertura de ƒ/1.8",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 12,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-08-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara frontal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara Center Stage de 12 MP",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 12,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-09-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bocinas estéreo en horizontal",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Estéreo en horizontal"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-10-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Batería de polímero de litio recargable integrada de 19.3 Wh",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 19.3,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-11-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Adaptador de corriente USB‑C de 20 W",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador USB-C de 20 W incluido"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-12-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi‑Fi 6E (802.11ax) con MIMO 2x2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-13-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-14-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Puerto USB-C compatible con / USB 3 (hasta 10 Gb/s)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C, USB 3 (hasta 10 Gb/s)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-15-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Grosor: 195.4 mm / Ancho: 134.8 mm / Profundidad: 6.3 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "alto",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 195.4,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 134.8,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 6.3,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-16-accessory.stylus",
+      "clave": "accessory.stylus",
+      "nombre": "Lápiz compatible",
+      "grupo": "accesorios",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Compatible con el Apple Pencil Pro, Apple Pencil (USB‑C)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Apple Pencil Pro y Apple Pencil (USB-C)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-17-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo de fábrica",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "iPadOS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "iPadOS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-18-accessory.keyboard",
+      "clave": "accessory.keyboard",
+      "nombre": "Teclado compatible",
+      "grupo": "accesorios",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-19-protection.body",
+      "clave": "protection.body",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-20-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "128gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "128 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 128,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-21-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "128gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 293 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 293,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-22-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": "128gb-wifi",
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "La versión Wi-Fi no incluye red móvil.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-23-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": "128gb-wifi",
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "La versión Wi-Fi no incluye red móvil.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-24-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "128gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h por Wi-Fi o video"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-25-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "128gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "128 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 128,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-26-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "128gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 297 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 297,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-27-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": "128gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5G (sub‑6 GHz) con MIMO 4x4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5G (sub-6 GHz)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-27"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-28-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": "128gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "eSIM",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "eSIM (sin SIM física)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-28"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-29-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "128gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 9 horas para navegar por internet usando una red de datos celulares",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h por Wi-Fi o video; hasta 9 h por red celular"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-29"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-30-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "256gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "256 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 256,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-30"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-31-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "256gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 293 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 293,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-31"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-32-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": "256gb-wifi",
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "La versión Wi-Fi no incluye red móvil.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-32"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-33-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": "256gb-wifi",
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "La versión Wi-Fi no incluye red móvil.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-33"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-34-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "256gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h por Wi-Fi o video"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-34"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-35-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "256gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "256 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 256,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-35"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-36-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "256gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 297 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 297,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-36"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-37-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": "256gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5G (sub‑6 GHz) con MIMO 4x4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5G (sub-6 GHz)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-37"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-38-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": "256gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "eSIM",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "eSIM (sin SIM física)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-38"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-39-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "256gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 9 horas para navegar por internet usando una red de datos celulares",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h por Wi-Fi o video; hasta 9 h por red celular"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-39"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-40-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "512gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "512 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 512,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-40"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-41-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "512gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 293 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 293,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-41"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-42-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": "512gb-wifi",
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "La versión Wi-Fi no incluye red móvil.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-42"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-43-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": "512gb-wifi",
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "La versión Wi-Fi no incluye red móvil.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-43"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-44-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "512gb-wifi",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h por Wi-Fi o video"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-44"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-45-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "512gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "512 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 512,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-45"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-46-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": "512gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 297 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 297,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-46"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-47-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": "512gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5G (sub‑6 GHz) con MIMO 4x4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5G (sub-6 GHz)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-47"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-48-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": "512gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "eSIM",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "eSIM (sin SIM física)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-48"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-49-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": "512gb-cellular",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 9 horas para navegar por internet usando una red de datos celulares",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10 h por Wi-Fi o video; hasta 9 h por red celular"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-ipad-mini-a17-pro-49"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-ipad-mini-a17-pro-50-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "apple-co",
+      "tipo": "fabricante",
+      "nombre": "Apple Soporte Colombia — iPad mini (A17 Pro), especificaciones técnicas",
+      "url": "https://support.apple.com/es-co/121456",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-01",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "la pantalla tiene 8.3 pulgadas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-02",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Pantalla Liquid Retina / retroiluminada por LED con tecnología IPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-03",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Resolución de 2266 x 1488",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-05",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Brillo de 500 nits",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-06",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Chip",
+      "extracto": "Chip A17 Pro",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-07",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Cámara gran angular de 12 MP, apertura de ƒ/1.8",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-08",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Cámara frontal",
+      "extracto": "Cámara Center Stage de 12 MP",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-09",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Bocinas",
+      "extracto": "Bocinas estéreo en horizontal",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-10",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Batería de polímero de litio recargable integrada de 19.3 Wh",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-11",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Contenido de la caja",
+      "extracto": "Adaptador de corriente USB‑C de 20 W",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-12",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Conexión",
+      "extracto": "Wi‑Fi 6E (802.11ax) con MIMO 2x2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-13",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Conexión",
+      "extracto": "Bluetooth 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-14",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Carga y expansión",
+      "extracto": "Puerto USB-C compatible con / USB 3 (hasta 10 Gb/s)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-15",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Grosor: 195.4 mm / Ancho: 134.8 mm / Profundidad: 6.3 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-16",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Compatible con el Apple Pencil Pro, Apple Pencil (USB‑C)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-17",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb-wifi",
+          "128gb-cellular",
+          "256gb-wifi",
+          "256gb-cellular",
+          "512gb-wifi",
+          "512gb-cellular"
+        ]
+      },
+      "localizador": "Sistema operativo",
+      "extracto": "iPadOS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-20",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-wifi"
+      },
+      "localizador": "Capacidad",
+      "extracto": "128 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-21",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-wifi"
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 293 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-22",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-wifi"
+      },
+      "localizador": "Conexión",
+      "extracto": "Modelos Wi-Fi / Modelos Wi-Fi + Cellular",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-23",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-wifi"
+      },
+      "localizador": "Conexión",
+      "extracto": "Modelos Wi-Fi / Modelos Wi-Fi + Cellular",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-24",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-wifi"
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-25",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-cellular"
+      },
+      "localizador": "Capacidad",
+      "extracto": "128 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-26",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-cellular"
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 297 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-27",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-cellular"
+      },
+      "localizador": "Conexión",
+      "extracto": "5G (sub‑6 GHz) con MIMO 4x4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-28",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-cellular"
+      },
+      "localizador": "Conexión",
+      "extracto": "eSIM / no es compatible con tarjetas SIM físicas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-29",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb-cellular"
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos / Hasta 9 horas para navegar por internet usando una red de datos celulares",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-30",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-wifi"
+      },
+      "localizador": "Capacidad",
+      "extracto": "256 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-31",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-wifi"
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 293 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-32",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-wifi"
+      },
+      "localizador": "Conexión",
+      "extracto": "Modelos Wi-Fi / Modelos Wi-Fi + Cellular",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-33",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-wifi"
+      },
+      "localizador": "Conexión",
+      "extracto": "Modelos Wi-Fi / Modelos Wi-Fi + Cellular",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-34",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-wifi"
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-35",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-cellular"
+      },
+      "localizador": "Capacidad",
+      "extracto": "256 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-36",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-cellular"
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 297 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-37",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-cellular"
+      },
+      "localizador": "Conexión",
+      "extracto": "5G (sub‑6 GHz) con MIMO 4x4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-38",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-cellular"
+      },
+      "localizador": "Conexión",
+      "extracto": "eSIM / no es compatible con tarjetas SIM físicas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-39",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb-cellular"
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos / Hasta 9 horas para navegar por internet usando una red de datos celulares",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-40",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-wifi"
+      },
+      "localizador": "Capacidad",
+      "extracto": "512 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-41",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-wifi"
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 293 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-42",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-wifi"
+      },
+      "localizador": "Conexión",
+      "extracto": "Modelos Wi-Fi / Modelos Wi-Fi + Cellular",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-43",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-wifi"
+      },
+      "localizador": "Conexión",
+      "extracto": "Modelos Wi-Fi / Modelos Wi-Fi + Cellular",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-44",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-wifi"
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-45",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-cellular"
+      },
+      "localizador": "Capacidad",
+      "extracto": "512 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-46",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-cellular"
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 297 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-47",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-cellular"
+      },
+      "localizador": "Conexión",
+      "extracto": "5G (sub‑6 GHz) con MIMO 4x4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-48",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-cellular"
+      },
+      "localizador": "Conexión",
+      "extracto": "eSIM / no es compatible con tarjetas SIM físicas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-ipad-mini-a17-pro-49",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb-cellular"
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 10 horas para navegar por internet a través de Wi-Fi o ver videos / Hasta 9 horas para navegar por internet usando una red de datos celulares",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

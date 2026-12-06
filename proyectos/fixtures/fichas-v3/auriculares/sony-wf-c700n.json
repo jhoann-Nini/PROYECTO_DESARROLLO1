@@ -1,0 +1,958 @@
+{
+  "version_esquema": 3,
+  "categoria": "auriculares",
+  "variantes": [
+    {
+      "id": "estandar",
+      "modelo": "Sony WF-C700N",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "modelo": "WF-C700N"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-sony-wf-c700n-01-audio.type",
+      "clave": "audio.type",
+      "nombre": "Tipo",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Aprox. 4,6 g × 2 (auriculares (incluidas las almohadillas para auriculares (M))) / Aprox. 31 g (estuche de carga)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intraurales inalámbricos independientes, con almohadillas y estuche de carga"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-02-audio.driver",
+      "clave": "audio.driver",
+      "nombre": "Controlador",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La Guía de ayuda de Sony no lo indica (Sony lo anuncia en páginas de producto que no se pudieron descargar).",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-03-audio.frequency_response",
+      "clave": "audio.frequency_response",
+      "nombre": "Respuesta en frecuencia",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La Guía de ayuda de Sony no lo indica. Solo da el intervalo de transmisión Bluetooth (A2DP).",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-04-audio.anc",
+      "clave": "audio.anc",
+      "nombre": "Cancelación de ruido",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Función de cancelación de ruido: ON / Modo sonido ambiente: ON",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cancelación activa de ruido y modo Sonido ambiente"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-05-audio.codecs",
+      "clave": "audio.codecs",
+      "nombre": "Códecs",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "SBC / AAC",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SBC y AAC"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-06-audio.spatial",
+      "clave": "audio.spatial",
+      "nombre": "Audio espacial",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La Guía de ayuda de Sony no lo indica (Sony lo anuncia en páginas de producto que no se pudieron descargar).",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-07-audio.microphones",
+      "clave": "audio.microphones",
+      "nombre": "Micrófonos",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Micrófonos (izquierdo, derecho)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Micrófonos en ambos auriculares (Sony no da el número)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-08-battery.playback_anc_on",
+      "clave": "battery.playback_anc_on",
+      "nombre": "Autonomía con cancelación de ruido",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "AAC Función de cancelación de ruido: ON Máx. 7,5 horas",
+        "unidad": "h"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 7.5,
+          "unidad": "h"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "autonomia-anc-h",
+        "modo": "orden_numerico",
+        "unidad": "h",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-09-battery.playback_anc_off",
+      "clave": "battery.playback_anc_off",
+      "nombre": "Autonomía sin cancelación de ruido",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "AAC OFF Máx. 10 horas",
+        "unidad": "h"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 10,
+          "unidad": "h"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "autonomia-sin-anc-h",
+        "modo": "orden_numerico",
+        "unidad": "h",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-10-battery.total_with_case",
+      "clave": "battery.total_with_case",
+      "nombre": "Autonomía total con estuche",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La Guía de ayuda de Sony no lo indica.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-11-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Aprox. 1,5 horas (auriculares) / Aprox. 3 horas (estuche de carga)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Auriculares en unos 1,5 h y estuche en unos 3 h"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-12-battery.wireless_charging",
+      "clave": "battery.wireless_charging",
+      "nombre": "Carga inalámbrica",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La Guía de ayuda de Sony no lo indica.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-13-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Especificación Bluetooth versión 5.2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-14-connectivity.multipoint",
+      "clave": "connectivity.multipoint",
+      "nombre": "Multipunto",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "pueden conectarse a 2 dispositivos a la vez mediante conexiones Bluetooth",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí, con 2 dispositivos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-15-connectivity.port",
+      "clave": "connectivity.port",
+      "nombre": "Conector",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "cable USB Type-C suministrado",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C (en el estuche)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-16-protection.rating",
+      "clave": "protection.rating",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La Guía de ayuda de Sony no lo indica (Sony lo anuncia en páginas de producto que no se pudieron descargar).",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-17-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Aprox. 4,6 g × 2 (auriculares (incluidas las almohadillas para auriculares (M)))",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 4.6,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-sony-wf-c700n-18-weight.case",
+      "clave": "weight.case",
+      "nombre": "Peso del estuche",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Aprox. 31 g (estuche de carga)",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 31,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-sony-wf-c700n-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "om",
+      "tipo": "fabricante",
+      "nombre": "Sony — WF-C700N, Guía de ayuda: Especificaciones",
+      "url": "https://helpguide.sony.net/mdr/2968/v1/es/contents/TP1000783700.html",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "ti",
+      "tipo": "fabricante",
+      "nombre": "Sony — WF-C700N, Guía de ayuda: Tiempo de funcionamiento disponible",
+      "url": "https://helpguide.sony.net/mdr/2968/v1/es/contents/TP1000781859.html",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "ca",
+      "tipo": "fabricante",
+      "nombre": "Sony — WF-C700N, Guía de ayuda: Carga",
+      "url": "https://helpguide.sony.net/mdr/2968/v1/es/contents/TP1000781858.html",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "mu",
+      "tipo": "fabricante",
+      "nombre": "Sony — WF-C700N, Guía de ayuda: Conexión multipunto",
+      "url": "https://helpguide.sony.net/mdr/2968/v1/es/contents/TP1001273409.html",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "pa",
+      "tipo": "fabricante",
+      "nombre": "Sony — WF-C700N, Guía de ayuda: Ubicación y funciones de las partes",
+      "url": "https://helpguide.sony.net/mdr/2968/v1/es/contents/TP1000781851.html",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-sony-wf-c700n-01",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Aprox. 4,6 g × 2 (auriculares (incluidas las almohadillas para auriculares (M))) / Aprox. 31 g (estuche de carga)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-04",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Tiempo de funcionamiento disponible",
+      "extracto": "Función de cancelación de ruido: ON / Modo sonido ambiente: ON",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-05",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "SBC / AAC",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-07",
+      "fuente_id": "pa",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Ubicación y funciones de las partes",
+      "extracto": "Micrófonos (izquierdo, derecho)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-08",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Tiempo de funcionamiento disponible (códec AAC) · Aclaración: Autonomía con cancelación de ruido (AAC)",
+      "extracto": "AAC Función de cancelación de ruido: ON Máx. 7,5 horas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-09",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Tiempo de funcionamiento disponible (códec AAC) · Aclaración: Autonomía sin cancelación de ruido (AAC)",
+      "extracto": "AAC OFF Máx. 10 horas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-11",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Aprox. 1,5 horas (auriculares) / Aprox. 3 horas (estuche de carga)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-13",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Especificación Bluetooth versión 5.2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-14",
+      "fuente_id": "mu",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Conexión multipunto",
+      "extracto": "pueden conectarse a 2 dispositivos a la vez mediante conexiones Bluetooth",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-15",
+      "fuente_id": "ca",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Carga de los auriculares",
+      "extracto": "cable USB Type-C suministrado",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-17",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones · Aclaración: Peso de cada auricular (aprox.)",
+      "extracto": "Aprox. 4,6 g × 2 (auriculares (incluidas las almohadillas para auriculares (M)))",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-sony-wf-c700n-18",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones · Aclaración: Peso del estuche (aprox.)",
+      "extracto": "Aprox. 31 g (estuche de carga)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

@@ -1,0 +1,1717 @@
+{
+  "version_esquema": 3,
+  "categoria": "celulares",
+  "variantes": [
+    {
+      "id": "128gb",
+      "modelo": "iPhone 16 Pro",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "128 GB"
+      }
+    },
+    {
+      "id": "256gb",
+      "modelo": "iPhone 16 Pro",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "256 GB"
+      }
+    },
+    {
+      "id": "512gb",
+      "modelo": "iPhone 16 Pro",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "512 GB"
+      }
+    },
+    {
+      "id": "1tb",
+      "modelo": "iPhone 16 Pro",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "almacenamiento": "1 TB"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-apple-iphone-16-pro-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "6.3 pulgadas (diagonal)",
+        "unidad": "pulgadas"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 6.3,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Pantalla Super Retina XDR",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Super Retina XDR (OLED)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Resolución de 2622 x 1206",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2622,
+          "alto": 1206,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "frecuencias de actualización adaptativas de hasta 120 Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo pico",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "pico de brillo de 2,000 nits (en exteriores)",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 2000,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "brillo-pico-exterior-nits",
+        "modo": "orden_numerico",
+        "unidad": "nits",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-06-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Chip A18 Pro",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Apple A18 Pro"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-07-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-08-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "128gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "128 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 128,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-09-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "256 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 256,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-10-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "512 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 512,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-11-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "1tb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1 TB",
+        "unidad": "TB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 1000,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": "tb-a-gb-decimal",
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-12-camera.main",
+      "clave": "camera.main",
+      "nombre": "Cámara principal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara Fusion de 48 MP: 24 mm, apertura de ƒ/1.78, estabilización óptica de imagen por desplazamiento de sensor de segunda generación",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cámara Fusion de 48 MP: 24 mm, apertura de ƒ/1.78, estabilización óptica de imagen por desplazamiento de sensor de segunda generación"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-13-camera.ultrawide",
+      "clave": "camera.ultrawide",
+      "nombre": "Cámara ultra gran angular",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Ultra gran angular de 48 MP: 13 mm, apertura de ƒ/2.2 con ángulo de visión de 120°",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Ultra gran angular de 48 MP: 13 mm, apertura de ƒ/2.2 con ángulo de visión de 120°"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-14-camera.telephoto",
+      "clave": "camera.telephoto",
+      "nombre": "Teleobjetivo",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Teleobjetivo de 5x de 12 MP: 120 mm, apertura de ƒ/2.8 con ángulo de visión de 20°",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Teleobjetivo de 5x de 12 MP: 120 mm, apertura de ƒ/2.8 con ángulo de visión de 20°"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-15-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara frontal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara de 12 MP",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 12,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-16-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Apple publica horas de uso, no mAh.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-17-battery.charging_wired",
+      "clave": "battery.charging_wired",
+      "nombre": "Carga por cable",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 50% de carga en aproximadamente 30 minutos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 50% de carga en aproximadamente 30 minutos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-18-battery.charging_wireless",
+      "clave": "battery.charging_wireless",
+      "nombre": "Carga inalámbrica",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Carga inalámbrica de hasta 25 W con cargadores MagSafe",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Carga inalámbrica de hasta 25 W con cargadores MagSafe"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-19-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5G (sub-6 GHz) con MIMO 4x4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5G (sub-6 GHz) con MIMO 4x4"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-20-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Doble SIM (nano-SIM y eSIM)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Doble SIM (nano-SIM y eSIM); compatible con doble eSIM"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-21-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi 7 (802.11be) con MIMO 2x2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 7 (802.11be) con MIMO 2x2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-22-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-23-connectivity.nfc",
+      "clave": "connectivity.nfc",
+      "nombre": "NFC",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "NFC con modo de lectura",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-24-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "USB 3 (hasta 10 Gb/s)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C, USB 3 (hasta 10 Gb/s)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-25-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Ancho: 71.5 mm / Alto: 149.6 mm / Grosor: 8.25 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "alto",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 149.6,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 71.5,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 8.25,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-26-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 199 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 199,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-27-protection.body",
+      "clave": "protection.body",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Clasificación IP68 (hasta 30 minutos a una profundidad máxima de 6 metros)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IP68 (hasta 6 m durante 30 min)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-27"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-iphone-16-pro-28-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo de fábrica",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "iOS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "iOS (versión de fábrica no indicada)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-iphone-16-pro-28"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "apple-co",
+      "tipo": "fabricante",
+      "nombre": "Apple Soporte Colombia — iPhone 16 Pro, especificaciones técnicas",
+      "url": "https://support.apple.com/es-co/121031",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-apple-iphone-16-pro-01",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "6.3 pulgadas (diagonal)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-02",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Pantalla Super Retina XDR / Pantalla OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-03",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Resolución de 2622 x 1206",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-04",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "frecuencias de actualización adaptativas de hasta 120 Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-05",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "pico de brillo de 2,000 nits (en exteriores)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-06",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Chip",
+      "extracto": "Chip A18 Pro",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-08",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb"
+      },
+      "localizador": "Capacidad",
+      "extracto": "128 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-09",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb"
+      },
+      "localizador": "Capacidad",
+      "extracto": "256 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-10",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb"
+      },
+      "localizador": "Capacidad",
+      "extracto": "512 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-11",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "1tb"
+      },
+      "localizador": "Capacidad",
+      "extracto": "1 TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-12",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Cámara Fusion de 48 MP: 24 mm, apertura de ƒ/1.78, estabilización óptica de imagen por desplazamiento de sensor de segunda generación",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-13",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Ultra gran angular de 48 MP: 13 mm, apertura de ƒ/2.2 con ángulo de visión de 120°",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-14",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Teleobjetivo de 5x de 12 MP: 120 mm, apertura de ƒ/2.8 con ángulo de visión de 20°",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-15",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Cámara TrueDepth",
+      "extracto": "Cámara de 12 MP",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-17",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Energía y batería",
+      "extracto": "Hasta 50% de carga en aproximadamente 30 minutos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-18",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Carga inalámbrica",
+      "extracto": "Carga inalámbrica de hasta 25 W con cargadores MagSafe",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-19",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Conexión celular e inalámbrica",
+      "extracto": "5G (sub-6 GHz) con MIMO 4x4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-20",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Tarjeta SIM",
+      "extracto": "Doble SIM (nano-SIM y eSIM) / Compatibilidad con doble eSIM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-21",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Conexión celular e inalámbrica",
+      "extracto": "Wi-Fi 7 (802.11be) con MIMO 2x2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-22",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Conexión celular e inalámbrica",
+      "extracto": "Bluetooth 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-23",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Conexión celular e inalámbrica",
+      "extracto": "NFC con modo de lectura",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-24",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Carga y expansión",
+      "extracto": "USB-C / USB 3 (hasta 10 Gb/s)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-25",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Ancho: 71.5 mm / Alto: 149.6 mm / Grosor: 8.25 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-26",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 199 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-27",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Resistencia",
+      "extracto": "Clasificación IP68 (hasta 30 minutos a una profundidad máxima de 6 metros)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-iphone-16-pro-28",
+      "fuente_id": "apple-co",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb",
+          "512gb",
+          "1tb"
+        ]
+      },
+      "localizador": "Sistema operativo",
+      "extracto": "iOS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

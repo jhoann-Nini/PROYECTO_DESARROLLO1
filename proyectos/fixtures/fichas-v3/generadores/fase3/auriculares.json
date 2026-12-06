@@ -1,0 +1,100 @@
+{
+  "categoria": "auriculares",
+  "categoria_bd": "Auriculares",
+  "numero": "038",
+  "version": "038_fichas_v3_auriculares",
+  "requiere": "037_fichas_v3_portatiles",
+  "productos": {
+    "21": {
+      "nombre_actual": "Samsung Galaxy Buds3 Pro",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth 5.4 con audio 24 bits/96 kHz en dispositivos compatibles; cancelación activa de ruido, audio 360 y resistencia IP57 en auriculares; carga USB‑C e inalámbrica.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth 5.4 con audio 24 bits/96 kHz en dispositivos compatibles; cancelación activa de ruido, audio 360 y resistencia IP57 en auriculares; carga inalámbrica."
+    },
+    "24": {
+      "nombre_actual": "Samsung Galaxy Buds FE",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth con cancelación activa de ruido, modo ambiente, seis micrófonos y ajuste con aletas; estuche USB‑C; autonomía total anunciada de hasta 30 h sin ANC.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth con cancelación activa de ruido, modo ambiente, seis micrófonos y ajuste con aletas; autonomía total anunciada de hasta 30 h sin ANC."
+    },
+    "28": {
+      "nombre_actual": "Samsung Galaxy Buds2 Pro",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth 5.3 con audio de 24 bits en dispositivos Galaxy compatibles; cancelación activa de ruido, audio 360 y resistencia IPX7; estuche de carga inalámbrica USB‑C.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth 5.3 con audio de 24 bits en dispositivos Galaxy compatibles; cancelación activa de ruido, audio 360 y resistencia IPX7."
+    },
+    "37": {
+      "nombre_actual": "JBL Tune Buds",
+      "nombre_nuevo": "JBL Tune Buds (1.ª gen.)",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth 5.3 con cancelación activa de ruido adaptativa y modo ambiente; sonido JBL Pure Bass; resistencia IP54 en auriculares; autonomía total de hasta 48 h sin ANC.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth 5.3 con cancelación activa de ruido y modo ambiente; sonido JBL Pure Bass; resistencia IP54 en auriculares; autonomía total de hasta 48 h sin ANC."
+    },
+    "38": {
+      "nombre_actual": "JBL Live Beam 3"
+    },
+    "39": {
+      "nombre_actual": "JBL Tour Pro 3"
+    },
+    "40": {
+      "nombre_actual": "JBL Tune 770NC"
+    },
+    "41": {
+      "nombre_actual": "Logitech G Pro X 2 Lightspeed"
+    },
+    "42": {
+      "nombre_actual": "Logitech G Fits",
+      "descripcion_actual": "Ficha técnica: earbuds gaming inalámbricos LIGHTSPEED y Bluetooth; ajuste personalizado con moldes de espuma moldeables, micrófonos integrados y estuche de carga; compatibles con PC y dispositivos móviles.",
+      "descripcion_nueva": "Ficha técnica: earbuds gaming inalámbricos LIGHTSPEED y Bluetooth; ajuste personalizado con puntas LIGHTFORM rellenas de gel, micrófonos integrados y estuche de carga; compatibles con PC y dispositivos móviles."
+    },
+    "57": {
+      "nombre_actual": "Apple AirPods Max USB-C"
+    },
+    "58": {
+      "nombre_actual": "Apple AirPods Pro 2 USB-C"
+    },
+    "63": {
+      "nombre_actual": "Apple AirPods 4 con cancelación de ruido",
+      "descripcion_actual": "Ficha técnica: earbuds de formato abierto con chip H2, audio espacial personalizado y versión con cancelación activa de ruido; estuche USB‑C; resistencia IP54 en auriculares y estuche.",
+      "descripcion_nueva": "Ficha técnica: earbuds de formato abierto con chip H2, audio espacial personalizado y cancelación activa de ruido; estuche USB‑C; resistencia IP54 en auriculares y estuche."
+    },
+    "66": {
+      "nombre_actual": "Bose QuietComfort Ultra Earbuds",
+      "nombre_nuevo": "Bose QuietComfort Ultra Earbuds (1.ª gen.)",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth con cancelación activa de ruido, modos Quiet/Aware e Immersive Audio; seis micrófonos para llamadas; estuche de carga inalámbrica opcional según edición.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth con cancelación activa de ruido, modos Quiet/Aware e Immersive Audio; micrófonos integrados para llamadas; estuche de carga inalámbrica opcional según edición."
+    },
+    "67": {
+      "nombre_actual": "Bose QuietComfort Ultra Headphones",
+      "nombre_nuevo": "Bose QuietComfort Ultra Headphones (1.ª gen.)",
+      "descripcion_actual": "Ficha técnica: audífonos circumaurales Bluetooth con cancelación activa de ruido, modos Quiet/Aware e Immersive Audio; audio USB‑C; batería de hasta 24 h y micrófonos integrados.",
+      "descripcion_nueva": "Ficha técnica: audífonos circumaurales Bluetooth con cancelación activa de ruido, modos Quiet/Aware e Immersive Audio; carga USB‑C y cable de audio incluido; batería de hasta 24 h y micrófonos integrados."
+    },
+    "68": {
+      "nombre_actual": "Bose Ultra Open Earbuds",
+      "nombre_nuevo": "Bose Ultra Open Earbuds (1.ª gen.)",
+      "descripcion_actual": "Ficha técnica: earbuds abiertos de ajuste alrededor de la oreja; tecnología OpenAudio para escuchar el entorno, Bluetooth multipunto y resistencia IPX4; estuche de carga inalámbrica.",
+      "descripcion_nueva": "Ficha técnica: earbuds abiertos de ajuste alrededor de la oreja; tecnología OpenAudio para escuchar el entorno, Bluetooth multipunto y resistencia IPX4; funda de carga inalámbrica opcional para el estuche."
+    },
+    "73": {
+      "nombre_actual": "Sony WF-1000XM5",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth con procesador integrado V2, cancelación de ruido y audio de alta resolución LDAC; resistencia IPX4; estuche de carga USB‑C e inalámbrica.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth con procesador integrado V2, cancelación de ruido y audio de alta resolución LDAC; estuche de carga USB‑C e inalámbrica."
+    },
+    "74": {
+      "nombre_actual": "Sony WH-1000XM5"
+    },
+    "75": {
+      "nombre_actual": "Sony WF-C700N",
+      "descripcion_actual": "Ficha técnica: earbuds Bluetooth con cancelación de ruido, modo ambiente y conexión multipunto; resistencia IPX4; autonomía total de hasta 15 h con estuche y carga USB‑C.",
+      "descripcion_nueva": "Ficha técnica: earbuds Bluetooth con cancelación de ruido, modo ambiente y conexión multipunto; carga USB‑C."
+    },
+    "76": {
+      "nombre_actual": "Sony WH-CH720N"
+    },
+    "80": {
+      "nombre_actual": "Razer Hammerhead Pro HyperSpeed",
+      "descripcion_actual": "Ficha técnica: earbuds gaming con Bluetooth y conexión HyperSpeed 2,4 GHz mediante dongle USB‑C; cancelación activa de ruido híbrida, THX Spatial Audio y estuche de carga inalámbrica.",
+      "descripcion_nueva": "Ficha técnica: earbuds gaming con Bluetooth y conexión HyperSpeed 2,4 GHz mediante dongle USB‑C; cancelación activa de ruido híbrida y estuche de carga inalámbrica."
+    },
+    "85": {
+      "nombre_actual": "Nothing Ear (2)"
+    }
+  }
+}

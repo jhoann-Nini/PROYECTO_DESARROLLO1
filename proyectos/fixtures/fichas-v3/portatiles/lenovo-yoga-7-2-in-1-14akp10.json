@@ -1,0 +1,1899 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "wuxga-ips",
+      "modelo": "Yoga 7 2-in-1 14 Gen 10 (AMD, 14AKP10)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "pantalla": "IPS WUXGA"
+      }
+    },
+    {
+      "id": "wuxga-oled",
+      "modelo": "Yoga 7 2-in-1 14 Gen 10 (AMD, 14AKP10)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "pantalla": "OLED WUXGA"
+      }
+    },
+    {
+      "id": "oled-2-8k",
+      "modelo": "Yoga 7 2-in-1 14 Gen 10 (AMD, 14AKP10)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "pantalla": "OLED 2.8K"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-01-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "AMD Ryzen™ AI 5 / 7 300 Series Processor",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "AMD Ryzen AI 5 o 7 serie 300 (330, 340, 345 o 350), según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-02-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "AMD Radeon™ 820M / AMD Radeon™ 840M / AMD Radeon™ 860M",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "AMD Radeon 820M, 840M o 860M (integradas), según el procesador"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-03-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Integrated AMD Ryzen™ AI, up to 50 TOPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "AMD Ryzen AI, hasta 50 TOPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-04-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "8GB soldered memory / 16GB soldered memory / 24GB soldered memory / 32GB soldered memory",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "8, 16, 24 o 32 GB, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-05-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "LPDDR5-6400 / LPDDR5X-7500",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "LPDDR5-6400 o LPDDR5X-7500, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-06-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "not upgradable",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No: memoria soldada"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-07-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "One drive, up to 1TB M.2 2242 SSD",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD hasta 1 TB, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-08-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "65W USB-C® slim (2-pin, wall-mount) AC adapter / get 3 hours of runtime with a 15-minute charge",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador USB-C de 65 W; 3 h de uso con 15 min de carga"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-09-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Local video (1080p) playback@150nits: 25.5 hr",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 25,5 h de video local (mejor configuración)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-10-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi® 7, 802.11be 2x2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 7"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-11-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth® 5.4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.4"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-12-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1x USB-C® (USB 10Gbps), with USB PD 45-65W and DisplayPort™ 1.4a / 1x USB-A (USB 5Gbps), Always On / 1x HDMI® 2.1, up to 4K/60Hz / 1x microSD card reader",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "2 USB-C (10 Gbps), USB-A, HDMI 2.1, lector microSD y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-13-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5.0MP + IR, with privacy shutter / FHD 1080p + IR, with privacy shutter",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5 MP + IR o FHD 1080p + IR, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-14-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "4 stereo speakers, 2W x2 (woofers), 2W x2 (tweeters)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cuatro altavoces (2 x 2 W graves y 2 x 2 W agudos), Dolby Atmos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-15-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Windows® 11 Pro / Windows® 11 Home / No preload operating system",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Pro o Home, o sin sistema, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-16-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "OGM (One Glass Metal mesh) multi-touch",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Táctil"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-17-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Models with OLED panel Starting at 1.38 kg",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Desde 1,38 kg con OLED y 1,5 kg con IPS (no se compara: es un mínimo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-18-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" IPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-19-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-oled",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" OLED",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-20-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" WQXGA+ OLED",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-21-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(1920x1200)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 1920,
+          "alto": 1200,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-22-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-oled",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(1920x1200)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 1920,
+          "alto": 1200,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-23-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(2880x1800)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2880,
+          "alto": 1800,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-24-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1,000:1 60Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 60,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-25-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-oled",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1,000,000:1 DCI- 60Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 60,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-26-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "120Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-27-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-oled",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "600nits / (HDR",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 600,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-27"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-28-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1,100nits / (HDR",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 1100,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-28"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-29-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\"",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 14.0,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-29"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-30-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "70Wh Rechargeable Li-ion Battery",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 70,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-30"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-31-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "317 x 228 x 15.45 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 317,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "profundidad",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 228,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 15.45,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-7-2-in-1-14akp10-31"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-7-2-in-1-14akp10-32-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Lenovo solo publica brillo típico, no brillo máximo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "ps",
+      "tipo": "fabricante",
+      "nombre": "Lenovo PSREF — Yoga 7 2-in-1 14 Gen 10 (AMD, 14AKP10), especificaciones (2026-11-26)",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_7_2_in_1_14AKP10/Yoga_7_2_in_1_14AKP10_Spec.pdf",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-01",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "AMD Ryzen™ AI 5 / 7 300 Series Processor",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-02",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "AMD Radeon™ 820M / AMD Radeon™ 840M / AMD Radeon™ 860M",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-03",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Integrated AMD Ryzen™ AI, up to 50 TOPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-04",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "8GB soldered memory / 16GB soldered memory / 24GB soldered memory / 32GB soldered memory",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-05",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "LPDDR5-6400 / LPDDR5X-7500",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-06",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "not upgradable",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-07",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "One drive, up to 1TB M.2 2242 SSD",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-08",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "65W USB-C® slim (2-pin, wall-mount) AC adapter / get 3 hours of runtime with a 15-minute charge",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-09",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Local video (1080p) playback@150nits: 25.5 hr",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-10",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Wi-Fi® 7, 802.11be 2x2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-11",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Bluetooth® 5.4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-12",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "1x USB-C® (USB 10Gbps), with USB PD 45-65W and DisplayPort™ 1.4a / 1x USB-A (USB 5Gbps), Always On / 1x HDMI® 2.1, up to 4K/60Hz / 1x microSD card reader",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-13",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "5.0MP + IR, with privacy shutter / FHD 1080p + IR, with privacy shutter",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-14",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "4 stereo speakers, 2W x2 (woofers), 2W x2 (tweeters)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-15",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Windows® 11 Pro / Windows® 11 Home / No preload operating system",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-16",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "OGM (One Glass Metal mesh) multi-touch",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-17",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Models with OLED panel Starting at 1.38 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-18",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "14\" IPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-19",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-oled"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "14\" OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-20",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "14\" WQXGA+ OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-21",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Pantalla",
+      "extracto": "(1920x1200)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-22",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-oled"
+      },
+      "localizador": "Pantalla",
+      "extracto": "(1920x1200)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-23",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Pantalla",
+      "extracto": "(2880x1800)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-24",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Pantalla",
+      "extracto": "1,000:1 60Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-25",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-oled"
+      },
+      "localizador": "Pantalla",
+      "extracto": "1,000,000:1 DCI- 60Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-26",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Pantalla",
+      "extracto": "120Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-27",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-oled"
+      },
+      "localizador": "Pantalla · Aclaración: Brillo máximo (solo contenido HDR)",
+      "extracto": "600nits / (HDR",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-28",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Pantalla · Aclaración: Brillo máximo (solo contenido HDR)",
+      "extracto": "1,100nits / (HDR",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-29",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "14\"",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-30",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Batería",
+      "extracto": "70Wh Rechargeable Li-ion Battery",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-7-2-in-1-14akp10-31",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "wuxga-oled",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Dimensiones",
+      "extracto": "317 x 228 x 15.45 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

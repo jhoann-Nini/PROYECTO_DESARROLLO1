@@ -307,6 +307,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioAdmin.getSupabaseUid())
                                 .claim("email", usuarioAdmin.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
@@ -319,6 +320,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
@@ -331,6 +333,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioNormal.getSupabaseUid())
                                 .claim("email", usuarioNormal.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -342,6 +345,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioTienda.getSupabaseUid())
                                 .claim("email", usuarioTienda.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -353,6 +357,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioSuspendido.getSupabaseUid())
                                 .claim("email", usuarioSuspendido.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -374,6 +379,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -387,6 +393,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -402,6 +409,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -418,6 +426,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -430,6 +439,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -444,6 +454,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", not(hasItem(resenaLimpiaSinReportes.getIdResena().intValue()))));
@@ -456,6 +467,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].idResena").value(resenaReportada1.getIdResena()))
@@ -475,6 +487,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].idResena").value(resenaReportada1.getIdResena()))
@@ -493,6 +506,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(moderadorRevocadoConRolLegado.getSupabaseUid())
                                 .claim("email", moderadorRevocadoConRolLegado.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -516,6 +530,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
@@ -523,6 +538,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
@@ -530,6 +546,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
@@ -584,6 +601,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -599,6 +617,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
@@ -612,6 +631,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -636,6 +656,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 // Solo resenaReportada1 califica porque tiene reportes pendientes (resenaReportada2 solo tiene ACEPTADO)
@@ -652,6 +673,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -667,6 +689,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 // Aparecen ambas resenas (resenaReportada1 con 2 pendientes y 3 totales; resenaReportada2 con 0 pendientes y 1 total)
@@ -694,6 +717,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(reportante3.getSupabaseUid())
                                 .claim("email", reportante3.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -721,6 +745,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].totalReportes").value(3))
@@ -735,6 +760,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"motivo":"Ocultamiento manual de prueba TEC-163"}
@@ -753,6 +779,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())))
@@ -763,6 +790,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"motivo":"Restauración manual de prueba TEC-163"}
@@ -780,6 +808,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())));
@@ -808,6 +837,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"motivo":"Incumplimiento confirmado de las normas de la comunidad"}
@@ -841,6 +871,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"Segundo intento\"}"))
                 .andExpect(status().isConflict());
@@ -855,6 +886,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"   \"}"))
                 .andExpect(status().isBadRequest());
@@ -863,6 +895,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioNormal.getSupabaseUid())
                                 .claim("email", usuarioNormal.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"No tengo permiso\"}"))
                 .andExpect(status().isForbidden());
@@ -871,6 +904,7 @@ class ModeracionResenasIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioModerador.getSupabaseUid())
                                 .claim("email", usuarioModerador.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"No está reportada\"}"))
                 .andExpect(status().isConflict());

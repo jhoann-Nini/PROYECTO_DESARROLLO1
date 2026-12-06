@@ -155,6 +155,11 @@ class SeguridadJwtIntegrationTest {
     }
 
     private String generarToken(String issuer, String audience, Date expiration, ECPrivateKey signingKey) throws Exception {
+        return generarToken(issuer, audience, expiration, signingKey, true);
+    }
+
+    private String generarToken(String issuer, String audience, Date expiration,
+                                 ECPrivateKey signingKey, Boolean emailVerified) throws Exception {
         JWSHeader header = new JWSHeader.Builder(JWSAlgorithm.ES256)
                 .keyID(testJwk.getKeyID())
                 .type(JOSEObjectType.JWT)
@@ -168,6 +173,9 @@ class SeguridadJwtIntegrationTest {
 
         if (audience != null) {
             builder.audience(audience);
+        }
+        if (emailVerified != null) {
+            builder.claim("email_verified", emailVerified);
         }
 
         SignedJWT signedJWT = new SignedJWT(header, builder.build());
@@ -304,6 +312,42 @@ class SeguridadJwtIntegrationTest {
                 .header("Authorization", "Bearer " + tokenSinAud)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(buildProductoJson("Producto Sin Audiencia")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Una sesión antigua sin claim confiable email_verified responde 401")
+    void tokenAntiguoSinClaimEmailVerifiedResponde401() throws Exception {
+        String tokenAntiguo = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                null
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenAntiguo)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto Sesion Antigua")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Un token con email_verified=false responde 401")
+    void tokenConEmailVerifiedFalseResponde401() throws Exception {
+        String tokenNoVerificado = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                false
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenNoVerificado)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto No Verificado")))
                 .andExpect(status().isUnauthorized());
     }
 

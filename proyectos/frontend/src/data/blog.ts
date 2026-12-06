@@ -202,7 +202,7 @@ export const ARTICULOS_BLOG: ArticuloBlog[] = [
       {
         titulo: "Cómo usar el catálogo",
         parrafos: [
-          "Compara los datos registrados de cada modelo y revisa las opiniones de la comunidad en la sección Reseñas. El promedio de las valoraciones reales se muestra por separado del texto de las reseñas escritas.",
+          "Compara los datos registrados de cada modelo y revisa las opiniones de la comunidad en la sección Reseñas. El promedio de las valoraciones registradas se muestra por separado del contenido de las reseñas.",
           "Si un dato no está en la ficha, no lo completes por lógica: consúltalo con el fabricante o espera a que se registre en el catálogo.",
         ],
       },

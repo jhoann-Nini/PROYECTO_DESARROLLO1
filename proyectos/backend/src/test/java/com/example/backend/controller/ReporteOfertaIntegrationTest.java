@@ -139,6 +139,7 @@ class ReporteOfertaIntegrationTest {
         .with(jwt().jwt(builder -> builder
           .subject(subject)
           .claim("email", usuario.getCorreo())))
+          .claim("email_verified", true)
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {
@@ -189,6 +190,7 @@ class ReporteOfertaIntegrationTest {
         .with(jwt().jwt(builder -> builder
           .subject(subject)
           .claim("email", usuario.getCorreo())))
+          .claim("email_verified", true)
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {
@@ -209,6 +211,7 @@ class ReporteOfertaIntegrationTest {
         .with(jwt().jwt(builder -> builder
           .subject(subject)
           .claim("email", usuario.getCorreo())))
+          .claim("email_verified", true)
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {

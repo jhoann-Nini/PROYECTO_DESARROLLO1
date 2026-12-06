@@ -636,6 +636,8 @@ describe("OpinionesHome", () => {
     onActualizar: vi.fn(),
     comentario: "",
     onCambiarComentario: vi.fn(),
+    puntuacion: null,
+    onCambiarPuntuacion: vi.fn(),
     idProducto: "" as const,
     onCambiarProducto: vi.fn(),
     productos: [] as Producto[],

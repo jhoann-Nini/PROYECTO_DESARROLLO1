@@ -558,10 +558,10 @@ class ValoracionSecurityIntegrationTest {
         resenaRepository.save(r2);
 
         // Verificar el ranking
-        mockMvc.perform(get("/api/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].promedioPuntuacion").value(4.5))
-                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].cantidadValoraciones").value(2));
+                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].promedio").value(4.5))
+                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].cantidadResenas").value(2));
 
         // Marcar una reseña como inactiva (estado = false)
         var resenaUsuario1 = resenaRepository.findByUsuarioIdUsuarioAndProductoIdProductoAndEstadoTrue(
@@ -572,10 +572,10 @@ class ValoracionSecurityIntegrationTest {
         resenaRepository.saveAndFlush(resenaUsuario1);
 
         // Ahora el ranking debe reflejar solo la reseña activa (media = 5.0, cantidad = 1)
-        mockMvc.perform(get("/api/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].promedioPuntuacion").value(5.0))
-                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].cantidadValoraciones").value(1));
+                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].promedio").value(5.0))
+                .andExpect(jsonPath("$[?(@.idProducto == " + idProductoValido + ")].cantidadResenas").value(1));
     }
 
     @Test

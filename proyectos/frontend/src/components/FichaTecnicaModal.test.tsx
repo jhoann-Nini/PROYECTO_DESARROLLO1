@@ -425,6 +425,25 @@ describe("Componente FichaTecnicaModal — Fase 4.6: Sistema Real de Valoracione
     expect(screen.getByText(/Puntuación seleccionada: 4 de 5 estrellas/i)).toBeDefined();
   });
 
+  it("no publica una opinión sin estrellas y pide la calificación (fase 0)", async () => {
+    render(
+      <FichaTecnicaModal
+        producto={productoTest}
+        onClose={vi.fn()}
+        usuarioSesion={usuarioTest}
+      />
+    );
+
+    fireEvent.click(await screen.findByRole("tab", { name: /Opiniones \(0\)/i }));
+    fireEvent.change(screen.getByPlaceholderText(/Comparte tu experiencia con Google Pixel 8 Pro/i), {
+      target: { value: "Sin estrellas." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Publicar opinión/i }));
+
+    expect(await screen.findByText(/Selecciona una calificación de 1 a 5 estrellas\./)).toBeDefined();
+    expect(mockCrearResena).not.toHaveBeenCalled();
+  });
+
   it("envía puntuación y comentario juntos mediante crearResena (POST /api/resenas) y llama callbacks", async () => {
     const handleValoracionGuardada = vi.fn();
     const handleResenaGuardada = vi.fn();
@@ -709,6 +728,7 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
     const textarea = await screen.findByPlaceholderText(/Comparte tu experiencia con Samsung Galaxy Tab S10\+/i);
     fireEvent.change(textarea, { target: { value: "Una tablet genial para diseño." } });
 
+    fireEvent.click(screen.getByRole("button", { name: /Calificar con 4 estrellas/i }));
     const btnPublicar = await screen.findByRole("button", { name: /Publicar opinión/i });
     fireEvent.click(btnPublicar);
 
@@ -716,6 +736,7 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
       expect(mockCrearResena).toHaveBeenCalledWith({
         idProducto: 25,
         comentario: "Una tablet genial para diseño.",
+        puntuacion: 4,
       });
       expect(mockOnResenaGuardada).toHaveBeenCalled();
       expect(
@@ -774,6 +795,7 @@ describe("Componente FichaTecnicaModal — Opiniones y reseñas de la comunidad 
     )) as HTMLTextAreaElement;
 
     fireEvent.change(textarea, { target: { value: "esto es una mierda" } });
+    fireEvent.click(screen.getByRole("button", { name: /Calificar con 1 estrella$/i }));
     fireEvent.click(screen.getByRole("button", { name: /Publicar opinión/i }));
 
     await waitFor(() => expect(mockCrearResena).toHaveBeenCalled());

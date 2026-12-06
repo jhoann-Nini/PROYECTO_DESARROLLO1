@@ -34,7 +34,9 @@ import {
   aplicarResenaEditada,
   esResenaPublica,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
+  MENSAJE_PUNTUACION_OBLIGATORIA,
   MENSAJE_RESENA_EN_REVISION,
+  esPuntuacionValida,
 } from "@/data/resenas";
 import {
   normalizarTexto,
@@ -174,6 +176,7 @@ export default function Home() {
 
   // Opiniones de la comunidad
   const [comentario, setComentario] = useState("");
+  const [puntuacionComentario, setPuntuacionComentario] = useState<number | null>(null);
   const [idProductoComentario, setIdProductoComentario] = useState<number | "">(
     "",
   );
@@ -633,6 +636,11 @@ export default function Home() {
       return;
     }
 
+    if (!esPuntuacionValida(puntuacionComentario)) {
+      setErrorComentario(MENSAJE_PUNTUACION_OBLIGATORIA);
+      return;
+    }
+
     setEnviandoComentario(true);
     setErrorComentario("");
     setAvisoComentario("");
@@ -641,8 +649,10 @@ export default function Home() {
       const nueva = await crearResena({
         idProducto: Number(idProductoEfectivo),
         comentario: comentario.trim(),
+        puntuacion: puntuacionComentario,
       });
       setComentario("");
+      setPuntuacionComentario(null);
       setAvisoComentario(
         esResenaPublica(nueva)
           ? "Tu opinión fue publicada."
@@ -849,6 +859,8 @@ export default function Home() {
           onActualizar={cargarResenas}
           comentario={comentario}
           onCambiarComentario={setComentario}
+          puntuacion={puntuacionComentario}
+          onCambiarPuntuacion={setPuntuacionComentario}
           idProducto={idProductoEfectivo}
           onCambiarProducto={setIdProductoComentario}
           productos={productosBackend}

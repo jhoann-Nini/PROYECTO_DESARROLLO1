@@ -6,6 +6,7 @@ import { analizarComentario } from "@/data/resenas";
 import EditarResena from "@/app/resenas/EditarResena";
 import ReportarResenaModal from "@/app/resenas/ReportarResenaModal";
 import AvisoTerminosResena from "@/components/ui/AvisoTerminosResena";
+import SelectorEstrellas from "@/components/ui/SelectorEstrellas";
 import type { Producto, UsuarioSesion } from "@/types/producto";
 
 export interface OpinionesHomeProps {
@@ -18,6 +19,9 @@ export interface OpinionesHomeProps {
   onActualizar: () => void;
   comentario: string;
   onCambiarComentario: (valor: string) => void;
+  /** Calificación elegida para la opinión nueva; null si todavía no se ha elegido. */
+  puntuacion: number | null;
+  onCambiarPuntuacion: (estrellas: number) => void;
   idProducto: number | "";
   onCambiarProducto: (id: number) => void;
   productos: Producto[];
@@ -41,6 +45,8 @@ export default function OpinionesHome({
   onActualizar,
   comentario,
   onCambiarComentario,
+  puntuacion,
+  onCambiarPuntuacion,
   idProducto,
   onCambiarProducto,
   productos,
@@ -149,6 +155,7 @@ export default function OpinionesHome({
                 </select>
               </div>
             )}
+            <SelectorEstrellas valor={puntuacion} onCambiar={onCambiarPuntuacion} />
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 id="input-comentario"

@@ -207,6 +207,25 @@ export interface ResumenOfertasProducto {
   fechaActualizacionMasReciente: string | null;
 }
 
+/**
+ * Fase 1 del comparador con experiencia de usuarios: resumen de las reseñas
+ * válidas de un producto (GET /api/productos/resumen-experiencia).
+ */
+export interface ResumenExperienciaProducto {
+  idProducto: number;
+  cantidadResenas: number;
+  /** Media sin ajustar, con dos decimales. */
+  promedio: number;
+  /** Media bayesiana S: rebaja a los productos con pocas opiniones. */
+  puntuacionAjustada: number;
+  /** Límite inferior unilateral al 90 % de S. */
+  limiteInferior: number;
+  /** Reseñas con 1, 2, 3, 4 y 5 estrellas, en ese orden. */
+  distribucion: number[];
+  fechaUltimaResena: string | null;
+  versionFormula: string;
+}
+
 export interface UsuarioSesion {
   id: string;
   nombre: string;

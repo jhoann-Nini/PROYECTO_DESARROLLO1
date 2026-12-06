@@ -242,6 +242,13 @@ export function contieneLenguajeNoPermitido(texto: string): boolean {
 export const MENSAJE_LENGUAJE_NO_PERMITIDO =
   "El sistema revisará tu opinión. Si detecta señales que requieren criterio humano, quedará pendiente; una crítica legítima puede publicarse.";
 
+/** Fase 0: toda reseña lleva una calificación elegida por quien la escribe; no hay valor por defecto. */
+export const MENSAJE_PUNTUACION_OBLIGATORIA = "Selecciona una calificación de 1 a 5 estrellas.";
+
+export function esPuntuacionValida(puntuacion: number | null | undefined): puntuacion is number {
+  return typeof puntuacion === "number" && Number.isInteger(puntuacion) && puntuacion >= 1 && puntuacion <= 5;
+}
+
 export const MENSAJE_RESENA_EN_REVISION =
   "Recibimos tu opinión. Quedó en revisión y se publicará cuando un moderador la apruebe.";
 

@@ -16,6 +16,7 @@ import type {
   ProductoDeseado,
   ProductoMasComentado,
   ProductoOferta,
+  ResumenExperienciaProducto,
   ResumenOfertasProducto,
 } from "@/types/producto";
 import type {
@@ -352,7 +353,8 @@ export interface ResenaResponse {
 export interface CrearResenaRequest {
   idProducto: number;
   comentario: string;
-  puntuacion?: number;
+  /** Obligatoria: el backend responde 400 si falta (fase 0). */
+  puntuacion: number;
 }
 
 /**
@@ -452,6 +454,18 @@ export async function obtenerResumenOfertas(): Promise<ResumenOfertasProducto[]>
     throw new ApiError("La respuesta del servidor no tiene el formato esperado (resumen de ofertas).");
   }
   return datos as ResumenOfertasProducto[];
+}
+
+/**
+ * Fase 1 del comparador con experiencia de usuarios: resumen público de las
+ * reseñas válidas de cada producto que tiene alguna.
+ */
+export async function obtenerResumenExperiencia(): Promise<ResumenExperienciaProducto[]> {
+  const datos = await apiFetch<unknown>("/api/productos/resumen-experiencia");
+  if (!Array.isArray(datos)) {
+    throw new ApiError("La respuesta del servidor no tiene el formato esperado (resumen de experiencia).");
+  }
+  return datos as ResumenExperienciaProducto[];
 }
 
 /** Consulta las ofertas de producto/establecimiento con IDs reales de TEC-134. */

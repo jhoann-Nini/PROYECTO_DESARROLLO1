@@ -12,6 +12,8 @@ import {
   agregarResenaCreada,
   aplicarResenaEditada,
   esResenaPublica,
+  esPuntuacionValida,
+  MENSAJE_PUNTUACION_OBLIGATORIA,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
   MENSAJE_RESENA_EN_REVISION,
   analizarComentario,
@@ -154,6 +156,11 @@ export default function OpinionesProducto({
       return;
     }
 
+    if (!esPuntuacionValida(puntuacion)) {
+      setErrorEnvio(MENSAJE_PUNTUACION_OBLIGATORIA);
+      return;
+    }
+
     setEnviando(true);
     setErrorEnvio("");
     setExito("");
@@ -162,7 +169,7 @@ export default function OpinionesProducto({
       const nueva = await crearResena({
         idProducto,
         comentario: texto.trim(),
-        ...(puntuacion !== null ? { puntuacion } : {}),
+        puntuacion,
       });
       setTexto("");
       setPuntuacion(null);

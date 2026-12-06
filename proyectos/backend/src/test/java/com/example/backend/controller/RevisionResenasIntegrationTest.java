@@ -197,11 +197,11 @@ class RevisionResenasIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(1))
                 .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].idProducto").value(producto.getIdProducto()))
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1))
-                .andExpect(jsonPath("$[0].promedioPuntuacion").value(4.0));
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1))
+                .andExpect(jsonPath("$[0].promedio").value(4.0));
 
         mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
                 .andExpect(status().isOk())
@@ -239,7 +239,7 @@ class RevisionResenasIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
 
@@ -293,9 +293,9 @@ class RevisionResenasIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(1))
                 .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1));
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1));
 
         mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
                 .andExpect(status().isOk())
@@ -309,7 +309,7 @@ class RevisionResenasIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
 

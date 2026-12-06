@@ -5,6 +5,8 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -199,6 +201,33 @@ class ResenaControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"comentario\":\"Comentario sin producto.\"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("POST /api/resenas sin puntuación devuelve 400 y no crea la reseña (sin 5 estrellas por defecto)")
+    void crearResenaSinPuntuacionReturnsBadRequest() throws Exception {
+        mockMvc.perform(post("/api/resenas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"idProducto\":10,\"comentario\":\"Opinión sin estrellas.\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("La puntuación es obligatoria.")));
+        verify(resenaService, never()).crearOActualizar(any(ResenaRequest.class), any());
+    }
+
+    @Test
+    @DisplayName("POST /api/productos/{id}/resenas sin puntuación devuelve 400 y no crea la reseña")
+    void crearParaProductoSinPuntuacionReturnsBadRequest() throws Exception {
+        mockMvc.perform(post("/api/productos/10/resenas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"idProducto\":10,\"comentario\":\"Opinión sin estrellas.\",\"puntuacion\":null}"))
+                .andExpect(status().isBadRequest());
+        verify(resenaService, never()).crearOActualizar(any(ResenaRequest.class), any());
+    }
+
+    @Test
+    @DisplayName("ResenaRequest conserva una puntuación nula: no la sustituye por 5")
+    void resenaRequestNoInventaPuntuacion() {
+        org.junit.jupiter.api.Assertions.assertNull(new ResenaRequest(10L, "Sin estrellas", null).puntuacion());
     }
 
     @Test

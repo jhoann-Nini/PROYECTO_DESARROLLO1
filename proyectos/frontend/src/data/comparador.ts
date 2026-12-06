@@ -20,7 +20,8 @@ export type ClaveFilaComparacion =
   | "marca"
   | "categoria"
   | `tecnica:${string}`
-  | `benchmark:${string}`;
+  | `benchmark:${string}`
+  | `experiencia:${string}`;
 
 export interface FilaComparacion {
   clave: ClaveFilaComparacion;
@@ -46,6 +47,8 @@ export interface InsigniaComparacion {
   nombres: string[];
   dato: string;
   fuente: string;
+  /** Fase 1 (experiencia): separa las insignias técnicas de las de experiencia de usuarios. */
+  dimension: "tecnica" | "experiencia";
 }
 
 /** Fase 4 (H-10): reemplaza al «ganador»; nunca hay un ganador global. */
@@ -197,6 +200,14 @@ function analizarDiferencia(valores: Array<string | null>): { difiere: boolean; 
   const incompleta = presentes.length > 0 && presentes.length < valores.length;
   const difiere = !incompleta && new Set(presentes.map(normalizarValorComparado)).size > 1;
   return { difiere, incompleta };
+}
+
+export function crearFilaComparacion(
+  clave: ClaveFilaComparacion,
+  etiqueta: string,
+  valores: Array<string | null>,
+): FilaComparacion {
+  return fila(clave, etiqueta, valores);
 }
 
 function fila(
@@ -491,6 +502,7 @@ function insignia(criterio: string, elegidos: ProductoViewModel[], dato: string,
     nombres: elegidos.map((producto) => producto.nombre),
     dato,
     fuente,
+    dimension: "tecnica",
   };
 }
 

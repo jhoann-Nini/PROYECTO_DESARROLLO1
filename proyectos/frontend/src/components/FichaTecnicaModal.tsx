@@ -13,6 +13,8 @@ import FichaTecnicaV2Panel from "@/components/FichaTecnicaV2Panel";
 import {
   agregarResenaCreada,
   esResenaPublica,
+  esPuntuacionValida,
+  MENSAJE_PUNTUACION_OBLIGATORIA,
   MENSAJE_RESENA_EN_REVISION,
   analizarComentario,
 } from "@/data/resenas";
@@ -201,12 +203,12 @@ export default function FichaTecnicaModal({
       );
       return;
     }
-    if (puntuacionSeleccionada !== 0 && (puntuacionSeleccionada < 1 || puntuacionSeleccionada > 5)) {
-      setErrorResena("Por favor selecciona una puntuación entre 1 y 5 estrellas.");
-      return;
-    }
     if (!nuevaResenaTexto.trim()) {
       setErrorResena("Por favor escribe tu opinión antes de publicar.");
+      return;
+    }
+    if (!esPuntuacionValida(puntuacionSeleccionada)) {
+      setErrorResena(MENSAJE_PUNTUACION_OBLIGATORIA);
       return;
     }
 
@@ -218,7 +220,7 @@ export default function FichaTecnicaModal({
       const res = await crearResena({
         idProducto: idProductoApi,
         comentario: nuevaResenaTexto.trim(),
-        ...(puntuacionSeleccionada > 0 ? { puntuacion: puntuacionSeleccionada } : {}),
+        puntuacion: puntuacionSeleccionada,
       });
       setNuevaResenaTexto("");
       if (puntuacionSeleccionada > 0) {

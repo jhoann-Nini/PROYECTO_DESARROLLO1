@@ -1,6 +1,7 @@
 
 package com.example.backend.repository;
 
+import com.example.backend.dto.DistribucionPuntuacionResenas;
 import com.example.backend.dto.ResenaStats;
 import com.example.backend.dto.ValoracionStats;
 import com.example.backend.entity.Resena;
@@ -121,12 +122,29 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @Query("SELECT r FROM Resena r WHERE r.idResena = :idResena")
   Optional<Resena> findByIdConDetalles(@Param("idResena") Long idResena);
 
+  /**
+   * Fase 1: reseñas válidas agrupadas por producto y puntuación, con la
+   * categoría (para la previa) y la fecha más reciente. Válida = activa,
+   * publicada, no oculta, de producto activo y de cuenta no suspendida (D5).
+   */
+  @Query("SELECT new com.example.backend.dto.DistribucionPuntuacionResenas(" +
+    "r.producto.idProducto, r.producto.categoria.idCategoria, r.puntuacion, COUNT(r.idResena), MAX(r.fechaCreacion)) " +
+    "FROM Resena r " +
+    "WHERE r.estado = true " +
+    "AND r.ocultaPorModeracion = false " +
+    "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
+    "AND r.producto.estado = true " +
+    "AND r.usuario.estado = true " +
+    "GROUP BY r.producto.idProducto, r.producto.categoria.idCategoria, r.puntuacion")
+  List<DistribucionPuntuacionResenas> findDistribucionPuntuacionesValidas();
+
   // Estadísticas públicas: productos más comentados.
   @Query("SELECT new com.example.backend.dto.ResenaStats(r.producto.idProducto, COUNT(r.idResena)) " +
     "FROM Resena r " +
     "WHERE r.estado = true " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
+    "AND r.usuario.estado = true " +
     "AND r.producto.estado = true " +
     "GROUP BY r.producto.idProducto " +
     "ORDER BY COUNT(r.idResena) DESC, r.producto.idProducto ASC")
@@ -139,6 +157,7 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
     "AND r.estado = true " +
     "AND r.ocultaPorModeracion = false " +
     "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
+    "AND r.usuario.estado = true " +
     "GROUP BY r.producto.idProducto " +
     "ORDER BY AVG(r.puntuacion) DESC, COUNT(r.idResena) DESC, r.producto.idProducto ASC")
   List<ValoracionStats> findMejorValoradosStats(Pageable pageable);
@@ -150,7 +169,8 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
     "WHERE r.producto.idProducto = :idProducto " +
     "AND r.estado = true " +
     "AND r.ocultaPorModeracion = false " +
-    "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA")
+    "AND r.estadoModeracion = com.example.backend.entity.EstadoModeracion.PUBLICADA " +
+    "AND r.usuario.estado = true")
   com.example.backend.dto.ValoracionPublicaStats findStatsPublicasByProducto(
     @Param("idProducto") Long idProducto);
 

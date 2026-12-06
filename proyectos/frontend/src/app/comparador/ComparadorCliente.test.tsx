@@ -22,6 +22,7 @@ vi.mock("@/services/api", async (importOriginal) => {
     obtenerCategorias: vi.fn(),
     obtenerMarcas: vi.fn(),
     obtenerResumenOfertas: vi.fn(),
+    obtenerResumenExperiencia: vi.fn(),
   };
 });
 
@@ -30,6 +31,7 @@ import {
   obtenerCategorias,
   obtenerMarcas,
   obtenerProductos,
+  obtenerResumenExperiencia,
   obtenerResumenOfertas,
 } from "@/services/api";
 import { CLAVE_COMPARADOR } from "@/data/comparador";
@@ -41,6 +43,20 @@ const mockProductos = vi.mocked(obtenerProductos);
 const mockCategorias = vi.mocked(obtenerCategorias);
 const mockMarcas = vi.mocked(obtenerMarcas);
 const mockResumen = vi.mocked(obtenerResumenOfertas);
+const mockExperiencia = vi.mocked(obtenerResumenExperiencia);
+
+function resumenExperiencia(idProducto: number, cantidadResenas: number, promedio: number, puntuacionAjustada: number, limiteInferior: number) {
+  return {
+    idProducto,
+    cantidadResenas,
+    promedio,
+    puntuacionAjustada,
+    limiteInferior,
+    distribucion: [0, 0, 0, 0, cantidadResenas],
+    fechaUltimaResena: "2026-11-30T10:00:00",
+    versionFormula: "dirichlet-v1",
+  };
+}
 
 const CATEGORIAS: CategoriaResponse[] = [
   { idCategoria: 1, nombre: "Móviles", descripcion: null, estado: true },
@@ -86,6 +102,7 @@ beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
   mockResumen.mockResolvedValue([]);
+  mockExperiencia.mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -165,7 +182,11 @@ describe("ComparadorCliente", () => {
     render(<ComparadorCliente />);
     const tabla = await screen.findByRole("table", { name: "Comparación de productos" });
     expect(within(tabla).getAllByRole("rowheader").map((fila) => fila.textContent))
-      .toEqual(["Precio de referencia", "Disponibilidad", "Marca", "Categoría"]);
+      .toEqual([
+        "Precio de referencia", "Disponibilidad", "Marca", "Categoría",
+        // Fase 1: la experiencia de usuarios es una sección propia, no una plantilla técnica.
+        "Experiencia de usuarios", "Calificación de usuarios", "Opiniones válidas",
+      ]);
     expect(screen.getByText("No hay características técnicas registradas para esta selección.")).toBeDefined();
   });
 
@@ -582,6 +603,57 @@ describe("ComparadorCliente", () => {
     expect(within(region).getByText(/No es una calificación editorial/i)).toBeDefined();
     expect(region.textContent).toMatch(/no declara un ganador global/i);
     expect(region.textContent).not.toMatch(/es la opción que/i);
+  });
+
+  it("muestra la experiencia de usuarios en la tabla y sus insignias aparte de las técnicas", async () => {
+    configurarExito([crearProducto(1), crearProducto(2)]);
+    mockExperiencia.mockResolvedValue([
+      resumenExperiencia(1, 40, 4.5, 4.33, 4.16),
+      resumenExperiencia(2, 12, 3.9, 3.8, 3.5),
+    ]);
+    seleccionarEnStorage([1, 2]);
+
+    render(<ComparadorCliente />);
+
+    const calificacion = (await screen.findByRole("rowheader", { name: /Calificación de usuarios/ })).closest("tr")!;
+    await waitFor(() => expect(within(calificacion).getAllByRole("cell").map((c) => c.textContent))
+      .toEqual(["4,5 / 5", "3,9 / 5"]));
+    const opiniones = screen.getByRole("rowheader", { name: /Opiniones válidas/ }).closest("tr")!;
+    expect(within(opiniones).getAllByRole("cell").map((c) => c.textContent))
+      .toEqual(["40 opiniones", "12 opiniones"]);
+    expect(screen.getByRole("rowheader", { name: "Experiencia de usuarios" })).toBeDefined();
+
+    const region = screen.getByRole("region", { name: "En qué destaca cada producto" });
+    const experiencia = within(region).getByRole("list", { name: "Insignias de experiencia de usuarios" });
+    expect(within(experiencia).getByText("Mejor valorado por los usuarios: Producto 1")).toBeDefined();
+    expect(within(experiencia).getByText("Más opiniones válidas: Producto 1")).toBeDefined();
+    const tecnicas = within(region).getByRole("list", { name: "Insignias por criterio" });
+    expect(within(tecnicas).queryByText(/Mejor valorado por los usuarios/)).toBeNull();
+  });
+
+  it("dice No disponible si el resumen de experiencia falla, sin romper la comparación técnica", async () => {
+    configurarExito([crearProducto(1), crearProducto(2)]);
+    mockExperiencia.mockRejectedValue(new ApiError("Sin conexión", 503));
+    seleccionarEnStorage([1, 2]);
+
+    render(<ComparadorCliente />);
+
+    const calificacion = (await screen.findByRole("rowheader", { name: /Calificación de usuarios/ })).closest("tr")!;
+    await waitFor(() => expect(screen.getByText(/No se pudo consultar la experiencia de usuarios/)).toBeDefined());
+    expect(within(calificacion).getAllByRole("cell").map((c) => c.textContent)).toEqual(["No disponible", "No disponible"]);
+    expect(screen.getByRole("list", { name: "Insignias por criterio" })).toBeDefined();
+  });
+
+  it("Solo diferencias oculta las filas de experiencia iguales", async () => {
+    configurarExito([crearProducto(1), crearProducto(2)]);
+    seleccionarEnStorage([1, 2]);
+
+    render(<ComparadorCliente />);
+
+    await screen.findByRole("rowheader", { name: /Calificación de usuarios/ });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Solo diferencias" }));
+    expect(screen.queryByRole("rowheader", { name: /Calificación de usuarios/ })).toBeNull();
+    expect(screen.queryByRole("rowheader", { name: "Experiencia de usuarios" })).toBeNull();
   });
 
   it("muestra la disponibilidad y el precio en tiendas desde el resumen de ofertas", async () => {

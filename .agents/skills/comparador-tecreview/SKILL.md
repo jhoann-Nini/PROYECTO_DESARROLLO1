@@ -17,7 +17,7 @@ qué no compara el resto. Con fichas V3 nunca hay ganador global.
 |---|---|
 | Cambios o bugs en `/comparador`, `BotonComparador`, `useComparador` | Búsqueda general, favoritos o presupuesto (aunque compartan `ProductoViewModel`) |
 | Simular cómo se comparará una ficha V3 nueva | Contenido de la ficha en sí → `ficha-tecnica-auditor` |
-| Fase 4 de la auditoría: insignias por criterio en vez de ganador | Endpoints del catálogo → `springboot-api-auditor` |
+| Insignias por criterio (`generarInsignias`) | Endpoints del catálogo → `springboot-api-auditor` |
 
 ## Mapa del código (rutas desde `proyectos/frontend/src`)
 
@@ -28,7 +28,8 @@ qué no compara el resto. Con fichas V3 nunca hay ganador global.
 | Filas generales | `construirFilasComparacion` | precio, disponibilidad, marca, categoría |
 | Filas legacy/V1/V2 | `data/especificacionesComparador.ts` (`CAMPOS`, alias por categoría) | Texto registrado; sin convertir unidades; claves `tecnica:<clave>` |
 | Filas V3 | `construirFilasV3` en `data/comparador.ts` | Claves `tecnica:v3:<clave>`; requiere ≥2 productos, misma categoría V3 y ficha V3 válida en todos |
-| Recomendación | `generarRecomendacion` | V3 → mensaje sin ganador. Legacy → **todavía elige un candidato** por disponibilidad/precio/cantidad de datos (pendiente Fase 4) |
+| Insignias | `generarInsignias` | Reemplazó a la antigua recomendación: una insignia por criterio (precio de referencia, precio en tiendas, más tiendas, filas V3 con orden numérico), con dato y fuente. Nunca hay ganador global; la cantidad de datos es solo una nota |
+| Experiencia de usuarios | `data/experienciaComparador.ts` (`construirFilasExperiencia`, `generarInsigniasExperiencia`), hook `useResumenExperiencia` | Dimensión aparte: filas `experiencia:calificacion` y `experiencia:opiniones` desde `GET /api/productos/resumen-experiencia` (solo reseñas válidas). Insignias con `dimension: "experiencia"` (las técnicas llevan `"tecnica"`): «Mejor valorado por los usuarios» (todos ≥ 10 opiniones, líder único y LI > S de los demás) y «Más opiniones válidas» (≥ 10, ≥ 1,5× y +10). No se recalcula nada en el cliente |
 | UI | `app/comparador/ComparadorCliente.tsx` | Tabla, variantes seleccionadas, nota de comparabilidad |
 | Documentación | `frontend/docs/comparador-misma-categoria.md`, `comparador-filas-por-categoria.md`, `fichas-tecnicas-v3-frontend.md` | Comportamiento acordado |
 
@@ -51,13 +52,13 @@ Reglas de la fila V3: [references/reglas-comparacion.md](references/reglas-compa
 3. **Para un cambio de comportamiento**, identifica qué pruebas cubren hoy esa conducta y
    escribe primero la prueba que falla.
 4. **Compatibilidad**: no cambies el formato de `tecreview:comparador` ni las claves de fila
-   (`tecnica:`, `tecnica:v3:`, `benchmark:`) sin un plan de migración aprobado.
+   (`tecnica:`, `tecnica:v3:`, `benchmark:`, `experiencia:`) sin un plan de migración aprobado.
 5. Documenta el cambio en el `.md` correspondiente de `frontend/docs/`.
 
 ## Reglas obligatorias
 
-- Nunca anunciar un ganador global con V3; en Fase 4 la dirección acordada es
-  **insignias por criterio** (por fila con regla), no una puntuación total.
+- Nunca anunciar un ganador global: solo **insignias por criterio** (por fila con regla),
+  sin puntuación total.
 - No convertir listas, texto, `desconocido`, `no_publicado` ni `no_aplica` en magnitudes.
 - Comparación numérica solo con `magnitud` escalar en la unidad exacta de la regla; ante
   unidades o tolerancias inválidas, fallar cerrado (no comparar).
@@ -91,4 +92,4 @@ Después, `tecreview-qa` (tsc, lint, build).
 | Habilitar `orden_numerico` en un valor `rango` o `lista` | Solo `magnitud` escalar; si no, deshabilitar o usar `igualdad_estructural` |
 | Reglas con el mismo `id` pero distinta `unidad` o `direccion` entre productos | Todas las propiedades de la regla deben coincidir, si no la fila no compara |
 | Suponer que "Sin ficha V3", "Selecciona una variante" o "Sin dato en la ficha" son errores | Son los resultados esperados si falta la ficha, falta elegir variante o la ficha no trae ese dato |
-| Cambiar `generarRecomendacion` legacy sin pruebas | Es conducta visible; prueba primero y documenta |
+| Cambiar `generarInsignias` sin pruebas | Es conducta visible; prueba primero y documenta |

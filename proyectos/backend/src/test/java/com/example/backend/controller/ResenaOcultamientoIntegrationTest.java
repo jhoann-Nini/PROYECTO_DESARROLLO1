@@ -248,12 +248,12 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(1))
                 .andExpect(jsonPath("$.promedioPuntuacion").value(5.0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
-                .andExpect(jsonPath("$[0].promedioPuntuacion").value(5.0))
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1));
+                .andExpect(jsonPath("$[0].promedio").value(5.0))
+                .andExpect(jsonPath("$[0].cantidadResenas").value(1));
 
         mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
                 .andExpect(status().isOk())
@@ -278,12 +278,12 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(jsonPath("$.cantidadValoraciones").value(2))
                 .andExpect(jsonPath("$.promedioPuntuacion").value(3.0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
-                .andExpect(jsonPath("$[0].promedioPuntuacion").value(3.0))
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(2));
+                .andExpect(jsonPath("$[0].promedio").value(3.0))
+                .andExpect(jsonPath("$[0].cantidadResenas").value(2));
 
         mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
                 .andExpect(status().isOk())
@@ -302,11 +302,11 @@ class ResenaOcultamientoIntegrationTest {
         crearResena(productoA, usuario2, "Muy buen teléfono", 4, true, false);
 
         // Ranking mejor valorados: solo debe aparecer Producto A (Producto B tiene 0 reseñas válidas)
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].idProducto").value(productoA.getIdProducto()))
-                .andExpect(jsonPath("$[0].promedioPuntuacion").value(4.0))
+                .andExpect(jsonPath("$[0].promedio").value(4.0))
                 .andExpect(jsonPath("$[?(@.idProducto == %d)]".formatted(productoB.getIdProducto())).doesNotExist());
 
         // Ranking más comentados: solo debe figurar Producto A con 1 comentario
@@ -509,7 +509,7 @@ class ResenaOcultamientoIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidadValoraciones").value(0));
 
-        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+        mockMvc.perform(get("/api/productos/resumen-experiencia"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
 

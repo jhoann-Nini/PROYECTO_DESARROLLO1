@@ -18,6 +18,8 @@ import {
   agregarResenaCreada,
   aplicarResenaEditada,
   esResenaPublica,
+  esPuntuacionValida,
+  MENSAJE_PUNTUACION_OBLIGATORIA,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
   MENSAJE_RESENA_EN_REVISION,
   analizarComentario,
@@ -200,13 +202,18 @@ export default function ResenasCliente() {
       return;
     }
 
+    if (!esPuntuacionValida(puntuacion)) {
+      setErrorEnvio(MENSAJE_PUNTUACION_OBLIGATORIA);
+      return;
+    }
+
     setEnviando(true);
 
     try {
       const nueva = await crearResena({
         idProducto: Number(idProductoComentario),
         comentario: comentario.trim(),
-        ...(puntuacion !== null ? { puntuacion } : {}),
+        puntuacion,
       });
 
       setResenas((previas) => agregarResenaCreada(previas, nueva));

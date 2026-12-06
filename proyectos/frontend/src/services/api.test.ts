@@ -622,6 +622,7 @@ describe("api.ts - Cliente API del frontend", () => {
       const resena = await crearResena({
         idProducto: 12,
         comentario: "Gran diseño transparente",
+        puntuacion: 4,
       });
 
       expect(fetchMock).toHaveBeenCalledWith(
@@ -629,7 +630,7 @@ describe("api.ts - Cliente API del frontend", () => {
         expect.objectContaining({
           method: "POST",
           headers: expect.any(Headers),
-          body: JSON.stringify({ idProducto: 12, comentario: "Gran diseño transparente" }),
+          body: JSON.stringify({ idProducto: 12, comentario: "Gran diseño transparente", puntuacion: 4 }),
         }),
       );
 
@@ -647,7 +648,7 @@ describe("api.ts - Cliente API del frontend", () => {
       });
 
       await expect(
-        crearResena({ idProducto: 10, comentario: "Intento anónimo" }),
+        crearResena({ idProducto: 10, comentario: "Intento anónimo", puntuacion: 3 }),
       ).rejects.toThrow(ApiError);
     });
 
@@ -1117,6 +1118,25 @@ describe("api.ts - Cliente API del frontend", () => {
       const resultado = await obtenerMasDeseados();
       expect(fetchMock).toHaveBeenCalledWith("http://localhost:8080/api/rankings/mas-deseados");
       expect(resultado).toEqual([]);
+    });
+
+    it("obtenerResumenExperiencia invoca GET /api/productos/resumen-experiencia", async () => {
+      const { obtenerResumenExperiencia } = await loadApi(DEFAULT_API_URL);
+      const resumen = [{
+        idProducto: 3, cantidadResenas: 3, promedio: 4.67, puntuacionAjustada: 3.625, limiteInferior: 3.0232,
+        distribucion: [0, 0, 0, 1, 2], fechaUltimaResena: "2026-11-05T10:00:00", versionFormula: "dirichlet-v1",
+      }];
+      fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => resumen } as unknown as Response);
+
+      await expect(obtenerResumenExperiencia()).resolves.toEqual(resumen);
+      expect(fetchMock).toHaveBeenCalledWith("http://localhost:8080/api/productos/resumen-experiencia");
+    });
+
+    it("obtenerResumenExperiencia rechaza una respuesta que no es una lista", async () => {
+      const { obtenerResumenExperiencia } = await loadApi(DEFAULT_API_URL);
+      fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) } as unknown as Response);
+
+      await expect(obtenerResumenExperiencia()).rejects.toThrow(/formato esperado/);
     });
 
     it("obtenerOfertas debe invocar GET /api/rankings/ofertas y retornar ofertas con descuentos calculados", async () => {

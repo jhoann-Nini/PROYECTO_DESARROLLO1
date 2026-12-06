@@ -91,6 +91,33 @@ Cada insignia muestra el criterio, los productos, el dato y su fuente:
   denominador fijo «de 6», y no cambia con «Solo diferencias».
 - Si nadie destaca, el mensaje lo dice y remite a la tabla.
 
+## Experiencia de usuarios (fase 1 del comparador con experiencia)
+
+Las insignias de arriba son de la dimensión **técnica** (`dimension: "tecnica"`).
+La experiencia de usuarios es otra dimensión, con su propio bloque en la tabla
+y sus propias insignias (`dimension: "experiencia"`), en
+`data/experienciaComparador.ts`. Los datos salen de
+`GET /api/productos/resumen-experiencia` (hook `useResumenExperiencia`), que
+solo cuenta reseñas válidas (publicadas, visibles, de productos activos y de
+cuentas no suspendidas). El frontend no recalcula nada.
+
+| Fila | Clave | Valor |
+|---|---|---|
+| Calificación de usuarios | `experiencia:calificacion` | Media sin ajustar («4,5 / 5») o «Sin opiniones» |
+| Opiniones válidas | `experiencia:opiniones` | «40 opiniones»; con menos de 10, «(pocas para comparar)» |
+
+- Mientras el resumen carga, el bloque no se muestra; si la consulta falla, las
+  filas dicen «No disponible» y una nota lo explica. La comparación técnica no
+  se ve afectada.
+- «Solo diferencias» se aplica igual que a las demás filas.
+
+| Insignia | Condición |
+|---|---|
+| Mejor valorado por los usuarios | Todos los productos con 10 o más opiniones válidas, un único líder por puntuación ajustada y su límite inferior (90 %) mayor que la puntuación ajustada de cada uno de los demás. Si no, nota «Sin diferencia clara» o qué productos no llegan a 10. |
+| Más opiniones válidas | El primero con 10 o más, al menos 1,5 veces las del segundo y 10 más. La fuente aclara que **no indica satisfacción**. |
+
+Solo se comparan productos de la misma categoría. Nunca hay un ganador global.
+
 ## Alcance y pruebas
 
 No cambia el modelo compartido del catálogo, el almacenamiento local, las APIs,

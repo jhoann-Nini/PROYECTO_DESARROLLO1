@@ -20,10 +20,13 @@ import {
   construirFilasComparacion,
   etiquetaVarianteFichaV3,
   generarInsignias,
+  type FilaComparacion,
 } from "@/data/comparador";
+import { construirFilasExperiencia, generarInsigniasExperiencia } from "@/data/experienciaComparador";
 import type { VarianteFichaV3 } from "@/types/fichaTecnicaV3";
 import { useComparador } from "@/hooks/useComparador";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
+import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import Button from "@/components/ui/Button";
@@ -128,6 +131,60 @@ export default function ComparadorCliente() {
   const insignias = useMemo(
     () => generarInsignias(seleccionados, filas),
     [seleccionados, filas],
+  );
+  const resumenExperiencia = useResumenExperiencia();
+  const filasExperiencia = useMemo(
+    () => (resumenExperiencia === undefined ? [] : construirFilasExperiencia(seleccionados, resumenExperiencia)),
+    [seleccionados, resumenExperiencia],
+  );
+  const filasExperienciaVisibles = soloDiferencias
+    ? filasExperiencia.filter((fila) => fila.difiere)
+    : filasExperiencia;
+  const insigniasExperiencia = useMemo(
+    () => (resumenExperiencia === undefined ? null : generarInsigniasExperiencia(seleccionados, resumenExperiencia)),
+    [seleccionados, resumenExperiencia],
+  );
+
+  const renderFila = (fila: FilaComparacion) => (
+                    <tr
+                      key={fila.clave}
+                      className={`border-b border-dotted border-line last:border-b-0 ${
+                        fila.difiere ? "bg-surface-muted" : ""
+                      }`}
+                    >
+                      <th
+                        scope="row"
+                        className="p-3 align-top text-xs font-medium text-ink"
+                      >
+                        <span className="block">{fila.etiqueta}</span>
+                        {fila.comparabilidad && <span className="mt-1 block text-[10px] font-normal text-subtle">{fila.comparabilidad}</span>}
+                        {fila.difiere && (
+                          <Tag variant="neutral" className="mt-1 text-[10px]">
+                            Distinto
+                          </Tag>
+                        )}
+                        {fila.incompleta && (
+                          <Tag variant="missing" className="mt-1 text-[10px]">
+                            Datos incompletos
+                          </Tag>
+                        )}
+                      </th>
+                      {seleccionados.map((producto, indice) => {
+                        const valor = fila.valores[indice];
+                        return (
+                          <td
+                            key={producto.idProducto}
+                            className="border-l border-dotted border-line p-3 align-top text-ink"
+                          >
+                            {valor ?? (
+                              <span className="italic text-subtle">
+                                Sin dato
+                              </span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
   );
 
   const resultadosSelector = useMemo(() => {
@@ -487,52 +544,24 @@ export default function ComparadorCliente() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filasVisibles.map((fila) => (
-                    <tr
-                      key={fila.clave}
-                      className={`border-b border-dotted border-line last:border-b-0 ${
-                        fila.difiere ? "bg-surface-muted" : ""
-                      }`}
-                    >
+                  {filasVisibles.map(renderFila)}
+                  {filasExperienciaVisibles.length > 0 && (
+                    <tr className="border-b border-dotted border-line">
                       <th
                         scope="row"
-                        className="p-3 align-top text-xs font-medium text-ink"
+                        colSpan={seleccionados.length + 1}
+                        className="bg-paper p-3 pt-5 text-left text-xs font-medium uppercase tracking-normal text-ink"
                       >
-                        <span className="block">{fila.etiqueta}</span>
-                        {fila.comparabilidad && <span className="mt-1 block text-[10px] font-normal text-subtle">{fila.comparabilidad}</span>}
-                        {fila.difiere && (
-                          <Tag variant="neutral" className="mt-1 text-[10px]">
-                            Distinto
-                          </Tag>
-                        )}
-                        {fila.incompleta && (
-                          <Tag variant="missing" className="mt-1 text-[10px]">
-                            Datos incompletos
-                          </Tag>
-                        )}
+                        Experiencia de usuarios
                       </th>
-                      {seleccionados.map((producto, indice) => {
-                        const valor = fila.valores[indice];
-                        return (
-                          <td
-                            key={producto.idProducto}
-                            className="border-l border-dotted border-line p-3 align-top text-ink"
-                          >
-                            {valor ?? (
-                              <span className="italic text-subtle">
-                                Sin dato
-                              </span>
-                            )}
-                          </td>
-                        );
-                      })}
                     </tr>
-                  ))}
+                  )}
+                  {filasExperienciaVisibles.map(renderFila)}
                 </tbody>
               </table>
             </div>
 
-            {filasVisibles.length === 0 && (
+            {filasVisibles.length === 0 && filasExperienciaVisibles.length === 0 && (
               <p
                 role="status"
                 className="mt-3 rounded-card border border-dashed border-line p-4 text-center text-sm text-subtle"
@@ -580,6 +609,38 @@ export default function ComparadorCliente() {
                       <li key={nota}>{nota}</li>
                     ))}
                   </ul>
+                )}
+
+                {insigniasExperiencia && (
+                  <div className="mt-5 border-t border-dotted border-line pt-4">
+                    <h3 className="text-sm font-medium uppercase tracking-normal text-ink">
+                      Experiencia de usuarios
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-ink">{insigniasExperiencia.mensaje}</p>
+                    {insigniasExperiencia.insignias.length > 0 && (
+                      <ul className="mt-3 space-y-2" aria-label="Insignias de experiencia de usuarios">
+                        {insigniasExperiencia.insignias.map((item) => (
+                          <li
+                            key={`${item.criterio}-${item.idsProductos.join("-")}`}
+                            className="rounded-card border border-line bg-paper p-3 text-sm"
+                          >
+                            <p className="font-medium uppercase text-ink">
+                              {item.criterio}: {item.nombres.join(", ")}
+                            </p>
+                            <p className="mt-0.5 text-ink">{item.dato}</p>
+                            <p className="mt-0.5 text-xs text-subtle">Fuente: {item.fuente}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {insigniasExperiencia.notas.length > 0 && (
+                      <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-subtle">
+                        {insigniasExperiencia.notas.map((nota) => (
+                          <li key={nota}>{nota}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 )}
 
                 <p className="mt-3 text-xs leading-relaxed text-subtle">

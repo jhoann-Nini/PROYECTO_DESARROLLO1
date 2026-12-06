@@ -1,5 +1,7 @@
 package com.example.backend.service;
 
+import java.util.Comparator;
+import com.example.backend.dto.ResumenExperienciaProductoResponse;
 import com.example.backend.dto.*;
 import com.example.backend.entity.Producto;
 import com.example.backend.entity.ProductoEstablecimiento;
@@ -32,46 +34,57 @@ public class RankingService {
     private final ProductoRepository productoRepository;
     private final ProductoEstablecimientoRepository productoEstablecimientoRepository;
     private final ResenaRepository resenaRepository;
+    private final ExperienciaProductoService experienciaProductoService;
 
     public RankingService(
             ProductoRepository productoRepository,
             ProductoEstablecimientoRepository productoEstablecimientoRepository,
-            ResenaRepository resenaRepository) {
+            ResenaRepository resenaRepository,
+            ExperienciaProductoService experienciaProductoService) {
         this.productoRepository = productoRepository;
         this.productoEstablecimientoRepository = productoEstablecimientoRepository;
         this.resenaRepository = resenaRepository;
+        this.experienciaProductoService = experienciaProductoService;
     }
 
+    /** Fase 1 (D4): reseñas válidas mínimas para entrar en el ranking de mejor valorados. */
+    public static final long MIN_RESENAS_RANKING = 3;
+
     /**
-     * Obtiene los productos mejor valorados basados en las valoraciones reales.
+     * Obtiene los productos mejor valorados basados en las reseñas válidas.
+     * Fase 1 (D4): solo entran productos con al menos {@value #MIN_RESENAS_RANKING}
+     * reseñas válidas, y se ordenan por la puntuación ajustada S (media
+     * bayesiana de {@link CalificacionAjustada}), que rebaja a los productos con
+     * pocas opiniones. La respuesta sigue mostrando la media sin ajustar.
      * Criterio de ordenación:
-     * 1. Promedio de puntuación descendente (escala 1 a 5).
-     * 2. Cantidad de valoraciones descendente (desempate por volumen de opiniones).
+     * 1. Puntuación ajustada descendente.
+     * 2. Cantidad de reseñas válidas descendente.
      * 3. ID de producto ascendente (desempate determinístico y estable).
      */
     @Transactional(readOnly = true)
     public List<ProductoMejorValoradoResponse> obtenerMejorValorados(Integer limit) {
         int cap = validarLimit(limit);
-        Pageable pageable = PageRequest.of(0, cap);
 
-        List<ValoracionStats> statsList = resenaRepository.findMejorValoradosStats(pageable);
-        if (statsList.isEmpty()) {
+        List<ResumenExperienciaProductoResponse> candidatos = experienciaProductoService.resumir().stream()
+                .filter(resumen -> resumen.cantidadResenas() >= MIN_RESENAS_RANKING)
+                .sorted(Comparator.comparingDouble(ResumenExperienciaProductoResponse::puntuacionAjustada).reversed()
+                        .thenComparing(Comparator.comparingLong(ResumenExperienciaProductoResponse::cantidadResenas).reversed())
+                        .thenComparing(ResumenExperienciaProductoResponse::idProducto))
+                .limit(cap)
+                .toList();
+        if (candidatos.isEmpty()) {
             return Collections.emptyList();
         }
 
-        List<Long> ids = statsList.stream().map(ValoracionStats::idProducto).toList();
+        List<Long> ids = candidatos.stream().map(ResumenExperienciaProductoResponse::idProducto).toList();
         Map<Long, Producto> productosMap = productoRepository.findByIdProductoIn(ids).stream()
                 .collect(Collectors.toMap(Producto::getIdProducto, p -> p));
 
         List<ProductoMejorValoradoResponse> resultado = new ArrayList<>();
         int ranking = 1;
-        for (ValoracionStats stats : statsList) {
-            Producto p = productosMap.get(stats.idProducto());
+        for (ResumenExperienciaProductoResponse resumen : candidatos) {
+            Producto p = productosMap.get(resumen.idProducto());
             if (p != null) {
-                double promedioRedondeado = BigDecimal.valueOf(stats.promedio())
-                        .setScale(2, RoundingMode.HALF_UP)
-                        .doubleValue();
-
                 resultado.add(new ProductoMejorValoradoResponse(
                         p.getIdProducto(),
                         p.getNombre(),
@@ -81,8 +94,8 @@ public class RankingService {
                         p.getImagen(),
                         p.getPrecioReferencia(),
                         p.getCaracteristicas(),
-                        promedioRedondeado,
-                        stats.total(),
+                        resumen.promedio(),
+                        resumen.cantidadResenas(),
                         ranking++
                 ));
             }

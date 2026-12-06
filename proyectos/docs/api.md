@@ -105,6 +105,7 @@ backend/
 | Oferta (admin)   | PUT    | `/api/admin/productos/{id}/establecimientos/{idEstablecimiento}` | Administrador (§32.3) |
 | Oferta (admin)   | DELETE | `/api/admin/productos/{id}/establecimientos/{idEstablecimiento}` | Administrador (§32.4) |
 | Resumen de ofertas | GET  | `/api/productos/resumen-ofertas`   | Público (§32.5) |
+| Resumen de experiencia | GET | `/api/productos/resumen-experiencia` | Público (§35.1) |
 | Estado de una cuenta | PUT | `/api/admin/usuarios/{id}/estado` | Administrador (§33.2) |
 
 # 3. Arquitectura de la API
@@ -2142,4 +2143,33 @@ Marca todas; devuelve `{ marcadas }`.
 
 ### `GET` y `PUT /api/notificaciones/preferencias`
 `{ respuestaPublicacion, respuestaRespuesta, reacciones, actividadHilo, reporteResuelto }`. Por defecto, todo `true` salvo `actividadHilo`. El `PUT` exige los cinco campos (`400` si falta alguno) y devuelve lo guardado.
+
+---
+
+# 35. Experiencia de usuarios en el comparador (fase 1, sin migración)
+
+**Reseña válida:** activa (`estado = true`), `estadoModeracion = PUBLICADA`, no oculta por moderación, de un producto activo y de una cuenta **no suspendida** (`usuario.estado = true`, decisión D5). Desde esta fase la condición de la cuenta también se aplica a `GET /api/productos/{id}/valoracion-stats` y al ranking de más comentados: las reseñas de una cuenta suspendida dejan de contar y vuelven a contar si se reactiva.
+
+## 35.1 Resumen de experiencia de todos los productos
+- **Ruta:** `GET /api/productos/resumen-experiencia` (público, regla `GET /api/productos/**`).
+- **Respuesta `200`:** una entrada por producto con al menos una reseña válida, ordenadas por `idProducto`:
+  ```json
+  [{ "idProducto": 3, "cantidadResenas": 3, "promedio": 4.67,
+     "puntuacionAjustada": 3.625, "limiteInferior": 3.0232,
+     "distribucion": [0, 0, 0, 1, 2],
+     "fechaUltimaResena": "2026-11-05T10:00:00", "versionFormula": "dirichlet-v1" }]
+  ```
+  - `distribucion`: reseñas con 1, 2, 3, 4 y 5 estrellas, en ese orden.
+  - `promedio`: media sin ajustar (dos decimales).
+  - `puntuacionAjustada` (S) y `limiteInferior` (LI): media bayesiana con previa de Dirichlet (método de Evan Miller), cuatro decimales:
+    `S = Σ k·(n_k + α_k) / (N + A)`, `Var = (Σ k²·(n_k + α_k) / (N + A) − S²) / (N + A + 1)`, `LI = S − 1,2816·√Var` (90 %, una cola).
+    La previa es `α_k = 1` (A = 5) mientras la categoría tenga menos de 30 reseñas válidas; desde 30, son 5 opiniones repartidas como la distribución de la categoría.
+  - Un producto que no aparece no tiene reseñas válidas.
+
+## 35.2 Ranking de mejor valorados (cambio de criterio, D4)
+`GET /api/productos/rankings/mejor-valorados` y `GET /api/rankings/mejor-valorados` mantienen la forma de la respuesta (`promedioPuntuacion` sigue siendo la media sin ajustar), pero:
+- solo entran productos con **al menos 3 reseñas válidas**;
+- se ordenan por `puntuacionAjustada` descendente, luego por cantidad de reseñas descendente y luego por `idProducto` ascendente.
+
+Así, tres reseñas de 5 estrellas (S = 3,75) quedan por debajo de 20 reseñas con media 4,6 (S = 4,28).
 

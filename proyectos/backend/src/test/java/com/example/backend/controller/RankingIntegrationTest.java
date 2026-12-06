@@ -163,26 +163,38 @@ class RankingIntegrationTest {
 
     // =========================================================================
     // RANKING 1: MEJOR VALORADOS
+    // Fase 1 (D4): orden por puntuación ajustada S (media bayesiana) y mínimo
+    // de 3 reseñas válidas; la respuesta sigue mostrando la media sin ajustar.
     // =========================================================================
 
+    private int usuariosExtra;
+
+    private Usuario nuevoUsuario(boolean activo) {
+        usuariosExtra++;
+        Usuario u = new Usuario();
+        u.setNombre("Evaluador extra " + usuariosExtra);
+        u.setCorreo("extra" + usuariosExtra + ".eval@tecreview.com");
+        u.setRol(rolUsuario);
+        u.setEstado(activo);
+        return usuarioRepository.save(u);
+    }
+
+    /** Crea una reseña válida por cada puntuación, cada una de un usuario distinto. */
+    private void valorar(Producto p, int... puntuaciones) {
+        for (int puntuacion : puntuaciones) {
+            crearValoracion(p, nuevoUsuario(true), puntuacion);
+        }
+    }
+
     @Test
-    @DisplayName("Debe ordenar productos mejor valorados por promedio descendente y asignar posición")
-    void debeOrdenarProductosMejorValoradosPorPromedioDescendente() throws Exception {
+    @DisplayName("Ordena por puntuación ajustada descendente y asigna posición")
+    void debeOrdenarProductosMejorValoradosPorPuntuacionAjustada() throws Exception {
         Producto p1 = crearProducto("Phone Alto", new BigDecimal("800.00"), true);
         Producto p2 = crearProducto("Phone Medio", new BigDecimal("600.00"), true);
         Producto p3 = crearProducto("Phone Bajo", new BigDecimal("400.00"), true);
-
-        // p1: 5 + 5 = 10 / 2 = 5.0
-        crearValoracion(p1, usuario1, 5);
-        crearValoracion(p1, usuario2, 5);
-
-        // p2: 4 + 4 = 8 / 2 = 4.0
-        crearValoracion(p2, usuario1, 4);
-        crearValoracion(p2, usuario2, 4);
-
-        // p3: 2 + 3 = 5 / 2 = 2.5
-        crearValoracion(p3, usuario1, 2);
-        crearValoracion(p3, usuario2, 3);
+        valorar(p1, 5, 5, 5);
+        valorar(p2, 4, 4, 4);
+        valorar(p3, 2, 3, 3);
 
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -190,62 +202,74 @@ class RankingIntegrationTest {
                 .andExpect(jsonPath("$", hasSize(3)))
                 .andExpect(jsonPath("$[0].idProducto").value(p1.getIdProducto()))
                 .andExpect(jsonPath("$[0].promedioPuntuacion").value(5.0))
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(2))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(3))
                 .andExpect(jsonPath("$[0].posicionRanking").value(1))
                 .andExpect(jsonPath("$[1].idProducto").value(p2.getIdProducto()))
                 .andExpect(jsonPath("$[1].promedioPuntuacion").value(4.0))
                 .andExpect(jsonPath("$[1].posicionRanking").value(2))
                 .andExpect(jsonPath("$[2].idProducto").value(p3.getIdProducto()))
-                .andExpect(jsonPath("$[2].promedioPuntuacion").value(2.5))
+                .andExpect(jsonPath("$[2].promedioPuntuacion").value(2.67))
                 .andExpect(jsonPath("$[2].posicionRanking").value(3));
     }
 
     @Test
-    @DisplayName("Productos sin valoraciones no deben aparecer en el ranking ni recibir puntuaciones ficticias")
-    void productosSinValoracionesNoDebenTenerPuntuacionesFicticias() throws Exception {
-        Producto pConVal = crearProducto("Phone Valorado", new BigDecimal("700.00"), true);
-        Producto pSinVal = crearProducto("Phone Sin Valoraciones", new BigDecimal("500.00"), true);
+    @DisplayName("Muchas opiniones con media 4,6 superan a tres opiniones de 5 estrellas (media bayesiana)")
+    void puntuacionAjustadaSuperaALaMediaCruda() throws Exception {
+        Producto pocas = crearProducto("Phone Tres Cincos", new BigDecimal("700.00"), true);
+        Producto muchas = crearProducto("Phone Veinte Opiniones", new BigDecimal("700.00"), true);
+        valorar(pocas, 5, 5, 5);                       // S = 30/8 = 3,75
+        valorar(muchas, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+                4, 4, 4, 4, 4, 4, 4, 4);               // media 4,6; S = 107/25 = 4,28
 
-        crearValoracion(pConVal, usuario1, 4);
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].idProducto").value(muchas.getIdProducto()))
+                .andExpect(jsonPath("$[0].promedioPuntuacion").value(4.6))
+                .andExpect(jsonPath("$[1].idProducto").value(pocas.getIdProducto()));
+    }
+
+    @Test
+    @DisplayName("Productos con menos de 3 reseñas válidas o sin reseñas no aparecen en el ranking")
+    void productosConPocasResenasNoAparecen() throws Exception {
+        Producto pSuficiente = crearProducto("Phone Tres Opiniones", new BigDecimal("700.00"), true);
+        Producto pDos = crearProducto("Phone Dos Opiniones", new BigDecimal("700.00"), true);
+        Producto pSinVal = crearProducto("Phone Sin Valoraciones", new BigDecimal("500.00"), true);
+        valorar(pSuficiente, 4, 4, 4);
+        valorar(pDos, 5, 5);
 
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].idProducto").value(pConVal.getIdProducto()))
+                .andExpect(jsonPath("$[0].idProducto").value(pSuficiente.getIdProducto()))
+                .andExpect(jsonPath("$[?(@.idProducto == %d)]".formatted(pDos.getIdProducto())).doesNotExist())
                 .andExpect(jsonPath("$[?(@.idProducto == %d)]".formatted(pSinVal.getIdProducto())).doesNotExist());
     }
 
     @Test
-    @DisplayName("Desempate en mejor valorados: a igual promedio, prevalece mayor cantidad de valoraciones")
-    void desempateMejorValoradosPorCantidadValoraciones() throws Exception {
+    @DisplayName("A igual media sin ajustar, más opiniones dan mayor puntuación ajustada")
+    void aIgualMediaMasOpinionesGanan() throws Exception {
         Producto pMasVotos = crearProducto("Phone Muchas Valoraciones", new BigDecimal("700.00"), true);
         Producto pPocosVotos = crearProducto("Phone Pocas Valoraciones", new BigDecimal("750.00"), true);
-
-        // pMasVotos: 2 valoraciones con promedio 5.0
-        crearValoracion(pMasVotos, usuario1, 5);
-        crearValoracion(pMasVotos, usuario2, 5);
-
-        // pPocosVotos: 1 valoración con promedio 5.0
-        crearValoracion(pPocosVotos, usuario1, 5);
+        valorar(pMasVotos, 5, 5, 5, 5);
+        valorar(pPocosVotos, 5, 5, 5);
 
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].idProducto").value(pMasVotos.getIdProducto()))
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(2))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(4))
                 .andExpect(jsonPath("$[1].idProducto").value(pPocosVotos.getIdProducto()))
-                .andExpect(jsonPath("$[1].cantidadValoraciones").value(1));
+                .andExpect(jsonPath("$[1].cantidadValoraciones").value(3));
     }
 
     @Test
-    @DisplayName("Desempate idProducto: a igual promedio e igual cantidad, orden determinístico por ID")
+    @DisplayName("Desempate idProducto: a igual puntuación ajustada e igual cantidad, orden determinístico por ID")
     void desempateDeterminísticoPorId() throws Exception {
         Producto pA = crearProducto("Phone Alpha", new BigDecimal("500.00"), true);
         Producto pB = crearProducto("Phone Beta", new BigDecimal("500.00"), true);
-
-        // Ambos con 1 voto de 5
-        crearValoracion(pA, usuario1, 5);
-        crearValoracion(pB, usuario1, 5);
+        valorar(pA, 5, 5, 5);
+        valorar(pB, 5, 5, 5);
 
         Long menorId = Math.min(pA.getIdProducto(), pB.getIdProducto());
         Long mayorId = Math.max(pA.getIdProducto(), pB.getIdProducto());
@@ -260,7 +284,7 @@ class RankingIntegrationTest {
     @DisplayName("Excluye productos inactivos (borrado lógico) del ranking de mejor valorados")
     void excluyeProductosInactivosDelRanking() throws Exception {
         Producto pInactivo = crearProducto("Phone Inactivo", new BigDecimal("900.00"), false);
-        crearValoracion(pInactivo, usuario1, 5);
+        valorar(pInactivo, 5, 5, 5);
 
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
                 .andExpect(status().isOk())
@@ -271,47 +295,66 @@ class RankingIntegrationTest {
     @DisplayName("Excluye reseñas inactivas (borrado lógico) del ranking de mejor valorados")
     void excluyeResenasInactivasDelRanking() throws Exception {
         Producto p = crearProducto("Phone Reseña Inactiva", new BigDecimal("900.00"), true);
+        valorar(p, 5, 5, 5);
         Resena r = new Resena();
         r.setProducto(p);
         r.setUsuario(usuario1);
         r.setComentario("Reseña inactiva");
-        r.setPuntuacion(5);
+        r.setPuntuacion(1);
         r.setFechaCreacion(LocalDateTime.now());
         r.setEstado(false);
         resenaRepository.save(r);
 
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(0)));
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(3))
+                .andExpect(jsonPath("$[0].promedioPuntuacion").value(5.0));
+    }
+
+    @Test
+    @DisplayName("D5: las reseñas de cuentas suspendidas no cuentan en el ranking ni en las estadísticas")
+    void excluyeResenasDeCuentasSuspendidas() throws Exception {
+        Producto p = crearProducto("Phone Con Suspendido", new BigDecimal("900.00"), true);
+        valorar(p, 4, 4, 4);
+        crearValoracion(p, nuevoUsuario(false), 1);
+
+        mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(3))
+                .andExpect(jsonPath("$[0].promedioPuntuacion").value(4.0));
+        mockMvc.perform(get("/api/productos/rankings/mas-comentados"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cantidadResenas").value(3));
+        mockMvc.perform(get("/api/productos/{id}/valoracion-stats", p.getIdProducto()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cantidadValoraciones").value(3))
+                .andExpect(jsonPath("$.promedioPuntuacion").value(4.0));
     }
 
     @Test
     @DisplayName("Un registro residual en Valoracion sin Resena equivalente no afecta el ranking de mejor valorados")
     void registroResidualEnValoracionNoAfectaRankingMejorValorados() throws Exception {
-        // 1. Crear Producto A con una reseña activa de puntuación 5
         Producto prodA = crearProducto("Phone Producto A", new BigDecimal("800.00"), true);
-        crearResena(prodA, usuario1, "Excelente reseña Producto A", true);
+        valorar(prodA, 5, 5, 5);
 
-        // 2. Crear Producto B sin reseñas
         Producto prodB = crearProducto("Phone Producto B", new BigDecimal("600.00"), true);
+        for (int i = 0; i < 3; i++) {
+            Valoracion valAntigua = new Valoracion();
+            valAntigua.setProducto(prodB);
+            valAntigua.setUsuario(nuevoUsuario(true));
+            valAntigua.setPuntuacion(5);
+            valAntigua.setFechaCreacion(LocalDateTime.now());
+            valAntigua.setEstado(true);
+            valoracionRepository.save(valAntigua);
+        }
 
-        // 3. Insertar para Producto B una valoración antigua activa con puntuación 5
-        Valoracion valAntigua = new Valoracion();
-        valAntigua.setProducto(prodB);
-        valAntigua.setUsuario(usuario1);
-        valAntigua.setPuntuacion(5);
-        valAntigua.setFechaCreacion(LocalDateTime.now());
-        valAntigua.setEstado(true);
-        valoracionRepository.save(valAntigua);
-
-        // 4. Consultar GET /api/productos/rankings/mejor-valorados
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados"))
                 .andExpect(status().isOk())
-                // 5. Verificar que solo aparece Producto A y Producto B no aparece
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].idProducto").value(prodA.getIdProducto()))
                 .andExpect(jsonPath("$[0].promedioPuntuacion").value(5.0))
-                .andExpect(jsonPath("$[0].cantidadValoraciones").value(1))
+                .andExpect(jsonPath("$[0].cantidadValoraciones").value(3))
                 .andExpect(jsonPath("$[?(@.idProducto == %d)]".formatted(prodB.getIdProducto())).doesNotExist());
     }
 
@@ -460,9 +503,9 @@ class RankingIntegrationTest {
         Producto p2 = crearProducto("P2", new BigDecimal("100.00"), true);
         Producto p3 = crearProducto("P3", new BigDecimal("100.00"), true);
 
-        crearValoracion(p1, usuario1, 5);
-        crearValoracion(p2, usuario1, 4);
-        crearValoracion(p3, usuario1, 3);
+        valorar(p1, 5, 5, 5);
+        valorar(p2, 4, 4, 4);
+        valorar(p3, 3, 3, 3);
 
         mockMvc.perform(get("/api/productos/rankings/mejor-valorados?limit=2"))
                 .andExpect(status().isOk())

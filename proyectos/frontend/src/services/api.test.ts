@@ -1120,6 +1120,25 @@ describe("api.ts - Cliente API del frontend", () => {
       expect(resultado).toEqual([]);
     });
 
+    it("obtenerResumenExperiencia invoca GET /api/productos/resumen-experiencia", async () => {
+      const { obtenerResumenExperiencia } = await loadApi(DEFAULT_API_URL);
+      const resumen = [{
+        idProducto: 3, cantidadResenas: 3, promedio: 4.67, puntuacionAjustada: 3.625, limiteInferior: 3.0232,
+        distribucion: [0, 0, 0, 1, 2], fechaUltimaResena: "2026-11-05T10:00:00", versionFormula: "dirichlet-v1",
+      }];
+      fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => resumen } as unknown as Response);
+
+      await expect(obtenerResumenExperiencia()).resolves.toEqual(resumen);
+      expect(fetchMock).toHaveBeenCalledWith("http://localhost:8080/api/productos/resumen-experiencia");
+    });
+
+    it("obtenerResumenExperiencia rechaza una respuesta que no es una lista", async () => {
+      const { obtenerResumenExperiencia } = await loadApi(DEFAULT_API_URL);
+      fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) } as unknown as Response);
+
+      await expect(obtenerResumenExperiencia()).rejects.toThrow(/formato esperado/);
+    });
+
     it("obtenerOfertas debe invocar GET /api/rankings/ofertas y retornar ofertas con descuentos calculados", async () => {
       const { obtenerOfertas } = await loadApi(DEFAULT_API_URL);
       const ofertasEsperadas = [

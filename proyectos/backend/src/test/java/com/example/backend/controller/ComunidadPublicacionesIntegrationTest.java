@@ -220,7 +220,8 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
     String sub = java.util.UUID.randomUUID().toString();
 
     mockMvc.perform(get(RUTA).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors
-        .jwt().jwt(b -> b.subject(sub).claim("email", "nuevo@tecreview.test"))))
+        .jwt().jwt(b -> b.subject(sub).claim("email", "nuevo@tecreview.test").claim("email_verified", true))))
+          .claim("email_verified", true)
       .andExpect(status().isOk());
 
     if (usuarioRepository.findBySupabaseUid(sub).isPresent()) {

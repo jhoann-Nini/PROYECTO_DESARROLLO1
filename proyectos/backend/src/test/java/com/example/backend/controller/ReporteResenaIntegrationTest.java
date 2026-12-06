@@ -164,8 +164,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -211,8 +210,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(autorResena.getSupabaseUid())
-                                .claim("email", autorResena.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", autorResena.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -230,8 +228,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", 999999L)
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -247,8 +244,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaEliminada.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -265,8 +261,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -279,8 +274,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -294,8 +288,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -314,8 +307,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -333,8 +325,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -347,8 +338,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -367,8 +357,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -381,8 +370,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante2.getSupabaseUid())
-                                .claim("email", usuarioReportante2.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante2.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -401,8 +389,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -415,8 +402,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante2.getSupabaseUid())
-                                .claim("email", usuarioReportante2.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante2.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -429,8 +415,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(get("/api/reportes/mis-reportes")
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()))))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo())).claim("email_verified", true)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].motivo").value("spam"))
@@ -440,8 +425,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(get("/api/reportes/mis-reportes")
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante2.getSupabaseUid())
-                                .claim("email", usuarioReportante2.getCorreo()))))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante2.getCorreo())).claim("email_verified", true)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].motivo").value("falso"))
@@ -458,8 +442,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -478,8 +461,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -504,8 +486,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/reportes/resenas/{idResena}", resenaActiva.getIdResena())
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -527,8 +508,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/reportes")
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -551,8 +531,7 @@ class ReporteResenaIntegrationTest {
         mockMvc.perform(post("/api/reportes")
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())))
-                                .claim("email_verified", true)
+                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

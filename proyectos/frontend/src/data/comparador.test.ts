@@ -236,7 +236,7 @@ describe("comparación V3", () => {
     });
     const other = viewV3(152, 7);
     const unspecified = construirFilasComparacion([multi, other]).find((row) => row.clave === "tecnica:v3:display.diagonal");
-    expect(unspecified?.valores[0]).toContain("sin variante seleccionada");
+    expect(unspecified?.valores[0]).toBe("Selecciona una variante");
     const selected = construirFilasComparacion([multi, other], [], { 151: "var-2" }).find((row) => row.clave === "tecnica:v3:display.diagonal");
     expect(selected?.valores[0]).toBe("9 in");
   });

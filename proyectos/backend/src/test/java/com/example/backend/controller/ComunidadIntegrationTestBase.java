@@ -159,7 +159,7 @@ abstract class ComunidadIntegrationTestBase {
   }
 
   protected RequestPostProcessor como(Usuario usuario) {
-    return jwt().jwt(b -> b.subject(usuario.getSupabaseUid()).claim("email", usuario.getCorreo()));
+    return jwt().jwt(b -> b.subject(usuario.getSupabaseUid()).claim("email", usuario.getCorreo()).claim("email_verified", true));
   }
 
   protected Rol rol(String nombre) {

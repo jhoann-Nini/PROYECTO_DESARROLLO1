@@ -19,6 +19,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.support.TestJwtHelper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -142,17 +143,8 @@ class ResenaServiceRateLimitTest {
         testUser2.setRol(testRol);
         testUser2 = usuarioRepository.saveAndFlush(testUser2);
 
-        testJwtUser1 = Jwt.withTokenValue("mock-jwt-1")
-                .header("alg", "none")
-                .claim("sub", "uid-user-1")
-                .claim("email", "user1@example.com")
-                .build();
-
-        testJwtUser2 = Jwt.withTokenValue("mock-jwt-2")
-                .header("alg", "none")
-                .claim("sub", "uid-user-2")
-                .claim("email", "user2@example.com")
-                .build();
+        testJwtUser1 = TestJwtHelper.springJwt(testUser1);
+        testJwtUser2 = TestJwtHelper.springJwt(testUser2);
     }
 
     private Producto crearProducto(String nombre) {

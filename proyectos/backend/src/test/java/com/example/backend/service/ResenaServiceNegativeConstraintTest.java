@@ -13,6 +13,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.ResenaDecisionAutomaticaAuditoriaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.support.TestJwtHelper;
 import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -145,10 +146,7 @@ class ResenaServiceNegativeConstraintTest {
         testProducto.setMarca(marca);
         testProducto = productoRepository.saveAndFlush(testProducto);
 
-        this.mockJwt = Jwt.withTokenValue("mock-token-negative")
-                .header("alg", "none")
-                .claim("sub", testUser.getSupabaseUid())
-                .build();
+        this.mockJwt = TestJwtHelper.springJwt(testUser);
     }
 
     @Test

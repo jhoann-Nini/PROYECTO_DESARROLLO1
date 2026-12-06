@@ -182,20 +182,12 @@ public class UsuarioService {
     }
 
     /**
-     * Rechaza el token si el correo no está verificado. Los access tokens de
-     * Supabase no llevan {@code email_verified} en el nivel superior (solo los
-     * ID tokens de OIDC): Supabase Auth lo envía dentro de {@code user_metadata}.
-     * Se revisan ambos lugares. Si el dato no viene, se permite: con «Confirm
-     * email» activo, Supabase no emite sesiones para correos sin confirmar.
+     * La verificación debe provenir del claim superior emitido por el hook
+     * confiable de Supabase. user_metadata es editable por el usuario y nunca
+     * puede conceder ni revocar confianza para autorizar solicitudes.
      */
     private static void validarCorreoVerificado(Jwt jwt) {
-        Boolean nivelSuperior = jwt.getClaimAsBoolean("email_verified");
-        Object metadatos = jwt.getClaims().get("user_metadata");
-        Object enMetadatos = metadatos instanceof java.util.Map<?, ?> mapa ? mapa.get("email_verified") : null;
-        boolean noVerificado = Boolean.FALSE.equals(nivelSuperior)
-                || Boolean.FALSE.equals(enMetadatos)
-                || "false".equalsIgnoreCase(String.valueOf(enMetadatos));
-        if (noVerificado) {
+        if (!Boolean.TRUE.equals(jwt.getClaim("email_verified"))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN,
                     "El correo electrónico asociado al token no ha sido verificado.");
         }

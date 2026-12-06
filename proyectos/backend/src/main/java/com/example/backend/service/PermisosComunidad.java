@@ -28,7 +28,7 @@ public class PermisosComunidad {
    * cuentas ni rechaza la lectura: un GET no debe crear usuarios.
    */
   public Usuario lectorOpcional(Jwt jwt) {
-    if (jwt == null || jwt.getSubject() == null) {
+    if (jwt == null || jwt.getSubject() == null || !Boolean.TRUE.equals(jwt.getClaim("email_verified"))) {
       return null;
     }
     // Una cuenta suspendida lee como anónima: sin privilegios de autor ni de moderación.

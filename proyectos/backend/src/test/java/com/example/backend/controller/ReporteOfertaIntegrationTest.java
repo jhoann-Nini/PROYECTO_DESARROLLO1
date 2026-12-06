@@ -2,7 +2,6 @@ package com.example.backend.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -22,6 +21,7 @@ import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ReporteOfertaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -136,9 +136,7 @@ class ReporteOfertaIntegrationTest {
   @DisplayName("Usuario autenticado registra reporte y la identidad se toma del JWT")
   void usuarioAutenticadoCreaReporteYPersisteIdentidadDelJwt() throws Exception {
     mockMvc.perform(post("/api/reportes/ofertas")
-        .with(jwt().jwt(builder -> builder
-          .subject(subject)
-          .claim("email", usuario.getCorreo())))
+        .with(TestJwtHelper.jwtUsuario(usuario))
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {
@@ -186,9 +184,7 @@ class ReporteOfertaIntegrationTest {
   @DisplayName("Oferta inexistente devuelve 404 y no guarda el reporte")
   void ofertaInexistenteNoCreaReporte() throws Exception {
     mockMvc.perform(post("/api/reportes/ofertas")
-        .with(jwt().jwt(builder -> builder
-          .subject(subject)
-          .claim("email", usuario.getCorreo())))
+        .with(TestJwtHelper.jwtUsuario(usuario))
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {
@@ -206,9 +202,7 @@ class ReporteOfertaIntegrationTest {
   @DisplayName("Motivo no permitido devuelve 400 y no guarda el reporte")
   void motivoInvalidoNoCreaReporte() throws Exception {
     mockMvc.perform(post("/api/reportes/ofertas")
-        .with(jwt().jwt(builder -> builder
-          .subject(subject)
-          .claim("email", usuario.getCorreo())))
+        .with(TestJwtHelper.jwtUsuario(usuario))
         .contentType(MediaType.APPLICATION_JSON)
         .content("""
           {

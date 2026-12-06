@@ -1,6 +1,5 @@
 package com.example.backend.controller;
 
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -22,6 +21,7 @@ import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
 import com.example.backend.service.GeneralRateLimiterService;
+import com.example.backend.support.TestJwtHelper;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.math.BigDecimal;
@@ -159,7 +159,7 @@ abstract class ComunidadIntegrationTestBase {
   }
 
   protected RequestPostProcessor como(Usuario usuario) {
-    return jwt().jwt(b -> b.subject(usuario.getSupabaseUid()).claim("email", usuario.getCorreo()));
+    return TestJwtHelper.jwtUsuario(usuario);
   }
 
   protected Rol rol(String nombre) {

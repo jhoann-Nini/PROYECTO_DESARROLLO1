@@ -2,7 +2,6 @@ package com.example.backend.controller;
 
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -28,6 +27,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -304,9 +304,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("1. Administrador activo puede consultar reseñas reportadas")
     void administradorActivoPuedeConsultarResenasReportadas() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioAdmin.getSupabaseUid())
-                                .claim("email", usuarioAdmin.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
@@ -316,9 +314,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("2. Moderador activo puede consultar reseñas reportadas")
     void moderadorActivoPuedeConsultarResenasReportadas() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
@@ -328,9 +324,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("3. Usuario regular recibe 403")
     void usuarioRegularRecibe403() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioNormal.getSupabaseUid())
-                                .claim("email", usuarioNormal.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioNormal))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -339,9 +333,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("4. Tienda sin permisos de moderación recibe 403")
     void tiendaSinPermisosModeracionRecibe403() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioTienda.getSupabaseUid())
-                                .claim("email", usuarioTienda.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioTienda))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -350,9 +342,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("5. Usuario suspendido recibe 403")
     void usuarioSuspendidoRecibe403() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioSuspendido.getSupabaseUid())
-                                .claim("email", usuarioSuspendido.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioSuspendido))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -371,9 +361,7 @@ class ModeracionResenasIntegrationTest {
         // Filtrar por PENDIENTE: debe retornar solo resenaReportada1
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("estado", "PENDIENTE")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -384,9 +372,7 @@ class ModeracionResenasIntegrationTest {
         // Filtrar por ACEPTADO: debe retornar solo resenaReportada2
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("estado", "ACEPTADO")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -399,9 +385,7 @@ class ModeracionResenasIntegrationTest {
     void filtroPorProductoFunciona() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("idProducto", producto2.getIdProducto().toString())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -415,9 +399,7 @@ class ModeracionResenasIntegrationTest {
         // resenaReportada2 está oculta por una decisión humana.
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("oculta", "true")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -427,9 +409,7 @@ class ModeracionResenasIntegrationTest {
         // resenaReportada1 tiene ocultaPorReportes=false
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("oculta", "false")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -441,9 +421,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("10. Las reseñas sin reportes no aparecen")
     void resenasSinReportesNoAparecen() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", not(hasItem(resenaLimpiaSinReportes.getIdResena().intValue()))));
@@ -453,9 +431,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("11. La agrupación de reportes por reseña es correcta")
     void agrupacionReportesPorResenaEsCorrecta() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].idResena").value(resenaReportada1.getIdResena()))
@@ -472,9 +448,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("12. Los conteos de reportes pendientes y totales son correctos")
     void conteosReportesPendientesYTotalesSonCorrectos() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].idResena").value(resenaReportada1.getIdResena()))
@@ -490,9 +464,7 @@ class ModeracionResenasIntegrationTest {
     void moderadorConRolRevocadoNoConservaAccesoPorRolLegado() throws Exception {
         // moderadorRevocadoConRolLegado tiene usuario.rol = Moderador, pero UsuarioRol.estado = false
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(moderadorRevocadoConRolLegado.getSupabaseUid())
-                                .claim("email", moderadorRevocadoConRolLegado.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(moderadorRevocadoConRolLegado))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
@@ -513,23 +485,17 @@ class ModeracionResenasIntegrationTest {
         Boolean ocultaModResena2Antes = resenaReportada2.getOcultaPorModeracion();
 
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
         mockMvc.perform(get("/api/moderacion/resenas/pendientes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
         mockMvc.perform(get("/api/moderacion/reportes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
@@ -581,9 +547,7 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("Atajo /api/moderacion/resenas/pendientes solo retorna reseñas con reportes pendientes")
     void listarResenasPendientesAtajo() throws Exception {
         mockMvc.perform(get("/api/moderacion/resenas/pendientes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -596,9 +560,7 @@ class ModeracionResenasIntegrationTest {
     void listarReportesPlano() throws Exception {
         // Sin parámetro estado: por defecto filtra por PENDIENTE (compatibilidad Fase 2)
         mockMvc.perform(get("/api/moderacion/reportes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
@@ -609,9 +571,7 @@ class ModeracionResenasIntegrationTest {
         // Con parámetro explícito estado=ACEPTADO
         mockMvc.perform(get("/api/moderacion/reportes")
                         .param("estado", "ACEPTADO")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -633,9 +593,7 @@ class ModeracionResenasIntegrationTest {
         // 1. Consulta con filtro estado=PENDIENTE
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("estado", "PENDIENTE")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 // Solo resenaReportada1 califica porque tiene reportes pendientes (resenaReportada2 solo tiene ACEPTADO)
@@ -649,9 +607,7 @@ class ModeracionResenasIntegrationTest {
 
         // 2. Consulta en el atajo de pendientes (/api/moderacion/resenas/pendientes)
         mockMvc.perform(get("/api/moderacion/resenas/pendientes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -664,9 +620,7 @@ class ModeracionResenasIntegrationTest {
 
         // 3. Consulta sin filtro de estado
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 // Aparecen ambas resenas (resenaReportada1 con 2 pendientes y 3 totales; resenaReportada2 con 0 pendientes y 1 total)
@@ -691,9 +645,7 @@ class ModeracionResenasIntegrationTest {
 
         // Tercer reporte creado mediante el endpoint real de la aplicación.
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(reportante3.getSupabaseUid())
-                                .claim("email", reportante3.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(reportante3))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -718,9 +670,7 @@ class ModeracionResenasIntegrationTest {
         // 2. La cola agrupa los tres reportes y muestra el estado de publicación real.
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("estado", "PENDIENTE")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].totalReportes").value(3))
@@ -732,9 +682,7 @@ class ModeracionResenasIntegrationTest {
 
         // Ocultamiento humano explícito: deja de ser pública y se registra el motivo.
         mockMvc.perform(put("/api/moderacion/resenas/{idResena}/ocultar", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"motivo":"Ocultamiento manual de prueba TEC-163"}
@@ -750,9 +698,7 @@ class ModeracionResenasIntegrationTest {
 
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("oculta", "true")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())))
@@ -760,9 +706,7 @@ class ModeracionResenasIntegrationTest {
 
         // Restauración humana explícita: vuelve al listado público y queda el segundo evento auditado.
         mockMvc.perform(put("/api/moderacion/resenas/{idResena}/publicar", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"motivo":"Restauración manual de prueba TEC-163"}
@@ -777,9 +721,7 @@ class ModeracionResenasIntegrationTest {
 
         mockMvc.perform(get("/api/moderacion/resenas/reportadas")
                         .param("oculta", "false")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].idResena", hasItem(resenaReportada1.getIdResena().intValue())));
@@ -805,9 +747,7 @@ class ModeracionResenasIntegrationTest {
                 resenaReportada1.getIdResena()).size();
 
         mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"motivo":"Incumplimiento confirmado de las normas de la comunidad"}
@@ -838,9 +778,7 @@ class ModeracionResenasIntegrationTest {
         assertEquals(resenaReportada1.getComentario(), historial.get(0).getComentarioRevisado());
 
         mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"Segundo intento\"}"))
                 .andExpect(status().isConflict());
@@ -852,25 +790,19 @@ class ModeracionResenasIntegrationTest {
     @DisplayName("TEC-163: retirar una reseña exige motivo y rol de moderación activo")
     void retirarResenaExigeMotivoYPermisoModeracion() throws Exception {
         mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"   \"}"))
                 .andExpect(status().isBadRequest());
 
         mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaReportada1.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioNormal.getSupabaseUid())
-                                .claim("email", usuarioNormal.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioNormal))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"No tengo permiso\"}"))
                 .andExpect(status().isForbidden());
 
         mockMvc.perform(post("/api/moderacion/resenas/{idResena}/retirar", resenaLimpiaSinReportes.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioModerador.getSupabaseUid())
-                                .claim("email", usuarioModerador.getCorreo())))
+                        .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"No está reportada\"}"))
                 .andExpect(status().isConflict());

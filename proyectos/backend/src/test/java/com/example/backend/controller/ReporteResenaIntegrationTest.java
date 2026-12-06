@@ -2,7 +2,6 @@ package com.example.backend.controller;
 
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -23,6 +22,7 @@ import com.example.backend.repository.ReporteResenaRepository;
 import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -162,9 +162,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("1. Usuario autenticado crea un reporte correctamente con estado PENDIENTE")
     void usuarioAutenticadoCreaReporteExitosamente() throws Exception {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -208,9 +206,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("3. Usuario no puede reportar su propia reseña (403 Forbidden)")
     void usuarioNoPuedeReportarSuPropiaResena() throws Exception {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(autorResena.getSupabaseUid())
-                                .claim("email", autorResena.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(autorResena))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -226,9 +222,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("4. Usuario no puede reportar una reseña inexistente (404 Not Found)")
     void usuarioNoPuedeReportarResenaInexistente() throws Exception {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", 999999L)
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -242,9 +236,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("5. Usuario no puede reportar una reseña eliminada lógicamente (404 Not Found)")
     void usuarioNoPuedeReportarResenaEliminada() throws Exception {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaEliminada.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -259,9 +251,7 @@ class ReporteResenaIntegrationTest {
     void motivoOtroSinDescripcionEsRechazado() throws Exception {
         // Sin descripción
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -272,9 +262,7 @@ class ReporteResenaIntegrationTest {
 
         // Descripción vacía o solo espacios
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -286,9 +274,7 @@ class ReporteResenaIntegrationTest {
 
         // Motivo 'otro' con descripción válida sí es aceptado
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -305,9 +291,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("7. Motivos no permitidos son rechazados (400 Bad Request)")
     void motivosNoPermitidosSonRechazados() throws Exception {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -323,9 +307,7 @@ class ReporteResenaIntegrationTest {
     void usuarioNoPuedeReportarDosVecesMismaResena() throws Exception {
         // Primer reporte
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -336,9 +318,7 @@ class ReporteResenaIntegrationTest {
 
         // Segundo reporte por el mismo usuario
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -355,9 +335,7 @@ class ReporteResenaIntegrationTest {
     void dosUsuariosDiferentesPuedenReportarMismaResena() throws Exception {
         // Reporte 1
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -368,9 +346,7 @@ class ReporteResenaIntegrationTest {
 
         // Reporte 2 por usuarioReportante2
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante2.getSupabaseUid())
-                                .claim("email", usuarioReportante2.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante2))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -387,9 +363,7 @@ class ReporteResenaIntegrationTest {
     void usuarioSoloConsultaSusPropiosReportes() throws Exception {
         // Usuario 1 reporta resenaActiva
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -400,9 +374,7 @@ class ReporteResenaIntegrationTest {
 
         // Usuario 2 reporta resenaActiva
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante2.getSupabaseUid())
-                                .claim("email", usuarioReportante2.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante2))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -413,9 +385,7 @@ class ReporteResenaIntegrationTest {
 
         // Usuario 1 consulta /api/reportes/mis-reportes -> Solo ve 1 reporte (el suyo)
         mockMvc.perform(get("/api/reportes/mis-reportes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo())).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].motivo").value("spam"))
@@ -423,9 +393,7 @@ class ReporteResenaIntegrationTest {
 
         // Usuario 2 consulta /api/reportes/mis-reportes -> Solo ve su reporte
         mockMvc.perform(get("/api/reportes/mis-reportes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante2.getSupabaseUid())
-                                .claim("email", usuarioReportante2.getCorreo())).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante2)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].motivo").value("falso"))
@@ -440,9 +408,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("11. El estado inicial del reporte siempre es PENDIENTE")
     void estadoInicialEsPendiente() throws Exception {
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -459,9 +425,7 @@ class ReporteResenaIntegrationTest {
     void backendIgnoraCamposNoPermitidosDesdeCliente() throws Exception {
         // Cliente malicioso intenta enviar id_usuario = 9999 y estado = 'ACEPTADO'
         mockMvc.perform(post("/api/resenas/{idResena}/reportes", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -484,9 +448,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("13. El alias de ruta permite crear un reporte")
     void aliasDeRutaCreaReporteExitosamente() throws Exception {
         mockMvc.perform(post("/api/reportes/resenas/{idResena}", resenaActiva.getIdResena())
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -506,9 +468,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("14. El endpoint /api/reportes crea un reporte con idResena en el cuerpo")
     void crearReporteDesdeBodyExitosamente() throws Exception {
         mockMvc.perform(post("/api/reportes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -529,9 +489,7 @@ class ReporteResenaIntegrationTest {
     @DisplayName("15. El endpoint /api/reportes rechaza solicitudes sin idResena")
     void crearReporteDesdeBodySinIdResenaEsRechazado() throws Exception {
         mockMvc.perform(post("/api/reportes")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuarioReportante1.getSupabaseUid())
-                                .claim("email", usuarioReportante1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuarioReportante1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

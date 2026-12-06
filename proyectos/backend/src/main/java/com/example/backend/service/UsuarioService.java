@@ -187,7 +187,7 @@ public class UsuarioService {
      * puede conceder ni revocar confianza para autorizar solicitudes.
      */
     private static void validarCorreoVerificado(Jwt jwt) {
-        if (!Boolean.TRUE.equals(jwt.getClaimAsBoolean("email_verified"))) {
+        if (!Boolean.TRUE.equals(jwt.getClaim("email_verified"))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN,
                     "El correo electrónico asociado al token no ha sido verificado.");
         }

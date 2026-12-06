@@ -2,7 +2,6 @@ package com.example.backend.controller;
 
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -29,6 +28,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -286,7 +286,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña moderable", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Lenguaje no apropiado\"}"))
                     .andExpect(status().isOk())
@@ -304,7 +304,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña moderable admin", true, false, false);
 
             mockMvc.perform(post("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Publicidad no autorizada\"}"))
                     .andExpect(status().isOk())
@@ -320,7 +320,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña prueba", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioNormal.getSupabaseUid()).claim("email", usuarioNormal.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioNormal))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento usuario normal\"}"))
                     .andExpect(status().isForbidden());
@@ -332,7 +332,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña prueba", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioRepresentante.getSupabaseUid()).claim("email", usuarioRepresentante.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioRepresentante))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento representante\"}"))
                     .andExpect(status().isForbidden());
@@ -344,7 +344,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña prueba", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioSuspendido.getSupabaseUid()).claim("email", usuarioSuspendido.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioSuspendido))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento suspendido\"}"))
                     .andExpect(status().isForbidden());
@@ -356,7 +356,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña prueba", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(moderadorRevocadoConRolLegado.getSupabaseUid()).claim("email", moderadorRevocadoConRolLegado.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(moderadorRevocadoConRolLegado))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento rol revocado\"}"))
                     .andExpect(status().isForbidden());
@@ -397,7 +397,7 @@ class ModeracionAccionesIntegrationTest {
             resenaPropia = resenaRepository.saveAndFlush(resenaPropia);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resenaPropia.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento automoderación\"}"))
                     .andExpect(status().isForbidden());
@@ -407,7 +407,7 @@ class ModeracionAccionesIntegrationTest {
         @DisplayName("Moderar reseña inexistente devuelve 404 Not Found")
         void moderarResenaInexistenteDevuelve404() throws Exception {
             mockMvc.perform(put("/api/moderacion/resenas/999999/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Inexistente\"}"))
                     .andExpect(status().isNotFound());
@@ -419,7 +419,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resenaEliminada = crearResena("Reseña borrada", false, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resenaEliminada.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Ocultar eliminada\"}"))
                     .andExpect(status().isConflict());
@@ -431,7 +431,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resenaEliminada = crearResena("Reseña borrada", false, false, true);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resenaEliminada.getIdResena() + "/publicar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Publicar eliminada\"}"))
                     .andExpect(status().isConflict());
@@ -443,7 +443,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resenaOculta = crearResena("Reseña ya oculta", true, false, true);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resenaOculta.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Re-ocultar\"}"))
                     .andExpect(status().isConflict());
@@ -455,7 +455,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resenaVisible = crearResena("Reseña visible", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resenaVisible.getIdResena() + "/publicar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Re-publicar\"}"))
                     .andExpect(status().isConflict());
@@ -467,7 +467,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña con reportes independientes", true, false, false);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Infracción directa\"}"))
                     .andExpect(status().isOk())
@@ -486,7 +486,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña oculta por ambas vías", true, true, true);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/publicar")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Se retira sanción manual\"}"))
                     .andExpect(status().isOk())
@@ -514,7 +514,7 @@ class ModeracionAccionesIntegrationTest {
             ReporteResena rep = crearReporte(resena, reportante1, "spam", EstadoReporte.PENDIENTE, null);
 
             mockMvc.perform(put("/api/moderacion/reportes/" + rep.getIdReporte() + "/rechazar")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Rechazo directo sin revision\"}"))
                     .andExpect(status().isConflict());
@@ -530,7 +530,7 @@ class ModeracionAccionesIntegrationTest {
             ReporteResena rep = crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioModerador);
 
             mockMvc.perform(put("/api/moderacion/reportes/" + rep.getIdReporte() + "/rechazar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Reporte infundado tras verificar\"}"))
                     .andExpect(status().isOk())
@@ -548,7 +548,7 @@ class ModeracionAccionesIntegrationTest {
             ReporteResena rep = crearReporte(resena, usuarioModerador, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
 
             mockMvc.perform(put("/api/moderacion/reportes/" + rep.getIdReporte() + "/rechazar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Autorresolución\"}"))
                     .andExpect(status().isForbidden());
@@ -565,7 +565,7 @@ class ModeracionAccionesIntegrationTest {
 
             // Admin rechaza rep1; el estado del reporte cambia, no la visibilidad de la reseña.
             mockMvc.perform(put("/api/moderacion/reportes/" + rep1.getIdReporte() + "/rechazar")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Reporte no justificado\"}"))
                     .andExpect(status().isOk())
@@ -584,7 +584,7 @@ class ModeracionAccionesIntegrationTest {
             crearReporte(resena, reportante3, "otro", EstadoReporte.EN_REVISION, usuarioAdmin);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/rechazar-reportes")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Todos los reportes infundados\"}"))
                     .andExpect(status().isOk())
@@ -606,7 +606,7 @@ class ModeracionAccionesIntegrationTest {
             crearReporte(resena, reportante2, "falso", EstadoReporte.EN_REVISION, usuarioAdmin);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/rechazar-reportes")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento rechazar con pendientes\"}"))
                     .andExpect(status().isConflict());
@@ -628,7 +628,7 @@ class ModeracionAccionesIntegrationTest {
             long auditoriasPrevias = resenaAuditoriaRepository.count();
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Infracción auditada\"}"))
                     .andExpect(status().isOk());
@@ -652,7 +652,7 @@ class ModeracionAccionesIntegrationTest {
             Resena resena = crearResena("Reseña a restaurar", true, false, true);
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/publicar")
-                            .with(jwt().jwt(b -> b.subject(usuarioModerador.getSupabaseUid()).claim("email", usuarioModerador.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioModerador))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Restauración justificada\"}"))
                     .andExpect(status().isOk());
@@ -671,7 +671,7 @@ class ModeracionAccionesIntegrationTest {
             ReporteResena rep = crearReporte(resena, reportante1, "spam", EstadoReporte.EN_REVISION, usuarioAdmin);
 
             mockMvc.perform(put("/api/moderacion/reportes/" + rep.getIdReporte() + "/rechazar")
-                            .with(jwt().jwt(b -> b.subject(usuarioAdmin.getSupabaseUid()).claim("email", usuarioAdmin.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioAdmin))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Auditoría de desestimación\"}"))
                     .andExpect(status().isOk());
@@ -694,7 +694,7 @@ class ModeracionAccionesIntegrationTest {
             long auditoriasAntes = resenaAuditoriaRepository.count();
 
             mockMvc.perform(put("/api/moderacion/resenas/" + resena.getIdResena() + "/ocultar")
-                            .with(jwt().jwt(b -> b.subject(usuarioNormal.getSupabaseUid()).claim("email", usuarioNormal.getCorreo())))
+                            .with(TestJwtHelper.jwtUsuario(usuarioNormal))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"motivo\":\"Intento sin rol\"}"))
                     .andExpect(status().isForbidden());

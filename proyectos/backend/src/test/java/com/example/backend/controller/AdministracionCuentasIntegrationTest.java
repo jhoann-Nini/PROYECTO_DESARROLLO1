@@ -2,7 +2,6 @@ package com.example.backend.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -23,6 +22,7 @@ import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -172,7 +172,7 @@ class AdministracionCuentasIntegrationTest {
   }
 
   private RequestPostProcessor como(Usuario u) {
-    return jwt().jwt(b -> b.subject(u.getSupabaseUid()).claim("email", u.getCorreo()));
+    return TestJwtHelper.jwtUsuario(u);
   }
 
   private Rol rol(String nombre) {

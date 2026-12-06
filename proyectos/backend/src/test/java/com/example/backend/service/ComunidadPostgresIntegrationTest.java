@@ -17,6 +17,7 @@ import com.example.backend.exception.TooManyRequestsException;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -276,7 +277,6 @@ class ComunidadPostgresIntegrationTest {
   }
 
   static Jwt jwt(Usuario usuario) {
-    return Jwt.withTokenValue("prueba").header("alg", "none")
-      .subject(usuario.getSupabaseUid()).claim("email", usuario.getCorreo()).build();
+    return TestJwtHelper.springJwt(usuario);
   }
 }

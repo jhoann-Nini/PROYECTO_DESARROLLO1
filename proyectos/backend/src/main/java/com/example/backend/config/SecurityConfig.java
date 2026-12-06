@@ -153,7 +153,7 @@ public class SecurityConfig {
             JwtClaimNames.AUD,
             aud -> aud != null && aud.contains(audience)
         ));
-        validators.add(new JwtClaimValidator<Boolean>(
+        validators.add(new JwtClaimValidator<Object>(
             "email_verified",
             Boolean.TRUE::equals
         ));

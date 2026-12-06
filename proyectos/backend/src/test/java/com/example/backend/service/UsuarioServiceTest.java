@@ -74,7 +74,7 @@ class UsuarioServiceTest {
         usuario.agregarRol(asignacion);
     }
 
-    private Jwt buildJwt(String sub, String email, Boolean emailVerified, Map<String, Object> userMetadata) {
+    private Jwt buildJwt(String sub, String email, Object emailVerified, Map<String, Object> userMetadata) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("sub", sub);
         if (email != null) {
@@ -347,6 +347,16 @@ class UsuarioServiceTest {
         Jwt jwt = buildJwt(validUuidStr, testEmail, true, Map.of("email_verified", false));
 
         assertThat(usuarioService.obtenerUsuarioDesdeJwt(jwt)).isSameAs(existente);
+    }
+
+    @Test
+    @DisplayName("Claim email_verified con tipo String ('true') es rechazado con 403 Forbidden")
+    void obtenerOProveerUsuario_cuandoEmailVerifiedEsString_lanza403Forbidden() {
+        Jwt jwt = buildJwt(validUuidStr, testEmail, "true", null);
+
+        assertThatThrownBy(() -> usuarioService.obtenerOProveerUsuario(jwt))
+                .isInstanceOf(ResponseStatusException.class)
+                .satisfies(ex -> assertThat(((ResponseStatusException) ex).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN));
     }
 
     @Test

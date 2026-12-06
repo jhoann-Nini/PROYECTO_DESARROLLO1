@@ -20,6 +20,7 @@ import com.example.backend.repository.RespuestaComunidadRepository;
 import com.example.backend.dto.comunidad.ResolverReporteComunidadRequest;
 import com.example.backend.service.ModeracionComunidadService;
 import com.example.backend.service.NotificacionService;
+import com.example.backend.support.TestJwtHelper;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.util.List;
@@ -332,8 +333,7 @@ class NotificacionServiceIntegrationTest extends ComunidadIntegrationTestBase {
     r.setMotivo("spam");
     r.setEstado(EstadoReporte.PENDIENTE);
     r = reporteRepository.saveAndFlush(r);
-    Jwt jwtModerador = Jwt.withTokenValue("prueba").header("alg", "none")
-      .subject(moderador.getSupabaseUid()).claim("email", moderador.getCorreo()).claim("email_verified", true).build();
+    Jwt jwtModerador = TestJwtHelper.springJwt(moderador);
     if (estado == EstadoReporte.ACEPTADO) {
       moderacionService.aceptar(jwtModerador, r.getIdReporte(),
         new ResolverReporteComunidadRequest("Es spam", "NINGUNA", null));

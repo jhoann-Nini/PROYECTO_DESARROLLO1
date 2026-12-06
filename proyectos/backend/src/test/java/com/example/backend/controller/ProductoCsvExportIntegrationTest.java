@@ -143,6 +143,7 @@ class ProductoCsvExportIntegrationTest {
                 .issuer(TEST_ISSUER)
                 .audience(TEST_AUDIENCE)
                 .subject(sub)
+                .claim("email_verified", true)
                 .issueTime(new Date())
                 .expirationTime(new Date(System.currentTimeMillis() + 3600_000))
                 .build();

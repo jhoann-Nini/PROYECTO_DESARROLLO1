@@ -3,7 +3,6 @@ package com.example.backend.controller;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -23,6 +22,7 @@ import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -383,9 +383,7 @@ class ResenaOcultamientoIntegrationTest {
 
         // El autor ejecuta POST (upsert) para corregir/actualizar su reseña
         mockMvc.perform(post("/api/resenas")
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuario1.getSupabaseUid())
-                                .claim("email", usuario1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuario1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -426,9 +424,7 @@ class ResenaOcultamientoIntegrationTest {
         Long idResenaOriginal = resenaOculta.getIdResena();
 
         mockMvc.perform(put("/api/resenas/" + idResenaOriginal)
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuario1.getSupabaseUid())
-                                .claim("email", usuario1.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuario1))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -460,9 +456,7 @@ class ResenaOcultamientoIntegrationTest {
 
         // 1. Un tercero autenticado (usuario2) intenta modificar la reseña -> 403 Forbidden
         mockMvc.perform(put("/api/resenas/" + idResenaOriginal)
-                        .with(jwt().jwt(builder -> builder
-                                .subject(usuario2.getSupabaseUid())
-                                .claim("email", usuario2.getCorreo()).claim("email_verified", true)))
+                        .with(TestJwtHelper.jwtUsuario(usuario2))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

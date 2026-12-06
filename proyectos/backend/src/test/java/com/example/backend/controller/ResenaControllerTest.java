@@ -22,6 +22,7 @@ import com.example.backend.exception.GlobalExceptionHandler;
 import com.example.backend.exception.ResourceNotFoundException;
 import com.example.backend.exception.TooManyRequestsException;
 import com.example.backend.service.ResenaService;
+import com.example.backend.support.TestJwtHelper;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -63,10 +64,7 @@ class ResenaControllerTest {
             @Override
             public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mavContainer,
                                           NativeWebRequest webRequest, WebDataBinderFactory binderFactory) {
-                return Jwt.withTokenValue("mock-jwt")
-                        .header("alg", "none")
-                        .claim("sub", "mock-sub")
-                        .build();
+                return TestJwtHelper.springJwt("mock-sub", null);
             }
         };
 

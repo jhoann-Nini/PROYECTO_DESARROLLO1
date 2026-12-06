@@ -5,7 +5,6 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -32,6 +31,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.UsuarioRolRepository;
+import com.example.backend.support.TestJwtHelper;
 import com.jayway.jsonpath.JsonPath;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -219,8 +219,7 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
   void lecturaPublicaConTokenDeUsuarioInexistenteNoLoCrea() throws Exception {
     String sub = java.util.UUID.randomUUID().toString();
 
-    mockMvc.perform(get(RUTA).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors
-        .jwt().jwt(b -> b.subject(sub).claim("email", "nuevo@tecreview.test").claim("email_verified", true))))
+    mockMvc.perform(get(RUTA).with(TestJwtHelper.jwtVerificado(sub, "nuevo@tecreview.test")))
       .andExpect(status().isOk());
 
     if (usuarioRepository.findBySupabaseUid(sub).isPresent()) {

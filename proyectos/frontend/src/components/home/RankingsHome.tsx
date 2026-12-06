@@ -184,7 +184,7 @@ export default function RankingsHome({
           Rankings de la comunidad.
         </h2>
         <p className="mt-2 text-sm text-subtle">
-          Los dispositivos que más puntuación, conversación e interés generan.
+          Consulta los productos con más valoraciones, reseñas y favoritos registrados.
         </p>
       </div>
 
@@ -236,14 +236,14 @@ export default function RankingsHome({
         </ColumnaRanking>
 
         <ColumnaRanking
-          titulo="Más comentados."
+          titulo="Más reseñados."
           subtitulo="Cantidad de reseñas publicadas por la comunidad"
           cantidad={masComentados.length}
           cargando={cargandoMasComentados}
           mensajeCargando="Cargando reseñas de la comunidad..."
           error={errorMasComentados}
           onReintentar={onReintentarMasComentados}
-          etiquetaReintento="Reintentar comentarios"
+          etiquetaReintento="Reintentar reseñas"
           vacio={
             <div className="rounded-card border border-dashed border-hairline bg-canvas p-6 text-center text-xs text-subtle">
               {vacioComentarios

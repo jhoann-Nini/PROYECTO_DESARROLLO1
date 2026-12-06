@@ -153,6 +153,10 @@ public class SecurityConfig {
             JwtClaimNames.AUD,
             aud -> aud != null && aud.contains(audience)
         ));
+        validators.add(new JwtClaimValidator<Object>(
+            "email_verified",
+            Boolean.TRUE::equals
+        ));
         return new DelegatingOAuth2TokenValidator<>(validators);
     }
 }

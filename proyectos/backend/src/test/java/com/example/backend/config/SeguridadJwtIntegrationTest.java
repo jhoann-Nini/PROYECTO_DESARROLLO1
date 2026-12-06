@@ -40,6 +40,7 @@ import java.security.interfaces.ECPublicKey;
 import java.security.spec.ECGenParameterSpec;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -155,6 +156,17 @@ class SeguridadJwtIntegrationTest {
     }
 
     private String generarToken(String issuer, String audience, Date expiration, ECPrivateKey signingKey) throws Exception {
+        return generarToken(issuer, audience, expiration, signingKey, true);
+    }
+
+    private String generarToken(String issuer, String audience, Date expiration,
+                                 ECPrivateKey signingKey, Object emailVerified) throws Exception {
+        return generarToken(issuer, audience, expiration, signingKey, emailVerified, null);
+    }
+
+    private String generarToken(String issuer, String audience, Date expiration,
+                                 ECPrivateKey signingKey, Object emailVerified,
+                                 Map<String, Object> userMetadata) throws Exception {
         JWSHeader header = new JWSHeader.Builder(JWSAlgorithm.ES256)
                 .keyID(testJwk.getKeyID())
                 .type(JOSEObjectType.JWT)
@@ -168,6 +180,12 @@ class SeguridadJwtIntegrationTest {
 
         if (audience != null) {
             builder.audience(audience);
+        }
+        if (emailVerified != null) {
+            builder.claim("email_verified", emailVerified);
+        }
+        if (userMetadata != null) {
+            builder.claim("user_metadata", userMetadata);
         }
 
         SignedJWT signedJWT = new SignedJWT(header, builder.build());
@@ -305,6 +323,131 @@ class SeguridadJwtIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(buildProductoJson("Producto Sin Audiencia")))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Una sesión antigua sin claim confiable email_verified responde 401")
+    void tokenAntiguoSinClaimEmailVerifiedResponde401() throws Exception {
+        String tokenAntiguo = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                null
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenAntiguo)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto Sesion Antigua")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Un token con email_verified=false responde 401")
+    void tokenConEmailVerifiedFalseResponde401() throws Exception {
+        String tokenNoVerificado = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                false
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenNoVerificado)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto No Verificado")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("user_metadata.email_verified=true sin claim superior responde 401 incluso para usuario existente")
+    void tokenConUserMetadataEmailVerifiedTrueSinClaimSuperiorResponde401() throws Exception {
+        crearUsuarioAdminEnBd(true);
+        String tokenSuplantado = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                null,
+                Map.of("email_verified", true)
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenSuplantado)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto Suplantado")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("email_verified con tipo String ('true') responde 401 y no produce error 500")
+    void tokenConEmailVerifiedComoCadenaResponde401() throws Exception {
+        String tokenTipoInvalido = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                "true"
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenTipoInvalido)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto Tipo Invalido")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Usuario existente con rol Administrador pero correo no confirmado (email_verified=false) responde 401")
+    void usuarioExistenteConCorreoNoConfirmadoResponde401() throws Exception {
+        crearUsuarioAdminEnBd(true);
+        String tokenNoConfirmado = generarToken(
+                TEST_ISSUER,
+                TEST_AUDIENCE,
+                new Date(System.currentTimeMillis() + 3600_000),
+                testPrivateKey,
+                false
+        );
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenNoConfirmado)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto Correo No Confirmado")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Usuario suspendido (estado=false) con token válido y rol Administrador sigue bloqueado con 403")
+    void usuarioSuspendidoConTokenValidoEsBloqueadoCon403() throws Exception {
+        crearUsuarioAdminEnBd(false);
+        String tokenValido = generarTokenValido();
+
+        mockMvc.perform(post("/api/productos")
+                .header("Authorization", "Bearer " + tokenValido)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(buildProductoJson("Producto Usuario Suspendido")))
+                .andExpect(status().isForbidden());
+    }
+
+    private void crearUsuarioAdminEnBd(boolean estadoActivo) {
+        Rol rolAdmin = rolRepository.findByNombre("Administrador").orElseGet(() -> {
+            Rol r = new Rol();
+            r.setNombre("Administrador");
+            r.setDescripcion("Rol administrativo");
+            return rolRepository.save(r);
+        });
+
+        Usuario admin = new Usuario();
+        admin.setNombre("Admin Test");
+        admin.setCorreo("admin.test@tecreview.com");
+        admin.setSupabaseUid(TEST_SUB);
+        admin.setRol(rolAdmin);
+        asignarRolActivo(admin, rolAdmin);
+        admin.setEstado(estadoActivo);
+        admin.setFechaRegistro(LocalDateTime.now());
+        usuarioRepository.save(admin);
     }
 
     // --- 4. Token ES256 Válido y Autorización Administrativa ---

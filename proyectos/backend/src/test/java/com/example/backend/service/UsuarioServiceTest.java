@@ -74,7 +74,7 @@ class UsuarioServiceTest {
         usuario.agregarRol(asignacion);
     }
 
-    private Jwt buildJwt(String sub, String email, Boolean emailVerified, Map<String, Object> userMetadata) {
+    private Jwt buildJwt(String sub, String email, Object emailVerified, Map<String, Object> userMetadata) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("sub", sub);
         if (email != null) {
@@ -310,26 +310,9 @@ class UsuarioServiceTest {
     }
 
     @Test
-    @DisplayName("Token sin claim email_verified: Permite aprovisionamiento porque Supabase ya valida antes de emitir access tokens")
-    void obtenerOProveerUsuario_cuandoEmailVerifiedEsNull_permiteAprovisionamiento() {
-        given(usuarioRepository.findBySupabaseUid(validUuidStr)).willReturn(Optional.empty());
-        given(usuarioRepository.findByCorreo(testEmail)).willReturn(Optional.empty());
-        given(rolRepository.findByNombre("Usuario registrado")).willReturn(Optional.of(rolDefault));
-
-        Usuario nuevoPersistido = crearUsuarioMock(105L, validUuidStr, testEmail);
-        given(usuarioRepository.saveAndFlush(any(Usuario.class))).willReturn(nuevoPersistido);
-
+    @DisplayName("Token sin claim confiable email_verified: responde 403 y no aprovisiona")
+    void obtenerOProveerUsuario_cuandoEmailVerifiedEsNull_lanza403Forbidden() {
         Jwt jwt = buildJwt(validUuidStr, testEmail, null, null);
-
-        UsuarioMeResponse response = usuarioService.obtenerOProveerUsuario(jwt);
-        assertThat(response).isNotNull();
-        assertThat(response.idUsuario()).isEqualTo(105L);
-    }
-
-    @Test
-    @DisplayName("Supabase envía email_verified en user_metadata: si es false, responde 403 al aprovisionar")
-    void obtenerOProveerUsuario_cuandoUserMetadataEmailVerifiedEsFalse_lanza403() {
-        Jwt jwt = buildJwt(validUuidStr, testEmail, null, Map.of("email_verified", false));
 
         assertThatThrownBy(() -> usuarioService.obtenerOProveerUsuario(jwt))
                 .isInstanceOf(ResponseStatusException.class)
@@ -337,9 +320,18 @@ class UsuarioServiceTest {
     }
 
     @Test
-    @DisplayName("Un usuario ya aprovisionado con el correo sin verificar también recibe 403")
-    void obtenerUsuarioDesdeJwt_usuarioExistenteConCorreoSinVerificar_lanza403() {
-        // Se rechaza antes de consultar la base de datos.
+    @DisplayName("user_metadata.email_verified=true no concede confianza si falta el claim superior")
+    void obtenerOProveerUsuario_cuandoMetadataIntentaSuplantarVerificacion_lanza403() {
+        Jwt jwt = buildJwt(validUuidStr, testEmail, null, Map.of("email_verified", true));
+
+        assertThatThrownBy(() -> usuarioService.obtenerOProveerUsuario(jwt))
+                .isInstanceOf(ResponseStatusException.class)
+                .satisfies(ex -> assertThat(((ResponseStatusException) ex).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN));
+    }
+
+    @Test
+    @DisplayName("Un usuario ya aprovisionado con claim confiable falso o ausente recibe 403")
+    void obtenerUsuarioDesdeJwt_usuarioExistenteSinClaimConfiable_lanza403() {
         Jwt jwt = buildJwt(validUuidStr, testEmail, null, Map.of("email_verified", false));
 
         assertThatThrownBy(() -> usuarioService.obtenerUsuarioDesdeJwt(jwt))
@@ -348,13 +340,23 @@ class UsuarioServiceTest {
     }
 
     @Test
-    @DisplayName("Un usuario ya aprovisionado con el correo verificado se autentica")
-    void obtenerUsuarioDesdeJwt_usuarioExistenteConCorreoVerificado_devuelveUsuario() {
+    @DisplayName("La metadata editable no invalida ni concede acceso cuando el claim confiable es verdadero")
+    void obtenerUsuarioDesdeJwt_claimConfiableVerdaderoIgnoraMetadata() {
         Usuario existente = crearUsuarioMock(7L, validUuidStr, testEmail);
         given(usuarioRepository.findBySupabaseUid(validUuidStr)).willReturn(Optional.of(existente));
-        Jwt jwt = buildJwt(validUuidStr, testEmail, null, Map.of("email_verified", true));
+        Jwt jwt = buildJwt(validUuidStr, testEmail, true, Map.of("email_verified", false));
 
         assertThat(usuarioService.obtenerUsuarioDesdeJwt(jwt)).isSameAs(existente);
+    }
+
+    @Test
+    @DisplayName("Claim email_verified con tipo String ('true') es rechazado con 403 Forbidden")
+    void obtenerOProveerUsuario_cuandoEmailVerifiedEsString_lanza403Forbidden() {
+        Jwt jwt = buildJwt(validUuidStr, testEmail, "true", null);
+
+        assertThatThrownBy(() -> usuarioService.obtenerOProveerUsuario(jwt))
+                .isInstanceOf(ResponseStatusException.class)
+                .satisfies(ex -> assertThat(((ResponseStatusException) ex).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN));
     }
 
     @Test

@@ -21,6 +21,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.service.ReporteResenaService;
+import com.example.backend.support.TestJwtHelper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -191,17 +192,7 @@ class ReporteResenaPostgresIntegrationTest {
     }
 
     private Jwt mockJwt(Usuario u) {
-        return new Jwt(
-                "mock-token-" + u.getIdUsuario(),
-                LocalDateTime.now().minusMinutes(5).toInstant(java.time.ZoneOffset.UTC),
-                LocalDateTime.now().plusHours(1).toInstant(java.time.ZoneOffset.UTC),
-                Map.of("alg", "none"),
-                Map.of(
-                        "sub", u.getSupabaseUid(),
-                        "email", u.getCorreo(),
-                        "aud", "authenticated"
-                )
-        );
+        return TestJwtHelper.springJwt(u);
     }
 
     @Test

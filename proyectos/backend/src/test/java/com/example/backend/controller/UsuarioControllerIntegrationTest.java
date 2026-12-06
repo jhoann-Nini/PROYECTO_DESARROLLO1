@@ -350,8 +350,8 @@ class UsuarioControllerIntegrationTest {
     // --- 7. Verificación de Correo (email_verified) ---
 
     @Test
-    @DisplayName("Token con email_verified=false explícito es rechazado con 403 Forbidden")
-    void correoNoVerificadoResponde403Forbidden() throws Exception {
+    @DisplayName("Token con email_verified=false explícito es rechazado con 401")
+    void correoNoVerificadoResponde401() throws Exception {
         String sub = UUID.randomUUID().toString();
         String email = "unverified@tecreview.com";
 
@@ -359,13 +359,12 @@ class UsuarioControllerIntegrationTest {
 
         mockMvc.perform(get("/api/usuarios/me")
                 .header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.message", containsString("no ha sido verificado")));
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
-    @DisplayName("Token sin claim email_verified permite el aprovisionamiento (comportamiento estándar Supabase)")
-    void tokenSinClaimEmailVerifiedPermiteAprovisionamiento() throws Exception {
+    @DisplayName("Token sin claim email_verified (sesión anterior al hook) responde 401")
+    void tokenSinClaimEmailVerifiedResponde401() throws Exception {
         String sub = UUID.randomUUID().toString();
         String email = "standard-supabase@tecreview.com";
 
@@ -373,8 +372,25 @@ class UsuarioControllerIntegrationTest {
 
         mockMvc.perform(get("/api/usuarios/me")
                 .header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.correo", is(email)));
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("user_metadata.email_verified=true no suplanta el claim confiable")
+    void metadataEditableNoConcedeVerificacionResponde401() throws Exception {
+        String sub = UUID.randomUUID().toString();
+        String email = "suplantacion@tecreview.com";
+        String token = generarToken(
+                sub,
+                email,
+                null,
+                Map.of("email_verified", true),
+                testPrivateKey
+        );
+
+        mockMvc.perform(get("/api/usuarios/me")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized());
     }
 
     // --- 8. Concurrencia y Recuperación ante Conflicto ---

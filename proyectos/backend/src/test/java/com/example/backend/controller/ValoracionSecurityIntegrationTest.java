@@ -207,6 +207,7 @@ class ValoracionSecurityIntegrationTest {
                 .subject(sub)
                 .audience(TEST_AUDIENCE)
                 .claim("email", email)
+                .claim("email_verified", true)
                 .claim("user_metadata", Map.of("full_name", nombre))
                 .issueTime(new Date())
                 .expirationTime(new Date(System.currentTimeMillis() + 3600000))

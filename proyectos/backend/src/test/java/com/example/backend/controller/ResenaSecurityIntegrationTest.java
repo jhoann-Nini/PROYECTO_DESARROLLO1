@@ -374,7 +374,7 @@ class ResenaSecurityIntegrationTest {
     void postResenaAnonimoDevuelve401() throws Exception {
         mockMvc.perform(post("/api/resenas")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Comentario anónimo no permitido\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Comentario anónimo no permitido\",\"puntuacion\":4}"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(header().exists("WWW-Authenticate"));
     }
@@ -416,7 +416,7 @@ class ResenaSecurityIntegrationTest {
         mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"   \"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"   \",\"puntuacion\":4}"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -519,7 +519,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña que quedará inactiva\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña que quedará inactiva\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
 
@@ -559,7 +559,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Opinión original del autor\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Opinión original del autor\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
 
@@ -602,7 +602,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña que será eliminada por su autor\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña que será eliminada por su autor\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
 
@@ -641,7 +641,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña protegida contra eliminación ajena\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña protegida contra eliminación ajena\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
 
@@ -692,7 +692,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña que será moderada por admin\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña que será moderada por admin\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
 
@@ -743,7 +743,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña protegida ante rol revocado\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña protegida ante rol revocado\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         long idResena = new com.fasterxml.jackson.databind.ObjectMapper().readTree(respuesta).get("idResena").asLong();
@@ -785,7 +785,7 @@ class ResenaSecurityIntegrationTest {
         String respuesta = mockMvc.perform(post("/api/resenas")
                         .header("Authorization", "Bearer " + tokenAutor)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña protegida ante cuenta suspendida\"}"))
+                        .content("{\"idProducto\":" + idProductoValido + ",\"comentario\":\"Reseña protegida ante cuenta suspendida\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         long idResena = new com.fasterxml.jackson.databind.ObjectMapper().readTree(respuesta).get("idResena").asLong();

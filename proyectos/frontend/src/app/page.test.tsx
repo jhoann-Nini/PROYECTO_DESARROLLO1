@@ -683,12 +683,20 @@ describe("Página principal / (Home)", () => {
       fireEvent.change(inputComentario, { target: { value: "Excelente diseño minimalista y batería." } });
 
       const btnPublicar = screen.getByRole("button", { name: /Publicar opinión/i });
+
+      // Fase 0: sin estrellas no se publica (antes el backend guardaba 5 por defecto).
+      fireEvent.click(btnPublicar);
+      expect(await screen.findByText(/Selecciona una calificación de 1 a 5 estrellas\./)).toBeDefined();
+      expect(mockCrearResena).not.toHaveBeenCalled();
+
+      fireEvent.click(screen.getByRole("button", { name: "Calificar con 4 estrellas" }));
       fireEvent.click(btnPublicar);
 
       await waitFor(() => {
         expect(mockCrearResena).toHaveBeenCalledWith({
           idProducto: 45,
           comentario: "Excelente diseño minimalista y batería.",
+          puntuacion: 4,
         });
       });
 
@@ -828,6 +836,7 @@ describe("Página principal / (Home)", () => {
       fireEvent.change(inputComentario, {
         target: { value: "esto es una mierda" },
       });
+      fireEvent.click(screen.getByRole("button", { name: "Calificar con 1 estrella" }));
       fireEvent.click(
         screen.getByRole("button", { name: /Publicar opinión/i }),
       );

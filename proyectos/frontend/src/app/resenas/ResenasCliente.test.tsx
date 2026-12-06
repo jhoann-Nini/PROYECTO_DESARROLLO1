@@ -227,11 +227,30 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Tu reseña"), {
       target: { value: "Quiero compartir mi experiencia." },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
     fireEvent.click(screen.getByRole("button", { name: "Publicar reseña" }));
 
     expect(
       screen.getByText("Debes iniciar sesión para publicar una reseña."),
     ).toBeDefined();
+    expect(mockCrear).not.toHaveBeenCalled();
+  });
+
+  it("no publica una reseña sin estrellas y pide la calificación (fase 0)", async () => {
+    sesionMock.usuario = usuarioMock;
+    render(<ResenasCliente />);
+
+    await waitFor(() => {
+      expect(screen.getByText("La batería me dura todo el día.")).toBeDefined();
+    });
+
+    fireEvent.change(screen.getByLabelText("Producto de la reseña"), {
+      target: { value: "1" },
+    });
+    fireEvent.change(screen.getByLabelText("Tu reseña"), { target: { value: "Sin estrellas." } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar reseña" }));
+
+    expect((await screen.findByRole("alert")).textContent).toContain("Selecciona una calificación de 1 a 5 estrellas.");
     expect(mockCrear).not.toHaveBeenCalled();
   });
 
@@ -261,12 +280,14 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Tu reseña"), {
       target: { value: "Mi nueva reseña." },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
     fireEvent.click(screen.getByRole("button", { name: "Publicar reseña" }));
 
     await waitFor(() => {
       expect(mockCrear).toHaveBeenCalledWith({
         idProducto: 1,
         comentario: "Mi nueva reseña.",
+        puntuacion: 5,
       });
     });
     expect(screen.getByText("Tu reseña fue publicada.")).toBeDefined();
@@ -291,6 +312,7 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Tu reseña"), {
       target: { value: "Mi experiencia con este producto." },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
     const botonEnviar = screen.getByRole("button", {
       name: "Publicar reseña",
     }) as HTMLButtonElement;
@@ -321,6 +343,7 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Tu reseña"), {
       target: { value: "Mi experiencia con este producto." },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
     const botonEnviar = screen.getByRole("button", {
       name: "Publicar reseña",
     }) as HTMLButtonElement;
@@ -374,6 +397,7 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Tu reseña"), {
       target: { value: "no simplemente hace esto es una mierda" },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
 
     const aviso = screen
       .getAllByRole("status")
@@ -463,12 +487,14 @@ describe("ResenasCliente", () => {
     fireEvent.change(screen.getByLabelText("Tu reseña"), {
       target: { value: "esto es una mierda" },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
     fireEvent.click(screen.getByRole("button", { name: "Publicar reseña" }));
 
     await waitFor(() => {
       expect(mockCrear).toHaveBeenCalledWith({
         idProducto: 1,
         comentario: "esto es una mierda",
+        puntuacion: 5,
       });
     });
     expect(screen.getByText("Recibimos tu opinión. Quedó en revisión y se publicará cuando un moderador la apruebe.")).toBeDefined();

@@ -368,6 +368,16 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
     ).toBeNull();
   });
 
+  it("no publica una opinión sin estrellas y pide la calificación (fase 0)", async () => {
+    renderComponente({ usuario: usuarioAutor });
+
+    fireEvent.change(screen.getByLabelText(/Escribe tu opinión sobre/i), { target: { value: "Sin estrellas." } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
+
+    expect(await screen.findByText(/Selecciona una calificación de 1 a 5 estrellas\./)).toBeDefined();
+    expect(mockCrear).not.toHaveBeenCalled();
+  });
+
   it("envía una reseña de riesgo medio al backend y respeta el estado pendiente", async () => {
     mockCrear.mockResolvedValueOnce({
       ...resenaAna,
@@ -382,6 +392,7 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
     ) as HTMLTextAreaElement;
 
     fireEvent.change(area, { target: { value: "esto es una mierda" } });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 2 estrellas" }));
     fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
 
     await waitFor(() => expect(mockCrear).toHaveBeenCalled());
@@ -403,6 +414,7 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
     });
     expect(screen.getByText(/Puedes publicar, pero revisa el tono/)).toBeDefined();
 
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 2 estrellas" }));
     fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
     await waitFor(() => expect(mockCrear).toHaveBeenCalled());
     expect(screen.queryByText(/No pudimos publicar tu opinión/)).toBeNull();
@@ -465,6 +477,7 @@ describe("OpinionesProducto — Reportes y revisión (Fase 1)", () => {
     fireEvent.change(screen.getByLabelText(/Escribe tu opinión sobre/i), {
       target: { value: "Más barato en www.otra-tienda.com" },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 2 estrellas" }));
     fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
 
     await waitFor(() => {

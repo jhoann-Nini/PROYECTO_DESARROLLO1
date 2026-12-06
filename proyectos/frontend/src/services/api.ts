@@ -352,7 +352,8 @@ export interface ResenaResponse {
 export interface CrearResenaRequest {
   idProducto: number;
   comentario: string;
-  puntuacion?: number;
+  /** Obligatoria: el backend responde 400 si falta (fase 0). */
+  puntuacion: number;
 }
 
 /**

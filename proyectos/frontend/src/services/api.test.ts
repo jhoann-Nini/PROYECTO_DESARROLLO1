@@ -622,6 +622,7 @@ describe("api.ts - Cliente API del frontend", () => {
       const resena = await crearResena({
         idProducto: 12,
         comentario: "Gran diseño transparente",
+        puntuacion: 4,
       });
 
       expect(fetchMock).toHaveBeenCalledWith(
@@ -629,7 +630,7 @@ describe("api.ts - Cliente API del frontend", () => {
         expect.objectContaining({
           method: "POST",
           headers: expect.any(Headers),
-          body: JSON.stringify({ idProducto: 12, comentario: "Gran diseño transparente" }),
+          body: JSON.stringify({ idProducto: 12, comentario: "Gran diseño transparente", puntuacion: 4 }),
         }),
       );
 
@@ -647,7 +648,7 @@ describe("api.ts - Cliente API del frontend", () => {
       });
 
       await expect(
-        crearResena({ idProducto: 10, comentario: "Intento anónimo" }),
+        crearResena({ idProducto: 10, comentario: "Intento anónimo", puntuacion: 3 }),
       ).rejects.toThrow(ApiError);
     });
 

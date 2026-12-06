@@ -515,7 +515,7 @@ Cuerpo de la solicitud (JSON - ResenaRequest):
 
 - `idProducto`: Obligatorio en `/api/resenas` (en `/api/productos/{productoId}/resenas` se extrae de la URL).
 - `comentario`: Obligatorio, no vacío, máx. 1000 caracteres.
-- `puntuacion`: Opcional, entero entre 1 y 5 (si no se proporciona o es nulo, se asigna 5 por defecto).
+- `puntuacion`: Obligatoria, entero entre 1 y 5. Si falta o es nula, la API responde `400 Bad Request` con el mensaje «La puntuación es obligatoria.» y no crea la reseña. Antes se asignaba 5 por defecto, lo que inflaba las calificaciones; las reseñas creadas antes de este cambio pueden tener ese 5 artificial y no se distinguen de un 5 elegido.
 
 ### 14.3 Actualizar reseña por ID (S2-17)
 

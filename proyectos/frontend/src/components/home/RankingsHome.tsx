@@ -184,17 +184,17 @@ export default function RankingsHome({
           Rankings de la comunidad.
         </h2>
         <p className="mt-2 text-sm text-subtle">
-          Los dispositivos que más puntuación, conversación e interés generan.
+          Consulta los productos con más valoraciones, reseñas y favoritos registrados.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         <ColumnaRanking
           titulo="Mejor valorados."
-          subtitulo="Puntuación real de usuarios registrados"
+          subtitulo="Promedio de valoraciones registradas por usuarios"
           cantidad={mejorValorados.length}
           cargando={cargandoMejorValorados}
-          mensajeCargando="Cargando valoraciones reales..."
+          mensajeCargando="Cargando valoraciones registradas..."
           error={errorMejorValorados}
           onReintentar={onReintentarMejorValorados}
           etiquetaReintento="Reintentar valoraciones"
@@ -236,14 +236,14 @@ export default function RankingsHome({
         </ColumnaRanking>
 
         <ColumnaRanking
-          titulo="Más comentados."
-          subtitulo="Interacción real de reseñas comunitarias"
+          titulo="Más reseñados."
+          subtitulo="Cantidad de reseñas publicadas por la comunidad"
           cantidad={masComentados.length}
           cargando={cargandoMasComentados}
           mensajeCargando="Cargando reseñas de la comunidad..."
           error={errorMasComentados}
           onReintentar={onReintentarMasComentados}
-          etiquetaReintento="Reintentar comentarios"
+          etiquetaReintento="Reintentar reseñas"
           vacio={
             <div className="rounded-card border border-dashed border-hairline bg-canvas p-6 text-center text-xs text-subtle">
               {vacioComentarios

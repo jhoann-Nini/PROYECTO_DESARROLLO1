@@ -1039,7 +1039,7 @@ describe("Página principal / (Home)", () => {
       expect(screen.queryByText("Los más vendidos")).toBeNull();
     });
 
-    it("representa los productos devueltos por el backend en 'Más comentados' con el conteo real de reseñas", async () => {
+    it("representa los productos devueltos por el backend en 'Más reseñados' con el conteo real de reseñas", async () => {
       const masComentados: ProductoMasComentado[] = [
         {
           idProducto: 202,
@@ -1063,7 +1063,7 @@ describe("Página principal / (Home)", () => {
         expect(screen.getByText("Sony WH-1000XM5")).toBeDefined();
       });
 
-      expect(screen.getByText(/Más comentados/i)).toBeDefined();
+      expect(screen.getByText(/Más reseñados/i)).toBeDefined();
       expect(screen.getByText(/42 reseñas/i)).toBeDefined();
     });
 

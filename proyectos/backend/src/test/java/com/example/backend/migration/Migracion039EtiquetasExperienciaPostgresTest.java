@@ -243,6 +243,21 @@ class Migracion039EtiquetasExperienciaPostgresTest {
     }
 
     @Test
+    @DisplayName("El script de verificación de solo lectura da ok en todas sus filas tras aplicar la 039")
+    void verificacionDeSoloLectura() throws Exception {
+        aplicar();
+        String verificacion = Files.readString(raizProyectos().resolve("docs/sql/tests/039_verificacion_etiquetas.sql"));
+        int filas = 0;
+        try (var r = sql.executeQuery(verificacion)) {
+            while (r.next()) {
+                filas++;
+                assertTrue(r.getBoolean("ok"), "Control fallido: " + r.getString("control"));
+            }
+        }
+        assertEquals(6, filas);
+    }
+
+    @Test
     @DisplayName("La reversión deja el esquema como antes y se niega si hay etiquetas en reseñas")
     void reversion() throws Exception {
         SQLException sinAplicar = scriptFalla(this::revertir);

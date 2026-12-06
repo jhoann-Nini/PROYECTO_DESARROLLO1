@@ -106,6 +106,9 @@ backend/
 | Oferta (admin)   | DELETE | `/api/admin/productos/{id}/establecimientos/{idEstablecimiento}` | Administrador (§32.4) |
 | Resumen de ofertas | GET  | `/api/productos/resumen-ofertas`   | Público (§32.5) |
 | Resumen de experiencia | GET | `/api/productos/resumen-experiencia` | Público (§35.1) |
+| Etiquetas de experiencia de una categoría | GET | `/api/categorias/{id}/etiquetas-experiencia` | Público (§36.2) |
+| Etiquetas de experiencia (admin) | GET, POST | `/api/admin/etiquetas-experiencia` | Administrador (§36.1) |
+| Desactivar etiqueta de experiencia | PUT | `/api/admin/etiquetas-experiencia/{id}/desactivar` | Administrador (§36.1) |
 | Estado de una cuenta | PUT | `/api/admin/usuarios/{id}/estado` | Administrador (§33.2) |
 
 # 3. Arquitectura de la API
@@ -2172,4 +2175,24 @@ Marca todas; devuelve `{ marcadas }`.
 - se ordenan por `puntuacionAjustada` descendente, luego por cantidad de reseñas descendente y luego por `idProducto` ascendente.
 
 Así, tres reseñas de 5 estrellas (S = 3,75) quedan por debajo de 20 reseñas con media 4,6 (S = 4,28).
+
+---
+
+# 36. Etiquetas de experiencia (fase 2 del comparador, migración 039)
+
+Etiquetas rápidas por categoría, con un par positivo/negativo por aspecto (`BATERIA`, `CAMARA`, `RENDIMIENTO`, `PANTALLA`, `TEMPERATURA`, `CARGA`, `SONIDO`, `CANCELACION_RUIDO`, `COMODIDAD`, `CONEXION`, `MICROFONO`, `TECLADO`, `REFRIGERACION`, `RUIDO`, `CONSTRUCCION`). La migración 039 carga las 48 aprobadas (6 aspectos × 2 polaridades × 4 categorías) con `creadaPor: null`. **No se renombran ni se borran: se desactivan**, para no cambiar el significado de las reseñas que ya las usan. Las tablas (`etiqueta_experiencia`, `resena_etiqueta`) tienen RLS sin políticas y no son accesibles desde la API pública de Supabase. Marcar etiquetas en una reseña llega en la fase 3.
+
+Reglas que repiten los triggers de PostgreSQL: alta y desactivación solo por un administrador activo; un único par aspecto-polaridad activo por categoría; en cada reseña, hasta 5 etiquetas, activas, de la categoría del producto y nunca las dos polaridades de un mismo aspecto.
+
+## 36.1 Administración (`/api/admin/etiquetas-experiencia`, solo administradores)
+- **`GET ?idCategoria=&estado=ACTIVAS|INACTIVAS|TODAS`** (por defecto `ACTIVAS`; `idCategoria` opcional). Ordenadas por categoría y `orden`.
+- **`POST`** `{ "idCategoria": 1, "aspecto": "PANTALLA", "polaridad": "POSITIVA", "nombre": "Pantalla brillante" }` → **`201`**. La `clave` la genera el servidor (`pantalla-positiva`; si ya se usó en una etiqueta desactivada, `pantalla-positiva-2`…). El `orden` reutiliza el de una etiqueta anterior del mismo aspecto y polaridad, o va al final.
+- **`PUT /{id}/desactivar`** → **`200`**.
+- **Respuesta:** `idEtiqueta`, `idCategoria`, `nombreCategoria`, `clave`, `nombre`, `aspecto`, `etiquetaAspecto`, `polaridad`, `orden`, `activa`, `creadaPor`, `fechaCreacion`, `desactivadaPor`, `fechaDesactivacion`.
+- **Errores:** `400` aspecto o polaridad desconocidos, texto fuera de 2–60 caracteres, estado inválido o categoría inactiva; `401`; `403` sin rol activo de Administrador; `404` categoría o etiqueta inexistente; `409` ya hay una etiqueta activa con ese aspecto y polaridad, o la etiqueta ya estaba desactivada.
+
+## 36.2 Etiquetas activas de una categoría
+- **Ruta:** `GET /api/categorias/{id}/etiquetas-experiencia` (público, regla `GET /api/categorias/**`).
+- **Respuesta `200`:** `[{ "idEtiqueta": 3, "clave": "bateria-positiva", "nombre": "Buena duración de batería", "aspecto": "BATERIA", "etiquetaAspecto": "Batería", "polaridad": "POSITIVA", "orden": 0 }]`, ordenadas por `orden`. Sin datos de administración.
+- **Errores:** `404` categoría inexistente.
 

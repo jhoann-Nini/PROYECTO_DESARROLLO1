@@ -733,8 +733,7 @@ export default function Home() {
                   </h1>
 
                   <p className="mt-4 max-w-xl text-sm font-normal leading-relaxed text-text-body">
-                    Consulta fichas técnicas completas, análisis imparciales y
-                    precios de referencia en pesos colombianos (COP).
+                    Consulta las características técnicas disponibles, compara productos con base en los datos registrados y revisa precios de referencia en pesos colombianos (COP).
                   </p>
                 </div>
 

@@ -165,6 +165,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -211,6 +212,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(autorResena.getSupabaseUid())
                                 .claim("email", autorResena.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -229,6 +231,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -245,6 +248,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -262,6 +266,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -275,6 +280,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -289,6 +295,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -308,6 +315,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -326,6 +334,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -339,6 +348,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -358,6 +368,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -371,6 +382,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante2.getSupabaseUid())
                                 .claim("email", usuarioReportante2.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -390,6 +402,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -403,6 +416,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante2.getSupabaseUid())
                                 .claim("email", usuarioReportante2.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -416,6 +430,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo()))))
+                                .claim("email_verified", true)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].motivo").value("spam"))
@@ -426,6 +441,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante2.getSupabaseUid())
                                 .claim("email", usuarioReportante2.getCorreo()))))
+                                .claim("email_verified", true)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].motivo").value("falso"))
@@ -443,6 +459,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -462,6 +479,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -487,6 +505,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -509,6 +528,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -532,6 +552,7 @@ class ReporteResenaIntegrationTest {
                         .with(jwt().jwt(builder -> builder
                                 .subject(usuarioReportante1.getSupabaseUid())
                                 .claim("email", usuarioReportante1.getCorreo())))
+                                .claim("email_verified", true)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {

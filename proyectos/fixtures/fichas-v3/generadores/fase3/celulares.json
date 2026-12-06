@@ -1,0 +1,81 @@
+{
+  "categoria": "celulares",
+  "categoria_bd": "Móviles",
+  "numero": "035",
+  "version": "035_fichas_v3_celulares",
+  "requiere": "034_retiro_logico_resenas_moderacion",
+  "productos": {
+    "1": {
+      "nombre_actual": "Samsung Galaxy S24 Ultra"
+    },
+    "2": {
+      "nombre_actual": "Apple iPhone 16"
+    },
+    "3": {
+      "nombre_actual": "Xiaomi 14 Ultra",
+      "descripcion_actual": "Ficha técnica: AMOLED WQHD+ de 6,73″ y 120 Hz; Snapdragon 8 Gen 3; cámaras Leica de 50 MP con sensor principal de 1″ y teleobjetivos; 5G, Wi‑Fi 7 y carga rápida.",
+      "descripcion_nueva": "Ficha técnica: AMOLED WQHD+ de 6,73″ y 120 Hz; Snapdragon 8 Gen 3; cámaras Leica de 50 MP y teleobjetivos; 5G, Wi‑Fi 7 y carga rápida."
+    },
+    "4": {
+      "nombre_actual": "Google Pixel 9"
+    },
+    "5": {
+      "nombre_actual": "OnePlus 12"
+    },
+    "6": {
+      "nombre_actual": "Huawei Pura 70 Ultra",
+      "descripcion_actual": "Ficha técnica: OLED LTPO de 6,8″ y 120 Hz; Kirin 9010; cámara principal retráctil de 50 MP con apertura variable y teleobjetivo; 4G, Wi‑Fi y carga rápida. Bandas y servicios dependen de región.",
+      "descripcion_nueva": "Ficha técnica: OLED LTPO de 6,8″ y 120 Hz; cámara principal retráctil de 50 MP con apertura variable y teleobjetivo; 4G, Wi‑Fi y carga rápida. Bandas y servicios dependen de región."
+    },
+    "7": {
+      "nombre_actual": "Samsung Galaxy A55 5G",
+      "descripcion_actual": "Ficha técnica: Super AMOLED de 6,6″ y 120 Hz; Exynos 1480; cámara principal de 50 MP con estabilización óptica; 5G, Wi‑Fi 6, batería de 5000 mAh y resistencia IP67.",
+      "descripcion_nueva": "Ficha técnica: Super AMOLED de 6,6″ y 120 Hz; cámara principal de 50 MP con estabilización óptica; 5G, Wi‑Fi 6, batería de 5000 mAh y resistencia IP67."
+    },
+    "8": {
+      "nombre_actual": "Apple iPhone 16 Pro"
+    },
+    "9": {
+      "nombre_actual": "Xiaomi Redmi Note 13 Pro+ 5G"
+    },
+    "10": {
+      "nombre_actual": "Google Pixel 9 Pro XL"
+    },
+    "11": {
+      "nombre_actual": "OnePlus Nord 4"
+    },
+    "12": {
+      "nombre_actual": "Huawei Mate 60 Pro",
+      "descripcion_actual": "Ficha técnica: OLED LTPO de 6,82″ y 120 Hz; plataforma Kirin 9000S; cámaras principal de 50 MP con apertura variable, ultra gran angular y teleobjetivo; 4G, Wi‑Fi y carga inalámbrica. Configuración regional variable.",
+      "descripcion_nueva": "Ficha técnica: OLED LTPO de 6,82″ y 120 Hz; cámaras principal de 50 MP con apertura variable, ultra gran angular y teleobjetivo; Wi‑Fi y carga inalámbrica. Configuración regional variable."
+    },
+    "13": {
+      "nombre_actual": "Samsung Galaxy Z Fold6"
+    },
+    "14": {
+      "nombre_actual": "Apple iPhone 16 Pro Max"
+    },
+    "15": {
+      "nombre_actual": "Xiaomi Redmi Note 13",
+      "nombre_nuevo": "Xiaomi Redmi Note 13 (4G)"
+    },
+    "16": {
+      "nombre_actual": "Google Pixel 8a"
+    },
+    "17": {
+      "nombre_actual": "Samsung Galaxy Z Flip6"
+    },
+    "18": {
+      "nombre_actual": "Huawei nova 12s"
+    },
+    "19": {
+      "nombre_actual": "Apple iPhone 15"
+    },
+    "20": {
+      "nombre_actual": "Xiaomi 14"
+    },
+    "82": {
+      "nombre_actual": "Nothing Phone (2a) Special Edition"
+    }
+  }
+}

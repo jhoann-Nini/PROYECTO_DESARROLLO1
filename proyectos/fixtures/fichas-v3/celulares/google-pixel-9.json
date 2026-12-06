@@ -1,0 +1,1591 @@
+{
+  "version_esquema": 3,
+  "categoria": "celulares",
+  "variantes": [
+    {
+      "id": "128gb",
+      "modelo": "Pixel 9",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "12 GB",
+        "almacenamiento": "128 GB"
+      }
+    },
+    {
+      "id": "256gb",
+      "modelo": "Pixel 9",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "12 GB",
+        "almacenamiento": "256 GB"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-google-pixel-9-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "6.3-inch",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 6.3,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "OLED",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1080 x 2424",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2424,
+          "alto": 1080,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "60-120Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo pico",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "up to 2,700 nits (peak brightness)",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 2700,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "brillo-pico-5pct-nits",
+        "modo": "orden_numerico",
+        "unidad": "nits",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-06-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Google Tensor G4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Google Tensor G4"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-07-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "12 GB RAM",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 12,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "ram-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-08-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "128gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "128 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 128,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-09-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "256 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 256,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-10-camera.main",
+      "clave": "camera.main",
+      "nombre": "Cámara principal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "50 MP Octa PD wide camera",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "50 MP, f/1.68"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-11-camera.ultrawide",
+      "clave": "camera.ultrawide",
+      "nombre": "Cámara ultra gran angular",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "48 MP Quad PD ultrawide camera",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "48 MP, f/1.7, 123°"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-12-camera.telephoto",
+      "clave": "camera.telephoto",
+      "nombre": "Teleobjetivo",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "Google lista solo cámara principal y ultra gran angular.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-13-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara frontal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "10.5 MP",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 10.5,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-14-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Typical: 4700 mAh",
+        "unidad": "mAh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 4700,
+          "unidad": "mAh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-tipica-mah",
+        "modo": "orden_numerico",
+        "unidad": "mAh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-15-battery.charging_wired",
+      "clave": "battery.charging_wired",
+      "nombre": "Carga por cable",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "up to 27W on Pixel 9",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 27 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-16-battery.charging_wireless",
+      "clave": "battery.charging_wireless",
+      "nombre": "Carga inalámbrica",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "up to 15W (Pixel 9)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 15 W con Pixel Stand (2.ª gen.)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-17-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "[5G mmWave + Sub 6GHz]",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5G (Sub-6 GHz; mmWave según modelo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-18-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Dual SIM (Single Nano SIM and eSIM)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Doble SIM (nano-SIM y eSIM)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-19-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi 7 (802.11be)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 7 (Wi-Fi 6 en India)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-20-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth® v5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-21-connectivity.nfc",
+      "clave": "connectivity.nfc",
+      "nombre": "NFC",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "NFC",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-22-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "USB Type-C® 3.2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C 3.2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-23-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "152.8 height x 72.0 width x 8.5 depth (mm)",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "alto",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 152.8,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 72.0,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 8.5,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-24-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "198 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 198,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-25-protection.body",
+      "clave": "protection.body",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "IP68 dust and water resistance",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IP68"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-google-pixel-9-26-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo de fábrica",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Launched with Android 14",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Android 14"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-google-pixel-9-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "google",
+      "tipo": "fabricante",
+      "nombre": "Google, ayuda de Pixel — Pixel 9, especificaciones técnicas",
+      "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-google-pixel-9-01",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "6.3-inch",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-02",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-03",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "1080 x 2424",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-04",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "60-120Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-05",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "up to 2,700 nits (peak brightness) / Peak brightness measured at 5% on-pixel ratio",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-06",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Processor",
+      "extracto": "Google Tensor G4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-07",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Memory",
+      "extracto": "12 GB RAM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-08",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "128gb"
+      },
+      "localizador": "Storage",
+      "extracto": "128 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-09",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb"
+      },
+      "localizador": "Storage",
+      "extracto": "256 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-10",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Rear camera",
+      "extracto": "50 MP Octa PD wide camera / ƒ/1.68 aperture",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-11",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Rear camera",
+      "extracto": "48 MP Quad PD ultrawide camera / ƒ/1.7 aperture / 123° field of view",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-12",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Rear camera",
+      "extracto": "50 MP Octa PD wide camera",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-13",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Front camera",
+      "extracto": "10.5 MP",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-14",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Battery & charging",
+      "extracto": "Typical: 4700 mAh",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-15",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Battery & charging",
+      "extracto": "up to 27W on Pixel 9",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-16",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Battery & charging",
+      "extracto": "up to 15W (Pixel 9)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-17",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Network",
+      "extracto": "[5G mmWave + Sub 6GHz]",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-18",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "SIMs",
+      "extracto": "Dual SIM (Single Nano SIM and eSIM)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-19",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Connectivity",
+      "extracto": "Wi-Fi 7 (802.11be)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-20",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Connectivity",
+      "extracto": "Bluetooth® v5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-21",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Connectivity",
+      "extracto": "NFC",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-22",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Buttons & ports",
+      "extracto": "USB Type-C® 3.2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-23",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Dimensions & weight",
+      "extracto": "152.8 height x 72.0 width x 8.5 depth (mm)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-24",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Dimensions & weight",
+      "extracto": "198 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-25",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Materials",
+      "extracto": "IP68 dust and water resistance",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-google-pixel-9-26",
+      "fuente_id": "google",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "128gb",
+          "256gb"
+        ]
+      },
+      "localizador": "Operating system",
+      "extracto": "Launched with Android 14",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

@@ -1,0 +1,1750 @@
+{
+  "version_esquema": 3,
+  "categoria": "celulares",
+  "variantes": [
+    {
+      "id": "256gb",
+      "modelo": "Galaxy Z Flip6",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "12 GB",
+        "almacenamiento": "256 GB"
+      }
+    },
+    {
+      "id": "512gb",
+      "modelo": "Galaxy Z Flip6",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "12 GB",
+        "almacenamiento": "512 GB"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-samsung-galaxy-z-flip6-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "6.7-inch",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 6.7,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Dynamic AMOLED 2X",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Dynamic AMOLED 2X (plegable)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "2640 x 1080",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2640,
+          "alto": 1080,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "120Hz adaptive refresh rate (1~120Hz)",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo pico",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-06-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Snapdragon® 8 Gen 3 Mobile Platform for Galaxy",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Snapdragon 8 Gen 3 for Galaxy"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-07-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": "256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "12GB Memory with 256GB internal storage",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 12,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "ram-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-08-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "12GB Memory with 256GB internal storage",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 256,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-09-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": "512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "12GB Memory with 512GB internal storage",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 12,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "ram-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-10-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "12GB Memory with 512GB internal storage",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 512,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-11-camera.main",
+      "clave": "camera.main",
+      "nombre": "Cámara principal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "50MP Wide-angle Camera",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "50 MP, f/1.8, OIS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-12-camera.ultrawide",
+      "clave": "camera.ultrawide",
+      "nombre": "Cámara ultra gran angular",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "12MP Ultra-Wide Camera",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "12 MP, f/2.2, 123°"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-13-camera.telephoto",
+      "clave": "camera.telephoto",
+      "nombre": "Teleobjetivo",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "no_aplica",
+      "justificacion_estado": "Samsung lista una cámara trasera doble, sin teleobjetivo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-14-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara frontal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "10MP Selfie Camera",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 10,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-15-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "4,000mAh (typical)",
+        "unidad": "mAh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 4000,
+          "unidad": "mAh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-tipica-mah",
+        "modo": "orden_numerico",
+        "unidad": "mAh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-16-battery.charging_wired",
+      "clave": "battery.charging_wired",
+      "nombre": "Carga por cable",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Up to 50% charge in around 30min. with 25W Adapter",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 50% en unos 30 min con adaptador de 25 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-17-battery.charging_wireless",
+      "clave": "battery.charging_wireless",
+      "nombre": "Carga inalámbrica",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Fast Wireless Charging 2.0",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Fast Wireless Charging 2.0 (potencia no indicada)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-18-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5G",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5G"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-19-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "One Nano SIM* and Multi eSIM",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Una nano-SIM y eSIM"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-20-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi 6E",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-21-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth® v5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-22-connectivity.nfc",
+      "clave": "connectivity.nfc",
+      "nombre": "NFC",
+      "grupo": "conectividad",
+      "variante_id": "256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "NFC: Yes",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-23-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": "256gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "USB 3.2 Gen 1",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C, USB 3.2 Gen 1"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-24-connectivity.nfc",
+      "clave": "connectivity.nfc",
+      "nombre": "NFC",
+      "grupo": "conectividad",
+      "variante_id": "512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "NFC: Yes",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-25-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": "512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "USB 3.2 Gen 1",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C, USB 3.2 Gen 1"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-26-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "71.9 x 165.1 x 6.9mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "alto",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 165.1,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 71.9,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 6.9,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-27-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "187g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 187,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-27"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-28-protection.body",
+      "clave": "protection.body",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "IP48",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IP48 (hasta 1,5 m durante 30 min)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-28"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-samsung-galaxy-z-flip6-29-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo de fábrica",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Android 14 / One UI 6.1.1",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Android 14, One UI 6.1.1"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-samsung-galaxy-z-flip6-29"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "news",
+      "tipo": "fabricante",
+      "nombre": "Samsung Newsroom Global — especificaciones de Galaxy Z Fold6 y Z Flip6",
+      "url": "https://news.samsung.com/global/samsung-galaxy-z-fold-6-and-z-flip-6-elevate-galaxy-ai-to-new-heights",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "press",
+      "tipo": "fabricante",
+      "nombre": "Samsung Mobile Press — especificaciones de Galaxy Z Fold6 y Z Flip6",
+      "url": "https://www.samsungmobilepress.com/articles/samsung-galaxy-z-fold6-and-z-flip6-elevate-galaxy-ai-to-new-heights",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "uk-256gb",
+      "tipo": "fabricante",
+      "nombre": "Samsung Reino Unido empresas — Galaxy Z Flip6 256 GB",
+      "url": "https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-flip6-yellow-256gb-sm-f741bzygeub/",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": "256gb",
+      "mercado": "Reino Unido"
+    },
+    {
+      "id": "uk-512gb",
+      "tipo": "fabricante",
+      "nombre": "Samsung Reino Unido empresas — Galaxy Z Flip6 512 GB",
+      "url": "https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-flip6-yellow-512gb-sm-f741bzyheub/",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": "512gb",
+      "mercado": "Reino Unido"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-samsung-galaxy-z-flip6-01",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Display, Main Screen",
+      "extracto": "6.7-inch",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-02",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "Dynamic AMOLED 2X / Infinity Flex Display",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-03",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "2640 x 1080",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-04",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "120Hz adaptive refresh rate (1~120Hz)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-06",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "AP",
+      "extracto": "Snapdragon® 8 Gen 3 Mobile Platform for Galaxy",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-07",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb"
+      },
+      "localizador": "Memory & Storage",
+      "extracto": "12GB Memory with 256GB internal storage",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-08",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb"
+      },
+      "localizador": "Memory & Storage",
+      "extracto": "12GB Memory with 256GB internal storage",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-09",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb"
+      },
+      "localizador": "Memory & Storage",
+      "extracto": "12GB Memory with 512GB internal storage",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-10",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb"
+      },
+      "localizador": "Memory & Storage",
+      "extracto": "12GB Memory with 512GB internal storage",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-11",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Camera",
+      "extracto": "50MP Wide-angle Camera / Dual Pixel AF, OIS, F1.8",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-12",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Camera",
+      "extracto": "12MP Ultra-Wide Camera / F2.2, Pixel size: 1.12μm, FOV: 123˚",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-13",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Camera",
+      "extracto": "Rear Dual Camera",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-14",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Camera",
+      "extracto": "10MP Selfie Camera",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-15",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Battery",
+      "extracto": "4,000mAh (typical)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-16",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Charging",
+      "extracto": "Up to 50% charge in around 30min. with 25W Adapter",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-17",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Charging",
+      "extracto": "Fast Wireless Charging 2.0",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-18",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Network & Connectivity",
+      "extracto": "5G*, LTE**",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-19",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "SIM Card",
+      "extracto": "One Nano SIM* and Multi eSIM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-20",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Network & Connectivity",
+      "extracto": "Wi-Fi 6E",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-21",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Network & Connectivity",
+      "extracto": "Bluetooth® v5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-22",
+      "fuente_id": "uk-256gb",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb"
+      },
+      "localizador": "NFC",
+      "extracto": "NFC Yes",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-23",
+      "fuente_id": "uk-256gb",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "256gb"
+      },
+      "localizador": "USB Version",
+      "extracto": "USB Type-C / USB Version USB 3.2 Gen 1",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-24",
+      "fuente_id": "uk-512gb",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb"
+      },
+      "localizador": "NFC",
+      "extracto": "NFC Yes",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-25",
+      "fuente_id": "uk-512gb",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "512gb"
+      },
+      "localizador": "USB Version",
+      "extracto": "USB Type-C / USB Version USB 3.2 Gen 1",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-26",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Dimension & Weight · Aclaración: Dimensiones (abierto)",
+      "extracto": "71.9 x 165.1 x 6.9mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-27",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Dimension & Weight",
+      "extracto": "187g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-28",
+      "fuente_id": "news",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "Water Resistance",
+      "extracto": "IP48 / submersion in up to 1.5 meters of freshwater for up to 30 minutes",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-samsung-galaxy-z-flip6-29",
+      "fuente_id": "press",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "256gb",
+          "512gb"
+        ]
+      },
+      "localizador": "OS",
+      "extracto": "OSAndroid 14 / One UI 6.1.1",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

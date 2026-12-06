@@ -1,0 +1,1600 @@
+{
+  "version_esquema": 3,
+  "categoria": "celulares",
+  "variantes": [
+    {
+      "id": "16gb-512gb",
+      "modelo": "HUAWEI Pura 70 Ultra",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "16 GB",
+        "almacenamiento": "512 GB"
+      }
+    },
+    {
+      "id": "16gb-1tb",
+      "modelo": "HUAWEI Pura 70 Ultra",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "ram": "16 GB",
+        "almacenamiento": "1 TB"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-huawei-pura-70-ultra-01-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": "16gb-512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 16,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "ram-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-02-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "16gb-512gb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "512 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 512,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-03-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": "16gb-1tb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16 GB",
+        "unidad": "GB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 16,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "ram-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-04-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": "16gb-1tb",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1 TB",
+        "unidad": "TB"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 1000,
+          "unidad": "GB"
+        },
+        "regla_conversion_id": "tb-a-gb-decimal",
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "almacenamiento-gb",
+        "modo": "orden_numerico",
+        "unidad": "GB",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-05-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "6.8 pulgadas",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 6.8,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-06-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "OLED LTPO",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED LTPO"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-07-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "2844 × 1260 pixeles",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2844,
+          "alto": 1260,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-08-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "frecuencia de actualización adaptativa de 1-120 Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-09-camera.main",
+      "clave": "camera.main",
+      "nombre": "Cámara principal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara Retráctil de Ultra Iluminación de 50 MP / apertura variable F1.6~F4.0, Sensor Shift OIS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "50 MP, f/1.6-f/4.0, OIS por desplazamiento del sensor"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-10-camera.ultrawide",
+      "clave": "camera.ultrawide",
+      "nombre": "Cámara ultra gran angular",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara Ultra Gran Angular de 40 MP (apertura F2.2)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "40 MP, f/2.2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-11-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara frontal",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara Selfie de 13 MP",
+        "unidad": "MP"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 13,
+          "unidad": "mpx"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-12-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5200 mAh (valor típico)",
+        "unidad": "mAh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 5200,
+          "unidad": "mAh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-tipica-mah",
+        "modo": "orden_numerico",
+        "unidad": "mAh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-13-battery.charging_wired",
+      "clave": "battery.charging_wired",
+      "nombre": "Carga por cable",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "HUAWEI SuperCharge (100 W máx.)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "100 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-14-connectivity.cellular",
+      "clave": "connectivity.cellular",
+      "nombre": "Red móvil",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "4G LTE FDD: Bandas",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "4G"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-15-connectivity.sim",
+      "clave": "connectivity.sim",
+      "nombre": "SIM",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Modelo Dual SIM",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Doble SIM"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-16-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "802.11a/b/g/n/ac/ax",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 802.11 a/b/g/n/ac/ax"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-17-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth 5.2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-18-connectivity.usb",
+      "clave": "connectivity.usb",
+      "nombre": "USB",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "USB Type-C, USB 3.1 GEN 1",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C, USB 3.1 Gen 1"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-19-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "162.6 mm / 75.1 mm / 8.4 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "alto",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 162.6,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 75.1,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 8.4,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-20-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "226 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 226,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-21-protection.body",
+      "clave": "protection.body",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "IP68 / hasta 2 metros",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IP68 (hasta 2 m)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-22-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo de fábrica",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "EMUI 14.2",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "EMUI 14.2"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-23-camera.telephoto",
+      "clave": "camera.telephoto",
+      "nombre": "Teleobjetivo",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara Macro Telefoto de Ultra Iluminación de 50 MP (F2.1 apertura, OIS)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "50 MP, 3,5x, f/2.1, OIS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-24-battery.charging_wireless",
+      "clave": "battery.charging_wireless",
+      "nombre": "Carga inalámbrica",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Carga inalámbrica HUAWEI SuperCharge (máx. 80 W)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "80 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-25-connectivity.nfc",
+      "clave": "connectivity.nfc",
+      "nombre": "NFC",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Se admite el modo Lectura-Escritura",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-huawei-pura-70-ultra-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-26-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-huawei-pura-70-ultra-27-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo pico",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "hw",
+      "tipo": "fabricante",
+      "nombre": "HUAWEI Colombia — Pura 70 Ultra, especificaciones (copia de Internet Archive del 2025-08-06)",
+      "url": "https://web.archive.org/web/20250806125312/https://consumer.huawei.com/co/phones/pura70-ultra/specs/",
+      "localizador": null,
+      "consultada_en": "2026-12-02",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-huawei-pura-70-ultra-01",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "16gb-512gb"
+      },
+      "localizador": "RAM y almacenamiento",
+      "extracto": "16 GB RAM + 512 GB / 1 TB ROM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-02",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "16gb-512gb"
+      },
+      "localizador": "RAM y almacenamiento",
+      "extracto": "16 GB RAM + 512 GB / 1 TB ROM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-03",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "16gb-1tb"
+      },
+      "localizador": "RAM y almacenamiento",
+      "extracto": "16 GB RAM + 512 GB / 1 TB ROM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-04",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "16gb-1tb"
+      },
+      "localizador": "RAM y almacenamiento",
+      "extracto": "16 GB RAM + 512 GB / 1 TB ROM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-05",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "6.8 pulgadas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-06",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "OLED LTPO",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-07",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "2844 × 1260 pixeles",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-08",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "frecuencia de actualización adaptativa de 1-120 Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-09",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Cámara Retráctil de Ultra Iluminación de 50 MP / apertura variable F1.6~F4.0, Sensor Shift OIS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-10",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Cámara Ultra Gran Angular de 40 MP (apertura F2.2)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-11",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Cámara frontal",
+      "extracto": "Cámara Selfie de 13 MP",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-12",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Batería",
+      "extracto": "5200 mAh (valor típico)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-13",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Carga",
+      "extracto": "HUAWEI SuperCharge (100 W máx.)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-14",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Red",
+      "extracto": "4G LTE FDD: Bandas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-15",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Red",
+      "extracto": "Modelo Dual SIM",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-16",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Red",
+      "extracto": "802.11a/b/g/n/ac/ax",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-17",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Red",
+      "extracto": "Bluetooth 5.2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-18",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Puertos",
+      "extracto": "USB Type-C, USB 3.1 GEN 1",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-19",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Dimensiones",
+      "extracto": "162.6 mm / 75.1 mm / 8.4 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-20",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Dimensiones",
+      "extracto": "226 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-21",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Resistencia",
+      "extracto": "IP68 / hasta 2 metros",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-22",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Sistema operativo",
+      "extracto": "EMUI 14.2",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-23",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Cámara",
+      "extracto": "Cámara Macro Telefoto de Ultra Iluminación de 50 MP (F2.1 apertura, OIS) / Zoom óptico 3.5x",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-24",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "Carga",
+      "extracto": "Carga inalámbrica HUAWEI SuperCharge (máx. 80 W)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-huawei-pura-70-ultra-25",
+      "fuente_id": "hw",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "16gb-512gb",
+          "16gb-1tb"
+        ]
+      },
+      "localizador": "NFC",
+      "extracto": "Se admite el modo Lectura-Escritura",
+      "postura": "respalda",
+      "registrada_en": "2026-12-02",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

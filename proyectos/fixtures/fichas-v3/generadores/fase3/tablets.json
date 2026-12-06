@@ -1,0 +1,84 @@
+{
+  "categoria": "tablets",
+  "categoria_bd": "Tablets",
+  "numero": "036",
+  "version": "036_fichas_v3_tablets",
+  "requiere": "035_fichas_v3_celulares",
+  "productos": {
+    "22": {
+      "nombre_actual": "Samsung Galaxy Tab S9 Ultra"
+    },
+    "23": {
+      "nombre_actual": "Samsung Galaxy Tab S10 Ultra"
+    },
+    "25": {
+      "nombre_actual": "Samsung Galaxy Tab S10+",
+      "descripcion_actual": "Ficha técnica: Dynamic AMOLED 2X de 12,4″ y 120 Hz; MediaTek Dimensity 9300+; S Pen incluido y cuatro altavoces; Wi‑Fi 7, batería de 10090 mAh y versión 5G disponible.",
+      "descripcion_nueva": "Ficha técnica: Dynamic AMOLED 2X de 12,4″ y 120 Hz; MediaTek Dimensity 9300+; S Pen incluido y cuatro altavoces; Wi‑Fi 6E, batería de 10090 mAh y versión 5G disponible."
+    },
+    "26": {
+      "nombre_actual": "Samsung Galaxy Tab A9+",
+      "descripcion_actual": "Ficha técnica: LCD TFT de 11″ y hasta 90 Hz; Snapdragon 695; cuatro altavoces con Dolby Atmos y batería de 7040 mAh; Wi‑Fi ac y versión 5G disponible según mercado.",
+      "descripcion_nueva": "Ficha técnica: LCD TFT de 11″ y hasta 90 Hz; cuatro altavoces con Dolby Atmos y batería de 7040 mAh; Wi‑Fi ac y versión 5G disponible según mercado."
+    },
+    "27": {
+      "nombre_actual": "Samsung Galaxy Tab S9 FE+"
+    },
+    "33": {
+      "nombre_actual": "Xiaomi Pad 6"
+    },
+    "34": {
+      "nombre_actual": "Xiaomi Pad 6S Pro 12.4",
+      "descripcion_actual": "Ficha técnica: LCD de 12,4″, 3K y 144 Hz; Snapdragon 8 Gen 2; cuatro altavoces, batería de 10000 mAh y carga de 120 W; Wi‑Fi 7 y teclado/lápiz compatibles según disponibilidad.",
+      "descripcion_nueva": "Ficha técnica: LCD de 12,4″, 3K y 144 Hz; Snapdragon 8 Gen 2; seis altavoces, batería de 10000 mAh y carga de 120 W; Wi‑Fi 7 y teclado/lápiz compatibles según disponibilidad."
+    },
+    "35": {
+      "nombre_actual": "Xiaomi Redmi Pad Pro",
+      "descripcion_actual": "Ficha técnica: LCD de 12,1″, 2.5K y hasta 120 Hz; Snapdragon 7s Gen 2; cuatro altavoces Dolby Atmos, batería de 10000 mAh y carga de 33 W; Wi‑Fi y opción 5G según versión.",
+      "descripcion_nueva": "Ficha técnica: LCD de 12,1″, 2.5K y hasta 120 Hz; Snapdragon 7s Gen 2; cuatro altavoces Dolby Atmos, batería de 10000 mAh y carga de 33 W; Wi‑Fi 6."
+    },
+    "36": {
+      "nombre_actual": "Huawei MatePad Pro 13.2",
+      "descripcion_actual": "Ficha técnica: OLED flexible de 13,2″ y 144 Hz; Kirin 9000S; sistema de audio de seis altavoces, batería de 10100 mAh y carga rápida; teclado y lápiz compatibles. Conectividad depende de versión y región.",
+      "descripcion_nueva": "Ficha técnica: OLED flexible de 13,2″; sistema de audio de seis altavoces, batería de 10100 mAh y carga rápida; teclado y lápiz compatibles. Conectividad depende de versión y región."
+    },
+    "43": {
+      "nombre_actual": "Microsoft Surface Pro 11"
+    },
+    "46": {
+      "nombre_actual": "Lenovo Tab P12"
+    },
+    "47": {
+      "nombre_actual": "Lenovo Tab M11"
+    },
+    "49": {
+      "nombre_actual": "Lenovo Legion Tab",
+      "nombre_nuevo": "Lenovo Legion Tab (Gen 3)",
+      "descripcion_actual": "Ficha técnica: tableta gaming compacta de 8,8″ y 144 Hz; Snapdragon 8 Gen 3; refrigeración Legion ColdFront; batería de 6550 mAh, USB‑C y Wi‑Fi 7.",
+      "descripcion_nueva": "Ficha técnica: tableta gaming compacta de 8,8″ y 165 Hz; Snapdragon 8 Gen 3; refrigeración Legion ColdFront; batería de 6550 mAh, USB‑C y Wi‑Fi 7."
+    },
+    "55": {
+      "nombre_actual": "Apple iPad Air 13 pulgadas M2"
+    },
+    "56": {
+      "nombre_actual": "Apple iPad Pro 11 pulgadas M4"
+    },
+    "59": {
+      "nombre_actual": "Apple iPad mini A17 Pro"
+    },
+    "60": {
+      "nombre_actual": "Apple iPad Pro 13 pulgadas M4"
+    },
+    "69": {
+      "nombre_actual": "OnePlus Pad 2",
+      "descripcion_actual": "Ficha técnica: LCD de 12,1″ 3K y 144 Hz; Snapdragon 8 Gen 3; cuatro altavoces Dolby Atmos, batería de 9510 mAh y carga de 67 W; teclado y lápiz opcionales.",
+      "descripcion_nueva": "Ficha técnica: LCD de 12,1″ 3K y 144 Hz; Snapdragon 8 Gen 3; seis altavoces, batería de 9510 mAh y carga de 67 W; teclado y lápiz opcionales."
+    },
+    "77": {
+      "nombre_actual": "Amazon Fire Max 11"
+    },
+    "78": {
+      "nombre_actual": "Google Pixel Tablet"
+    }
+  }
+}

@@ -1,0 +1,957 @@
+{
+  "version_esquema": 3,
+  "categoria": "auriculares",
+  "variantes": [
+    {
+      "id": "estandar",
+      "modelo": "AirPods Pro 2 con estuche de carga MagSafe (USB-C)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "estuche": "MagSafe (USB-C)"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-01-audio.type",
+      "clave": "audio.type",
+      "nombre": "Tipo",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "AirPods Pro 2 (cada uno) / Almohadillas de silicón (cuatro tamaños: XS, S, M, L)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intraurales inalámbricos independientes, con almohadillas de silicona"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-02-audio.driver",
+      "clave": "audio.driver",
+      "nombre": "Controlador",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Controlador de alta excursión diseñado por Apple",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Controlador de alta excursión diseñado por Apple (tamaño no publicado)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-03-audio.frequency_response",
+      "clave": "audio.frequency_response",
+      "nombre": "Respuesta en frecuencia",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La ficha técnica de Apple no lo indica.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-04-audio.anc",
+      "clave": "audio.anc",
+      "nombre": "Cancelación de ruido",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cancelación Activa de Ruido nivel pro / Modo Ambiente",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cancelación activa de ruido y modo Ambiente"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-05-audio.codecs",
+      "clave": "audio.codecs",
+      "nombre": "Códecs",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La ficha técnica de Apple no lo indica.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-06-audio.spatial",
+      "clave": "audio.spatial",
+      "nombre": "Audio espacial",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Audio Espacial personalizado con seguimiento dinámico de la cabeza",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí, personalizado y con seguimiento de la cabeza"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-07-audio.microphones",
+      "clave": "audio.microphones",
+      "nombre": "Micrófonos",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Dos micrófonos con tecnología beamforming / Micrófono orientado hacia adentro",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Dos micrófonos beamforming y uno interno en cada auricular"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-08-battery.playback_anc_on",
+      "clave": "battery.playback_anc_on",
+      "nombre": "Autonomía con cancelación de ruido",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 6 horas de audio con una sola carga",
+        "unidad": "h"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 6,
+          "unidad": "h"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "autonomia-anc-h",
+        "modo": "orden_numerico",
+        "unidad": "h",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-09-battery.playback_anc_off",
+      "clave": "battery.playback_anc_off",
+      "nombre": "Autonomía sin cancelación de ruido",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Apple solo publica la autonomía con la cancelación de ruido activada.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-10-battery.total_with_case",
+      "clave": "battery.total_with_case",
+      "nombre": "Autonomía total con estuche",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 30 horas de audio",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 30 h con el estuche (con cancelación activada)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-11-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "5 minutos en el estuche equivalen a aproximadamente 1 hora de audio",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5 min en el estuche dan cerca de 1 h de audio"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-12-battery.wireless_charging",
+      "clave": "battery.wireless_charging",
+      "nombre": "Carga inalámbrica",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Funciona con el cargador MagSafe, el cargador del Apple Watch, cargadores con certificación Qi o con un conector USB‑C",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí: MagSafe, cargador del Apple Watch o Qi"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-13-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Tecnología inalámbrica Bluetooth 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-14-connectivity.multipoint",
+      "clave": "connectivity.multipoint",
+      "nombre": "Multipunto",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. La ficha técnica de Apple no lo indica.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-15-connectivity.port",
+      "clave": "connectivity.port",
+      "nombre": "Conector",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "o con un conector USB‑C",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "USB-C (en el estuche)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-16-protection.rating",
+      "clave": "protection.rating",
+      "nombre": "Resistencia al agua y al polvo",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Resistentes al polvo, al agua y al sudor (IP54): AirPods Pro y estuche de carga",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IP54 (auriculares y estuche)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-17-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 5.3 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 5.3,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-airpods-pro-2-usb-c-18-weight.case",
+      "clave": "weight.case",
+      "nombre": "Peso del estuche",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 50.8 g",
+        "unidad": "g"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 50.8,
+          "unidad": "g"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-airpods-pro-2-usb-c-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "om",
+      "tipo": "fabricante",
+      "nombre": "Apple Soporte Colombia — AirPods Pro 2 con estuche de carga MagSafe (USB-C), especificaciones técnicas",
+      "url": "https://support.apple.com/es-co/111834",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-01",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "AirPods Pro 2 (cada uno) / Almohadillas de silicón (cuatro tamaños: XS, S, M, L)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-02",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Controlador de alta excursión diseñado por Apple",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-04",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Cancelación Activa de Ruido nivel pro / Modo Ambiente",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-06",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Audio Espacial personalizado con seguimiento dinámico de la cabeza",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-07",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Dos micrófonos con tecnología beamforming / Micrófono orientado hacia adentro",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-08",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas, Batería (nota: «la Cancelación Activa de Ruido estaba activada»)",
+      "extracto": "Hasta 6 horas de audio con una sola carga",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-10",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Hasta 30 horas de audio",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-11",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "5 minutos en el estuche equivalen a aproximadamente 1 hora de audio",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-12",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Funciona con el cargador MagSafe, el cargador del Apple Watch, cargadores con certificación Qi o con un conector USB‑C",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-13",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Tecnología inalámbrica Bluetooth 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-15",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "o con un conector USB‑C",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-16",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas",
+      "extracto": "Resistentes al polvo, al agua y al sudor (IP54): AirPods Pro y estuche de carga",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-17",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas, Tamaño y peso · Aclaración: Peso de cada auricular",
+      "extracto": "Peso: 5.3 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-airpods-pro-2-usb-c-18",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "estandar"
+        ]
+      },
+      "localizador": "Especificaciones técnicas, Tamaño y peso",
+      "extracto": "Peso: 50.8 g",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

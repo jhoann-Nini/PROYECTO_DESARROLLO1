@@ -1,0 +1,101 @@
+{
+  "categoria": "portatiles",
+  "categoria_bd": "Laptops / Portátiles",
+  "numero": "037",
+  "version": "037_fichas_v3_portatiles",
+  "requiere": "036_fichas_v3_tablets",
+  "productos": {
+    "29": {
+      "nombre_actual": "Dell XPS 16 9640"
+    },
+    "30": {
+      "nombre_actual": "Dell XPS 13 9340"
+    },
+    "31": {
+      "nombre_actual": "Dell Inspiron 16 Plus",
+      "nombre_nuevo": "Dell Inspiron 16 Plus 7640"
+    },
+    "32": {
+      "nombre_actual": "Dell G16",
+      "nombre_nuevo": "Dell G16 7630"
+    },
+    "44": {
+      "nombre_actual": "Lenovo ThinkPad T14 Gen 5",
+      "nombre_nuevo": "Lenovo ThinkPad T14 Gen 5 (Intel)",
+      "descripcion_actual": "Ficha técnica: portátil empresarial de 14″ con opciones Intel Core Ultra o AMD Ryzen PRO según modelo; memoria y almacenamiento configurables; puertos USB‑C/Thunderbolt, Wi‑Fi 6E/7 y Windows 11.",
+      "descripcion_nueva": "Ficha técnica: portátil empresarial de 14″ con procesadores Intel Core Ultra; memoria y almacenamiento configurables; puertos USB‑C/Thunderbolt, Wi‑Fi 6E/7 y Windows 11."
+    },
+    "45": {
+      "nombre_actual": "Lenovo Yoga 7 14 2-in-1",
+      "nombre_nuevo": "Lenovo Yoga 7 2-in-1 14 Gen 10 (AMD)",
+      "descripcion_actual": "Ficha técnica: convertible táctil de 14″ con bisagra 360°; opciones de procesador AMD Ryzen serie 8000 o Intel Core Ultra según variante; pantalla OLED disponible, USB‑C y Wi‑Fi 6E.",
+      "descripcion_nueva": "Ficha técnica: convertible táctil de 14″ con bisagra 360°; procesadores AMD Ryzen AI 300; pantalla OLED disponible, USB‑C y Wi‑Fi 7."
+    },
+    "48": {
+      "nombre_actual": "Lenovo Legion Pro 5i Gen 9",
+      "descripcion_actual": "Ficha técnica: portátil gaming de 16″ con pantalla WQXGA de hasta 240 Hz; Intel Core i9 HX de 14.ª generación y GPU NVIDIA GeForce RTX según configuración; memoria DDR5, Wi‑Fi 6E y Windows 11.",
+      "descripcion_nueva": "Ficha técnica: portátil gaming de 16″ con pantalla WQXGA de hasta 240 Hz; Intel Core i5, i7 o i9 de 14.ª generación y GPU NVIDIA GeForce RTX según configuración; memoria DDR5, Wi‑Fi 6E y Windows 11."
+    },
+    "50": {
+      "nombre_actual": "Lenovo ThinkPad X1 Carbon Gen 12"
+    },
+    "51": {
+      "nombre_actual": "HP Spectre x360 14",
+      "descripcion_actual": "Ficha técnica: convertible OLED táctil de 14″ y hasta 120 Hz; procesador Intel Core Ultra; gráficos Intel Arc integrados, bisagra 360°, Thunderbolt 4 y Wi‑Fi 7.",
+      "descripcion_nueva": "Ficha técnica: convertible OLED táctil de 14″ y hasta 120 Hz; procesador Intel Core Ultra; gráficos Intel Arc integrados, bisagra 360°, Thunderbolt 4 y Wi‑Fi 6E."
+    },
+    "52": {
+      "nombre_actual": "HP Pavilion Plus 14",
+      "descripcion_actual": "Ficha técnica: portátil de 14″ con opciones de pantalla IPS u OLED; procesadores Intel Core Ultra según configuración; cámara de alta resolución, USB‑C y Wi‑Fi 6E. Memoria y puertos dependen del SKU.",
+      "descripcion_nueva": "Ficha técnica: portátil de 14″ con opciones de pantalla IPS u OLED; procesadores Intel Core de 13.ª generación según configuración; cámara de alta resolución, USB‑C y Wi‑Fi 6E. Memoria y puertos dependen del SKU."
+    },
+    "53": {
+      "nombre_actual": "HP Envy x360 14",
+      "descripcion_actual": "Ficha técnica: convertible táctil de 14″ con bisagra 360°; procesadores Intel Core Ultra o AMD Ryzen según variante; pantalla OLED disponible, USB‑C y Wi‑Fi 6E/7.",
+      "descripcion_nueva": "Ficha técnica: convertible táctil de 14″ con bisagra 360°; procesadores Intel Core Ultra; pantalla OLED disponible, USB‑C y Wi‑Fi 6E."
+    },
+    "54": {
+      "nombre_actual": "HP Victus 16",
+      "descripcion_actual": "Ficha técnica: portátil gaming de 16″; procesadores Intel Core o AMD Ryzen y GPU NVIDIA GeForce RTX según configuración; pantalla de alta frecuencia, Ethernet, HDMI y refrigeración de doble ventilador.",
+      "descripcion_nueva": "Ficha técnica: portátil gaming de 16″; procesadores Intel Core y GPU NVIDIA GeForce RTX según configuración; pantalla de alta frecuencia, Ethernet, HDMI y refrigeración de doble ventilador."
+    },
+    "61": {
+      "nombre_actual": "Apple MacBook Pro 16 M3 Pro"
+    },
+    "62": {
+      "nombre_actual": "Apple MacBook Pro 14 M3"
+    },
+    "64": {
+      "nombre_actual": "Apple MacBook Air 13 M3"
+    },
+    "65": {
+      "nombre_actual": "Apple MacBook Air 15 M3"
+    },
+    "70": {
+      "nombre_actual": "ASUS Zenbook 14 OLED UX3405",
+      "descripcion_actual": "Ficha técnica: portátil OLED táctil de 14″ con resolución 3K y 120 Hz en algunas variantes; Intel Core Ultra serie 1; gráficos Intel Arc, dos Thunderbolt 4, HDMI y Wi‑Fi 6E.",
+      "descripcion_nueva": "Ficha técnica: portátil OLED de 14″, con pantalla 3K a 120 Hz y táctil en algunas variantes; Intel Core Ultra serie 1; gráficos Intel Arc, dos Thunderbolt 4, HDMI y Wi‑Fi 6E."
+    },
+    "71": {
+      "nombre_actual": "ASUS Vivobook S 15 OLED",
+      "descripcion_actual": "Ficha técnica: portátil OLED de 15,6″ y 3K a 120 Hz; plataforma Snapdragon X Plus/X Elite según variante; gráficos integrados, Wi‑Fi 7 y autonomía anunciada de larga duración.",
+      "descripcion_nueva": "Ficha técnica: portátil OLED de 15,6″ y 3K a 120 Hz; plataforma Snapdragon X Plus; gráficos integrados y Wi‑Fi 7."
+    },
+    "72": {
+      "nombre_actual": "ASUS ROG Zephyrus G14",
+      "nombre_nuevo": "ASUS ROG Zephyrus G14 (2024)"
+    },
+    "79": {
+      "nombre_actual": "Acer Swift Go 14",
+      "descripcion_actual": "Ficha técnica: portátil OLED de 14″ con opciones 2.8K a 90 Hz o 2K a 120 Hz; procesadores Intel Core Ultra serie 1; gráficos Intel Arc, Thunderbolt 4 y Wi‑Fi 6E.",
+      "descripcion_nueva": "Ficha técnica: portátil OLED de 14″ 2.8K a 90 Hz; procesador Intel Core Ultra serie 1; gráficos Intel Arc, Thunderbolt 4 y Wi‑Fi 6E."
+    },
+    "83": {
+      "nombre_actual": "Lenovo ThinkPad E14 Gen 5",
+      "nombre_nuevo": "Lenovo ThinkPad E14 Gen 5 (Intel)"
+    },
+    "84": {
+      "nombre_actual": "Apple MacBook Pro 16 pulgadas M3 Max"
+    }
+  }
+}

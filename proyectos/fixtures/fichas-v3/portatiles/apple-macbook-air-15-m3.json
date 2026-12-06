@@ -1,0 +1,1350 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "m3",
+      "modelo": "MacBook Air 15 pulgadas (M3, 2024)",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "chip": "M3"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-apple-macbook-air-15-m3-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Pantalla de 15.3 pulgadas",
+        "unidad": "pulgadas"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 15.3,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-02-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "resolución nativa de 2880 x 1864",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2880,
+          "alto": 1864,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-03-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Pantalla Liquid Retina / retroiluminada por LED con tecnología IPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Liquid Retina (LCD IPS con retroiluminación LED)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Brillo de 500 nits",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 500,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-06-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Neural Engine de 16 núcleos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Neural Engine de 16 núcleos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-07-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "de memoria unificada",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Memoria unificada"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-08-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Batería de polímero de litio de 66.5 Wh",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 66.5,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-09-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Chip M3 de Apple / CPU de 8 núcleos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Apple M3 (CPU de 8 núcleos)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-10-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "8 GB de memoria unificada / 16 GB de memoria unificada / 16 GB o 24 GB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "8 o 16 GB de base, según la fecha de compra; configurable hasta 24 GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-11-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "SSD de 256 GB / 512 GB, 1 TB o 2 TB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "256 GB; configurable a 512 GB, 1 TB o 2 TB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-12-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Hasta 18 horas de reproducción de video en la app Apple TV",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 18 h de video"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-13-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Sistema de sonido de seis bocinas",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Seis altavoces"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-14-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Adaptador de corriente compacto de 35 W / Carga rápida con el adaptador de corriente USB-C de 70 W",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador de 35 W incluido; carga rápida con 70 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-15-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Dos puertos Thunderbolt/USB 4 / Puerto MagSafe 3 / Entrada de 3.5 mm para audífonos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "2 Thunderbolt/USB 4, MagSafe 3 y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-16-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi 6E (802.11ax)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-17-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-18-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Cámara FaceTime HD de 1080p",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "FaceTime HD de 1080p"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-19-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "macOS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "macOS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-20-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Grosor: 1.15 cm / Ancho: 34.04 cm / Profundidad: 23.76 cm",
+        "unidad": "cm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 340.4,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "profundidad",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 237.6,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 11.5,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": "cm-a-mm",
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-21-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "GPU de 10 núcleos",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "GPU de 10 núcleos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-22-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Peso: 1.51 kg",
+        "unidad": "kg"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 1510,
+          "unidad": "g"
+        },
+        "regla_conversion_id": "kg-a-g",
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-apple-macbook-air-15-m3-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "peso-g",
+        "modo": "orden_numerico",
+        "unidad": "g",
+        "direccion": "menor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-23-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-apple-macbook-air-15-m3-24-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "ap",
+      "tipo": "fabricante",
+      "nombre": "Apple Soporte Colombia — MacBook Air 15 pulgadas (M3, 2024), especificaciones técnicas",
+      "url": "https://support.apple.com/es-co/118552",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-apple-macbook-air-15-m3-01",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Pantalla de 15.3 pulgadas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-02",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "resolución nativa de 2880 x 1864",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-03",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Pantalla Liquid Retina / retroiluminada por LED con tecnología IPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-05",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "Brillo de 500 nits",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-06",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Neural Engine de 16 núcleos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-07",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "de memoria unificada",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-08",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Batería y energía",
+      "extracto": "Batería de polímero de litio de 66.5 Wh",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-09",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Chip M3 de Apple / CPU de 8 núcleos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-10",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "8 GB de memoria unificada / 16 GB de memoria unificada / 16 GB o 24 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-11",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "SSD de 256 GB / 512 GB, 1 TB o 2 TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-12",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Hasta 18 horas de reproducción de video en la app Apple TV",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-13",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Sistema de sonido de seis bocinas",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-14",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Adaptador de corriente compacto de 35 W / Carga rápida con el adaptador de corriente USB-C de 70 W",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-15",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Dos puertos Thunderbolt/USB 4 / Puerto MagSafe 3 / Entrada de 3.5 mm para audífonos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-16",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Wi-Fi 6E (802.11ax)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-17",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Bluetooth 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-18",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Cámara FaceTime HD de 1080p",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-19",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "macOS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-20",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Grosor: 1.15 cm / Ancho: 34.04 cm / Profundidad: 23.76 cm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-21",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "GPU de 10 núcleos",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-apple-macbook-air-15-m3-22",
+      "fuente_id": "ap",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "m3"
+        ]
+      },
+      "localizador": "Tamaño y peso",
+      "extracto": "Peso: 1.51 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

@@ -1,0 +1,1640 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "wuxga-ips",
+      "modelo": "ThinkPad X1 Carbon Gen 12",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "pantalla": "IPS WUXGA"
+      }
+    },
+    {
+      "id": "oled-2-8k",
+      "modelo": "ThinkPad X1 Carbon Gen 12",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "pantalla": "OLED 2.8K"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-01-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Core Ultra 5 / 7 Processor (Series 1)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Core Ultra 5 o 7 (Serie 1), según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-02-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Intel® Graphics Integrated / Intel® Arc™ Graphics Integrated",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Graphics o Intel Arc (integradas), según el procesador"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-03-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Integrated Intel® AI Boost, up to 11 TOPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel AI Boost, hasta 11 TOPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-04-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16GB soldered memory / 32GB soldered memory / 64GB soldered memory",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "16, 32 o 64 GB, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-05-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "LPDDR5X-6400",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "LPDDR5X-6400"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-06-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "not upgradable",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No: memoria soldada"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-07-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "256GB / 512GB / 1TB / 512GB / 1TB / 2TB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD de 256 GB a 2 TB, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-08-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "supports Rapid Charge (charge up to 80% in 1hr) with 65W AC adapter",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador de 45 W o 65 W; carga rápida al 80 % en 1 h con 65 W"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-09-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Local video playback: up to 23.4 hr",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 23,4 h de video local (mejor configuración)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-10-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Intel® Wi-Fi® 6E AX211 / Intel® Wi-Fi® 7 BE200",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E o Wi-Fi 7, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-11-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Bluetooth® 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-12-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "2x USB-C® (Thunderbolt™ 4 / USB4® 40Gbps) / 1x USB-A (USB 5Gbps / USB 3.2 Gen 1), Always On / 1x HDMI® 2.1, up to 4K/60Hz / 1x Headphone / microphone combo jack (3.5mm)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "2 Thunderbolt 4 / USB4, 2 USB-A, HDMI 2.1 y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-13-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "FHD 1080p + IR discrete / UHD 8.0MP + IR discrete",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "FHD 1080p + IR u 8 MP + IR, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-14-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Stereo speakers, 2W x2, Dolby Atmos®",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Estéreo 2 x 2 W, Dolby Atmos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-15-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Windows® 11 Pro / Windows® 11 Home / Fedora Linux",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Pro o Home, o Fedora Linux, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-16-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Models with Trackpad Starting at 1.08 kg",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Desde 1,08 kg (no se compara: es un mínimo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-17-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" IPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "IPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-18-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" OLED",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-19-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(1920x1200)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 1920,
+          "alto": 1200,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-20-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(2880x1800)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2880,
+          "alto": 1800,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-21-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1000:1 60Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 60,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-22-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "100,000:1 DCI- 120Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 120,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-23-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": "wuxga-ips",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "WUXGA Non- / 14\" cell IPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Táctil (on-cell) o no táctil, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-24-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": "oled-2-8k",
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Add-on Film Touch",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Táctil (película añadida) o no táctil, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-25-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\"",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 14.0,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-25"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-26-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "57Wh Rechargeable Li-ion Battery",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 57,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-26"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-27-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "312.80 x 214.75 x 14.96 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 312.8,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "profundidad",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 214.75,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 14.96,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-thinkpad-x1-carbon-gen-12-27"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-thinkpad-x1-carbon-gen-12-28-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Lenovo solo publica brillo típico, no brillo máximo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "ps",
+      "tipo": "fabricante",
+      "nombre": "Lenovo PSREF — ThinkPad X1 Carbon Gen 12, especificaciones (2026-05-06)",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_Spec.pdf",
+      "localizador": null,
+      "consultada_en": "2026-12-04",
+      "variante_id": null,
+      "mercado": null
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-01",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Core Ultra 5 / 7 Processor (Series 1)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-02",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Intel® Graphics Integrated / Intel® Arc™ Graphics Integrated",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-03",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Integrated Intel® AI Boost, up to 11 TOPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-04",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "16GB soldered memory / 32GB soldered memory / 64GB soldered memory",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-05",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "LPDDR5X-6400",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-06",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "not upgradable",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-07",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "256GB / 512GB / 1TB / 512GB / 1TB / 2TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-08",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "supports Rapid Charge (charge up to 80% in 1hr) with 65W AC adapter",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-09",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Local video playback: up to 23.4 hr",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-10",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Intel® Wi-Fi® 6E AX211 / Intel® Wi-Fi® 7 BE200",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-11",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Bluetooth® 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-12",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "2x USB-C® (Thunderbolt™ 4 / USB4® 40Gbps) / 1x USB-A (USB 5Gbps / USB 3.2 Gen 1), Always On / 1x HDMI® 2.1, up to 4K/60Hz / 1x Headphone / microphone combo jack (3.5mm)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-13",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "FHD 1080p + IR discrete / UHD 8.0MP + IR discrete",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-14",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Stereo speakers, 2W x2, Dolby Atmos®",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-15",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Windows® 11 Pro / Windows® 11 Home / Fedora Linux",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-16",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Models with Trackpad Starting at 1.08 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-17",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "14\" IPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-18",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "14\" OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-19",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Pantalla",
+      "extracto": "(1920x1200)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-20",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Pantalla",
+      "extracto": "(2880x1800)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-21",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Pantalla",
+      "extracto": "1000:1 60Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-22",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Pantalla",
+      "extracto": "100,000:1 DCI- 120Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-23",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "wuxga-ips"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "WUXGA Non- / 14\" cell IPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-24",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "variante",
+        "variante_id": "oled-2-8k"
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Add-on Film Touch",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-25",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Pantalla",
+      "extracto": "14\"",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-26",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Batería",
+      "extracto": "57Wh Rechargeable Li-ion Battery",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-thinkpad-x1-carbon-gen-12-27",
+      "fuente_id": "ps",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "wuxga-ips",
+          "oled-2-8k"
+        ]
+      },
+      "localizador": "Dimensiones",
+      "extracto": "312.80 x 214.75 x 14.96 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-04",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

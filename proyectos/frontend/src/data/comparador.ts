@@ -3,7 +3,7 @@ import type { Producto } from "@/types/producto";
 import { obtenerFilasTecnicasComparador } from "./especificacionesComparador";
 import { formatearValorFichaV3 } from "./fichaTecnicaProducto";
 import { formatearCOP } from "./specsHelper";
-import { esAlcanceCompatibleConVariante, valoresEstructuralmenteIgualesV3, type DatosFichaTecnicaV3, type EspecificacionFichaV3 } from "@/types/fichaTecnicaV3";
+import { esAlcanceCompatibleConVariante, valoresEstructuralmenteIgualesV3, type DatosFichaTecnicaV3, type EspecificacionFichaV3, type VarianteFichaV3 } from "@/types/fichaTecnicaV3";
 
 export const CLAVE_COMPARADOR = "tecreview:comparador";
 export const MAX_COMPARADOR = 4;
@@ -229,6 +229,28 @@ function claveFilaTecnica(origen: "legacy" | "v3", clave: string): ClaveFilaComp
   return origen === "v3" ? `tecnica:v3:${estable}` : `tecnica:${estable}`;
 }
 
+const ORDEN_IDENTIFICADORES_VARIANTE = ["ram", "almacenamiento", "conectividad"];
+
+/**
+ * Texto de una variante en el selector del comparador: lo que la distingue
+ * (identificadores, SKU y mercado). Si no hay nada que la distinga se usa el
+ * modelo, y si dos variantes quedaran con el mismo texto se añade su id.
+ */
+export function etiquetaVarianteFichaV3(variante: VarianteFichaV3, variantes: readonly VarianteFichaV3[]): string {
+  const base = (v: VarianteFichaV3) => {
+    const claves = Object.keys(v.identificadores).sort((a, b) => {
+      const ia = ORDEN_IDENTIFICADORES_VARIANTE.indexOf(a);
+      const ib = ORDEN_IDENTIFICADORES_VARIANTE.indexOf(b);
+      return (ia === -1 ? ORDEN_IDENTIFICADORES_VARIANTE.length : ia) - (ib === -1 ? ORDEN_IDENTIFICADORES_VARIANTE.length : ib);
+    });
+    const partes = [...claves.map((clave) => v.identificadores[clave]), v.sku, v.mercado].filter((parte): parte is string => Boolean(parte));
+    return partes.length > 0 ? partes.join(" · ") : v.modelo || v.id;
+  };
+  const etiqueta = base(variante);
+  const repetida = variantes.some((otra) => otra.id !== variante.id && base(otra) === etiqueta);
+  return repetida ? `${etiqueta} (${variante.id})` : etiqueta;
+}
+
 export function construirFilasComparacion(
   productos: ProductoViewModel[],
   catalogo: readonly Producto[] = [],
@@ -289,17 +311,22 @@ function construirFilasV3(productos: ProductoViewModel[], variantes: Record<numb
   if (productos.some((producto, indice) => fichas[indice] && (
     producto.fichaTecnica?.version !== "v3" || producto.fichaTecnica.estado !== "valida" || producto.fichaTecnica.advertenciaCategoria
   ))) return [];
+  const variantesElegidas = fichas.map((f, i) => f ? variantes[productos[i].idProducto] ?? (f.variantes.length === 1 ? f.variantes[0].id : null) : null);
   const mapas = fichas.map((f, i) => {
     if (!f) return new Map<string, EspecificacionFichaV3>();
-    const variante = variantes[productos[i].idProducto] ?? (f.variantes.length === 1 ? f.variantes[0].id : null);
+    const variante = variantesElegidas[i];
     return new Map(f.especificaciones.filter((s) => s.variante_id === null || s.variante_id === variante).map((s) => [s.clave, s] as const));
   });
   const keys = [...new Set(mapas.flatMap((mapa) => [...mapa.keys()]))];
   return keys.map((clave) => {
     const specs = mapas.map((mapa) => mapa.get(clave) ?? null);
     const primera = specs.find((s): s is EspecificacionFichaV3 => s !== null)!;
-    const valores = specs.map((s) => {
-      if (!s) return "Sin ficha V3 / sin variante seleccionada";
+    const valores = specs.map((s, i) => {
+      if (!s) {
+        const ficha = fichas[i];
+        if (!ficha) return "Sin ficha V3";
+        return variantesElegidas[i] === null && ficha.especificaciones.some((e) => e.clave === clave) ? "Selecciona una variante" : "Sin dato en la ficha";
+      }
       if (s.estado_dato !== "conocido") return s.estado_dato === "no_aplica" ? "No aplica" : s.estado_dato === "no_publicado" ? "No publicado" : "Desconocido";
       if (s.normalizacion.estado === "normalizada") return formatearValorFichaV3(s.normalizacion.valor);
       return s.valor_original ? `${s.valor_original.texto}${s.valor_original.unidad ? ` ${s.valor_original.unidad}` : ""}` : "Sin dato normalizado";

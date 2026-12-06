@@ -43,7 +43,9 @@ Reglas de la fila V3: [references/reglas-comparacion.md](references/reglas-compa
    - ¿La categoría del catálogo se corresponde con la categoría V3 (moviles↔celulares,
      laptops↔portatiles)? Si no, no participa en la comparación V3.
    - Con varias variantes, ¿hay una seleccionada? Sin selección solo cuentan las
-     especificaciones con `variante_id = null`.
+     especificaciones con `variante_id = null`. El texto de cada opción del selector sale de
+     `etiquetaVarianteFichaV3` (identificadores, SKU y mercado); comprueba que sea distinto
+     en cada variante (lo vigila `comparador.variantes.test.ts` sobre las 84 fichas).
    - Por cada `clave` común, recorre la tabla de motivos de no comparabilidad.
    Entrega una tabla `clave | comparable sí/no | motivo`.
 3. **Para un cambio de comportamiento**, identifica qué pruebas cubren hoy esa conducta y
@@ -88,5 +90,5 @@ Después, `tecreview-qa` (tsc, lint, build).
 |---|---|
 | Habilitar `orden_numerico` en un valor `rango` o `lista` | Solo `magnitud` escalar; si no, deshabilitar o usar `igualdad_estructural` |
 | Reglas con el mismo `id` pero distinta `unidad` o `direccion` entre productos | Todas las propiedades de la regla deben coincidir, si no la fila no compara |
-| Suponer que "Sin ficha V3" es un error | Es el resultado esperado si falta ficha o variante seleccionada |
+| Suponer que "Sin ficha V3", "Selecciona una variante" o "Sin dato en la ficha" son errores | Son los resultados esperados si falta la ficha, falta elegir variante o la ficha no trae ese dato |
 | Cambiar `generarRecomendacion` legacy sin pruebas | Es conducta visible; prueba primero y documenta |

@@ -18,6 +18,7 @@ import type { ProductoViewModel } from "@/data/productoViewModel";
 import {
   MAX_COMPARADOR,
   construirFilasComparacion,
+  etiquetaVarianteFichaV3,
   generarInsignias,
 } from "@/data/comparador";
 import type { VarianteFichaV3 } from "@/types/fichaTecnicaV3";
@@ -471,7 +472,7 @@ export default function ComparadorCliente() {
                         <p className="mt-1 text-xs font-normal text-subtle">
                           {producto.marca}
                         </p>
-                        {producto.fichaTecnica?.version === "v3" && producto.fichaTecnica.estado === "valida" && producto.fichaTecnica.ficha.variantes.length > 1 && <label className="mt-2 block text-xs">Variante<select aria-label={`Variante de ${producto.nombre}`} className="mt-1 block min-h-11 w-full rounded-input border-0 border-b border-ink bg-transparent px-0 py-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand-blue" value={variantesSeleccionadas[producto.idProducto] ?? ""} onChange={(event) => setVariantesSeleccionadas((actual) => ({ ...actual, [producto.idProducto]: event.target.value }))}><option value="">Selecciona una variante</option>{producto.fichaTecnica.ficha.variantes.map((variante: VarianteFichaV3) => <option key={variante.id} value={variante.id}>{[variante.modelo, variante.sku, variante.mercado].filter(Boolean).join(" · ") || variante.id}</option>)}</select></label>}
+                        {producto.fichaTecnica?.version === "v3" && producto.fichaTecnica.estado === "valida" && producto.fichaTecnica.ficha.variantes.length > 1 && <label className="mt-2 block text-xs">Variante<select aria-label={`Variante de ${producto.nombre}`} className="mt-1 block min-h-11 w-full rounded-input border-0 border-b border-ink bg-transparent px-0 py-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand-blue" value={variantesSeleccionadas[producto.idProducto] ?? ""} onChange={(event) => setVariantesSeleccionadas((actual) => ({ ...actual, [producto.idProducto]: event.target.value }))}><option value="">Selecciona una variante</option>{producto.fichaTecnica.ficha.variantes.map((variante: VarianteFichaV3, _indice: number, todas: readonly VarianteFichaV3[]) => <option key={variante.id} value={variante.id}>{etiquetaVarianteFichaV3(variante, todas)}</option>)}</select></label>}
                         <Button
                           variant="danger"
                           type="button"

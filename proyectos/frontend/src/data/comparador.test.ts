@@ -569,3 +569,89 @@ describe("generarInsignias (Fase 4, H-10)", () => {
     expect(generarInsignias(vistas, filas).insignias).toEqual([]);
   });
 });
+
+describe("generarInsignias · Mejor oferta (fase 5)", () => {
+  const conOferta = (idProducto: number, nombre: string, precioCOP: number, precioDesdeCOP: number | null) =>
+    crearVista({
+      idProducto,
+      nombre,
+      precioCOP,
+      precioFormateado: `$ ${precioCOP}`,
+      disponibilidadConsultada: true,
+      numeroTiendas: precioDesdeCOP === null ? 0 : 1,
+      precioDesdeCOP,
+      fechaPrecioTiendas: "2026-12-01T10:00:00",
+    });
+  const mejorOferta = (resultado: ReturnType<typeof generarInsignias>) =>
+    resultado.insignias.find((i) => i.criterio === "Mejor oferta");
+
+  it("la otorga al mayor descuento sobre el precio de referencia si supera al segundo por 2 puntos", () => {
+    const resultado = generarInsignias([
+      conOferta(1, "Uno", 2_000_000, 1_700_000), // 15 %
+      conOferta(2, "Dos", 1_000_000, 900_000), // 10 %
+    ], []);
+    const insignia = mejorOferta(resultado);
+    expect(insignia?.idsProductos).toEqual([1]);
+    expect(insignia?.dimension).toBe("tecnica");
+    expect(insignia?.dato).toMatch(/^15 % de descuento · /);
+    expect(insignia?.dato).toMatch(/1\.700\.000/);
+    expect(insignia?.fuente).toMatch(/precio de referencia/i);
+    expect(insignia?.fuente).toMatch(/actualizado el 1/);
+  });
+
+  it("con exactamente 2 puntos de diferencia sí la otorga; con 1,99 no", () => {
+    // 12 % frente a 10 %.
+    expect(mejorOferta(generarInsignias([
+      conOferta(1, "Uno", 1_000_000, 880_000),
+      conOferta(2, "Dos", 1_000_000, 900_000),
+    ], []))?.idsProductos).toEqual([1]);
+    // 11,99 % frente a 10 %.
+    const resultado = generarInsignias([
+      conOferta(1, "Uno", 1_000_000, 880_100),
+      conOferta(2, "Dos", 1_000_000, 900_000),
+    ], []);
+    expect(mejorOferta(resultado)).toBeUndefined();
+    expect(resultado.notas.join(" ")).toMatch(/Mejor oferta.*sin diferencia clara/i);
+  });
+
+  it("exige descuento en al menos dos productos", () => {
+    const resultado = generarInsignias([
+      conOferta(1, "Uno", 1_000_000, 700_000),
+      conOferta(2, "Dos", 1_000_000, 1_000_000), // sin descuento: precio igual a la referencia
+    ], []);
+    expect(mejorOferta(resultado)).toBeUndefined();
+    expect(resultado.notas.join(" ")).toMatch(/«Mejor oferta» requiere ofertas con descuento .* en al menos dos productos/);
+  });
+
+  it("un precio en tiendas mayor que la referencia no cuenta como descuento", () => {
+    const resultado = generarInsignias([
+      conOferta(1, "Uno", 1_000_000, 700_000),
+      conOferta(2, "Dos", 1_000_000, 1_200_000),
+    ], []);
+    expect(mejorOferta(resultado)).toBeUndefined();
+  });
+
+  it("sin disponibilidad confirmada o sin precio de referencia no se calcula", () => {
+    const sinConsulta = generarInsignias([
+      crearVista({ idProducto: 1, precioDesdeCOP: 500_000, numeroTiendas: 1 }),
+      crearVista({ idProducto: 2, precioDesdeCOP: 900_000, numeroTiendas: 1 }),
+    ], []);
+    expect(mejorOferta(sinConsulta)).toBeUndefined();
+
+    const sinReferencia = generarInsignias([
+      conOferta(1, "Uno", 0, 500_000),
+      conOferta(2, "Dos", 1_000_000, 900_000),
+    ], []);
+    expect(mejorOferta(sinReferencia)).toBeUndefined();
+    expect(sinReferencia.notas.join(" ")).not.toMatch(/Mejor oferta/);
+  });
+
+  it("con tres productos compara al primero con el segundo mayor descuento", () => {
+    const resultado = generarInsignias([
+      conOferta(1, "Uno", 1_000_000, 950_000), // 5 %
+      conOferta(2, "Dos", 1_000_000, 800_000), // 20 %
+      conOferta(3, "Tres", 1_000_000, 790_000), // 21 %
+    ], []);
+    expect(mejorOferta(resultado)).toBeUndefined();
+  });
+});

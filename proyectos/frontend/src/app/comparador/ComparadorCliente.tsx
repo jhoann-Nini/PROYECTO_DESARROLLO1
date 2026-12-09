@@ -27,6 +27,10 @@ import type { VarianteFichaV3 } from "@/types/fichaTecnicaV3";
 import { useComparador } from "@/hooks/useComparador";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
 import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
+import { usePrioridadesComparador } from "@/hooks/usePrioridadesComparador";
+import { useAspectosCategoria } from "@/hooks/useAspectosCategoria";
+import { construirMatrizDecision } from "@/data/decisionComparador";
+import PanelPrioridades from "./PanelPrioridades";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import Button from "@/components/ui/Button";
@@ -143,6 +147,18 @@ export default function ComparadorCliente() {
   const insigniasExperiencia = useMemo(
     () => (resumenExperiencia === undefined ? null : generarInsigniasExperiencia(seleccionados, resumenExperiencia)),
     [seleccionados, resumenExperiencia],
+  );
+  // Fase 6: decisión por prioridades, a partir de las mismas evaluaciones.
+  const { prioridades, alternar: alternarPrioridad, limpiar: limpiarPrioridades } = usePrioridadesComparador();
+  const aspectosCategoria = useAspectosCategoria(seleccionados.length >= 2 ? idCategoria : null);
+  const matrizDecision = useMemo(
+    () => construirMatrizDecision(
+      seleccionados,
+      prioridades,
+      [...insignias.evaluaciones, ...(insigniasExperiencia?.evaluaciones ?? [])],
+      aspectosCategoria,
+    ),
+    [seleccionados, prioridades, insignias, insigniasExperiencia, aspectosCategoria],
   );
 
   const renderFila = (fila: FilaComparacion) => (
@@ -649,6 +665,16 @@ export default function ComparadorCliente() {
                   según lo que te importa.
                 </p>
               </section>
+            )}
+
+            {seleccionados.length >= 2 && insignias.evaluaciones.length > 0 && (
+              <PanelPrioridades
+                productos={seleccionados}
+                prioridades={prioridades}
+                matriz={matrizDecision}
+                onAlternar={alternarPrioridad}
+                onLimpiar={limpiarPrioridades}
+              />
             )}
           </>
         )}

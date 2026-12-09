@@ -31,6 +31,7 @@ qué no compara el resto. Con fichas V3 nunca hay ganador global.
 | Insignias | `generarInsignias` | Reemplazó a la antigua recomendación: una insignia por criterio (precio de referencia, precio en tiendas, más tiendas, filas V3 con orden numérico), con dato y fuente. Nunca hay ganador global; la cantidad de datos es solo una nota |
 | Experiencia de usuarios | `data/experienciaComparador.ts` (`construirFilasExperiencia`, `generarInsigniasExperiencia`), hook `useResumenExperiencia` | Dimensión aparte: filas `experiencia:calificacion` y `experiencia:opiniones` desde `GET /api/productos/resumen-experiencia` (solo reseñas válidas). Insignias con `dimension: "experiencia"` (las técnicas llevan `"tecnica"`): «Mejor valorado por los usuarios» (todos ≥ 10 opiniones, líder único y LI > S de los demás) y «Más opiniones válidas» (≥ 10, ≥ 1,5× y +10). No se recalcula nada en el cliente |
 | Experiencia de usuarios | `data/experienciaComparador.ts` + `hooks/useResumenExperiencia.ts` | Filas `experiencia:calificacion`, `experiencia:opiniones` y `experiencia:aspecto:<ASPECTO>`; insignias con `dimension: "experiencia"` (umbrales D3: 10 opiniones, 8 menciones, 90 %) a partir de `GET /api/productos/resumen-experiencia` |
+| Decisión por prioridades | `data/decisionComparador.ts`, `app/comparador/PanelPrioridades.tsx`, hooks `usePrioridadesComparador` y `useAspectosCategoria` | Hasta 3 prioridades en `tecreview:comparador:prioridades`; cruza las `evaluaciones` de las insignias (técnicas y de experiencia); estados Destaca / No destaca / Empata / Sin datos suficientes / No aplica; sin puntuación total |
 | UI | `app/comparador/ComparadorCliente.tsx` | Tabla, variantes seleccionadas, nota de comparabilidad |
 | Documentación | `frontend/docs/comparador-misma-categoria.md`, `comparador-filas-por-categoria.md`, `fichas-tecnicas-v3-frontend.md` | Comportamiento acordado |
 
@@ -66,6 +67,7 @@ Reglas de la fila V3: [references/reglas-comparacion.md](references/reglas-compa
 - Benchmarks V3: informativos, no se comparan automáticamente.
 - «Mejor oferta» (técnica) usa la regla de descuento de `RankingService.obtenerOfertasDestacadas`: si cambia una, cambia la otra.
 - La experiencia de usuarios es otra dimensión: sus filas e insignias no sustituyen ni se mezclan con las técnicas (la batería de la ficha y la batería según usuarios van en filas distintas), y el frontend no recalcula las cifras del resumen.
+- El panel de prioridades no tiene reglas propias: todo «Destaca» sale de una insignia. Un criterio nuevo de insignia debe registrar su evaluación (`otorgada`, `sin_diferencia` o `datos_insuficientes`) y, si corresponde, asignarse a una prioridad en `criterioPertenece`. Nunca sumar ni ponderar prioridades.
 - "Solo diferencias" en legacy compara textos tal como están registrados.
 - No inferir categoría desde el nombre del producto ni desde IDs fijos.
 - Next.js 16 tiene cambios incompatibles: antes de tocar páginas o layouts, leer la guía en

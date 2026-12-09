@@ -139,6 +139,45 @@ cuentan).
 |---|---|
 | Mejor experiencia de «aspecto» (p. ej. «Mejor experiencia de batería») | Por cada aspecto con menciones: todos los productos con 8 o más menciones, un único líder por proporción positiva y su límite de Wilson mayor que la proporción de cada uno de los demás. Si no, nota con los productos que no llegan a 8 o «Sin diferencia clara». La fuente aclara que es la opinión de los usuarios, no una medición técnica. |
 
+## Decide según tus prioridades (fase 6)
+
+Panel debajo de «En qué destaca cada producto» (`app/comparador/PanelPrioridades.tsx`,
+lógica pura en `data/decisionComparador.ts`). El comprador elige hasta **3** prioridades;
+se guardan en `localStorage` con la clave propia `tecreview:comparador:prioridades`
+(arreglo de ids). La selección de productos (`tecreview:comparador`) no cambia.
+
+No calcula datos nuevos: `generarInsignias` y `generarInsigniasExperiencia` devuelven,
+además de las insignias, `evaluaciones` (una por criterio, con `resultado`
+`otorgada` | `sin_diferencia` | `datos_insuficientes`, ganadores, fuente y dimensión), y el
+panel las cruza con las prioridades.
+
+| Prioridad | Criterios (id de evaluación) | Dimensión |
+|---|---|---|
+| Precio | `precio-referencia`, `precio-tiendas`, `mejor-oferta` | técnica |
+| Rendimiento | `aspecto:RENDIMIENTO` (no hay pruebas de rendimiento comparables) | experiencia |
+| Batería | `v3:battery.*` y `aspecto:BATERIA`, cada uno con su dimensión | ambas |
+| Construcción | `aspecto:CONSTRUCCION` | experiencia |
+| Experiencia general | `mejor-valorado` (no hay insignia nueva de «experiencia general») | experiencia |
+| Propias de la categoría | filas V3 con `orden_numerico`, salvo batería (peso, refresco, brillo, RAM, almacenamiento…) | técnica |
+
+Estado de cada celda (si una prioridad tiene varios criterios, gana el primero de esta lista):
+
+1. **Destaca**: el producto obtuvo la insignia de algún criterio. Se lista el criterio con su dimensión y su fuente.
+2. **No destaca**: otro producto obtuvo la insignia.
+3. **Empata**: todos tenían datos y nadie destacó.
+4. **Sin datos suficientes**: falta información para aplicar la regla (no significa que sea peor).
+5. **No aplica**: la prioridad depende de un aspecto que la categoría no tiene entre sus
+   etiquetas activas (`GET /api/categorias/{id}/etiquetas-experiencia`). Si esa consulta
+   falla, se muestra «Sin datos suficientes». Batería nunca es «No aplica» porque también
+   tiene parte técnica.
+
+El resumen dice «Destaca en N de M prioridades» por producto. **No hay puntuación total,
+ni pesos, ni ganador global.**
+
+Pruebas: `data/decisionComparador.test.ts`, evaluaciones en `comparador.test.ts` y
+`experienciaComparador.test.ts`, panel en `ComparadorCliente.test.tsx` y la E2E
+`e2e/simulada/comparador-prioridades.spec.ts`.
+
 ## Alcance y pruebas
 
 No cambia el modelo compartido del catálogo, el almacenamiento local, las APIs,

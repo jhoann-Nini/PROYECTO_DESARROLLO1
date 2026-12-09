@@ -23,12 +23,14 @@ vi.mock("@/services/api", async (importOriginal) => {
     obtenerMarcas: vi.fn(),
     obtenerResumenOfertas: vi.fn(),
     obtenerResumenExperiencia: vi.fn(),
+    obtenerEtiquetasExperienciaCategoria: vi.fn(),
   };
 });
 
 import {
   ApiError,
   obtenerCategorias,
+  obtenerEtiquetasExperienciaCategoria,
   obtenerMarcas,
   obtenerProductos,
   obtenerResumenExperiencia,
@@ -44,6 +46,7 @@ const mockCategorias = vi.mocked(obtenerCategorias);
 const mockMarcas = vi.mocked(obtenerMarcas);
 const mockResumen = vi.mocked(obtenerResumenOfertas);
 const mockExperiencia = vi.mocked(obtenerResumenExperiencia);
+const mockEtiquetasCategoria = vi.mocked(obtenerEtiquetasExperienciaCategoria);
 
 function resumenExperiencia(idProducto: number, cantidadResenas: number, promedio: number, puntuacionAjustada: number, limiteInferior: number) {
   return {
@@ -103,6 +106,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mockResumen.mockResolvedValue([]);
   mockExperiencia.mockResolvedValue([]);
+  mockEtiquetasCategoria.mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -742,6 +746,69 @@ describe("ComparadorCliente", () => {
     ).toBeNull();
   });
 
+  describe("Fase 6: decidir según prioridades", () => {
+    const CLAVE_PRIORIDADES = "tecreview:comparador:prioridades";
+
+    async function abrirPanel() {
+      configurarExito([crearProducto(1), crearProducto(2)]);
+      seleccionarEnStorage([1, 2]);
+      render(<ComparadorCliente />);
+      await screen.findByRole("region", { name: "En qué destaca cada producto" });
+      return screen.getByRole("region", { name: "Decide según tus prioridades" });
+    }
+
+    it("marca quién destaca en cada prioridad elegida y lo resume sin puntuación total", async () => {
+      const panel = await abrirPanel();
+      expect(within(panel).getByText("Elige al menos una prioridad para ver la comparación.")).toBeDefined();
+
+      fireEvent.click(within(panel).getByRole("button", { name: "Precio" }));
+
+      const tabla = await within(panel).findByRole("table", { name: "Comparación por prioridades" });
+      const fila = within(tabla).getByRole("row", { name: /^Precio/ });
+      const celdas = within(fila).getAllByRole("cell");
+      expect(celdas[0].textContent).toContain("Destaca");
+      expect(celdas[0].textContent).toContain("Menor precio de referencia (ficha técnica)");
+      expect(celdas[1].textContent).toContain("No destaca");
+      const resumen = within(panel).getByRole("list", { name: "Resumen por producto" });
+      expect(resumen.textContent).toContain("Producto 1: Destaca en 1 de 1 prioridad");
+      expect(resumen.textContent).toContain("Producto 2: Destaca en 0 de 1 prioridad");
+      expect(panel.textContent).not.toMatch(/puntos|puntuación total:/i);
+
+      // Se guarda en su propia clave; la selección de productos no cambia.
+      expect(JSON.parse(localStorage.getItem(CLAVE_PRIORIDADES)!)).toEqual(["precio"]);
+      expect(JSON.parse(localStorage.getItem(CLAVE_COMPARADOR)!)).toEqual([1, 2]);
+    });
+
+    it(`no deja elegir más de tres prioridades`, async () => {
+      const panel = await abrirPanel();
+      for (const nombre of ["Precio", "Batería", "Rendimiento"]) {
+        fireEvent.click(within(panel).getByRole("button", { name: nombre }));
+      }
+      expect(within(panel).getByRole("button", { name: "Construcción" }).hasAttribute("disabled")).toBe(true);
+      expect(within(panel).getByRole("status").textContent).toContain("Quita una para cambiarla");
+      fireEvent.click(within(panel).getByRole("button", { name: "Batería" }));
+      expect(within(panel).getByRole("button", { name: "Construcción" }).hasAttribute("disabled")).toBe(false);
+    });
+
+    it("recupera las prioridades guardadas y dice «No aplica» si la categoría no tiene ese aspecto", async () => {
+      localStorage.setItem(CLAVE_PRIORIDADES, JSON.stringify(["construccion", "experiencia_general", "desconocida"]));
+      mockEtiquetasCategoria.mockResolvedValue([
+        { idEtiqueta: 1, clave: "bateria_dura", nombre: "La batería dura", aspecto: "BATERIA", etiquetaAspecto: "Batería", polaridad: "POSITIVA", orden: 1 },
+      ]);
+      const panel = await abrirPanel();
+
+      expect(within(panel).getByRole("button", { name: "Construcción" }).getAttribute("aria-pressed")).toBe("true");
+      const tabla = within(panel).getByRole("table", { name: "Comparación por prioridades" });
+      await waitFor(() => {
+        const construccion = within(tabla).getByRole("row", { name: /^Construcción/ });
+        expect(within(construccion).getAllByRole("cell")[0].textContent).toBe("No aplica");
+      });
+      const general = within(tabla).getByRole("row", { name: /^Experiencia general/ });
+      expect(within(general).getAllByRole("cell")[0].textContent).toBe("Sin datos suficientes");
+      expect(mockEtiquetasCategoria).toHaveBeenCalledWith(1);
+    });
+  });
+
   describe("HA-03: Presentación no navegable de productos mock en ComparadorCliente", () => {
     it("renderiza un span no navegable (sin etiqueta <a>) en la cabecera cuando el producto tiene ID negativo", async () => {
       vi.spyOn(hookComparador, "useComparador").mockReturnValue({
@@ -792,4 +859,5 @@ describe("ComparadorCliente", () => {
       expect(within(region).getByText("Mock Reciente")).toBeDefined();
     });
   });
+
 });

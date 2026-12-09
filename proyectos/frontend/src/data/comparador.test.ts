@@ -655,3 +655,40 @@ describe("generarInsignias · Mejor oferta (fase 5)", () => {
     expect(mejorOferta(resultado)).toBeUndefined();
   });
 });
+
+describe("generarInsignias · evaluaciones para el panel de prioridades (fase 6)", () => {
+  it("registra cada criterio técnico con su resultado y ganadores", () => {
+    const resultado = generarInsignias([
+      crearVista({ idProducto: 1, precioCOP: 900_000, precioFormateado: "$ 900.000 COP" }),
+      crearVista({ idProducto: 2 }),
+    ], []);
+    const porId = Object.fromEntries(resultado.evaluaciones.map((e) => [e.id, e]));
+    expect(porId["precio-referencia"]).toMatchObject({ resultado: "otorgada", idsProductos: [1], dimension: "tecnica" });
+    expect(porId["precio-tiendas"].resultado).toBe("datos_insuficientes");
+    expect(porId["mas-tiendas"].resultado).toBe("datos_insuficientes");
+    expect(porId["mejor-oferta"].resultado).toBe("datos_insuficientes");
+  });
+
+  it("un empate de precio queda como «sin_diferencia»", () => {
+    const resultado = generarInsignias([crearVista({ idProducto: 1 }), crearVista({ idProducto: 2 })], []);
+    expect(resultado.evaluaciones.find((e) => e.id === "precio-referencia")?.resultado).toBe("sin_diferencia");
+  });
+
+  it("las filas V3 con orden numérico dan su evaluación aunque no haya insignia", () => {
+    const vistas = [crearVista({ idProducto: 1 }), crearVista({ idProducto: 2 })];
+    const filaBase = { etiqueta: "Peso", valores: ["180 g", "200 g"], difiere: true };
+    const resultado = generarInsignias(vistas, [
+      { ...filaBase, clave: "tecnica:v3:weight", destacados: [0], direccionRegla: "menor_es_mejor", ordenNumerico: { comparable: true } },
+      { ...filaBase, clave: "tecnica:v3:display.refresh_rate", etiqueta: "Refresco", ordenNumerico: { comparable: true } },
+      { ...filaBase, clave: "tecnica:v3:battery.capacity", etiqueta: "Batería", ordenNumerico: { comparable: false } },
+    ]);
+    const porId = Object.fromEntries(resultado.evaluaciones.map((e) => [e.id, e]));
+    expect(porId["v3:weight"]).toMatchObject({ resultado: "otorgada", idsProductos: [1] });
+    expect(porId["v3:display.refresh_rate"].resultado).toBe("sin_diferencia");
+    expect(porId["v3:battery.capacity"].resultado).toBe("datos_insuficientes");
+  });
+
+  it("sin dos productos de la misma categoría no hay evaluaciones", () => {
+    expect(generarInsignias([crearVista()], []).evaluaciones).toEqual([]);
+  });
+});

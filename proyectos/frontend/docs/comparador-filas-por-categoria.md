@@ -83,6 +83,7 @@ Cada insignia muestra el criterio, los productos, el dato y su fuente:
 | Menor precio de referencia | Todos tienen precio de referencia y no empatan todos. Si falta alguno, una nota lo indica y no se compara. |
 | Menor precio en tiendas | Al menos dos productos con ofertas; la fuente incluye la fecha del precio. |
 | Disponible en más tiendas | Disponibilidad confirmada para todos y no empatan todos. |
+| Mejor oferta (fase 5 del comparador con experiencia) | Todos con precio de referencia y disponibilidad confirmada. Descuento = (referencia − menor precio en tiendas) / referencia, solo si es mayor que 0 (misma regla que `RankingService.obtenerOfertasDestacadas`, dos decimales). Al menos dos productos con descuento y el primero supera al segundo por 2 puntos porcentuales o más (`DIFERENCIA_MIN_DESCUENTO_PUNTOS`). Si no, nota con el motivo. El dato es «15 % de descuento · precio en tiendas (referencia …)». |
 | Destaca en «atributo» | Fila V3 comparable con `orden_numerico` (mayor, menor u objetivo). Dentro de la tolerancia, los productos empatan. |
 
 - Las filas técnicas legacy no tienen regla declarada y no dan insignias.

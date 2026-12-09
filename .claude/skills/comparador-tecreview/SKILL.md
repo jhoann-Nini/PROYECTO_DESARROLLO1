@@ -64,6 +64,7 @@ Reglas de la fila V3: [references/reglas-comparacion.md](references/reglas-compa
 - Comparación numérica solo con `magnitud` escalar en la unidad exacta de la regla; ante
   unidades o tolerancias inválidas, fallar cerrado (no comparar).
 - Benchmarks V3: informativos, no se comparan automáticamente.
+- «Mejor oferta» (técnica) usa la regla de descuento de `RankingService.obtenerOfertasDestacadas`: si cambia una, cambia la otra.
 - La experiencia de usuarios es otra dimensión: sus filas e insignias no sustituyen ni se mezclan con las técnicas (la batería de la ficha y la batería según usuarios van en filas distintas), y el frontend no recalcula las cifras del resumen.
 - "Solo diferencias" en legacy compara textos tal como están registrados.
 - No inferir categoría desde el nombre del producto ni desde IDs fijos.

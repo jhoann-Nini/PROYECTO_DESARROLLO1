@@ -484,6 +484,23 @@ function formatearFechaCorta(valor: string | null | undefined): string | null {
  * Productos con el menor (o mayor) valor, si no empatan todos.
  * Devuelve null cuando todos comparten el mejor valor.
  */
+/** Fase 5: «Mejor oferta» exige que el primero supere al segundo por esta diferencia (D3). */
+export const DIFERENCIA_MIN_DESCUENTO_PUNTOS = 2;
+
+const formatoPuntos = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
+
+/**
+ * Descuento en tiendas sobre el precio de referencia, en puntos porcentuales
+ * con dos decimales: la misma regla que RankingService.obtenerOfertasDestacadas
+ * (solo si el menor precio en tiendas es menor que la referencia). Null si no hay.
+ */
+export function descuentoSobreReferencia(producto: ProductoViewModel): number | null {
+  if (!tieneOfertas(producto) || producto.precioCOP <= 0) return null;
+  const precio = producto.precioDesdeCOP!;
+  if (precio >= producto.precioCOP) return null;
+  return Math.round(((producto.precioCOP - precio) * 10_000) / producto.precioCOP) / 100;
+}
+
 function mejores(
   productos: ProductoViewModel[],
   valor: (producto: ProductoViewModel) => number,
@@ -561,6 +578,28 @@ export function generarInsignias(
     if (elegidos && (elegidos[0].numeroTiendas ?? 0) > 0) {
       insignias.push(insignia("Disponible en más tiendas", elegidos, textoTiendas(elegidos[0].numeroTiendas ?? 0),
         "Ofertas disponibles registradas en TecReview"));
+    }
+
+    // Fase 5: mejor oferta (todos con precio de referencia y disponibilidad confirmada).
+    if (sinPrecio.length === 0) {
+      const conDescuento = productos
+        .map((producto) => ({ producto, descuento: descuentoSobreReferencia(producto) }))
+        .filter((item): item is { producto: ProductoViewModel; descuento: number } => item.descuento !== null)
+        .sort((a, b) => b.descuento - a.descuento);
+      if (conDescuento.length < 2) {
+        notas.push("«Mejor oferta» requiere ofertas con descuento sobre el precio de referencia en al menos dos productos.");
+      } else if (conDescuento[0].descuento - conDescuento[1].descuento >= DIFERENCIA_MIN_DESCUENTO_PUNTOS - 1e-9) {
+        const { producto, descuento } = conDescuento[0];
+        const fecha = formatearFechaCorta(producto.fechaPrecioTiendas);
+        insignias.push(insignia(
+          "Mejor oferta",
+          [producto],
+          `${formatoPuntos.format(descuento)} % de descuento · ${formatearCOP(producto.precioDesdeCOP!)} (referencia ${producto.precioFormateado})`,
+          `Menor precio en tiendas frente al precio de referencia del catálogo${fecha ? ` · actualizado el ${fecha}` : ""}`,
+        ));
+      } else {
+        notas.push(`Mejor oferta: sin diferencia clara (el mayor descuento no supera al siguiente por ${DIFERENCIA_MIN_DESCUENTO_PUNTOS} puntos porcentuales).`);
+      }
     }
   }
 

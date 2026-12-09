@@ -85,6 +85,11 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   @Query("SELECT r FROM Resena r JOIN FETCH r.usuario WHERE r.idResena = :idResena")
   Optional<Resena> findByIdForModeration(@Param("idResena") Long idResena);
 
+  // Fase 3: serializa los cambios de etiquetas de una misma reseña.
+  @Lock(LockModeType.PESSIMISTIC_WRITE)
+  @Query("SELECT r FROM Resena r WHERE r.idResena = :idResena")
+  Optional<Resena> findByIdForUpdate(@Param("idResena") Long idResena);
+
   // Caso 6, señal de spam: comentarios de las otras reseñas activas del autor.
   @Query("SELECT r.comentario FROM Resena r WHERE r.usuario.idUsuario = :idUsuario " +
     "AND r.estado = true AND r.idResena <> :idResenaExcluida")

@@ -697,6 +697,41 @@ describe("api.ts - Cliente API del frontend", () => {
     });
   });
 
+  describe("editarResena con etiquetas (fase 3)", () => {
+    async function preparar() {
+      const api = await loadApi(DEFAULT_API_URL);
+      mockGetSession.mockResolvedValue({
+        data: { session: { access_token: "token-usuario-valido" } },
+        error: null,
+      });
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ idResena: 9, etiquetas: [] }),
+      } as unknown as Response);
+      return api;
+    }
+
+    it("sin el argumento de etiquetas no envía el campo (no cambian)", async () => {
+      const { editarResena } = await preparar();
+      await editarResena(9, " Texto ", 4);
+      expect(JSON.parse(fetchMock.mock.calls[0][1]?.body as string)).toEqual({
+        comentario: "Texto",
+        puntuacion: 4,
+      });
+    });
+
+    it("con una lista, incluso vacía, la envía para reemplazar el conjunto", async () => {
+      const { editarResena } = await preparar();
+      await editarResena(9, "Texto", 4, []);
+      expect(JSON.parse(fetchMock.mock.calls[0][1]?.body as string)).toEqual({
+        comentario: "Texto",
+        puntuacion: 4,
+        etiquetas: [],
+      });
+    });
+  });
+
   describe("Servicios CRUD de Productos (Fase 3.1)", () => {
     it("obtenerProductoPorId debe consultar GET /api/productos/{id}", async () => {
       const { obtenerProductoPorId } = await loadApi(DEFAULT_API_URL);

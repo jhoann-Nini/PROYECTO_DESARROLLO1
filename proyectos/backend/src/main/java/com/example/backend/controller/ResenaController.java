@@ -66,7 +66,8 @@ public class ResenaController {
         ResenaRequest requestEfectivo = new ResenaRequest(
                 idProducto,
                 request.comentario(),
-                request.puntuacion()
+                request.puntuacion(),
+                request.etiquetas()
         );
         return resenaService.crearOActualizar(requestEfectivo, jwt);
     }

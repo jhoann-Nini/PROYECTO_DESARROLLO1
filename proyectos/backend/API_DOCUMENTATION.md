@@ -109,6 +109,7 @@ Este archivo describe en detalle solo `CategoriaController`. La referencia compl
 | Caso 6 | `AdministracionTerminosController` | `/api/admin/terminos-moderacion/**` | `docs/api.md` §33.7 |
 | Comparador, fase 1 | `ExperienciaProductoController` | `/api/productos/resumen-experiencia` (y nuevo criterio de `/rankings/mejor-valorados`) | `docs/api.md` §35 |
 | Comparador, fase 2 | `AdministracionEtiquetasExperienciaController`, `EtiquetasCategoriaController` | `/api/admin/etiquetas-experiencia/**`, `/api/categorias/{id}/etiquetas-experiencia` | `docs/api.md` §36 (migración 039) |
+| Comparador, fase 3 | `ResenaController` (campo `etiquetas`), `ResenaEtiquetasService` | `POST /api/resenas`, `PUT /api/resenas/{id}` | `docs/api.md` §14.2, §14.3 y §36.3 |
 
 Con `spring.jpa.hibernate.ddl-auto=validate`, el backend no arranca si la base no tiene aplicadas las migraciones que usan sus entidades: como mínimo, hasta `027_terminos_moderacion.sql` (la 025 solo crea un índice y es opcional). Desde la fase 2 del comparador, el backend con `EtiquetaExperiencia` y `ResenaEtiqueta` necesita además `039_etiquetas_experiencia.sql`: aplicarla antes de desplegarlo. La `023_revocar_privilegios_api_publica.sql` no cambia la estructura y se puede aplicar en cualquier momento. Estado completo de la auditoría: `proyectos/docs/auditoria-cierre.md`.
 

@@ -659,6 +659,7 @@ export default function DetalleProductoCliente({
 
           <OpinionesProducto
             idProducto={producto.idProducto}
+            idCategoria={producto.idCategoria}
             nombreProducto={producto.nombre}
             usuario={usuario}
             resenas={resenas}

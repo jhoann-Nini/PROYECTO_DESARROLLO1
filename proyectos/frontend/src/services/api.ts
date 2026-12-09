@@ -47,6 +47,8 @@ import type { RolAdmin, UsuarioAdmin,
   CrearEtiquetaExperienciaRequest,
   EtiquetaExperienciaAdmin,
   EtiquetaExperienciaPublica,
+  AspectoExperiencia,
+  PolaridadEtiqueta,
 } from "@/types/administracion";
 import type {
   AccionAlAceptarReporte,
@@ -348,6 +350,20 @@ export interface ResenaResponse {
   estado: boolean;
   /** PENDIENTE si el filtro automático la retuvo; ausente en registros antiguos. */
   estadoModeracion?: EstadoModeracionResena | null;
+  /** Fase 3: etiquetas de experiencia que marcó el autor; ausente en respuestas antiguas. */
+  etiquetas?: EtiquetaResena[];
+}
+
+/**
+ * Etiqueta de experiencia marcada en una reseña (fase 3). Puede estar ya
+ * desactivada: se muestra igual, porque es lo que dijo el autor.
+ */
+export interface EtiquetaResena {
+  clave: string;
+  nombre: string;
+  aspecto: AspectoExperiencia;
+  etiquetaAspecto: string;
+  polaridad: PolaridadEtiqueta;
 }
 
 /**
@@ -358,6 +374,11 @@ export interface CrearResenaRequest {
   comentario: string;
   /** Obligatoria: el backend responde 400 si falta (fase 0). */
   puntuacion: number;
+  /**
+   * Fase 3: claves de etiquetas de experiencia (máximo 5, una por aspecto).
+   * Si se omite, una reseña que ya existía conserva sus etiquetas.
+   */
+  etiquetas?: string[];
 }
 
 /**
@@ -399,18 +420,24 @@ export async function crearResena(request: CrearResenaRequest): Promise<ResenaRe
  * @param idResena Identificador de la reseña a modificar.
  * @param comentario Contenido actualizado de la opinión (obligatorio, máx 1000 caracteres).
  * @param puntuacion Calificación opcional de 1 a 5 estrellas.
+ * @param etiquetas Fase 3: claves que reemplazan las etiquetas de la reseña
+ *   (una lista vacía las quita). Sin este argumento no cambian.
  * @returns La reseña actualizada en el backend.
  */
 export async function editarResena(
   idResena: number,
   comentario: string,
   puntuacion?: number | null,
+  etiquetas?: string[],
 ): Promise<ResenaResponse> {
-  const payload: { comentario: string; puntuacion?: number } = {
+  const payload: { comentario: string; puntuacion?: number; etiquetas?: string[] } = {
     comentario: comentario.trim(),
   };
   if (puntuacion !== undefined && puntuacion !== null) {
     payload.puntuacion = puntuacion;
+  }
+  if (etiquetas !== undefined) {
+    payload.etiquetas = etiquetas;
   }
   return apiFetchAutenticado<ResenaResponse>(`/api/resenas/${idResena}`, {
     method: "PUT",

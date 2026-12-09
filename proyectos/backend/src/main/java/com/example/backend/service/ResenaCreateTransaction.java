@@ -32,6 +32,7 @@ public class ResenaCreateTransaction {
   private final ResenaModerationService resenaModerationService;
   private final ReincidenciaService reincidenciaService;
   private final RegistroDecisionModeracionService registroDecisionModeracionService;
+  private final ResenaEtiquetasService resenaEtiquetasService;
 
   public ResenaCreateTransaction(
     ResenaRepository resenaRepository,
@@ -40,8 +41,10 @@ public class ResenaCreateTransaction {
     UsuarioRepository usuarioRepository,
     ResenaModerationService resenaModerationService,
     ReincidenciaService reincidenciaService,
-    RegistroDecisionModeracionService registroDecisionModeracionService) {
+    RegistroDecisionModeracionService registroDecisionModeracionService,
+    ResenaEtiquetasService resenaEtiquetasService) {
     this.reincidenciaService = reincidenciaService;
+    this.resenaEtiquetasService = resenaEtiquetasService;
 
     this.resenaRepository = resenaRepository;
     this.productoRepository = productoRepository;
@@ -87,6 +90,10 @@ public class ResenaCreateTransaction {
         usuario.getIdUsuario(),
         producto.getIdProducto()
       );
+
+    // Fase 3: las etiquetas se validan antes de tocar la reseña (null = sin cambios).
+    ResenaEtiquetasService.EtiquetasValidadas etiquetas = resenaEtiquetasService.preparar(
+      producto, existenteOpt.map(Resena::getIdResena).orElse(null), request.etiquetas());
 
     Resena resena;
     DecisionModeracionResena decision;
@@ -161,6 +168,7 @@ public class ResenaCreateTransaction {
     // Guardar y forzar flush para detectar posibles conflictos de unicidad.
     Resena guardada = resenaRepository.saveAndFlush(resena);
     registroDecisionModeracionService.registrar(guardada, decision);
+    resenaEtiquetasService.aplicar(guardada, etiquetas);
 
     return new ResenaResponse(
       guardada.getIdResena(),
@@ -172,7 +180,8 @@ public class ResenaCreateTransaction {
       guardada.getPuntuacion(),
       guardada.getFechaCreacion(),
       guardada.getEstado(),
-      guardada.getEstadoModeracion()
+      guardada.getEstadoModeracion(),
+      resenaEtiquetasService.deResena(guardada.getIdResena())
     );
   }
 }

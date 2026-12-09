@@ -38,6 +38,11 @@ export interface FilaComparacion {
   destacados?: number[];
   /** Dirección de la regla V3 de la que salen los destacados. */
   direccionRegla?: "mayor_es_mejor" | "menor_es_mejor" | "objetivo";
+  /**
+   * Fase 6: la fila V3 tiene una regla de orden numérico habilitada; indica si
+   * se pudo comparar (todos con magnitud en la unidad de la regla).
+   */
+  ordenNumerico?: { comparable: boolean };
 }
 
 /** Un criterio en el que destacan uno o varios productos, con su dato y su fuente. */
@@ -51,11 +56,29 @@ export interface InsigniaComparacion {
   dimension: "tecnica" | "experiencia";
 }
 
+/**
+ * Fase 6: cómo terminó la evaluación de un criterio, para el panel de
+ * prioridades. «otorgada»: hay insignia (los ganadores en `idsProductos`);
+ * «sin_diferencia»: todos tienen datos, pero nadie destaca; «datos_insuficientes»:
+ * a algún producto le faltan datos para aplicar la regla.
+ */
+export interface EvaluacionCriterio {
+  /** Id estable: precio-referencia, precio-tiendas, mas-tiendas, mejor-oferta, v3:<clave>, mejor-valorado, mas-opiniones, aspecto:<ASPECTO>. */
+  id: string;
+  criterio: string;
+  resultado: "otorgada" | "sin_diferencia" | "datos_insuficientes";
+  idsProductos: number[];
+  fuente: string;
+  dimension: "tecnica" | "experiencia";
+}
+
 /** Fase 4 (H-10): reemplaza al «ganador»; nunca hay un ganador global. */
 export interface ResultadoInsignias {
   insignias: InsigniaComparacion[];
   notas: string[];
   mensaje: string;
+  /** Fase 6: una entrada por criterio evaluado (vacía si no se pudo comparar). */
+  evaluaciones: EvaluacionCriterio[];
 }
 
 export interface ResultadoAgregarComparador {
@@ -389,6 +412,9 @@ function construirFilasV3(productos: ProductoViewModel[], variantes: Record<numb
       resultado.destacados = destacados;
       resultado.direccionRegla = rule.direccion;
     }
+    if (rule.habilitada && rule.modo === "orden_numerico") {
+      resultado.ordenNumerico = { comparable };
+    }
     return resultado;
   });
 }
@@ -537,47 +563,78 @@ export function generarInsignias(
   filas: FilaComparacion[],
 ): ResultadoInsignias {
   if (productos.length < 2) {
-    return { insignias: [], notas: [], mensaje: "Agrega al menos dos productos para ver en qué destaca cada uno." };
+    return { insignias: [], notas: [], mensaje: "Agrega al menos dos productos para ver en qué destaca cada uno.", evaluaciones: [] };
   }
   if (new Set(productos.map((producto) => producto.categoria)).size !== 1) {
-    return { insignias: [], notas: [], mensaje: "Las insignias requieren productos de la misma categoría." };
+    return { insignias: [], notas: [], mensaje: "Las insignias requieren productos de la misma categoría.", evaluaciones: [] };
   }
 
   const insignias: InsigniaComparacion[] = [];
   const notas: string[] = [];
+  const evaluaciones: EvaluacionCriterio[] = [];
+  const evaluar = (
+    id: string,
+    criterio: string,
+    fuente: string,
+    resultado: EvaluacionCriterio["resultado"],
+    ganadores: ProductoViewModel[] = [],
+  ) => evaluaciones.push({
+    id, criterio, fuente, resultado, idsProductos: ganadores.map((p) => p.idProducto), dimension: "tecnica",
+  });
+  const otorgar = (id: string, nueva: InsigniaComparacion, ganadores: ProductoViewModel[]) => {
+    insignias.push(nueva);
+    evaluar(id, nueva.criterio, nueva.fuente, "otorgada", ganadores);
+  };
+  const FUENTE_REFERENCIA = "Precio de referencia del catálogo de TecReview";
+  const FUENTE_TIENDAS = "Ofertas registradas en tiendas";
+  const FUENTE_MAS_TIENDAS = "Ofertas disponibles registradas en TecReview";
+  const FUENTE_OFERTA = "Menor precio en tiendas frente al precio de referencia del catálogo";
 
   // Precio de referencia.
   const sinPrecio = productos.filter((producto) => producto.precioCOP <= 0);
   if (sinPrecio.length > 0) {
     notas.push(`Sin precio de referencia registrado: ${sinPrecio.map((p) => p.nombre).join(", ")}.`);
+    evaluar("precio-referencia", "Menor precio de referencia", FUENTE_REFERENCIA, "datos_insuficientes");
   } else {
     const elegidos = mejores(productos, (producto) => producto.precioCOP, "menor");
     if (elegidos) {
-      insignias.push(insignia("Menor precio de referencia", elegidos, elegidos[0].precioFormateado,
-        "Precio de referencia del catálogo de TecReview"));
+      otorgar("precio-referencia", insignia("Menor precio de referencia", elegidos, elegidos[0].precioFormateado,
+        FUENTE_REFERENCIA), elegidos);
+    } else {
+      evaluar("precio-referencia", "Menor precio de referencia", FUENTE_REFERENCIA, "sin_diferencia");
     }
   }
 
   // Tiendas: solo con la disponibilidad confirmada por el backend.
   if (productos.some((producto) => !producto.disponibilidadConsultada)) {
     notas.push("La disponibilidad en tiendas no se pudo confirmar; no se comparan tiendas.");
+    evaluar("precio-tiendas", "Menor precio en tiendas", FUENTE_TIENDAS, "datos_insuficientes");
+    evaluar("mas-tiendas", "Disponible en más tiendas", FUENTE_MAS_TIENDAS, "datos_insuficientes");
+    evaluar("mejor-oferta", "Mejor oferta", FUENTE_OFERTA, "datos_insuficientes");
   } else {
     const conOfertas = productos.filter(tieneOfertas);
     if (conOfertas.length >= 2) {
       const elegidos = mejores(conOfertas, (producto) => producto.precioDesdeCOP!, "menor");
       if (elegidos) {
         const fecha = formatearFechaCorta(elegidos[0].fechaPrecioTiendas);
-        insignias.push(insignia("Menor precio en tiendas", elegidos, formatearCOP(elegidos[0].precioDesdeCOP!),
-          `Ofertas registradas en tiendas${fecha ? ` · actualizado el ${fecha}` : ""}`));
+        otorgar("precio-tiendas", insignia("Menor precio en tiendas", elegidos, formatearCOP(elegidos[0].precioDesdeCOP!),
+          `${FUENTE_TIENDAS}${fecha ? ` · actualizado el ${fecha}` : ""}`), elegidos);
+      } else {
+        evaluar("precio-tiendas", "Menor precio en tiendas", FUENTE_TIENDAS, "sin_diferencia");
       }
+    } else {
+      evaluar("precio-tiendas", "Menor precio en tiendas", FUENTE_TIENDAS, "datos_insuficientes");
     }
     if (conOfertas.length < productos.length && conOfertas.length > 0) {
       notas.push(`Sin ofertas disponibles registradas: ${productos.filter((p) => !tieneOfertas(p)).map((p) => p.nombre).join(", ")}.`);
     }
     const elegidos = mejores(productos, (producto) => producto.numeroTiendas ?? 0, "mayor");
     if (elegidos && (elegidos[0].numeroTiendas ?? 0) > 0) {
-      insignias.push(insignia("Disponible en más tiendas", elegidos, textoTiendas(elegidos[0].numeroTiendas ?? 0),
-        "Ofertas disponibles registradas en TecReview"));
+      otorgar("mas-tiendas", insignia("Disponible en más tiendas", elegidos, textoTiendas(elegidos[0].numeroTiendas ?? 0),
+        FUENTE_MAS_TIENDAS), elegidos);
+    } else {
+      evaluar("mas-tiendas", "Disponible en más tiendas", FUENTE_MAS_TIENDAS,
+        productos.every((p) => (p.numeroTiendas ?? 0) === 0) ? "datos_insuficientes" : "sin_diferencia");
     }
 
     // Fase 5: mejor oferta (todos con precio de referencia y disponibilidad confirmada).
@@ -588,29 +645,41 @@ export function generarInsignias(
         .sort((a, b) => b.descuento - a.descuento);
       if (conDescuento.length < 2) {
         notas.push("«Mejor oferta» requiere ofertas con descuento sobre el precio de referencia en al menos dos productos.");
+        evaluar("mejor-oferta", "Mejor oferta", FUENTE_OFERTA, "datos_insuficientes");
       } else if (conDescuento[0].descuento - conDescuento[1].descuento >= DIFERENCIA_MIN_DESCUENTO_PUNTOS - 1e-9) {
         const { producto, descuento } = conDescuento[0];
         const fecha = formatearFechaCorta(producto.fechaPrecioTiendas);
-        insignias.push(insignia(
+        otorgar("mejor-oferta", insignia(
           "Mejor oferta",
           [producto],
           `${formatoPuntos.format(descuento)} % de descuento · ${formatearCOP(producto.precioDesdeCOP!)} (referencia ${producto.precioFormateado})`,
-          `Menor precio en tiendas frente al precio de referencia del catálogo${fecha ? ` · actualizado el ${fecha}` : ""}`,
-        ));
+          `${FUENTE_OFERTA}${fecha ? ` · actualizado el ${fecha}` : ""}`,
+        ), [producto]);
       } else {
         notas.push(`Mejor oferta: sin diferencia clara (el mayor descuento no supera al siguiente por ${DIFERENCIA_MIN_DESCUENTO_PUNTOS} puntos porcentuales).`);
+        evaluar("mejor-oferta", "Mejor oferta", FUENTE_OFERTA, "sin_diferencia");
       }
+    } else {
+      evaluar("mejor-oferta", "Mejor oferta", FUENTE_OFERTA, "datos_insuficientes");
     }
   }
 
   // Filas V3 comparables con orden numérico.
   for (const filaV3 of filas) {
-    if (!filaV3.destacados || !filaV3.direccionRegla) continue;
+    const idV3 = `v3:${decodeURIComponent(filaV3.clave.replace(/^tecnica:v3:/, ""))}`;
+    if (!filaV3.destacados || !filaV3.direccionRegla) {
+      // Fase 6: filas V3 con orden numérico que no dieron insignia.
+      if (filaV3.ordenNumerico && filaV3.clave.startsWith("tecnica:v3:")) {
+        evaluar(idV3, `Destaca en «${filaV3.etiqueta}»`, "Ficha técnica V3",
+          filaV3.ordenNumerico.comparable ? "sin_diferencia" : "datos_insuficientes");
+      }
+      continue;
+    }
     const elegidos = filaV3.destacados.map((indice) => productos[indice]).filter(Boolean);
     if (elegidos.length === 0) continue;
     const dato = filaV3.destacados.map((indice) => filaV3.valores[indice]).filter(Boolean).join(" · ");
-    insignias.push(insignia(`Destaca en «${filaV3.etiqueta}»`, elegidos, dato,
-      `Ficha técnica V3 · ${TEXTO_DIRECCION[filaV3.direccionRegla]}`));
+    otorgar(idV3, insignia(`Destaca en «${filaV3.etiqueta}»`, elegidos, dato,
+      `Ficha técnica V3 · ${TEXTO_DIRECCION[filaV3.direccionRegla]}`), elegidos);
   }
 
   // Cantidad de datos: solo informativa.
@@ -626,5 +695,6 @@ export function generarInsignias(
     mensaje: insignias.length > 0
       ? "Cada insignia indica un criterio, su dato y su fuente. No hay un ganador global."
       : "Con los datos disponibles, ningún producto destaca en un criterio comparable. Revisa la tabla.",
+    evaluaciones,
   };
 }

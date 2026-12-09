@@ -254,3 +254,25 @@ describe("fase 4 · experiencia por aspecto", () => {
     expect(filas.find((f) => f.clave === "experiencia:aspecto:BATERIA")?.difiere).toBe(false);
   });
 });
+
+describe("generarInsigniasExperiencia · evaluaciones (fase 6)", () => {
+  it("registra «mejor-valorado», «mas-opiniones» y cada aspecto", () => {
+    const conBateria = (id: number, positivas: number, menciones: number, li: number): ResumenExperienciaProducto => ({
+      ...resumen(id, 12, 4, 3.9, 3.5),
+      aspectos: [{ aspecto: "BATERIA", etiquetaAspecto: "Batería", positivas, negativas: menciones - positivas, menciones, proporcionPositiva: positivas / menciones, limiteInferior: li }],
+    });
+    const { evaluaciones } = generarInsigniasExperiencia([A, B], [conBateria(1, 45, 50, 0.8085), conBateria(2, 4, 8, 0.2)]);
+    const porId = Object.fromEntries(evaluaciones.map((e) => [e.id, e]));
+    expect(porId["mejor-valorado"].resultado).toBe("sin_diferencia");
+    expect(porId["mas-opiniones"].resultado).toBe("sin_diferencia");
+    expect(porId["aspecto:BATERIA"]).toMatchObject({ resultado: "otorgada", idsProductos: [1], dimension: "experiencia" });
+  });
+
+  it("con pocas opiniones los criterios quedan como datos insuficientes", () => {
+    const { evaluaciones } = generarInsigniasExperiencia([A, B], [resumen(1, 3, 5, 3.6, 3)]);
+    expect(evaluaciones.map((e) => [e.id, e.resultado])).toEqual([
+      ["mejor-valorado", "datos_insuficientes"],
+      ["mas-opiniones", "datos_insuficientes"],
+    ]);
+  });
+});

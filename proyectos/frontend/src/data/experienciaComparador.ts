@@ -3,6 +3,7 @@ import type { AspectoExperiencia } from "@/types/administracion";
 import type { ProductoViewModel } from "./productoViewModel";
 import {
   crearFilaComparacion,
+  type EvaluacionCriterio,
   type FilaComparacion,
   type InsigniaComparacion,
   type ResultadoInsignias,
@@ -168,13 +169,14 @@ export function generarInsigniasExperiencia(
   resumenes: ResumenExperienciaProducto[] | null,
 ): ResultadoInsignias {
   if (productos.length < 2) {
-    return { insignias: [], notas: [], mensaje: "Agrega al menos dos productos para comparar la experiencia de usuarios." };
+    return { insignias: [], notas: [], mensaje: "Agrega al menos dos productos para comparar la experiencia de usuarios.", evaluaciones: [] };
   }
   if (new Set(productos.map((producto) => producto.categoria)).size !== 1) {
     return {
       insignias: [],
       notas: [],
       mensaje: "La experiencia de usuarios solo se compara entre productos de la misma categoría.",
+      evaluaciones: [],
     };
   }
   if (resumenes === null) {
@@ -182,6 +184,7 @@ export function generarInsigniasExperiencia(
       insignias: [],
       notas: ["No se pudo consultar la experiencia de usuarios. Inténtalo más tarde."],
       mensaje: "Sin datos de experiencia de usuarios por ahora.",
+      evaluaciones: [],
     };
   }
 
@@ -190,12 +193,27 @@ export function generarInsigniasExperiencia(
   const cantidad = (resumen?: ResumenExperienciaProducto) => resumen?.cantidadResenas ?? 0;
   const insignias: InsigniaComparacion[] = [];
   const notas: string[] = [];
+  // Fase 6: resultado de cada criterio para el panel de prioridades.
+  const evaluaciones: EvaluacionCriterio[] = [];
+  const evaluar = (
+    id: string,
+    criterio: string,
+    fuente: string,
+    resultado: EvaluacionCriterio["resultado"],
+    ganador?: ProductoViewModel,
+  ) => evaluaciones.push({
+    id, criterio, fuente, resultado, idsProductos: ganador ? [ganador.idProducto] : [], dimension: "experiencia",
+  });
+  const FUENTE_VALORADO = "Reseñas válidas de TecReview; calificación ajustada por cantidad de opiniones (90 % de confianza).";
+  const FUENTE_OPINIONES = "Reseñas válidas de TecReview. Cuenta opiniones: no indica satisfacción.";
+  const FUENTE_ASPECTO = "Etiquetas de las reseñas válidas de TecReview; proporción de menciones positivas con 90 % de confianza (Wilson). Es la opinión de los usuarios, no una medición técnica.";
 
   // Mejor valorado por los usuarios
   const insuficientes = datos.filter(({ resumen }) => cantidad(resumen) < MIN_OPINIONES_INSIGNIA);
   if (insuficientes.length > 0) {
     notas.push(`«Mejor valorado por los usuarios» requiere ${MIN_OPINIONES_INSIGNIA} opiniones válidas en cada producto: ${
       insuficientes.map(({ producto, resumen }) => `${producto.nombre} (${cantidad(resumen)})`).join(", ")}.`);
+    evaluar("mejor-valorado", "Mejor valorado por los usuarios", FUENTE_VALORADO, "datos_insuficientes");
   } else {
     const ordenados = [...datos].sort((a, b) => b.resumen!.puntuacionAjustada - a.resumen!.puntuacionAjustada);
     const [lider, ...resto] = ordenados;
@@ -206,10 +224,12 @@ export function generarInsigniasExperiencia(
         "Mejor valorado por los usuarios",
         lider.producto,
         `${textoCalificacion(lider.resumen!.promedio)} · ${textoOpiniones(lider.resumen!.cantidadResenas)}`,
-        "Reseñas válidas de TecReview; calificación ajustada por cantidad de opiniones (90 % de confianza).",
+        FUENTE_VALORADO,
       ));
+      evaluar("mejor-valorado", "Mejor valorado por los usuarios", FUENTE_VALORADO, "otorgada", lider.producto);
     } else {
       notas.push("Calificación de usuarios: Sin diferencia clara entre los productos con las opiniones disponibles.");
+      evaluar("mejor-valorado", "Mejor valorado por los usuarios", FUENTE_VALORADO, "sin_diferencia");
     }
   }
 
@@ -226,8 +246,12 @@ export function generarInsigniasExperiencia(
       "Más opiniones válidas",
       porCantidad[0].producto,
       textoOpiniones(primero),
-      "Reseñas válidas de TecReview. Cuenta opiniones: no indica satisfacción.",
+      FUENTE_OPINIONES,
     ));
+    evaluar("mas-opiniones", "Más opiniones válidas", FUENTE_OPINIONES, "otorgada", porCantidad[0].producto);
+  } else {
+    evaluar("mas-opiniones", "Más opiniones válidas", FUENTE_OPINIONES,
+      primero < MIN_OPINIONES_INSIGNIA ? "datos_insuficientes" : "sin_diferencia");
   }
 
   // Fase 4: «Mejor experiencia de <aspecto>», separada de las filas técnicas.
@@ -239,6 +263,7 @@ export function generarInsigniasExperiencia(
     if (pocas.length > 0) {
       notas.push(`«${criterio}» requiere ${MIN_MENCIONES_ASPECTO} menciones en cada producto: ${
         pocas.map(({ producto, dato }) => `${producto.nombre} (${menciones(dato)})`).join(", ")}.`);
+      evaluar(`aspecto:${aspecto}`, criterio, FUENTE_ASPECTO, "datos_insuficientes");
       continue;
     }
     const ordenados = [...porProducto].sort((a, b) => b.dato!.proporcionPositiva - a.dato!.proporcionPositiva);
@@ -250,10 +275,12 @@ export function generarInsigniasExperiencia(
         criterio,
         lider.producto,
         textoAspecto(lider.dato!),
-        "Etiquetas de las reseñas válidas de TecReview; proporción de menciones positivas con 90 % de confianza (Wilson). Es la opinión de los usuarios, no una medición técnica.",
+        FUENTE_ASPECTO,
       ));
+      evaluar(`aspecto:${aspecto}`, criterio, FUENTE_ASPECTO, "otorgada", lider.producto);
     } else {
       notas.push(`${etiquetaAspecto} según usuarios: Sin diferencia clara entre los productos con las menciones disponibles.`);
+      evaluar(`aspecto:${aspecto}`, criterio, FUENTE_ASPECTO, "sin_diferencia");
     }
   }
 
@@ -263,5 +290,6 @@ export function generarInsigniasExperiencia(
     mensaje: insignias.length > 0
       ? "Insignias basadas en las reseñas válidas de la comunidad. No hay un ganador global."
       : "Con las opiniones disponibles, ningún producto destaca por la experiencia de usuarios (faltan opiniones suficientes o no hay diferencia clara).",
+    evaluaciones,
   };
 }

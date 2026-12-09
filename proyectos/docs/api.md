@@ -2169,8 +2169,11 @@ Marca todas; devuelve `{ marcadas }`.
   [{ "idProducto": 3, "cantidadResenas": 3, "promedio": 4.67,
      "puntuacionAjustada": 3.625, "limiteInferior": 3.0232,
      "distribucion": [0, 0, 0, 1, 2],
-     "fechaUltimaResena": "2026-11-05T10:00:00", "versionFormula": "dirichlet-v1" }]
+     "fechaUltimaResena": "2026-11-05T10:00:00", "versionFormula": "dirichlet-v1",
+     "aspectos": [{ "aspecto": "BATERIA", "etiquetaAspecto": "Batería", "positivas": 8,
+                    "negativas": 2, "menciones": 10, "proporcionPositiva": 0.8, "limiteInferior": 0.5408 }] }]
   ```
+  - `aspectos` (fase 4): por cada aspecto con menciones, cuántas reseñas válidas marcaron la etiqueta positiva y la negativa (una reseña no puede marcar las dos), `proporcionPositiva` = positivas / menciones y `limiteInferior` = límite inferior de Wilson al 90 % (z = 1,645), ambos con cuatro decimales. Mismo predicado de reseña válida que el resto del resumen; **las etiquetas desactivadas no cuentan** (D10) y vuelven a contar si se reactivaran. Orden: el de `AspectoExperiencia`. Lista vacía si el producto no tiene etiquetas.
   - `distribucion`: reseñas con 1, 2, 3, 4 y 5 estrellas, en ese orden.
   - `promedio`: media sin ajustar (dos decimales).
   - `puntuacionAjustada` (S) y `limiteInferior` (LI): media bayesiana con previa de Dirichlet (método de Evan Miller), cuatro decimales:
@@ -2212,4 +2215,4 @@ Reglas que repiten los triggers de PostgreSQL: alta y desactivación solo por un
 - **Orden de validación:** las etiquetas se validan antes de modificar la reseña y se guardan en su misma transacción. Al reemplazar, primero se borran las que sobran y después se insertan las nuevas, que es lo que esperan los triggers de la 039. Las ediciones simultáneas de una misma reseña se serializan con un bloqueo de la fila de `resena`.
 - **Respuesta:** `ResenaResponse.etiquetas` = `[{ "clave", "nombre", "aspecto", "etiquetaAspecto", "polaridad" }]`.
 - **Frontend:** el formulario del detalle de producto (`OpinionesProducto`) las ofrece agrupadas por aspecto (máximo 5; elegir la otra polaridad reemplaza la anterior) y las muestra en cada reseña. Si no cargan, publica sin ellas y no envía el campo. Al editar, las etiquetas desactivadas no se ofrecen y se quitan al guardar. Los formularios de la portada, `/resenas` y el modal de ficha técnica todavía no las envían, así que no las cambian.
-- **Métricas:** todavía no se cuentan; llega en la fase 4, solo con reseñas válidas y sin las etiquetas desactivadas (D10).
+- **Métricas:** desde la fase 4 se cuentan en `GET /api/productos/resumen-experiencia` (§35.1, campo `aspectos`), solo con reseñas válidas y sin las etiquetas desactivadas (D10).

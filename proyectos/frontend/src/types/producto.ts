@@ -1,3 +1,4 @@
+import type { AspectoExperiencia } from "./administracion";
 export interface Producto {
   idProducto: number;
   nombre: string;
@@ -224,6 +225,25 @@ export interface ResumenExperienciaProducto {
   distribucion: number[];
   fechaUltimaResena: string | null;
   versionFormula: string;
+  /**
+   * Fase 4: etiquetas por aspecto de las reseñas válidas (solo etiquetas
+   * activas). Ausente si el backend es anterior a la fase 4.
+   */
+  aspectos?: ExperienciaAspecto[];
+}
+
+/** Fase 4: experiencia de un aspecto según las etiquetas de las reseñas válidas. */
+export interface ExperienciaAspecto {
+  aspecto: AspectoExperiencia;
+  etiquetaAspecto: string;
+  positivas: number;
+  negativas: number;
+  /** Reseñas que marcaron el aspecto (positivas + negativas). */
+  menciones: number;
+  /** positivas / menciones. */
+  proporcionPositiva: number;
+  /** Límite inferior de Wilson al 90 % de la proporción. */
+  limiteInferior: number;
 }
 
 export interface UsuarioSesion {

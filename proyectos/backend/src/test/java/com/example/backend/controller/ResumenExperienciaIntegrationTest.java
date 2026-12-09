@@ -18,6 +18,12 @@ import com.example.backend.repository.CategoriaRepository;
 import com.example.backend.repository.MarcaRepository;
 import com.example.backend.repository.ProductoRepository;
 import com.example.backend.repository.ResenaRepository;
+import com.example.backend.repository.EtiquetaExperienciaRepository;
+import com.example.backend.repository.ResenaEtiquetaRepository;
+import com.example.backend.entity.AspectoExperiencia;
+import com.example.backend.entity.EtiquetaExperiencia;
+import com.example.backend.entity.PolaridadEtiqueta;
+import com.example.backend.entity.ResenaEtiqueta;
 import com.example.backend.repository.RolRepository;
 import com.example.backend.repository.UsuarioRepository;
 import java.math.BigDecimal;
@@ -50,6 +56,8 @@ class ResumenExperienciaIntegrationTest {
     @Autowired private UsuarioRepository usuarioRepository;
     @Autowired private RolRepository rolRepository;
     @Autowired private ResenaRepository resenaRepository;
+    @Autowired private EtiquetaExperienciaRepository etiquetaRepository;
+    @Autowired private ResenaEtiquetaRepository resenaEtiquetaRepository;
 
     private MockMvc mockMvc;
     private Categoria categoria;
@@ -172,5 +180,100 @@ class ResumenExperienciaIntegrationTest {
         mockMvc.perform(get(RUTA))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    private EtiquetaExperiencia etiqueta(AspectoExperiencia aspecto, PolaridadEtiqueta polaridad) {
+        EtiquetaExperiencia e = new EtiquetaExperiencia();
+        e.setCategoria(categoria);
+        e.setClave(aspecto.slug() + "-" + polaridad.slug());
+        e.setNombre(aspecto.etiqueta() + " " + polaridad.slug());
+        e.setAspecto(aspecto);
+        e.setPolaridad(polaridad);
+        e.setOrden((short) aspecto.ordinal());
+        return etiquetaRepository.save(e);
+    }
+
+    private Resena resenaConEtiquetas(Producto p, Usuario u, EtiquetaExperiencia... etiquetas) {
+        Resena r = resena(p, u, 4);
+        for (EtiquetaExperiencia e : etiquetas) {
+            resenaEtiquetaRepository.save(new ResenaEtiqueta(r, e));
+        }
+        return r;
+    }
+
+    @Test
+    @DisplayName("Fase 4: cuenta positivas y negativas por aspecto, con proporción y límite de Wilson")
+    void aspectosConProporcionYWilson() throws Exception {
+        Producto p = producto("Phone Aspectos", true);
+        EtiquetaExperiencia bateriaPos = etiqueta(AspectoExperiencia.BATERIA, PolaridadEtiqueta.POSITIVA);
+        EtiquetaExperiencia bateriaNeg = etiqueta(AspectoExperiencia.BATERIA, PolaridadEtiqueta.NEGATIVA);
+        EtiquetaExperiencia camaraPos = etiqueta(AspectoExperiencia.CAMARA, PolaridadEtiqueta.POSITIVA);
+        for (int i = 0; i < 8; i++) {
+            resenaConEtiquetas(p, usuario(true), bateriaPos);
+        }
+        resenaConEtiquetas(p, usuario(true), bateriaNeg, camaraPos);
+        resenaConEtiquetas(p, usuario(true), bateriaNeg);
+        resenaEtiquetaRepository.flush();
+
+        mockMvc.perform(get(RUTA))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cantidadResenas").value(10))
+                .andExpect(jsonPath("$[0].aspectos", hasSize(2)))
+                // Orden de AspectoExperiencia: BATERIA antes que CAMARA.
+                .andExpect(jsonPath("$[0].aspectos[0].aspecto").value("BATERIA"))
+                .andExpect(jsonPath("$[0].aspectos[0].etiquetaAspecto").value("Batería"))
+                .andExpect(jsonPath("$[0].aspectos[0].positivas").value(8))
+                .andExpect(jsonPath("$[0].aspectos[0].negativas").value(2))
+                .andExpect(jsonPath("$[0].aspectos[0].menciones").value(10))
+                .andExpect(jsonPath("$[0].aspectos[0].proporcionPositiva").value(0.8))
+                .andExpect(jsonPath("$[0].aspectos[0].limiteInferior", closeTo(0.5408, 0.0001)))
+                .andExpect(jsonPath("$[0].aspectos[1].aspecto").value("CAMARA"))
+                .andExpect(jsonPath("$[0].aspectos[1].menciones").value(1));
+    }
+
+    @Test
+    @DisplayName("Fase 4: no cuentan las etiquetas de reseñas no válidas ni las desactivadas (D10); al aprobar, vuelven a contar")
+    void aspectosSoloDeResenasValidasYEtiquetasActivas() throws Exception {
+        Producto p = producto("Phone Aspectos Filtrados", true);
+        EtiquetaExperiencia bateriaPos = etiqueta(AspectoExperiencia.BATERIA, PolaridadEtiqueta.POSITIVA);
+        EtiquetaExperiencia camaraNeg = etiqueta(AspectoExperiencia.CAMARA, PolaridadEtiqueta.NEGATIVA);
+        resenaConEtiquetas(p, usuario(true), bateriaPos, camaraNeg);
+
+        Resena pendiente = resenaConEtiquetas(p, usuario(true), bateriaPos);
+        pendiente.setEstadoModeracion(EstadoModeracion.PENDIENTE);
+        Resena rechazada = resenaConEtiquetas(p, usuario(true), bateriaPos);
+        rechazada.setEstadoModeracion(EstadoModeracion.RECHAZADA);
+        Resena oculta = resenaConEtiquetas(p, usuario(true), bateriaPos);
+        oculta.setOcultaPorModeracion(true);
+        oculta.setModeradaPor(usuario(true));
+        oculta.setFechaModeracion(LocalDateTime.now());
+        oculta.setMotivoModeracion("Incumple las normas");
+        Resena eliminada = resenaConEtiquetas(p, usuario(true), bateriaPos);
+        eliminada.setEstado(false);
+        resenaConEtiquetas(p, usuario(false), bateriaPos); // autor suspendido (D5)
+        resenaRepository.saveAllAndFlush(java.util.List.of(pendiente, rechazada, oculta, eliminada));
+
+        camaraNeg.setActiva(false);
+        camaraNeg.setFechaDesactivacion(LocalDateTime.now());
+        etiquetaRepository.saveAndFlush(camaraNeg);
+
+        mockMvc.perform(get(RUTA))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].aspectos", hasSize(1)))
+                .andExpect(jsonPath("$[0].aspectos[0].aspecto").value("BATERIA"))
+                .andExpect(jsonPath("$[0].aspectos[0].menciones").value(1));
+
+        pendiente.setEstadoModeracion(EstadoModeracion.PUBLICADA);
+        resenaRepository.saveAndFlush(pendiente);
+        mockMvc.perform(get(RUTA))
+                .andExpect(jsonPath("$[0].aspectos[0].menciones").value(2));
+    }
+
+    @Test
+    @DisplayName("Fase 4: un producto con reseñas sin etiquetas tiene la lista de aspectos vacía")
+    void sinEtiquetasListaVacia() throws Exception {
+        resena(producto("Phone Sin Etiquetas", true), usuario(true), 5);
+        mockMvc.perform(get(RUTA))
+                .andExpect(jsonPath("$[0].aspectos", hasSize(0)));
     }
 }

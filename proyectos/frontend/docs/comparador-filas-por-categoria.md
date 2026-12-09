@@ -118,6 +118,26 @@ cuentas no suspendidas). El frontend no recalcula nada.
 
 Solo se comparan productos de la misma categoría. Nunca hay un ganador global.
 
+### Experiencia por aspecto (fase 4)
+
+El resumen trae, por producto, `aspectos`: positivas, negativas, menciones,
+proporción positiva y su límite inferior de Wilson al 90 %, calculados en el
+backend con las etiquetas de las reseñas válidas (las etiquetas desactivadas no
+cuentan).
+
+| Fila | Clave | Valor |
+|---|---|---|
+| «Batería según usuarios» (una por aspecto con menciones en algún producto) | `experiencia:aspecto:<ASPECTO>` | «80 % positivas · 10 menciones»; con menos de 8, «(pocas para comparar)»; sin datos, «Sin menciones» |
+
+- Las filas van en el bloque «Experiencia de usuarios», separadas de las
+  filas técnicas: la batería de la ficha y la batería según usuarios nunca se
+  mezclan. Orden: el de `AspectoExperiencia` del backend.
+- Con un backend anterior a la fase 4 (sin `aspectos`) no aparecen filas de aspecto.
+
+| Insignia | Condición |
+|---|---|
+| Mejor experiencia de «aspecto» (p. ej. «Mejor experiencia de batería») | Por cada aspecto con menciones: todos los productos con 8 o más menciones, un único líder por proporción positiva y su límite de Wilson mayor que la proporción de cada uno de los demás. Si no, nota con los productos que no llegan a 8 o «Sin diferencia clara». La fuente aclara que es la opinión de los usuarios, no una medición técnica. |
+
 ## Alcance y pruebas
 
 No cambia el modelo compartido del catálogo, el almacenamiento local, las APIs,

@@ -1,4 +1,5 @@
-import type { ResumenExperienciaProducto } from "@/types/producto";
+import type { ExperienciaAspecto, ResumenExperienciaProducto } from "@/types/producto";
+import type { AspectoExperiencia } from "@/types/administracion";
 import type { ProductoViewModel } from "./productoViewModel";
 import {
   crearFilaComparacion,
@@ -20,6 +21,15 @@ export const MIN_OPINIONES_INSIGNIA = 10;
 export const FACTOR_MAS_OPINIONES = 1.5;
 /** …y al menos 10 opiniones más. */
 export const DIFERENCIA_MIN_OPINIONES = 10;
+/** Fase 4: menciones mínimas de un aspecto por producto para la insignia de ese aspecto (D3). */
+export const MIN_MENCIONES_ASPECTO = 8;
+
+/** Orden de los aspectos: el de AspectoExperiencia en el backend. */
+const ORDEN_ASPECTOS: readonly AspectoExperiencia[] = [
+  "BATERIA", "CAMARA", "RENDIMIENTO", "PANTALLA", "TEMPERATURA", "CARGA", "SONIDO",
+  "CANCELACION_RUIDO", "COMODIDAD", "CONEXION", "MICROFONO", "TECLADO",
+  "REFRIGERACION", "RUIDO", "CONSTRUCCION",
+];
 
 const SIN_OPINIONES = "Sin opiniones";
 const NO_DISPONIBLE = "No disponible";
@@ -35,6 +45,42 @@ export function textoCalificacion(promedio: number): string {
 
 export function textoOpiniones(cantidad: number): string {
   return `${cantidad} ${cantidad === 1 ? "opinión" : "opiniones"}`;
+}
+
+/** «80 %», con espacio como pide la norma del español (Intl en es-CO da «80%»). */
+function textoPorcentaje(proporcion: number): string {
+  return `${Math.round(proporcion * 100)} %`;
+}
+
+export function textoMenciones(cantidad: number): string {
+  return `${cantidad} ${cantidad === 1 ? "mención" : "menciones"}`;
+}
+
+/** «80 % positivas · 10 menciones». */
+export function textoAspecto(aspecto: ExperienciaAspecto): string {
+  return `${textoPorcentaje(aspecto.proporcionPositiva)} positivas · ${textoMenciones(aspecto.menciones)}`;
+}
+
+function aspectoDe(resumen: ResumenExperienciaProducto | undefined, clave: AspectoExperiencia) {
+  return resumen?.aspectos?.find((a) => a.aspecto === clave);
+}
+
+/** Aspectos con alguna mención entre los productos comparados, en el orden del backend. */
+function aspectosMencionados(datos: (ResumenExperienciaProducto | undefined)[]): ExperienciaAspecto[] {
+  const vistos = new Map<AspectoExperiencia, ExperienciaAspecto>();
+  for (const resumen of datos) {
+    for (const aspecto of resumen?.aspectos ?? []) {
+      if (aspecto.menciones > 0 && !vistos.has(aspecto.aspecto)) vistos.set(aspecto.aspecto, aspecto);
+    }
+  }
+  return [...vistos.values()].sort(
+    (a, b) => ORDEN_ASPECTOS.indexOf(a.aspecto) - ORDEN_ASPECTOS.indexOf(b.aspecto),
+  );
+}
+
+/** Nombre del aspecto dentro de una frase: «Batería» → «batería». */
+function aspectoEnFrase(etiquetaAspecto: string): string {
+  return etiquetaAspecto.charAt(0).toLowerCase() + etiquetaAspecto.slice(1);
 }
 
 function indexar(resumenes: ResumenExperienciaProducto[]): Map<number, ResumenExperienciaProducto> {
@@ -59,6 +105,19 @@ export function construirFilasExperiencia(
   }
   const porId = indexar(resumenes);
   const datos = productos.map((producto) => porId.get(producto.idProducto));
+  // Fase 4: una fila por aspecto con menciones, separada de las filas técnicas.
+  const filasAspecto = aspectosMencionados(datos).map(({ aspecto, etiquetaAspecto }) =>
+    crearFilaComparacion(
+      `experiencia:aspecto:${aspecto}`,
+      `${etiquetaAspecto} según usuarios`,
+      datos.map((resumen) => {
+        const dato = aspectoDe(resumen, aspecto);
+        if (!dato || dato.menciones === 0) return "Sin menciones";
+        const texto = textoAspecto(dato);
+        return dato.menciones < MIN_MENCIONES_ASPECTO ? `${texto} (pocas para comparar)` : texto;
+      }),
+    ),
+  );
   return [
     crearFilaComparacion(
       "experiencia:calificacion",
@@ -74,6 +133,7 @@ export function construirFilasExperiencia(
         return resumen.cantidadResenas < MIN_OPINIONES_INSIGNIA ? `${texto} (pocas para comparar)` : texto;
       }),
     ),
+    ...filasAspecto,
   ];
 }
 
@@ -99,6 +159,9 @@ function insigniaExperiencia(
  *   líder por puntuación ajustada y su límite inferior por encima de la
  *   puntuación ajustada de cada uno de los demás.
  * - «Más opiniones válidas»: ≥ 10, ≥ 1,5 veces el segundo y ≥ 10 más.
+ * - Fase 4, «Mejor experiencia de <aspecto>»: por cada aspecto con menciones,
+ *   todos con ≥ 8 menciones, un único líder por proporción positiva y su
+ *   límite de Wilson por encima de la proporción de cada uno de los demás.
  */
 export function generarInsigniasExperiencia(
   productos: ProductoViewModel[],
@@ -165,6 +228,33 @@ export function generarInsigniasExperiencia(
       textoOpiniones(primero),
       "Reseñas válidas de TecReview. Cuenta opiniones: no indica satisfacción.",
     ));
+  }
+
+  // Fase 4: «Mejor experiencia de <aspecto>», separada de las filas técnicas.
+  for (const { aspecto, etiquetaAspecto } of aspectosMencionados(datos.map(({ resumen }) => resumen))) {
+    const criterio = `Mejor experiencia de ${aspectoEnFrase(etiquetaAspecto)}`;
+    const porProducto = datos.map(({ producto, resumen }) => ({ producto, dato: aspectoDe(resumen, aspecto) }));
+    const menciones = (dato?: ExperienciaAspecto) => dato?.menciones ?? 0;
+    const pocas = porProducto.filter(({ dato }) => menciones(dato) < MIN_MENCIONES_ASPECTO);
+    if (pocas.length > 0) {
+      notas.push(`«${criterio}» requiere ${MIN_MENCIONES_ASPECTO} menciones en cada producto: ${
+        pocas.map(({ producto, dato }) => `${producto.nombre} (${menciones(dato)})`).join(", ")}.`);
+      continue;
+    }
+    const ordenados = [...porProducto].sort((a, b) => b.dato!.proporcionPositiva - a.dato!.proporcionPositiva);
+    const [lider, ...resto] = ordenados;
+    const unico = resto.every(({ dato }) => dato!.proporcionPositiva < lider.dato!.proporcionPositiva);
+    const claro = resto.every(({ dato }) => lider.dato!.limiteInferior > dato!.proporcionPositiva);
+    if (unico && claro) {
+      insignias.push(insigniaExperiencia(
+        criterio,
+        lider.producto,
+        textoAspecto(lider.dato!),
+        "Etiquetas de las reseñas válidas de TecReview; proporción de menciones positivas con 90 % de confianza (Wilson). Es la opinión de los usuarios, no una medición técnica.",
+      ));
+    } else {
+      notas.push(`${etiquetaAspecto} según usuarios: Sin diferencia clara entre los productos con las menciones disponibles.`);
+    }
   }
 
   return {

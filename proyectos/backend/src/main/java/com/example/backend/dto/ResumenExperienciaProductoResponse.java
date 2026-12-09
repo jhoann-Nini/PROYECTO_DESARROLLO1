@@ -13,6 +13,8 @@ import java.util.List;
  * @param promedio media sin ajustar, redondeada a dos decimales
  * @param puntuacionAjustada media bayesiana S (ver {@code CalificacionAjustada})
  * @param limiteInferior límite inferior unilateral al 90 % de S
+ * @param aspectos fase 4: etiquetas por aspecto (solo las activas, D10), en el
+ *                 orden de {@code AspectoExperiencia}; vacía si no hay menciones
  */
 public record ResumenExperienciaProductoResponse(
         Long idProducto,
@@ -22,5 +24,10 @@ public record ResumenExperienciaProductoResponse(
         double limiteInferior,
         List<Long> distribucion,
         LocalDateTime fechaUltimaResena,
-        String versionFormula
-) {}
+        String versionFormula,
+        List<ExperienciaAspectoResponse> aspectos
+) {
+    public ResumenExperienciaProductoResponse {
+        aspectos = aspectos == null ? List.of() : List.copyOf(aspectos);
+    }
+}

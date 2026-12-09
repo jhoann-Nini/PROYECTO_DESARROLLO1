@@ -18,13 +18,16 @@ public class ResenaUpdateHelper {
   private final ResenaModerationService resenaModerationService;
   private final ReincidenciaService reincidenciaService;
   private final RegistroDecisionModeracionService registroDecisionModeracionService;
+  private final ResenaEtiquetasService resenaEtiquetasService;
 
   public ResenaUpdateHelper(
     ResenaRepository resenaRepository,
     ResenaModerationService resenaModerationService,
     ReincidenciaService reincidenciaService,
-    RegistroDecisionModeracionService registroDecisionModeracionService) {
+    RegistroDecisionModeracionService registroDecisionModeracionService,
+    ResenaEtiquetasService resenaEtiquetasService) {
     this.reincidenciaService = reincidenciaService;
+    this.resenaEtiquetasService = resenaEtiquetasService;
 
     this.resenaRepository = resenaRepository;
     this.resenaModerationService = resenaModerationService;
@@ -45,6 +48,9 @@ public class ResenaUpdateHelper {
         producto.getIdProducto())
       .orElseThrow(() -> new IllegalStateException(
         "Reseña activa no encontrada tras violación de unicidad"));
+
+    ResenaEtiquetasService.EtiquetasValidadas etiquetas = resenaEtiquetasService.preparar(
+      producto, existente.getIdResena(), request.etiquetas());
 
     existente.setComentario(comentarioLimpio);
     existente.setPuntuacion(request.puntuacion());
@@ -67,6 +73,7 @@ public class ResenaUpdateHelper {
 
     Resena guardada = resenaRepository.saveAndFlush(existente);
     registroDecisionModeracionService.registrar(guardada, decision);
+    resenaEtiquetasService.aplicar(guardada, etiquetas);
     return guardada;
   }
 }

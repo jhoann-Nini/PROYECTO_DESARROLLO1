@@ -19,14 +19,22 @@ vi.mock("@/services/api", async (importOriginal) => {
     crearResena: vi.fn(),
     editarResena: vi.fn(),
     eliminarResena: vi.fn(),
+    obtenerEtiquetasExperienciaCategoria: vi.fn(),
   };
 });
 
-import { crearResena, editarResena, eliminarResena } from "@/services/api";
+import {
+  crearResena,
+  editarResena,
+  eliminarResena,
+  obtenerEtiquetasExperienciaCategoria,
+} from "@/services/api";
+import type { EtiquetaExperienciaPublica } from "@/types/administracion";
 
 const mockCrear = vi.mocked(crearResena);
 const mockEditar = vi.mocked(editarResena);
 const mockEliminar = vi.mocked(eliminarResena);
+const mockEtiquetas = vi.mocked(obtenerEtiquetasExperienciaCategoria);
 
 const usuarioAutor: UsuarioSesion = {
   id: "10",
@@ -90,11 +98,13 @@ function renderComponente(
     onResenaEliminada?: (id: number) => void;
     onActualizarStats?: () => void;
     onPedirLogin?: () => void;
+    idCategoria?: number;
   } = {},
 ) {
   return render(
     <OpinionesProducto
       idProducto={100}
+      idCategoria={props.idCategoria}
       nombreProducto="Galaxy S25"
       usuario={props.usuario !== undefined ? props.usuario : usuarioAutor}
       resenas={props.resenas ?? [resenaAna, resenaCarlos]}
@@ -115,6 +125,7 @@ afterEach(() => {
   mockCrear.mockReset();
   mockEditar.mockReset();
   mockEliminar.mockReset();
+  mockEtiquetas.mockReset();
 });
 
 describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminación", () => {
@@ -513,3 +524,101 @@ describe("OpinionesProducto — Reportes y revisión (Fase 1)", () => {
   });
 });
 
+
+describe("OpinionesProducto — Etiquetas de experiencia (fase 3)", () => {
+  const etiquetas: EtiquetaExperienciaPublica[] = [
+    { idEtiqueta: 1, clave: "bateria-positiva", nombre: "Buena duración de batería", aspecto: "BATERIA", etiquetaAspecto: "Batería", polaridad: "POSITIVA", orden: 0 },
+    { idEtiqueta: 2, clave: "bateria-negativa", nombre: "La batería dura poco", aspecto: "BATERIA", etiquetaAspecto: "Batería", polaridad: "NEGATIVA", orden: 0 },
+    { idEtiqueta: 3, clave: "camara-positiva", nombre: "Buena cámara", aspecto: "CAMARA", etiquetaAspecto: "Cámara", polaridad: "POSITIVA", orden: 1 },
+  ];
+
+  function nuevaResena(extra: Partial<ResenaResponse> = {}): ResenaResponse {
+    return { ...resenaAna, idResena: 50, comentario: "Me gusta", ...extra };
+  }
+
+  it("ofrece las etiquetas de la categoría y las envía con la reseña", async () => {
+    mockEtiquetas.mockResolvedValue(etiquetas);
+    mockCrear.mockResolvedValue(nuevaResena({ estadoModeracion: "PUBLICADA" }));
+    renderComponente({ idCategoria: 7, resenas: [] });
+
+    const positiva = await screen.findByRole("button", { name: /Buena duración de batería/ });
+    expect(mockEtiquetas).toHaveBeenCalledWith(7);
+    fireEvent.click(positiva);
+    fireEvent.click(screen.getByRole("button", { name: /Buena cámara/ }));
+    // Elegir la negativa del mismo aspecto reemplaza la positiva.
+    fireEvent.click(screen.getByRole("button", { name: /La batería dura poco/ }));
+    expect(positiva.getAttribute("aria-pressed")).toBe("false");
+
+    fireEvent.change(screen.getByLabelText(/Escribe tu opinión/), { target: { value: "Me gusta" } });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 4 estrellas" }));
+    fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
+
+    await waitFor(() => expect(mockCrear).toHaveBeenCalled());
+    expect(mockCrear.mock.calls[0][0]).toEqual({
+      idProducto: 100,
+      comentario: "Me gusta",
+      puntuacion: 4,
+      etiquetas: ["camara-positiva", "bateria-negativa"],
+    });
+    // Tras publicar, la selección se limpia.
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Buena cámara/ }).getAttribute("aria-pressed")).toBe("false"),
+    );
+  });
+
+  it("si las etiquetas no cargan, publica sin ellas y no envía el campo", async () => {
+    mockEtiquetas.mockRejectedValue(new Error("caído"));
+    mockCrear.mockResolvedValue(nuevaResena({ estadoModeracion: "PUBLICADA" }));
+    renderComponente({ idCategoria: 7, resenas: [] });
+
+    await waitFor(() => expect(mockEtiquetas).toHaveBeenCalled());
+    expect(screen.queryByRole("group", { name: "Batería" })).toBeNull();
+    fireEvent.change(screen.getByLabelText(/Escribe tu opinión/), { target: { value: "Me gusta" } });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 5 estrellas" }));
+    fireEvent.click(screen.getByRole("button", { name: "Publicar opinión" }));
+
+    await waitFor(() => expect(mockCrear).toHaveBeenCalled());
+    expect(mockCrear.mock.calls[0][0]).not.toHaveProperty("etiquetas");
+  });
+
+  it("muestra las etiquetas de una reseña publicada con su polaridad en texto", () => {
+    renderComponente({
+      resenas: [
+        nuevaResena({
+          etiquetas: [
+            { clave: "camara-positiva", nombre: "Buena cámara", aspecto: "CAMARA", etiquetaAspecto: "Cámara", polaridad: "POSITIVA" },
+            { clave: "bateria-negativa", nombre: "La batería dura poco", aspecto: "BATERIA", etiquetaAspecto: "Batería", polaridad: "NEGATIVA" },
+          ],
+        }),
+      ],
+    });
+    const lista = screen.getByRole("list", { name: "Etiquetas de experiencia" });
+    const items = within(lista).getAllByRole("listitem");
+    expect(items).toHaveLength(2);
+    expect(items[0].textContent).toContain("A favor: Buena cámara");
+    expect(items[1].textContent).toContain("En contra: La batería dura poco");
+  });
+
+  it("al editar parte de las etiquetas actuales y envía el conjunto nuevo", async () => {
+    mockEtiquetas.mockResolvedValue(etiquetas);
+    const propia = nuevaResena({
+      etiquetas: [
+        { clave: "camara-positiva", nombre: "Buena cámara", aspecto: "CAMARA", etiquetaAspecto: "Cámara", polaridad: "POSITIVA" },
+      ],
+    });
+    mockEditar.mockResolvedValue({ ...propia, etiquetas: [] , estadoModeracion: "PUBLICADA" });
+    renderComponente({ idCategoria: 7, resenas: [propia] });
+    await waitFor(() => expect(mockEtiquetas).toHaveBeenCalled());
+    await screen.findAllByRole("button", { name: /Buena cámara/ });
+
+    fireEvent.click(screen.getByRole("button", { name: "Editar reseña" }));
+    const formulario = screen.getByText("Editando tu opinión").closest("form")!;
+    const camara = within(formulario).getByRole("button", { name: /Buena cámara/ });
+    expect(camara.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(camara);
+    fireEvent.click(within(formulario).getByRole("button", { name: "Guardar" }));
+
+    await waitFor(() => expect(mockEditar).toHaveBeenCalled());
+    expect(mockEditar.mock.calls[0][3]).toEqual([]);
+  });
+});

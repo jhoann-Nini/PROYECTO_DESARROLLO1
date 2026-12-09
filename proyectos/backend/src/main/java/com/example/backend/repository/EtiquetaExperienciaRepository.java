@@ -4,6 +4,7 @@ import com.example.backend.entity.AspectoExperiencia;
 import com.example.backend.entity.EtiquetaExperiencia;
 import com.example.backend.entity.PolaridadEtiqueta;
 import jakarta.persistence.LockModeType;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -28,6 +29,9 @@ public interface EtiquetaExperienciaRepository extends JpaRepository<EtiquetaExp
         Long idCategoria, AspectoExperiencia aspecto, PolaridadEtiqueta polaridad);
 
     List<EtiquetaExperiencia> findByCategoriaIdCategoria(Long idCategoria);
+
+    /** Fase 3: etiquetas de una categoría por clave (activas o no), para validar una reseña. */
+    List<EtiquetaExperiencia> findByCategoriaIdCategoriaAndClaveIn(Long idCategoria, Collection<String> claves);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT e FROM EtiquetaExperiencia e WHERE e.idEtiqueta = :id")

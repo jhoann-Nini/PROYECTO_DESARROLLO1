@@ -1,5 +1,6 @@
 package com.example.backend.service;
 
+import com.example.backend.dto.EtiquetaResenaResponse;
 import com.example.backend.dto.ResenaRequest;
 import com.example.backend.dto.ResenaResponse;
 import com.example.backend.dto.ResenaUpdateRequest;
@@ -15,6 +16,7 @@ import com.example.backend.repository.ResenaRepository;
 import com.example.backend.repository.ResenaModeracionAuditoriaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
@@ -42,6 +44,7 @@ public class ResenaService {
     private final ResenaModeracionAuditoriaRepository moderacionAuditoriaRepository;
     private final ReincidenciaService reincidenciaService;
     private final RegistroDecisionModeracionService registroDecisionModeracionService;
+    private final ResenaEtiquetasService resenaEtiquetasService;
 
     public ResenaService(ResenaRepository resenaRepository,
                          ProductoRepository productoRepository,
@@ -51,8 +54,10 @@ public class ResenaService {
                          ResenaModerationService resenaModerationService,
                          ResenaModeracionAuditoriaRepository moderacionAuditoriaRepository,
                          ReincidenciaService reincidenciaService,
-                         RegistroDecisionModeracionService registroDecisionModeracionService) {
+                         RegistroDecisionModeracionService registroDecisionModeracionService,
+                         ResenaEtiquetasService resenaEtiquetasService) {
                          this.reincidenciaService = reincidenciaService;
+      this.resenaEtiquetasService = resenaEtiquetasService;
       this.resenaRepository = resenaRepository;
       this.productoRepository = productoRepository;
       this.usuarioService = usuarioService;
@@ -74,7 +79,12 @@ public class ResenaService {
         } else {
             resenas = resenaRepository.findByEstadoTrueAndOcultaPorReportesFalseOrderByFechaCreacionDesc();
         }
-        return resenas.stream().map(this::toResponse).toList();
+        // Fase 3: las etiquetas de todas las reseñas en una sola consulta.
+        Map<Long, List<EtiquetaResenaResponse>> etiquetas =
+                resenaEtiquetasService.deResenas(resenas.stream().map(Resena::getIdResena).toList());
+        return resenas.stream()
+                .map(r -> toResponse(r, etiquetas.getOrDefault(r.getIdResena(), List.of())))
+                .toList();
     }
 
     /**
@@ -143,6 +153,10 @@ public class ResenaService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No tienes permiso para modificar esta reseña.");
         }
 
+      // Fase 3: las etiquetas se validan antes de tocar la reseña (null = sin cambios).
+      ResenaEtiquetasService.EtiquetasValidadas etiquetas = resenaEtiquetasService.preparar(
+        resena.getProducto(), resena.getIdResena(), request.etiquetas());
+
       String comentarioLimpio = request.comentario().trim();
       EstadoModeracion estadoAnterior = resena.getEstadoModeracion();
       resena.setComentario(comentarioLimpio);
@@ -168,6 +182,7 @@ public class ResenaService {
 
       Resena guardada = resenaRepository.saveAndFlush(resena);
       registroDecisionModeracionService.registrar(guardada, decision);
+      resenaEtiquetasService.aplicar(guardada, etiquetas);
       return toResponse(guardada);
     }
 
@@ -329,6 +344,10 @@ public class ResenaService {
     }
 
     private ResenaResponse toResponse(Resena r) {
+        return toResponse(r, resenaEtiquetasService.deResena(r.getIdResena()));
+    }
+
+    private ResenaResponse toResponse(Resena r, List<EtiquetaResenaResponse> etiquetas) {
         return new ResenaResponse(
                 r.getIdResena(),
                 r.getProducto().getIdProducto(),
@@ -339,7 +358,8 @@ public class ResenaService {
                 r.getPuntuacion(),
                 r.getFechaCreacion(),
                 r.getEstado(),
-                r.getEstadoModeracion()
+                r.getEstadoModeracion(),
+                etiquetas
         );
     }
 }

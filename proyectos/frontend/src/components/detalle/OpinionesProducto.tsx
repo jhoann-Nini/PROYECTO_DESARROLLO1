@@ -6,8 +6,13 @@ import {
   crearResena,
   editarResena,
   eliminarResena,
+  obtenerEtiquetasExperienciaCategoria,
   type ResenaResponse,
 } from "@/services/api";
+import type { EtiquetaExperienciaPublica } from "@/types/administracion";
+import { seleccionInicialDeResena } from "@/data/etiquetasResena";
+import SelectorEtiquetasExperiencia from "@/components/detalle/SelectorEtiquetasExperiencia";
+import EtiquetasDeResena from "@/components/detalle/EtiquetasDeResena";
 import {
   agregarResenaCreada,
   aplicarResenaEditada,
@@ -26,6 +31,8 @@ import ReportarResenaModal from "@/app/resenas/ReportarResenaModal";
 
 interface OpinionesProductoProps {
   idProducto: number;
+  /** Fase 3: categoría del producto, para ofrecer sus etiquetas de experiencia. */
+  idCategoria?: number;
   nombreProducto: string;
   usuario: UsuarioSesion | null;
   resenas: ResenaResponse[];
@@ -67,6 +74,7 @@ function verificarEsAutor(
 
 export default function OpinionesProducto({
   idProducto,
+  idCategoria,
   nombreProducto,
   usuario,
   resenas,
@@ -97,6 +105,30 @@ export default function OpinionesProducto({
   const [resenasReportadas, setResenasReportadas] = useState<Set<number>>(
     () => new Set(),
   );
+
+  // Fase 3: etiquetas de experiencia de la categoría. null = no cargadas (o
+  // fallaron): entonces no se ofrecen ni se envían, y al editar no cambian.
+  const [etiquetasDisponibles, setEtiquetasDisponibles] = useState<
+    EtiquetaExperienciaPublica[] | null
+  >(null);
+  const [etiquetasNueva, setEtiquetasNueva] = useState<string[]>([]);
+  const [etiquetasEdicion, setEtiquetasEdicion] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (idCategoria == null) return;
+    let vigente = true;
+    obtenerEtiquetasExperienciaCategoria(idCategoria)
+      .then((lista) => {
+        if (vigente) setEtiquetasDisponibles(lista);
+      })
+      .catch(() => {
+        // Son opcionales: si no cargan, la reseña se publica sin ellas.
+        if (vigente) setEtiquetasDisponibles(null);
+      });
+    return () => {
+      vigente = false;
+    };
+  }, [idCategoria]);
 
   // Aviso preventivo (TEC-98): informa mientras se escribe, sin borrar texto.
   const riesgoComentario = useMemo(
@@ -170,10 +202,12 @@ export default function OpinionesProducto({
         idProducto,
         comentario: texto.trim(),
         puntuacion,
+        ...(etiquetasDisponibles ? { etiquetas: etiquetasNueva } : {}),
       });
       setTexto("");
       setPuntuacion(null);
       setHoverPuntuacion(0);
+      setEtiquetasNueva([]);
       setResenasLocales((previas) => agregarResenaCreada(previas, nueva));
       if (esResenaPublica(nueva)) {
         setExito("Tu opinión fue publicada.");
@@ -198,6 +232,9 @@ export default function OpinionesProducto({
     setTextoEdicion(resena.comentario);
     setPuntuacionEdicion(resena.puntuacion ?? null);
     setHoverPuntuacionEdicion(0);
+    setEtiquetasEdicion(
+      seleccionInicialDeResena(resena.etiquetas, etiquetasDisponibles ?? []),
+    );
     setErrorEdicion("");
     setErrorEnvio("");
     setExito("");
@@ -231,11 +268,10 @@ export default function OpinionesProducto({
     setErrorEdicion("");
 
     try {
-      const actualizada = await editarResena(
-        idResenaEnEdicion,
-        comentarioLimpio,
-        puntuacionEdicion,
-      );
+      // Sin etiquetas cargadas no se envía el campo: las de la reseña no cambian.
+      const actualizada = etiquetasDisponibles
+        ? await editarResena(idResenaEnEdicion, comentarioLimpio, puntuacionEdicion, etiquetasEdicion)
+        : await editarResena(idResenaEnEdicion, comentarioLimpio, puntuacionEdicion);
       setResenasLocales((previas) => aplicarResenaEditada(previas, actualizada));
       if (esResenaPublica(actualizada)) {
         onResenaEditada?.(actualizada);
@@ -372,6 +408,16 @@ export default function OpinionesProducto({
             </span>
           )}
         </div>
+
+        {etiquetasDisponibles && (
+          <SelectorEtiquetasExperiencia
+            idBase="etiquetas-nueva"
+            disponibles={etiquetasDisponibles}
+            seleccion={etiquetasNueva}
+            onCambiar={setEtiquetasNueva}
+            deshabilitado={enviando}
+          />
+        )}
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-subtle">
@@ -543,6 +589,16 @@ export default function OpinionesProducto({
                       )}
                     </div>
 
+                    {etiquetasDisponibles && (
+                      <SelectorEtiquetasExperiencia
+                        idBase={`etiquetas-edicion-${resena.idResena}`}
+                        disponibles={etiquetasDisponibles}
+                        seleccion={etiquetasEdicion}
+                        onCambiar={setEtiquetasEdicion}
+                        deshabilitado={guardandoEdicion}
+                      />
+                    )}
+
                     {errorEdicion && (
                       <p role="alert" className="text-xs text-status-error">
                         {errorEdicion}
@@ -595,6 +651,7 @@ export default function OpinionesProducto({
                     <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink">
                       {resena.comentario}
                     </p>
+                    <EtiquetasDeResena etiquetas={resena.etiquetas} />
 
                     {(puedeEditar || puedeEliminar) && (
                       <div className="mt-3 flex items-center justify-end gap-2 border-t border-dotted border-line pt-2">

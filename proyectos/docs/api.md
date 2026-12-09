@@ -496,9 +496,14 @@ Ejemplo de respuesta (200 OK):
     "comentario": "El producto tiene buen rendimiento para estudiar y trabajar.",
     "puntuacion": 5,
     "fechaCreacion": "2026-11-01T15:30:00",
-    "estado": true
+    "estado": true,
+    "etiquetas": [
+      { "clave": "bateria-positiva", "nombre": "Buena duración de batería", "aspecto": "BATERIA", "etiquetaAspecto": "Batería", "polaridad": "POSITIVA" }
+    ]
   }
 ]
+
+`etiquetas` (fase 3) nunca es nulo: es una lista vacía si la reseña no tiene. Viene en el orden de la categoría e incluye etiquetas que un administrador desactivó después, porque es lo que marcó el autor (§36.3).
 
 ### 14.2 Publicar reseña
 
@@ -513,13 +518,16 @@ Cuerpo de la solicitud (JSON - ResenaRequest):
 {
   "idProducto": 1,
   "comentario": "El producto tiene buen rendimiento para estudiar y trabajar.",
-  "puntuacion": 5
+  "puntuacion": 5,
+  "etiquetas": ["bateria-positiva", "camara-positiva"]
 }
 ```
 
 - `idProducto`: Obligatorio en `/api/resenas` (en `/api/productos/{productoId}/resenas` se extrae de la URL).
 - `comentario`: Obligatorio, no vacío, máx. 1000 caracteres.
 - `puntuacion`: Obligatoria, entero entre 1 y 5. Si falta o es nula, la API responde `400 Bad Request` con el mensaje «La puntuación es obligatoria.» y no crea la reseña. Antes se asignaba 5 por defecto, lo que inflaba las calificaciones; las reseñas creadas antes de este cambio pueden tener ese 5 artificial y no se distinguen de un 5 elegido.
+- `etiquetas`: Opcional (fase 3), claves de etiquetas de experiencia; reglas en §36.3. Si se omite y el usuario ya tenía una reseña activa del producto (el `POST` la actualiza), sus etiquetas no cambian.
+- `POST /api/productos/{productoId}/resenas` pasa las etiquetas igual que `POST /api/resenas`. Nota: hoy esa ruta responde `403` a quien no es administrador, porque `SecurityConfig` reserva todo `POST /api/productos/**` a la escritura de catálogo; el frontend usa `POST /api/resenas`.
 
 ### 14.3 Actualizar reseña por ID (S2-17)
 
@@ -538,6 +546,7 @@ Permite a un usuario autenticado modificar su propia reseña existente.
 - **Validación de campos:**
   - `comentario`: Obligatorio, no vacío, máx. 1000 caracteres.
   - `puntuacion`: Opcional, entero entre 1 y 5 (si se omite, se conserva la puntuación previa).
+  - `etiquetas`: Opcional (fase 3). Si se omite, no cambian; una lista, incluso vacía, reemplaza el conjunto (§36.3).
 
 **Cuerpo de la solicitud (JSON - ResenaUpdateRequest):**
 
@@ -2180,7 +2189,7 @@ Así, tres reseñas de 5 estrellas (S = 3,75) quedan por debajo de 20 reseñas c
 
 # 36. Etiquetas de experiencia (fase 2 del comparador, migración 039)
 
-Etiquetas rápidas por categoría, con un par positivo/negativo por aspecto (`BATERIA`, `CAMARA`, `RENDIMIENTO`, `PANTALLA`, `TEMPERATURA`, `CARGA`, `SONIDO`, `CANCELACION_RUIDO`, `COMODIDAD`, `CONEXION`, `MICROFONO`, `TECLADO`, `REFRIGERACION`, `RUIDO`, `CONSTRUCCION`). La migración 039 carga las 48 aprobadas (6 aspectos × 2 polaridades × 4 categorías) con `creadaPor: null`. **No se renombran ni se borran: se desactivan**, para no cambiar el significado de las reseñas que ya las usan. Las tablas (`etiqueta_experiencia`, `resena_etiqueta`) tienen RLS sin políticas y no son accesibles desde la API pública de Supabase. Marcar etiquetas en una reseña llega en la fase 3.
+Etiquetas rápidas por categoría, con un par positivo/negativo por aspecto (`BATERIA`, `CAMARA`, `RENDIMIENTO`, `PANTALLA`, `TEMPERATURA`, `CARGA`, `SONIDO`, `CANCELACION_RUIDO`, `COMODIDAD`, `CONEXION`, `MICROFONO`, `TECLADO`, `REFRIGERACION`, `RUIDO`, `CONSTRUCCION`). La migración 039 carga las 48 aprobadas (6 aspectos × 2 polaridades × 4 categorías) con `creadaPor: null`. **No se renombran ni se borran: se desactivan**, para no cambiar el significado de las reseñas que ya las usan. Las tablas (`etiqueta_experiencia`, `resena_etiqueta`) tienen RLS sin políticas y no son accesibles desde la API pública de Supabase. Desde la fase 3 se marcan dentro de una reseña (§36.3).
 
 Reglas que repiten los triggers de PostgreSQL: alta y desactivación solo por un administrador activo; un único par aspecto-polaridad activo por categoría; en cada reseña, hasta 5 etiquetas, activas, de la categoría del producto y nunca las dos polaridades de un mismo aspecto.
 
@@ -2196,3 +2205,11 @@ Reglas que repiten los triggers de PostgreSQL: alta y desactivación solo por un
 - **Respuesta `200`:** `[{ "idEtiqueta": 3, "clave": "bateria-positiva", "nombre": "Buena duración de batería", "aspecto": "BATERIA", "etiquetaAspecto": "Batería", "polaridad": "POSITIVA", "orden": 0 }]`, ordenadas por `orden`. Sin datos de administración.
 - **Errores:** `404` categoría inexistente.
 
+## 36.3 Etiquetas en una reseña (fase 3)
+- **Dónde:** campo `etiquetas` (lista de claves) de `POST /api/resenas` (§14.2) y `PUT /api/resenas/{id}` (§14.3). No hay un endpoint para marcar una etiqueta suelta: solo existen dentro de una reseña, así heredan su moderación, el límite de 5 reseñas por hora, el correo verificado y la regla de una reseña por usuario y producto.
+- **Omitido (`null`):** las etiquetas no cambian (compatibilidad con clientes anteriores). **Lista, incluso vacía:** reemplaza el conjunto. Las claves repetidas cuentan una vez.
+- **Reglas (`400`, sin guardar nada de la reseña):** más de 5 claves; clave vacía o de más de 60 caracteres; clave que no existe en la categoría del producto («Etiqueta de experiencia no válida para este producto»); dos etiquetas del mismo aspecto; añadir una etiqueta desactivada («ya no está disponible»). Una etiqueta desactivada que la reseña **ya tenía** se puede conservar al reenviarla.
+- **Orden de validación:** las etiquetas se validan antes de modificar la reseña y se guardan en su misma transacción. Al reemplazar, primero se borran las que sobran y después se insertan las nuevas, que es lo que esperan los triggers de la 039. Las ediciones simultáneas de una misma reseña se serializan con un bloqueo de la fila de `resena`.
+- **Respuesta:** `ResenaResponse.etiquetas` = `[{ "clave", "nombre", "aspecto", "etiquetaAspecto", "polaridad" }]`.
+- **Frontend:** el formulario del detalle de producto (`OpinionesProducto`) las ofrece agrupadas por aspecto (máximo 5; elegir la otra polaridad reemplaza la anterior) y las muestra en cada reseña. Si no cargan, publica sin ellas y no envía el campo. Al editar, las etiquetas desactivadas no se ofrecen y se quitan al guardar. Los formularios de la portada, `/resenas` y el modal de ficha técnica todavía no las envían, así que no las cambian.
+- **Métricas:** todavía no se cuentan; llega en la fase 4, solo con reseñas válidas y sin las etiquetas desactivadas (D10).

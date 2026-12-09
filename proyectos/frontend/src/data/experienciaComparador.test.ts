@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { ProductoViewModel } from "./productoViewModel";
 import type { ResumenExperienciaProducto } from "@/types/producto";
+import type { ExperienciaAspecto } from "@/types/producto";
 import {
+  MIN_MENCIONES_ASPECTO,
   MIN_OPINIONES_INSIGNIA,
   construirFilasExperiencia,
   generarInsigniasExperiencia,
@@ -162,5 +164,93 @@ describe("dimensiones separadas", () => {
     const tecnicas = generarInsignias([barato, B], filas).insignias;
     expect(tecnicas.length).toBeGreaterThan(0);
     expect(tecnicas.every((i) => i.dimension === "tecnica")).toBe(true);
+  });
+});
+
+describe("fase 4 · experiencia por aspecto", () => {
+  const aspecto = (
+    clave: ExperienciaAspecto["aspecto"],
+    etiquetaAspecto: string,
+    positivas: number,
+    menciones: number,
+    limiteInferior: number,
+  ): ExperienciaAspecto => ({
+    aspecto: clave,
+    etiquetaAspecto,
+    positivas,
+    negativas: menciones - positivas,
+    menciones,
+    proporcionPositiva: menciones === 0 ? 0 : positivas / menciones,
+    limiteInferior,
+  });
+  const conAspectos = (idProducto: number, aspectos: ExperienciaAspecto[]): ResumenExperienciaProducto => ({
+    ...resumen(idProducto, 12, 4, 3.9, 3.5),
+    aspectos,
+  });
+  const bateria = (positivas: number, menciones: number, li: number) => aspecto("BATERIA", "Batería", positivas, menciones, li);
+
+  it("añade una fila por aspecto con menciones, en el orden del backend y con «Sin menciones»", () => {
+    const filas = construirFilasExperiencia([A, B], [
+      conAspectos(1, [aspecto("CAMARA", "Cámara", 3, 4, 0.3), bateria(8, 10, 0.5408)]),
+      conAspectos(2, [bateria(2, 2, 0.4)]),
+    ]);
+    expect(filas.slice(2).map((f) => [f.clave, f.etiqueta, f.valores])).toEqual([
+      ["experiencia:aspecto:BATERIA", "Batería según usuarios", ["80 % positivas · 10 menciones", "100 % positivas · 2 menciones (pocas para comparar)"]],
+      ["experiencia:aspecto:CAMARA", "Cámara según usuarios", ["75 % positivas · 4 menciones (pocas para comparar)", "Sin menciones"]],
+    ]);
+  });
+
+  it("sin etiquetas (o con un backend anterior a la fase 4) no añade filas de aspecto", () => {
+    expect(construirFilasExperiencia([A, B], [resumen(1, 12, 4, 3.9, 3.5)])).toHaveLength(2);
+    expect(construirFilasExperiencia([A, B], [conAspectos(1, [])])).toHaveLength(2);
+  });
+
+  it("otorga «Mejor experiencia de batería» con 8 menciones en cada uno y una diferencia clara", () => {
+    const { insignias } = generarInsigniasExperiencia([A, B], [
+      conAspectos(1, [bateria(45, 50, 0.8085)]),
+      conAspectos(2, [bateria(4, 8, 0.2)]),
+    ]);
+    const insignia = insignias.find((i) => i.criterio === "Mejor experiencia de batería");
+    expect(insignia).toMatchObject({ idsProductos: [1], dato: "90 % positivas · 50 menciones", dimension: "experiencia" });
+    expect(insignia?.fuente).toContain("no una medición técnica");
+  });
+
+  it(`con ${MIN_MENCIONES_ASPECTO - 1} menciones en un producto no la otorga y explica por qué`, () => {
+    const { insignias, notas } = generarInsigniasExperiencia([A, B], [
+      conAspectos(1, [bateria(45, 50, 0.8085)]),
+      conAspectos(2, [bateria(1, MIN_MENCIONES_ASPECTO - 1, 0.05)]),
+    ]);
+    expect(insignias.some((i) => i.criterio.startsWith("Mejor experiencia"))).toBe(false);
+    expect(notas).toContain("«Mejor experiencia de batería» requiere 8 menciones en cada producto: Beta (7).");
+  });
+
+  it("un producto sin menciones del aspecto bloquea la insignia", () => {
+    const { notas } = generarInsigniasExperiencia([A, B], [conAspectos(1, [bateria(45, 50, 0.8085)]), conAspectos(2, [])]);
+    expect(notas).toContain("«Mejor experiencia de batería» requiere 8 menciones en cada producto: Beta (0).");
+  });
+
+  it("si el límite de Wilson del líder no supera la proporción del otro, no hay insignia", () => {
+    const { insignias, notas } = generarInsigniasExperiencia([A, B], [
+      conAspectos(1, [bateria(9, 10, 0.6)]),
+      conAspectos(2, [bateria(7, 10, 0.4)]),
+    ]);
+    expect(insignias.some((i) => i.criterio.startsWith("Mejor experiencia"))).toBe(false);
+    expect(notas).toContain("Batería según usuarios: Sin diferencia clara entre los productos con las menciones disponibles.");
+  });
+
+  it("con empate en la proporción no hay insignia", () => {
+    const { insignias } = generarInsigniasExperiencia([A, B], [
+      conAspectos(1, [bateria(40, 50, 0.7)]),
+      conAspectos(2, [bateria(40, 50, 0.7)]),
+    ]);
+    expect(insignias.some((i) => i.criterio.startsWith("Mejor experiencia"))).toBe(false);
+  });
+
+  it("las filas de aspecto siguen la regla de «Solo diferencias»", () => {
+    const filas = construirFilasExperiencia([A, B], [
+      conAspectos(1, [bateria(8, 10, 0.5408)]),
+      conAspectos(2, [bateria(8, 10, 0.5408)]),
+    ]);
+    expect(filas.find((f) => f.clave === "experiencia:aspecto:BATERIA")?.difiere).toBe(false);
   });
 });

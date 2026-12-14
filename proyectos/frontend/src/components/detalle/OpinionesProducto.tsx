@@ -117,7 +117,6 @@ export default function OpinionesProducto({
 
   useEffect(() => {
     if (idCategoria == null) return;
-    setAspectoFiltro("");
     let vigente = true;
     obtenerEtiquetasExperienciaCategoria(idCategoria)
       .then((lista) => {

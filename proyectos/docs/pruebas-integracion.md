@@ -68,10 +68,10 @@ La ejecución usó la base H2 en memoria configurada para pruebas; no leyó ni m
 Para repetir la selección en PowerShell desde la raíz del repositorio:
 
 ```powershell
-cd proyectos\\backend
-$agent = Join-Path $env:USERPROFILE '.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.17.8\\byte-buddy-agent-1.17.8.jar'
+cd proyectos\backend
+$agent = Join-Path $env:USERPROFILE '.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar'
 $tests = 'RevisionResenasIntegrationTest,ModeracionResenasIntegrationTest,ReporteResenaIntegrationTest,ResenaOcultamientoIntegrationTest,ReincidenciaUnificadaIntegrationTest,ReincidenciaIntegrationTest,ApelacionIntegrationTest,ModeracionAccionesIntegrationTest,ModeracionComunidadIntegrationTest,ModeracionReportesOfertaIntegrationTest,ComunidadPublicacionesIntegrationTest,ComunidadReportesIntegrationTest,ApelacionesComunidadIntegrationTest,ResenaModerationServiceTest,ResenaModerationServiceTerminosTest,ResenaModerationServiceSpamTest,ResenaModerationServiceCorpusTest'
-.\\mvnw.cmd "-DargLine=-javaagent:$agent" "-Dtest=$tests" test
+.\mvnw.cmd "-DargLine=-javaagent:$agent" "-Dtest=$tests" test
 ```
 
 ## Pruebas disponibles

@@ -10,12 +10,14 @@ vi.mock("@/services/api", async (importOriginal) => {
     ...actual,
     obtenerEtiquetasExperienciaAdmin: vi.fn(),
     crearEtiquetaExperiencia: vi.fn(),
+    actualizarEtiquetaExperiencia: vi.fn(),
     desactivarEtiquetaExperiencia: vi.fn(),
   };
 });
 
 import {
   ApiError,
+  actualizarEtiquetaExperiencia,
   crearEtiquetaExperiencia,
   desactivarEtiquetaExperiencia,
   obtenerEtiquetasExperienciaAdmin,
@@ -24,6 +26,7 @@ import AdminEtiquetasExperiencia from "./AdminEtiquetasExperiencia";
 
 const mockListar = vi.mocked(obtenerEtiquetasExperienciaAdmin);
 const mockCrear = vi.mocked(crearEtiquetaExperiencia);
+const mockActualizar = vi.mocked(actualizarEtiquetaExperiencia);
 const mockDesactivar = vi.mocked(desactivarEtiquetaExperiencia);
 
 const CATEGORIAS: CategoriaResponse[] = [
@@ -112,6 +115,24 @@ describe("AdminEtiquetasExperiencia", () => {
     expect(await screen.findByText(/Ya hay una etiqueta activa/)).toBeDefined();
   });
 
+  it("edita una etiqueta creando una versión nueva y vuelve a cargar las activas", async () => {
+    const nuevaVersion = { ...ETIQUETA, idEtiqueta: 10, clave: "bateria-positiva-2", nombre: "Batería de larga duración", creadaPor: "Admin" };
+    mockListar.mockResolvedValueOnce([ETIQUETA]).mockResolvedValueOnce([nuevaVersion]);
+    mockActualizar.mockResolvedValue(nuevaVersion);
+    render(<AdminEtiquetasExperiencia categorias={CATEGORIAS} />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Editar Buena duración de batería" }));
+    fireEvent.change(screen.getByLabelText("Texto visible"), { target: { value: "Batería de larga duración" } });
+    fireEvent.click(screen.getByRole("button", { name: "Guardar cambios" }));
+
+    await waitFor(() => expect(mockActualizar).toHaveBeenCalledWith(3, {
+      idCategoria: 1, aspecto: "BATERIA", polaridad: "POSITIVA", nombre: "Batería de larga duración",
+    }));
+    expect(await screen.findByText("Batería de larga duración")).toBeDefined();
+    expect(await screen.findByText(/versión anterior se conserva/)).toBeDefined();
+    expect(mockListar).toHaveBeenLastCalledWith(1, "ACTIVAS");
+  });
+
   it("desactivar pide confirmación, explica el efecto y quita la etiqueta", async () => {
     mockListar.mockResolvedValue([ETIQUETA]);
     mockDesactivar.mockResolvedValue({ ...ETIQUETA, activa: false, desactivadaPor: "Admin" });
@@ -132,3 +153,4 @@ describe("AdminEtiquetasExperiencia", () => {
     expect(mockListar).not.toHaveBeenCalled();
   });
 });
+

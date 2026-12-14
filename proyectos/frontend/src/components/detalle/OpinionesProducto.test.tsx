@@ -599,6 +599,23 @@ describe("OpinionesProducto — Etiquetas de experiencia (fase 3)", () => {
     expect(items[1].textContent).toContain("En contra: La batería dura poco");
   });
 
+  it("filtra opiniones por el atributo seleccionado", async () => {
+    renderComponente({
+      resenas: [
+        nuevaResena({ idResena: 31, comentario: "Reseña con cámara", etiquetas: [
+          { clave: "camara-positiva", nombre: "Buena cámara", aspecto: "CAMARA", etiquetaAspecto: "Cámara", polaridad: "POSITIVA" },
+        ] }),
+        nuevaResena({ idResena: 32, comentario: "Reseña con batería", etiquetas: [
+          { clave: "bateria-negativa", nombre: "Batería corta", aspecto: "BATERIA", etiquetaAspecto: "Batería", polaridad: "NEGATIVA" },
+        ] }),
+      ],
+    });
+
+    fireEvent.change(screen.getByLabelText("Filtrar por atributo"), { target: { value: "CAMARA" } });
+    expect(screen.getByText("Reseña con cámara")).toBeDefined();
+    expect(screen.queryByText("Reseña con batería")).toBeNull();
+  });
+
   it("al editar parte de las etiquetas actuales y envía el conjunto nuevo", async () => {
     mockEtiquetas.mockResolvedValue(etiquetas);
     const propia = nuevaResena({
@@ -622,3 +639,4 @@ describe("OpinionesProducto — Etiquetas de experiencia (fase 3)", () => {
     expect(mockEditar.mock.calls[0][3]).toEqual([]);
   });
 });
+

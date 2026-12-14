@@ -35,3 +35,15 @@ Las sesiones emitidas antes de activar el hook no contienen el nuevo claim y ser
 - Sesión antigua: un token sin el claim superior debe ser rechazado; al renovar la sesión, el token debe reflejar el estado actual de `auth.users.email_confirmed_at`.
 
 No pegar ni guardar access tokens reales, service-role keys ni secretos en evidencias o comentarios de Jira.
+
+
+## Evidencia de validación registrada
+
+La revisión funcional quedó documentada el 6 de diciembre de 2026 en TEC-193 y TEC-208:
+
+- Una sesión real recién emitida para una cuenta confirmada contenía `email_verified: true` como booleano en el nivel superior del JWT.
+- Supabase Auth bloqueó el inicio de sesión de la cuenta de prueba no confirmada.
+- Las pruebas del backend rechazan claim ausente, `false`, tipo string y `user_metadata.email_verified=true` sin el claim superior.
+- El Custom Access Token Hook estaba habilitado y sus permisos permitían ejecutarlo a `supabase_auth_admin`, pero no a `authenticated` ni `anon`.
+
+Las pruebas automatizadas usan tokens de prueba; no sustituyen la comprobación real del proveedor. No se guardó ni compartió ningún JWT o secreto.

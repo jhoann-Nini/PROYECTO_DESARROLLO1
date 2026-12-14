@@ -114,6 +114,30 @@ public class EtiquetaExperienciaService {
     Usuario administrador = administradorActivo(jwt);
     EtiquetaExperiencia etiqueta = repository.findByIdForUpdate(idEtiqueta)
       .orElseThrow(() -> new ResourceNotFoundException("Etiqueta no encontrada con id " + idEtiqueta));
+    return desactivar(etiqueta, administrador);
+  }
+
+  /**
+   * Cambia una configuración creando una nueva versión. La fila anterior solo
+   * se desactiva, para que las reseñas históricas conserven el texto que eligió
+   * su autor.
+   */
+  @Transactional
+  public EtiquetaExperienciaResponse actualizar(Long idEtiqueta, CrearEtiquetaExperienciaRequest request, Jwt jwt) {
+    Usuario administrador = administradorActivo(jwt);
+    EtiquetaExperiencia etiqueta = repository.findByIdForUpdate(idEtiqueta)
+      .orElseThrow(() -> new ResourceNotFoundException("Etiqueta no encontrada con id " + idEtiqueta));
+    if (!Boolean.TRUE.equals(etiqueta.getActiva())) {
+      throw new ConflictException("Esa etiqueta ya está desactivada.");
+    }
+
+    // crear valida los nuevos valores y la unicidad después de desactivar la
+    // versión anterior. Si algo falla, la transacción restaura ambas filas.
+    desactivar(etiqueta, administrador);
+    return crear(request, jwt);
+  }
+
+  private EtiquetaExperienciaResponse desactivar(EtiquetaExperiencia etiqueta, Usuario administrador) {
     if (!Boolean.TRUE.equals(etiqueta.getActiva())) {
       throw new ConflictException("Esa etiqueta ya está desactivada.");
     }
@@ -174,3 +198,4 @@ public class EtiquetaExperienciaService {
       e.getFechaDesactivacion());
   }
 }
+

@@ -654,6 +654,20 @@ export async function crearEtiquetaExperiencia(
   });
 }
 
+/**
+ * Fase 2 (experiencia): edita una configuración como una nueva versión para
+ * conservar sin cambios las etiquetas ya guardadas en reseñas anteriores.
+ */
+export async function actualizarEtiquetaExperiencia(
+  idEtiqueta: number,
+  datos: CrearEtiquetaExperienciaRequest,
+): Promise<EtiquetaExperienciaAdmin> {
+  return apiFetchAutenticado<EtiquetaExperienciaAdmin>(`/api/admin/etiquetas-experiencia/${idEtiqueta}`, {
+    method: "PUT",
+    body: JSON.stringify({ ...datos, nombre: datos.nombre.trim() }),
+  });
+}
+
 /** Fase 2 (experiencia): desactiva una etiqueta (no se borra ni se renombra). */
 export async function desactivarEtiquetaExperiencia(idEtiqueta: number): Promise<EtiquetaExperienciaAdmin> {
   return apiFetchAutenticado<EtiquetaExperienciaAdmin>(`/api/admin/etiquetas-experiencia/${idEtiqueta}/desactivar`, {
@@ -1727,4 +1741,5 @@ export async function guardarPreferenciasNotificacion(
     body: JSON.stringify(preferencias),
   });
 }
+
 

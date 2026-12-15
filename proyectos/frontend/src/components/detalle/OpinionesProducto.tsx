@@ -9,7 +9,7 @@ import {
   obtenerEtiquetasExperienciaCategoria,
   type ResenaResponse,
 } from "@/services/api";
-import type { EtiquetaExperienciaPublica } from "@/types/administracion";
+import type { AspectoExperiencia, EtiquetaExperienciaPublica } from "@/types/administracion";
 import { seleccionInicialDeResena } from "@/data/etiquetasResena";
 import SelectorEtiquetasExperiencia from "@/components/detalle/SelectorEtiquetasExperiencia";
 import EtiquetasDeResena from "@/components/detalle/EtiquetasDeResena";
@@ -98,6 +98,7 @@ export default function OpinionesProducto({
   const [puntuacion, setPuntuacion] = useState<number | null>(null);
   const [hoverPuntuacion, setHoverPuntuacion] = useState<number>(0);
   const [filtro, setFiltro] = useState("");
+  const [aspectoFiltro, setAspectoFiltro] = useState<AspectoExperiencia | "">("");
   const [enviando, setEnviando] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState("");
   const [exito, setExito] = useState("");
@@ -165,14 +166,24 @@ export default function OpinionesProducto({
 
   const resenasFiltradas = useMemo(() => {
     const termino = filtro.trim().toLowerCase();
-    if (!termino) return resenasLocales;
-
     return resenasLocales.filter(
-      (resena) =>
-        resena.comentario.toLowerCase().includes(termino) ||
-        resena.nombreUsuario.toLowerCase().includes(termino),
+      (resena) => {
+        const coincideTexto = !termino || resena.comentario.toLowerCase().includes(termino) ||
+          resena.nombreUsuario.toLowerCase().includes(termino) ||
+          resena.etiquetas?.some((etiqueta) => etiqueta.nombre.toLowerCase().includes(termino));
+        const coincideAspecto = !aspectoFiltro || resena.etiquetas?.some((etiqueta) => etiqueta.aspecto === aspectoFiltro);
+        return Boolean(coincideTexto && coincideAspecto);
+      },
     );
-  }, [resenasLocales, filtro]);
+  }, [resenasLocales, filtro, aspectoFiltro]);
+
+  const aspectosDisponibles = useMemo(() => {
+    const etiquetas = [
+      ...(etiquetasDisponibles ?? []),
+      ...resenasLocales.flatMap((resena) => resena.etiquetas ?? []),
+    ];
+    return Array.from(new Map(etiquetas.map((etiqueta) => [etiqueta.aspecto, etiqueta.etiquetaAspecto] as const)).entries());
+  }, [etiquetasDisponibles, resenasLocales]);
 
   async function manejarEnvio(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -464,6 +475,20 @@ export default function OpinionesProducto({
           placeholder="Buscar por comentario o autor…"
           className="text-sm"
         />
+        {aspectosDisponibles.length > 0 && (
+          <label htmlFor="filtrar-opiniones-aspecto" className="mt-3 block text-xs font-medium uppercase tracking-normal text-subtle">
+            Filtrar por atributo
+            <select
+              id="filtrar-opiniones-aspecto"
+              value={aspectoFiltro}
+              onChange={(evento) => setAspectoFiltro(evento.target.value as AspectoExperiencia | "")}
+              className="mt-1 block w-full rounded-card border border-line bg-paper px-3 py-2 text-sm normal-case text-ink"
+            >
+              <option value="">Todos los atributos</option>
+              {aspectosDisponibles.map(([valor, etiqueta]) => <option key={valor} value={valor}>{etiqueta}</option>)}
+            </select>
+          </label>
+        )}
       </div>
 
       {cargando ? (
@@ -774,3 +799,4 @@ export default function OpinionesProducto({
     </section>
   );
 }
+

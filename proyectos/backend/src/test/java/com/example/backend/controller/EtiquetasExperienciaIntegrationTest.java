@@ -129,6 +129,29 @@ class EtiquetasExperienciaIntegrationTest {
     }
 
     @Test
+    @DisplayName("Editar versiona la opción y conserva la configuración anterior para las reseñas existentes")
+    void editarVersionaEtiqueta() throws Exception {
+        long anterior = idDe(crear(categoria.getIdCategoria(), "BATERIA", "POSITIVA", "Buena batería"));
+
+        mockMvc.perform(put(BASE + "/{id}", anterior).with(como(administrador))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo(categoria.getIdCategoria(), "BATERIA", "POSITIVA", "Batería de larga duración")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.idEtiqueta").value(org.hamcrest.Matchers.not(anterior)))
+                .andExpect(jsonPath("$.clave").value("bateria-positiva-2"))
+                .andExpect(jsonPath("$.nombre").value("Batería de larga duración"))
+                .andExpect(jsonPath("$.activa").value(true));
+
+        mockMvc.perform(get(BASE + "?idCategoria={id}&estado=TODAS", categoria.getIdCategoria()).with(como(administrador)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].activa").value(false))
+                .andExpect(jsonPath("$[0].nombre").value("Buena batería"))
+                .andExpect(jsonPath("$[1].activa").value(true))
+                .andExpect(jsonPath("$[1].nombre").value("Batería de larga duración"));
+    }
+
+    @Test
     @DisplayName("La lista filtra por categoría y estado")
     void listar() throws Exception {
         long bateria = idDe(crear(categoria.getIdCategoria(), "BATERIA", "POSITIVA", "Buena batería"));
@@ -157,11 +180,16 @@ class EtiquetasExperienciaIntegrationTest {
         mockMvc.perform(post(BASE).contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(put(BASE + "/1/desactivar")).andExpect(status().isUnauthorized());
+        mockMvc.perform(put(BASE + "/1").contentType(MediaType.APPLICATION_JSON).content(cuerpo(categoria.getIdCategoria(), "BATERIA", "POSITIVA", "Buena batería")))
+                .andExpect(status().isUnauthorized());
 
         mockMvc.perform(get(BASE).with(como(moderador))).andExpect(status().isForbidden());
         mockMvc.perform(post(BASE).with(como(moderador)).contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                 .andExpect(status().isForbidden());
         mockMvc.perform(put(BASE + "/1/desactivar").with(como(moderador))).andExpect(status().isForbidden());
+        mockMvc.perform(put(BASE + "/1").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo(categoria.getIdCategoria(), "BATERIA", "POSITIVA", "Buena batería")))
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -244,3 +272,4 @@ class EtiquetasExperienciaIntegrationTest {
         return usuarioRepository.save(u);
     }
 }
+

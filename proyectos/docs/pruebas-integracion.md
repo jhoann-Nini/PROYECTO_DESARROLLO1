@@ -38,13 +38,40 @@ Para ejecutar únicamente la prueba de los datos de productos con H2:
 
 Una ejecución correcta termina con `BUILD SUCCESS`. Maven también guarda los resultados de cada prueba en `target/surefire-reports/`, dentro de `proyectos/backend`.
 
-### Resultado de la última ejecución
+### Resultado de ejecución anterior
 
 Ejecución realizada el 6 de octubre de 2026:
 
 ```text
 Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
+```
+
+### Regresión backend TEC-202 — 14 de diciembre de 2026
+
+Se ejecutaron las suites focalizadas de revisión de reseñas, clasificación/moderación, reportes, reincidencia, apelaciones y reportes del foro. Resultado de Maven:
+
+```text
+Tests run: 395, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+Las 17 suites seleccionadas fueron:
+
+- **Reseñas y moderación:** `RevisionResenasIntegrationTest`, `ModeracionResenasIntegrationTest`, `ResenaOcultamientoIntegrationTest`, `ResenaModerationServiceTest`, `ResenaModerationServiceCorpusTest`, `ResenaModerationServiceSpamTest` y `ResenaModerationServiceTerminosTest`.
+- **Reportes y autorización:** `ReporteResenaIntegrationTest`, `ModeracionAccionesIntegrationTest` (incluye sus clases anidadas), `ModeracionReportesOfertaIntegrationTest`.
+- **Reincidencia:** `ReincidenciaIntegrationTest` y `ReincidenciaUnificadaIntegrationTest`.
+- **Apelaciones y foro:** `ApelacionIntegrationTest`, `ApelacionesComunidadIntegrationTest`, `ModeracionComunidadIntegrationTest`, `ComunidadPublicacionesIntegrationTest` y `ComunidadReportesIntegrationTest`.
+
+La ejecución usó la base H2 en memoria configurada para pruebas; no leyó ni modificó datos de Supabase. Esta máquina no tiene Docker, así que no se ejecutaron localmente las suites que requieren PostgreSQL real. La validación PostgreSQL/CI corresponde a TEC-204 y sigue siendo evidencia separada; este resultado local no la reemplaza.
+
+Para repetir la selección en PowerShell desde la raíz del repositorio:
+
+```powershell
+cd proyectos\backend
+$agent = Join-Path $env:USERPROFILE '.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar'
+$tests = 'RevisionResenasIntegrationTest,ModeracionResenasIntegrationTest,ReporteResenaIntegrationTest,ResenaOcultamientoIntegrationTest,ReincidenciaUnificadaIntegrationTest,ReincidenciaIntegrationTest,ApelacionIntegrationTest,ModeracionAccionesIntegrationTest,ModeracionComunidadIntegrationTest,ModeracionReportesOfertaIntegrationTest,ComunidadPublicacionesIntegrationTest,ComunidadReportesIntegrationTest,ApelacionesComunidadIntegrationTest,ResenaModerationServiceTest,ResenaModerationServiceTerminosTest,ResenaModerationServiceSpamTest,ResenaModerationServiceCorpusTest'
+.\mvnw.cmd "-DargLine=-javaagent:$agent" "-Dtest=$tests" test
 ```
 
 ## Pruebas disponibles

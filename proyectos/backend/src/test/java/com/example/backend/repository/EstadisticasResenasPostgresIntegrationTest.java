@@ -2,7 +2,6 @@ package com.example.backend.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.example.backend.dto.ValoracionPublicaStats;
 import com.example.backend.dto.ValoracionStats;

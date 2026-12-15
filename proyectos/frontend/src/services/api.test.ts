@@ -33,6 +33,32 @@ describe("api.ts - Cliente API del frontend", () => {
     vi.restoreAllMocks();
   });
 
+  describe("TEC-171: versionado de opciones rápidas", () => {
+    it("edita una opción con JWT y conserva el payload de categoría, atributo y escala", async () => {
+      const { actualizarEtiquetaExperiencia } = await loadApi(DEFAULT_API_URL);
+      mockGetSession.mockResolvedValue({ data: { session: { access_token: "token-admin" } }, error: null });
+      const respuesta = {
+        idEtiqueta: 22, idCategoria: 1, nombreCategoria: "Móviles", clave: "bateria-positiva-2",
+        nombre: "Batería de larga duración", aspecto: "BATERIA", etiquetaAspecto: "Batería",
+        polaridad: "POSITIVA", orden: 0, activa: true, creadaPor: "Admin",
+        fechaCreacion: "2026-12-14T10:00:00", desactivadaPor: null, fechaDesactivacion: null,
+      };
+      fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(respuesta), { status: 200 }));
+
+      await expect(actualizarEtiquetaExperiencia(3, {
+        idCategoria: 1, aspecto: "BATERIA", polaridad: "POSITIVA", nombre: " Batería de larga duración ",
+      })).resolves.toEqual(respuesta);
+
+      const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+      expect(url).toBe("http://localhost:8080/api/admin/etiquetas-experiencia/3");
+      expect(init.method).toBe("PUT");
+      expect(new Headers(init.headers).get("Authorization")).toBe("Bearer token-admin");
+      expect(JSON.parse(init.body as string)).toEqual({
+        idCategoria: 1, aspecto: "BATERIA", polaridad: "POSITIVA", nombre: "Batería de larga duración",
+      });
+    });
+  });
+
   async function loadApi(apiUrl?: string) {
     vi.resetModules();
     if (apiUrl !== undefined) {
@@ -1895,4 +1921,5 @@ describe("api.ts - Cliente API del frontend", () => {
     });
   });
 });
+
 

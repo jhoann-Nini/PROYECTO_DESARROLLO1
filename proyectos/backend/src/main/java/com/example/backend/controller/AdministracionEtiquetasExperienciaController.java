@@ -46,8 +46,17 @@ public class AdministracionEtiquetasExperienciaController {
     return ResponseEntity.status(HttpStatus.CREATED).body(service.crear(request, jwt));
   }
 
+  @PutMapping("/{idEtiqueta}")
+  public EtiquetaExperienciaResponse actualizar(
+      @PathVariable Long idEtiqueta,
+      @Valid @RequestBody CrearEtiquetaExperienciaRequest request,
+      @AuthenticationPrincipal Jwt jwt) {
+    return service.actualizar(idEtiqueta, request, jwt);
+  }
+
   @PutMapping("/{idEtiqueta}/desactivar")
   public EtiquetaExperienciaResponse desactivar(@PathVariable Long idEtiqueta, @AuthenticationPrincipal Jwt jwt) {
     return service.desactivar(idEtiqueta, jwt);
   }
 }
+

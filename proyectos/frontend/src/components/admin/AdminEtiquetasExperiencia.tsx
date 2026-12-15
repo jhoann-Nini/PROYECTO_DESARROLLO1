@@ -9,6 +9,7 @@ import type {
 import type { CategoriaResponse } from "@/types/producto";
 import {
   ApiError,
+  actualizarEtiquetaExperiencia,
   crearEtiquetaExperiencia,
   desactivarEtiquetaExperiencia,
   obtenerEtiquetasExperienciaAdmin,
@@ -68,6 +69,7 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
   const [aspecto, setAspecto] = useState<AspectoExperiencia>("BATERIA");
   const [polaridad, setPolaridad] = useState<PolaridadEtiqueta>("POSITIVA");
   const [nombre, setNombre] = useState("");
+  const [idEtiquetaEditando, setIdEtiquetaEditando] = useState<number | null>(null);
   const [errorFormulario, setErrorFormulario] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
 
@@ -113,17 +115,46 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
     setErrorFormulario(null);
     setMensaje(null);
     try {
-      const creada = await crearEtiquetaExperiencia({ idCategoria: idCategoriaEfectiva, aspecto, polaridad, nombre: texto });
-      if (filtro !== "INACTIVAS") {
-        setEtiquetas((previas) => [...(previas ?? []), creada]);
+      const datos = { idCategoria: idCategoriaEfectiva, aspecto, polaridad, nombre: texto };
+      if (idEtiquetaEditando !== null) {
+        const actualizada = await actualizarEtiquetaExperiencia(idEtiquetaEditando, datos);
+        setEtiquetas(null);
+        setIntento((v) => v + 1);
+        setIdEtiquetaEditando(null);
+        setMensaje(`«${actualizada.nombre}» quedó actualizada. La versión anterior se conserva en las reseñas existentes.`);
+      } else {
+        const creada = await crearEtiquetaExperiencia(datos);
+        if (filtro !== "INACTIVAS") {
+          setEtiquetas((previas) => [...(previas ?? []), creada]);
+        }
+        setMensaje(`«${creada.nombre}» creada. Aparecerá en el formulario de reseñas de esta categoría.`);
       }
       setNombre("");
-      setMensaje(`«${creada.nombre}» creada. Aparecerá en el formulario de reseñas de esta categoría.`);
+      setAspecto("BATERIA");
+      setPolaridad("POSITIVA");
     } catch (err) {
-      setErrorFormulario(err instanceof ApiError ? err.message : "No fue posible crear la etiqueta.");
+      setErrorFormulario(err instanceof ApiError ? err.message : "No fue posible guardar la etiqueta.");
     } finally {
       setGuardando(false);
     }
+  }
+
+  function editar(etiqueta: EtiquetaExperienciaAdmin) {
+    setIdEtiquetaEditando(etiqueta.idEtiqueta);
+    setAspecto(etiqueta.aspecto);
+    setPolaridad(etiqueta.polaridad);
+    setNombre(etiqueta.nombre);
+    setErrorFormulario(null);
+    setMensaje(null);
+    document.getElementById("etiqueta-nombre")?.focus();
+  }
+
+  function cancelarEdicion() {
+    setIdEtiquetaEditando(null);
+    setNombre("");
+    setAspecto("BATERIA");
+    setPolaridad("POSITIVA");
+    setErrorFormulario(null);
   }
 
   async function desactivar(etiqueta: EtiquetaExperienciaAdmin) {
@@ -150,9 +181,8 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
   return (
     <div className="space-y-4">
       <p className="rounded-card border border-line bg-canvas p-3 text-xs text-subtle">
-        Etiquetas rápidas que los autores pueden marcar al reseñar, con un par positivo y negativo por aspecto.
-        No se renombran ni se borran, para no cambiar el significado de reseñas anteriores: si una etiqueta
-        no sirve, desactívala y crea otra.
+        Configura las opciones rápidas por categoría. Al editar una opción se crea una versión nueva y se desactiva
+        la anterior, así las reseñas existentes conservan exactamente la respuesta que eligió cada persona.
       </p>
 
       <div className="flex flex-wrap gap-3">
@@ -165,6 +195,7 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
               setIdCategoria(Number(evento.target.value));
               setEtiquetas(null);
               setConfirmando(null);
+              cancelarEdicion();
             }}
             className={CLASE_CAMPO}
           >
@@ -195,6 +226,7 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
       </div>
 
       <form onSubmit={crear} className="flex flex-wrap items-end gap-3 rounded-card border border-line p-3" noValidate>
+        <p className="w-full text-xs font-medium text-ink">{idEtiquetaEditando === null ? "Nueva opción" : "Editar opción"}</p>
         <label htmlFor="etiqueta-aspecto" className="text-xs font-medium text-subtle">
           Aspecto
           <select
@@ -239,8 +271,13 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
           />
         </label>
         <button type="submit" disabled={guardando} className={CLASE_BOTON}>
-          {guardando ? "Creando…" : "Crear etiqueta"}
+          {guardando ? "Guardando…" : idEtiquetaEditando === null ? "Crear etiqueta" : "Guardar cambios"}
         </button>
+        {idEtiquetaEditando !== null && (
+          <button type="button" onClick={cancelarEdicion} disabled={guardando} className={CLASE_BOTON}>
+            Cancelar edición
+          </button>
+        )}
       </form>
       {errorFormulario && (
         <p id="etiqueta-error" role="alert" className="text-xs text-status-error">
@@ -294,14 +331,19 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
                   )}
                 </div>
                 {e.activa && confirmando !== e.idEtiqueta && (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmando(e.idEtiqueta)}
-                    aria-label={`Desactivar ${e.nombre}`}
-                    className={CLASE_BOTON}
-                  >
-                    Desactivar
-                  </button>
+                  <div className="flex gap-2">
+                    <button type="button" onClick={() => editar(e)} aria-label={`Editar ${e.nombre}`} className={CLASE_BOTON}>
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmando(e.idEtiqueta)}
+                      aria-label={`Desactivar ${e.nombre}`}
+                      className={CLASE_BOTON}
+                    >
+                      Desactivar
+                    </button>
+                  </div>
                 )}
               </div>
               {confirmando === e.idEtiqueta && (
@@ -324,3 +366,4 @@ export default function AdminEtiquetasExperiencia({ categorias }: Props) {
     </div>
   );
 }
+

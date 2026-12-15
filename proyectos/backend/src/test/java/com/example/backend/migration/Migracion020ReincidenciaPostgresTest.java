@@ -128,7 +128,8 @@ class Migracion020ReincidenciaPostgresTest {
     }
 
     private static void prepararEsquemaBase(Statement statement) throws Exception {
-        statement.execute("CREATE SCHEMA IF NOT EXISTS public");
+        statement.execute("DROP SCHEMA public CASCADE");
+        statement.execute("CREATE SCHEMA public");
         statement.execute("""
                 CREATE TABLE public.schema_version (
                     version VARCHAR(200) PRIMARY KEY,

@@ -4,7 +4,7 @@ import type {
   MarcaResponse,
   Producto,
 } from "@/types/producto";
-import { construirCatalogo } from "./catalogoApi";
+import { aplicarResumenExperiencia, construirCatalogo } from "./catalogoApi";
 
 const marcas: MarcaResponse[] = [
   { idMarca: 1, nombre: "Samsung", descripcion: null, estado: true },
@@ -113,3 +113,22 @@ describe("construirCatalogo con resumen de ofertas (Fase 4, H-04)", () => {
   });
 });
 
+
+describe("aplicarResumenExperiencia", () => {
+  const resumen = {
+    idProducto: 1, cantidadResenas: 3, promedio: 4.67, puntuacionAjustada: 3.625, limiteInferior: 3.02,
+    distribucion: [0, 0, 0, 1, 2], fechaUltimaResena: null, versionFormula: "dirichlet-v1", aspectos: [],
+  };
+  const vistas = construirCatalogo({ productos: [producto(), producto({ idProducto: 2 })], categorias, marcas });
+
+  it("pone la valoración real y deja sin valorar los productos que no aparecen", () => {
+    const [con, sin] = aplicarResumenExperiencia(vistas, [resumen]);
+    expect(con).toMatchObject({ rating: 4.67, cantidadResenas: 3, puntuacionAjustada: 3.625 });
+    expect(sin.rating).toBeNull();
+  });
+
+  it("no cambia nada mientras carga o si la consulta falla", () => {
+    expect(aplicarResumenExperiencia(vistas, undefined)).toBe(vistas);
+    expect(aplicarResumenExperiencia(vistas, null)).toBe(vistas);
+  });
+});

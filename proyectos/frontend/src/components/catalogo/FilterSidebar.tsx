@@ -6,9 +6,10 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import type {
-  CatalogoPreparado,
-  FiltrosCatalogo,
+import {
+  ETIQUETA_MEJOR_VALORADOS,
+  type CatalogoPreparado,
+  type FiltrosCatalogo,
 } from "@/data/catalogo";
 import {
   normalizarTexto,
@@ -387,6 +388,25 @@ export default function FilterSidebar({
               className={`h-4 w-4 accent-brand-blue disabled:cursor-not-allowed disabled:opacity-50 ${CLASE_FOCO}`}
             />
             <span>Excluir marcas</span>
+          </label>
+        </fieldset>
+
+        <fieldset className="mt-5">
+          <legend className="text-xs font-medium uppercase tracking-normal text-subtle">
+            Mejor valorados
+          </legend>
+          <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm text-ink">
+            <input
+              type="checkbox"
+              checked={Boolean(filtros.soloMejorValorados)}
+              onChange={(event) =>
+                onCambiar({ ...filtros, soloMejorValorados: event.target.checked })
+              }
+              className={`h-4 w-4 accent-brand-blue ${CLASE_FOCO}`}
+            />
+            <span className="flex-1">
+              {ETIQUETA_MEJOR_VALORADOS} ({catalogo.mejorValorados})
+            </span>
           </label>
         </fieldset>
 

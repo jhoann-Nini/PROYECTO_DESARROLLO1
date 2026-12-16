@@ -15,6 +15,15 @@ export interface FiltrosCatalogo {
   precioMax: number;
   caracteristicas: CaracteristicaClave[];
   excluirMarcas?: boolean;
+  /** Solo productos con promedio de {@link MIN_MEJOR_VALORADOS} estrellas o más. */
+  soloMejorValorados?: boolean;
+}
+
+export const MIN_MEJOR_VALORADOS = 4;
+export const ETIQUETA_MEJOR_VALORADOS = `${MIN_MEJOR_VALORADOS} estrellas o más`;
+
+function esMejorValorado(producto: ProductoViewModel): boolean {
+  return producto.rating !== null && producto.rating >= MIN_MEJOR_VALORADOS;
 }
 
 export interface RangoPrecio {
@@ -34,10 +43,12 @@ export interface CatalogoPreparado {
   marcas: { nombre: string; cantidad: number }[];
   caracteristicas: OpcionConteo<CaracteristicaClave>[];
   rangoPrecio: RangoPrecio;
+  /** Cantidad de productos que cumplen el filtro de mejor valorados. */
+  mejorValorados: number;
 }
 
 export interface ChipFiltro {
-  tipo: "busqueda" | "categoria" | "marca" | "precio" | "caracteristica";
+  tipo: "busqueda" | "categoria" | "marca" | "precio" | "caracteristica" | "valoracion";
   valor: string;
   etiqueta: string;
 }
@@ -135,6 +146,7 @@ export function prepararCatalogo(
     marcas,
     caracteristicas,
     rangoPrecio,
+    mejorValorados: productos.filter(esMejorValorado).length,
   };
 }
 
@@ -312,6 +324,10 @@ export function filtrarProductos(
       }
     }
 
+    if (filtros.soloMejorValorados && !esMejorValorado(producto)) {
+      return false;
+    }
+
     if (filtroPrecioActivo) {
       if (producto.precioCOP <= 0) return false;
       if (
@@ -358,7 +374,9 @@ function compararValoracion(
   if (a.rating === null) return 1;
   if (b.rating === null) return -1;
 
-  const diferenciaRating = b.rating - a.rating;
+  // Mismo criterio que el ranking del backend: la media ajustada, si está.
+  const diferenciaRating =
+    (b.puntuacionAjustada ?? b.rating) - (a.puntuacionAjustada ?? a.rating);
   if (diferenciaRating !== 0) return diferenciaRating;
 
   return (b.cantidadResenas ?? 0) - (a.cantidadResenas ?? 0);
@@ -466,6 +484,14 @@ export function construirChips(filtros: FiltrosCatalogo): ChipFiltro[] {
     });
   }
 
+  if (filtros.soloMejorValorados) {
+    chips.push({
+      tipo: "valoracion",
+      valor: String(MIN_MEJOR_VALORADOS),
+      etiqueta: ETIQUETA_MEJOR_VALORADOS,
+    });
+  }
+
   return chips;
 }
 
@@ -478,6 +504,7 @@ export function hayFiltrosActivos(
     filtros.categorias.length > 0 ||
     filtros.marcas.length > 0 ||
     filtros.caracteristicas.length > 0 ||
+    Boolean(filtros.soloMejorValorados) ||
     filtros.precioMin > rango.min ||
     filtros.precioMax < Number.MAX_SAFE_INTEGER
   );

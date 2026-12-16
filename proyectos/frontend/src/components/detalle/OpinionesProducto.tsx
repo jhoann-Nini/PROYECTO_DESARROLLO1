@@ -377,7 +377,7 @@ export default function OpinionesProducto({
         />
         <AvisoTerminosResena riesgo={riesgoComentario} className="mt-2" />
 
-        <div className="mt-2 flex items-center gap-2">
+        <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="text-xs font-medium text-subtle">
             Calificación:
           </span>
@@ -397,7 +397,7 @@ export default function OpinionesProducto({
                   onMouseLeave={() => setHoverPuntuacion(0)}
                   aria-label={`Calificar con ${estrella} ${estrella === 1 ? "estrella" : "estrellas"}`}
                   aria-pressed={puntuacion === estrella}
-                  className={`cursor-pointer rounded-card p-0.5 text-base leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
+                  className={`cursor-pointer rounded-card p-1 text-3xl leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
                 >
                   <span
                     aria-hidden="true"
@@ -414,7 +414,7 @@ export default function OpinionesProducto({
             })}
           </div>
           {puntuacion && (
-            <span className="text-xs font-medium text-ink">
+            <span className="whitespace-nowrap text-xs font-medium text-ink">
               {puntuacion} / 5
             </span>
           )}
@@ -567,7 +567,7 @@ export default function OpinionesProducto({
                       />
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-medium text-subtle">
                         Calificación:
                       </span>
@@ -591,7 +591,7 @@ export default function OpinionesProducto({
                               onMouseLeave={() => setHoverPuntuacionEdicion(0)}
                               aria-label={`Calificar con ${estrella} ${estrella === 1 ? "estrella" : "estrellas"}`}
                               aria-pressed={puntuacionEdicion === estrella}
-                              className={`cursor-pointer rounded-card p-0.5 text-base leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
+                              className={`cursor-pointer rounded-card p-1 text-3xl leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
                             >
                               <span
                                 aria-hidden="true"
@@ -608,7 +608,7 @@ export default function OpinionesProducto({
                         })}
                       </div>
                       {puntuacionEdicion && (
-                        <span className="text-xs font-medium text-ink">
+                        <span className="whitespace-nowrap text-xs font-medium text-ink">
                           {puntuacionEdicion} / 5
                         </span>
                       )}
@@ -659,7 +659,7 @@ export default function OpinionesProducto({
                         </p>
                         {resena.puntuacion && (
                           <span
-                            className="flex items-center text-xs text-star"
+                            className="flex items-center text-lg leading-none text-star"
                             aria-label={`${resena.puntuacion} de 5 estrellas`}
                           >
                             {"★".repeat(resena.puntuacion)}

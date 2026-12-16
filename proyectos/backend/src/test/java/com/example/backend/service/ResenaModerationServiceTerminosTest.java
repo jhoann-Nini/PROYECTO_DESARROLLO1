@@ -21,19 +21,19 @@ class ResenaModerationServiceTerminosTest {
     return new ResenaModerationService(() -> List.of(terminos));
   }
 
-  private final ResenaModerationService conImbecil = con(termino("imbécil", CategoriaTerminoModeracion.INSULTO));
+  private final ResenaModerationService conPatan = con(termino("patán", CategoriaTerminoModeracion.INSULTO));
 
   @Test
   void detectaTerminoConTildesYLeet() {
-    assertEquals(RiesgoModeracion.MEDIO, conImbecil.analizar("eres un IMBÉCIL").riesgo());
-    assertEquals(RiesgoModeracion.MEDIO, conImbecil.analizar("qué 1mb3cil").riesgo());
-    assertEquals(RiesgoModeracion.MEDIO, conImbecil.analizar("i.m.b.e.c.i.l").riesgo());
+    assertEquals(RiesgoModeracion.MEDIO, conPatan.analizar("eres un PATÁN").riesgo());
+    assertEquals(RiesgoModeracion.MEDIO, conPatan.analizar("qué p4t4n").riesgo());
+    assertEquals(RiesgoModeracion.MEDIO, conPatan.analizar("p.a.t.a.n").riesgo());
   }
 
   @Test
   void detectaPluralYLetrasRepetidas() {
-    assertEquals(RiesgoModeracion.MEDIO, conImbecil.analizar("son unos imbeciles").riesgo());
-    assertEquals(RiesgoModeracion.MEDIO, conImbecil.analizar("imbeeeecil").riesgo());
+    assertEquals(RiesgoModeracion.MEDIO, conPatan.analizar("son unos patanes").riesgo());
+    assertEquals(RiesgoModeracion.MEDIO, conPatan.analizar("pataaaan").riesgo());
   }
 
   @Test
@@ -46,7 +46,7 @@ class ResenaModerationServiceTerminosTest {
 
   @Test
   void noMarcaDentroDeOtraPalabra() {
-    assertEquals(RiesgoModeracion.NINGUNO, conImbecil.analizar("qué imbecilidad de diseño").riesgo());
+    assertEquals(RiesgoModeracion.NINGUNO, conPatan.analizar("qué patanería de diseño").riesgo());
     ResenaModerationService conCarro = con(termino("carro", CategoriaTerminoModeracion.INSULTO));
     assertEquals(RiesgoModeracion.NINGUNO, conCarro.analizar("este celular es caro").riesgo(),
       "las letras repetidas del término no se colapsan al guardarlo");
@@ -78,15 +78,16 @@ class ResenaModerationServiceTerminosTest {
     assertNull(ResenaModerationService.normalizarTermino("$$"));
     assertNull(ResenaModerationService.normalizarTermino("1"));
     assertNull(ResenaModerationService.normalizarTermino("x"));
-    assertEquals("imbecil", ResenaModerationService.normalizarTermino("  IMBÉCIL!! "));
+    assertEquals("patan", ResenaModerationService.normalizarTermino("  PATÁN!! "));
   }
 
   @Test
   void estaEnListaBaseDetectaPalabrasYFrases() {
     assertTrue(ResenaModerationService.estaEnListaBase("idiota"));
     assertTrue(ResenaModerationService.estaEnListaBase("idiooota"));
+    assertTrue(ResenaModerationService.estaEnListaBase("imbecil"));
     assertTrue(ResenaModerationService.estaEnListaBase("te voy a matar"));
-    assertFalse(ResenaModerationService.estaEnListaBase("imbecil"));
+    assertFalse(ResenaModerationService.estaEnListaBase("patan"));
   }
 
   @Test
@@ -101,17 +102,17 @@ class ResenaModerationServiceTerminosTest {
 
   @Test
   void sinTerminosAgregadosClasificaIgualQueAntes() {
-    assertEquals(new ResenaModerationService().analizar("eres un imbécil"),
-      new ResenaModerationService(List::of).analizar("eres un imbécil"));
+    assertEquals(new ResenaModerationService().analizar("eres un patán"),
+      new ResenaModerationService(List::of).analizar("eres un patán"));
   }
 
   @Test
   void comentarioAdversarioDeMilCaracteresNoDesbordaNiTarda() {
     // Los comentarios tienen máximo 1000 caracteres (@Size en ResenaRequest).
     ResenaModerationService servicio = con(
-      termino("imbécil", CategoriaTerminoModeracion.INSULTO),
+      termino("patán", CategoriaTerminoModeracion.INSULTO),
       termino("gana dinero desde casa", CategoriaTerminoModeracion.SPAM));
-    String adversario = ("i.m.b.e.e.e " + "gana ").repeat(60).substring(0, 1000);
+    String adversario = ("p.a.t.a.a.a " + "gana ").repeat(60).substring(0, 1000);
 
     long inicio = System.nanoTime();
     assertDoesNotThrow(() -> servicio.analizar(adversario));
@@ -121,9 +122,9 @@ class ResenaModerationServiceTerminosTest {
   @Test
   void patronesDeTerminosAguantanTextosMuyLargos() {
     // Sin repeticiones anidadas: no desbordan la pila ni con 30 000 caracteres.
-    TerminoCompilado palabra = termino("imbécil", CategoriaTerminoModeracion.INSULTO);
+    TerminoCompilado palabra = termino("patán", CategoriaTerminoModeracion.INSULTO);
     TerminoCompilado frase = termino("gana dinero desde casa", CategoriaTerminoModeracion.SPAM);
-    String largo = ResenaModerationService.normalizar("i.m.b.e.e.e".repeat(3000) + " " + "gana ".repeat(3000));
+    String largo = ResenaModerationService.normalizar("p.a.t.a.a.a".repeat(3000) + " " + "gana ".repeat(3000));
 
     assertDoesNotThrow(() -> palabra.patrones().get(0).matcher(largo).find());
     assertDoesNotThrow(() -> frase.patrones().get(0).matcher(largo).find());

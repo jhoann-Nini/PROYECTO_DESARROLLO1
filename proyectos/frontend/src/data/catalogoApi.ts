@@ -2,6 +2,7 @@ import type {
   CategoriaResponse,
   MarcaResponse,
   Producto,
+  ResumenExperienciaProducto,
   ResumenOfertasProducto,
 } from "@/types/producto";
 import { crearProductoViewModel, type ProductoViewModel } from "./productoViewModel";
@@ -46,6 +47,25 @@ export function construirCatalogo({
       { nombreMarca: nombrePorMarca.get(producto.idMarca) ?? null }
     );
     return aplicarResumenOfertas(vista, resumenPorProducto);
+  });
+}
+
+/**
+ * Pone en cada producto la valoración real de los usuarios. Un producto que no
+ * aparece en el resumen no tiene reseñas válidas. Mientras carga (undefined) o
+ * si la consulta falla (null), devuelve las vistas sin cambios.
+ */
+export function aplicarResumenExperiencia(
+  vistas: ProductoViewModel[],
+  resumen: ResumenExperienciaProducto[] | null | undefined,
+): ProductoViewModel[] {
+  if (!resumen) return vistas;
+  const porProducto = new Map(resumen.map((item) => [item.idProducto, item]));
+  return vistas.map((vista) => {
+    const item = porProducto.get(vista.idProducto);
+    return item
+      ? { ...vista, rating: item.promedio, cantidadResenas: item.cantidadResenas, puntuacionAjustada: item.puntuacionAjustada }
+      : vista;
   });
 }
 

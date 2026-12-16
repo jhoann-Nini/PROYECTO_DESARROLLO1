@@ -27,7 +27,8 @@ import {
   type FiltrosCatalogo,
   type OrdenCatalogo,
 } from "@/data/catalogo";
-import { construirCatalogo } from "@/data/catalogoApi";
+import { aplicarResumenExperiencia, construirCatalogo } from "@/data/catalogoApi";
+import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
 import type { ProductoViewModel } from "@/data/productoViewModel";
 import { normalizarPresupuestoCOP } from "@/data/presupuesto";
@@ -126,15 +127,19 @@ function CatalogoFiltrado({ precioMaxInicial }: { precioMaxInicial: number }) {
   }, [intento]);
 
   const resumenOfertas = useResumenOfertas();
+  const resumenExperiencia = useResumenExperiencia();
   const vistas = useMemo(
     () =>
-      construirCatalogo({
-        productos: productosApi,
-        categorias: categoriasApi,
-        marcas: marcasApi,
-        resumenOfertas,
-      }),
-    [productosApi, categoriasApi, marcasApi, resumenOfertas]
+      aplicarResumenExperiencia(
+        construirCatalogo({
+          productos: productosApi,
+          categorias: categoriasApi,
+          marcas: marcasApi,
+          resumenOfertas,
+        }),
+        resumenExperiencia
+      ),
+    [productosApi, categoriasApi, marcasApi, resumenOfertas, resumenExperiencia]
   );
 
   const catalogo = useMemo(() => prepararCatalogo(vistas), [vistas]);
@@ -206,6 +211,9 @@ function CatalogoFiltrado({ precioMaxInicial }: { precioMaxInicial: number }) {
           precioMin: 0,
           precioMax: Number.MAX_SAFE_INTEGER,
         });
+        break;
+      case "valoracion":
+        actualizarFiltros({ ...filtros, soloMejorValorados: false });
         break;
       case "caracteristica":
         actualizarFiltros({

@@ -52,6 +52,8 @@ export interface ProductoViewModel {
   disponible: boolean;
   rating: number | null;
   cantidadResenas: number | null;
+  /** Media ajustada del backend: rebaja a los productos con pocas opiniones. Solo se usa para ordenar. */
+  puntuacionAjustada?: number | null;
   especificaciones: EspecificacionesClave;
   datosFichaTecnica: DatosFichaTecnica;
   caracteristicas: CaracteristicaClave[];

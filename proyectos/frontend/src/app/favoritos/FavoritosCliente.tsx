@@ -13,7 +13,8 @@ import type {
   MarcaResponse,
   Producto,
 } from "@/types/producto";
-import { aplicarResumenOfertasAVistas, construirCatalogo } from "@/data/catalogoApi";
+import { aplicarResumenExperiencia, aplicarResumenOfertasAVistas, construirCatalogo } from "@/data/catalogoApi";
+import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
 import { ORDENES_CATALOGO, type OrdenCatalogo } from "@/data/catalogo";
 import {
@@ -46,9 +47,10 @@ export default function FavoritosCliente() {
   const [modalAuthAbierto, setModalAuthAbierto] = useState(false);
   const [productos, setProductos] = useState<ProductoViewModel[]>([]);
   const resumenOfertas = useResumenOfertas();
+  const resumenExperiencia = useResumenExperiencia();
   const productosConOfertas = useMemo(
-    () => aplicarResumenOfertasAVistas(productos, resumenOfertas),
-    [productos, resumenOfertas],
+    () => aplicarResumenExperiencia(aplicarResumenOfertasAVistas(productos, resumenOfertas), resumenExperiencia),
+    [productos, resumenOfertas, resumenExperiencia],
   );
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);

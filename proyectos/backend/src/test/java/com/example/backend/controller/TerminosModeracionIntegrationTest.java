@@ -110,9 +110,9 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("Un administrador agrega un término")
     void creaTermino201() throws Exception {
-        crear("Imbécil", "INSULTO")
+        crear("Patán", "INSULTO")
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.termino").value("Imbécil"))
+                .andExpect(jsonPath("$.termino").value("Patán"))
                 .andExpect(jsonPath("$.categoria").value("INSULTO"))
                 .andExpect(jsonPath("$.etiquetaCategoria").value("Insulto"))
                 .andExpect(jsonPath("$.activo").value(true))
@@ -122,9 +122,9 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("No se repite un término activo")
     void duplicadoActivo409() throws Exception {
-        crear("imbécil", "INSULTO").andExpect(status().isCreated());
+        crear("patán", "INSULTO").andExpect(status().isCreated());
 
-        crear("IMBECIL", "ACOSO")
+        crear("PATAN", "ACOSO")
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message", containsString("ya está activo")));
     }
@@ -146,14 +146,14 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("Una categoría desconocida se rechaza")
     void categoriaDesconocida400() throws Exception {
-        crear("imbécil", "OTRA").andExpect(status().isBadRequest());
+        crear("patán", "OTRA").andExpect(status().isBadRequest());
     }
 
     @Test
     @DisplayName("Un moderador no administra la lista")
     void moderador403() throws Exception {
         mockMvc.perform(post(BASE).with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"termino\":\"imbécil\",\"categoria\":\"INSULTO\"}"))
+                        .content("{\"termino\":\"patán\",\"categoria\":\"INSULTO\"}"))
                 .andExpect(status().isForbidden());
         mockMvc.perform(get(BASE).with(como(moderador))).andExpect(status().isForbidden());
     }
@@ -167,7 +167,7 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("Desactivar funciona una sola vez")
     void desactivar200YDosVeces409() throws Exception {
-        long id = idDe(crear("imbécil", "INSULTO"));
+        long id = idDe(crear("patán", "INSULTO"));
 
         desactivar(id)
                 .andExpect(status().isOk())
@@ -179,15 +179,15 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("Un término desactivado se puede volver a agregar")
     void reagregarTrasDesactivar201() throws Exception {
-        desactivar(idDe(crear("imbécil", "INSULTO")));
+        desactivar(idDe(crear("patán", "INSULTO")));
 
-        crear("imbécil", "INSULTO").andExpect(status().isCreated());
+        crear("patán", "INSULTO").andExpect(status().isCreated());
     }
 
     @Test
     @DisplayName("La lista filtra por estado")
     void listarFiltraPorEstado() throws Exception {
-        long activo = idDe(crear("imbécil", "INSULTO"));
+        long activo = idDe(crear("patán", "INSULTO"));
         long inactivo = idDe(crear("gana dinero desde casa", "SPAM"));
         desactivar(inactivo);
 
@@ -206,16 +206,16 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("Una reseña con un término agregado queda en revisión")
     void resenaConTerminoQuedaPendienteConMotivo() throws Exception {
-        crear("imbécil", "INSULTO");
+        crear("patán", "INSULTO");
 
-        publicar("El vendedor es un 1mb3cil").andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
+        publicar("El vendedor es un p4t4n").andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
     }
 
     @Test
     @DisplayName("Después de desactivarlo, la reseña se publica sin esperar")
     void trasDesactivarSePublica() throws Exception {
-        long id = idDe(crear("imbécil", "INSULTO"));
-        publicar("El vendedor es un imbécil").andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
+        long id = idDe(crear("patán", "INSULTO"));
+        publicar("El vendedor es un patán").andExpect(jsonPath("$.estadoModeracion").value("PENDIENTE"));
         desactivar(id);
 
         Producto otro = new Producto();
@@ -228,7 +228,7 @@ class TerminosModeracionIntegrationTest {
         otro = productoRepository.save(otro);
         mockMvc.perform(post("/api/resenas").with(como(autor)).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"idProducto\":" + otro.getIdProducto()
-                                + ",\"comentario\":\"Al final no fue tan imbécil\",\"puntuacion\":4}"))
+                                + ",\"comentario\":\"Al final no fue tan patán\",\"puntuacion\":4}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.estadoModeracion").value("PUBLICADA"));
     }
@@ -236,12 +236,12 @@ class TerminosModeracionIntegrationTest {
     @Test
     @DisplayName("La cola muestra el término y su categoría")
     void colaMuestraTerminoYCategoria() throws Exception {
-        crear("imbécil", "INSULTO");
-        long idResena = idResenaDe(publicar("El vendedor es un imbécil"));
+        crear("patán", "INSULTO");
+        long idResena = idResenaDe(publicar("El vendedor es un patán"));
 
         mockMvc.perform(get("/api/moderacion/resenas/en-revision").with(como(moderador)))
                 .andExpect(jsonPath("$[?(@.idResena == " + idResena + ")].motivosDeteccion[0]")
-                        .value(hasItem("Contiene «imbécil», de la lista de moderación (Insulto)")));
+                        .value(hasItem("Contiene «patán», de la lista de moderación (Insulto)")));
     }
 
     // ---------- Utilidades ----------

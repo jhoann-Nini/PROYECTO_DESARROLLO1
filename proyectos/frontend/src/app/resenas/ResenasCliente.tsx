@@ -340,7 +340,7 @@ export default function ResenasCliente() {
                         onMouseLeave={() => setHoverPuntuacion(0)}
                         aria-label={`Calificar con ${estrella} ${estrella === 1 ? "estrella" : "estrellas"}`}
                         aria-pressed={puntuacion === estrella}
-                        className={`cursor-pointer rounded-card p-1 text-xl leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
+                        className={`cursor-pointer rounded-card p-1 text-3xl leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
                       >
                         <span
                           aria-hidden="true"
@@ -356,7 +356,7 @@ export default function ResenasCliente() {
                     );
                   })}
                   {puntuacion && (
-                    <span className="ml-2 text-xs font-medium text-ink">{puntuacion} / 5</span>
+                    <span className="ml-2 whitespace-nowrap text-xs font-medium text-ink">{puntuacion} / 5</span>
                   )}
                 </div>
               </div>
@@ -572,7 +572,7 @@ export default function ResenasCliente() {
                             </p>
                             {resena.puntuacion && (
                               <span
-                                className="flex items-center text-xs text-star"
+                                className="flex items-center text-lg leading-none text-star"
                                 aria-label={`${resena.puntuacion} de 5 estrellas`}
                               >
                                 {"★".repeat(resena.puntuacion)}

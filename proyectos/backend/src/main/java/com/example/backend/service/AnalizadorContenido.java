@@ -72,12 +72,19 @@ public class AnalizadorContenido {
    * compra legítimas.
    */
   static final List<String> PALABRAS_AMBIGUAS = List.of(
-    "timo", "insulto", "odio", "tonto", "basura", "inutil", "perra", "asqueroso"
+    "timo", "insulto", "odio", "tonto", "basura", "inutil", "perra", "asqueroso",
+    "marica", "huevon", "guevon"
   );
 
-  /** Insultos y vulgaridades: siempre quedan en revisión. */
+  /**
+   * Insultos y vulgaridades: siempre quedan en revisión. «hp» y «hpta» se
+   * excluyen a propósito: HP es una marca del catálogo («HP 74» se leería «hpta»).
+   */
   static final List<String> PALABRAS_OFENSIVAS = List.of(
-    "estupido", "estupida", "idiota", "mierda", "puta", "cabron"
+    "estupido", "estupida", "idiota", "mierda", "puta", "cabron",
+    "imbecil", "hijueputa", "jueputa", "hijodeputa", "malparido", "malparida", "gonorrea",
+    "pendejo", "pendeja", "puto", "pirobo", "piroba", "carechimba", "careverga", "verga",
+    "maricon", "gilipollas", "malnacido", "malnacida"
   );
 
   /** Lista completa, en el orden en que se informan. */
@@ -121,7 +128,7 @@ public class AnalizadorContenido {
 
   /** Antes de una palabra ambigua, la dirigen a una persona. */
   private static final String DIRIGIDO =
-    "(?:^|[^a-z])(?:(?:eres|sos|son|estas|usted|ustedes|vos|tu)[^a-z]+"
+    "(?:^|[^a-z])(?:(?:eres|sos|son|estas|usted[^a-z]+es|usted|ustedes|vos|tu)[^a-z]+"
       + "(?:(?:un|una|unos|unas|el|la|los|las|muy|tan|re|todo|toda)[^a-z]+){0,2}"
       + "|(?:pedazo|maldit[oa]s?)[^a-z]+(?:de[^a-z]+)?)";
 

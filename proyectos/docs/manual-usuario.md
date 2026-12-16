@@ -194,6 +194,8 @@ Lenovo
 
 Los filtros disponibles dependerán de la información registrada en el sistema.
 
+**Mejor valorados.** En el catálogo, la casilla «4 estrellas o más» deja solo los productos con ese promedio. La opción «Mejor valorados» de «Ordenar por» (catálogo y favoritos) pone primero los de mejor calificación; un producto con muy pocas opiniones puede quedar por debajo de otro con más opiniones y un promedio algo menor. Los productos sin opiniones van al final.
+
 ## 11.1 Buscar por presupuesto desde la página principal
 
 1. Ajusta la barra «Presupuesto máximo» al límite deseado en pesos colombianos.

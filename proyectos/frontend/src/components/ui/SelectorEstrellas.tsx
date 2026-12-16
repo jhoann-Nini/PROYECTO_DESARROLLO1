@@ -14,7 +14,7 @@ export default function SelectorEstrellas({ valor, onCambiar }: SelectorEstrella
   const [resaltada, setResaltada] = useState(0);
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <span className="text-xs font-medium text-subtle">Calificación:</span>
       <div role="group" aria-label="Calificación con estrellas" className="flex items-center gap-1">
         {[1, 2, 3, 4, 5].map((estrella) => {
@@ -28,7 +28,7 @@ export default function SelectorEstrellas({ valor, onCambiar }: SelectorEstrella
               onMouseLeave={() => setResaltada(0)}
               aria-label={`Calificar con ${estrella} ${estrella === 1 ? "estrella" : "estrellas"}`}
               aria-pressed={valor === estrella}
-              className={`cursor-pointer rounded-card p-0.5 text-base leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
+              className={`cursor-pointer rounded-card p-1 text-3xl leading-none transition-transform hover:scale-110 ${CLASE_FOCO}`}
             >
               <span aria-hidden="true" className={activa ? "text-star" : "text-subtle dark:text-subtle"}>
                 {activa ? "★" : "☆"}
@@ -37,7 +37,7 @@ export default function SelectorEstrellas({ valor, onCambiar }: SelectorEstrella
           );
         })}
       </div>
-      {valor !== null && <span className="text-xs font-medium text-ink">{valor} / 5</span>}
+      {valor !== null && <span className="whitespace-nowrap text-xs font-medium text-ink">{valor} / 5</span>}
     </div>
   );
 }

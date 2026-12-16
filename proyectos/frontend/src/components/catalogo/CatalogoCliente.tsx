@@ -31,6 +31,7 @@ import { aplicarResumenExperiencia, construirCatalogo } from "@/data/catalogoApi
 import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
 import type { ProductoViewModel } from "@/data/productoViewModel";
+import { CLAVE_ULTIMO_CATALOGO, escribirEstadoCatalogo, leerEstadoCatalogo } from "@/data/filtrosUrl";
 import { normalizarPresupuestoCOP } from "@/data/presupuesto";
 import SearchBar from "@/components/SearchBar";
 import { CLASE_FOCO } from "@/components/ui/foco";
@@ -42,13 +43,13 @@ import Pagination from "./Pagination";
 
 const POR_PAGINA = 12;
 
-function filtrosBase(precioMax = Number.MAX_SAFE_INTEGER): FiltrosCatalogo {
+function filtrosBase(): FiltrosCatalogo {
   return {
     busqueda: "",
     categorias: [],
     marcas: [],
     precioMin: 0,
-    precioMax,
+    precioMax: Number.MAX_SAFE_INTEGER,
     caracteristicas: [],
     excluirMarcas: false,
   };
@@ -78,9 +79,12 @@ function CatalogoFiltrado({ precioMaxInicial }: { precioMaxInicial: number }) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [intento, setIntento] = useState(0);
-  const [filtros, setFiltros] = useState<FiltrosCatalogo>(() => filtrosBase(precioMaxInicial));
-  const [orden, setOrden] = useState<OrdenCatalogo>("relevancia");
-  const [pagina, setPagina] = useState(1);
+  // La dirección guarda los filtros: al volver de un producto siguen puestos.
+  const parametros = useSearchParams();
+  const [inicial] = useState(() => leerEstadoCatalogo(new URLSearchParams(parametros.toString()), precioMaxInicial));
+  const [filtros, setFiltros] = useState<FiltrosCatalogo>(inicial.filtros);
+  const [orden, setOrden] = useState<OrdenCatalogo>(inicial.orden);
+  const [pagina, setPagina] = useState(inicial.pagina);
   const [drawerAbierto, setDrawerAbierto] = useState(false);
 
   useEffect(() => {
@@ -125,6 +129,18 @@ function CatalogoFiltrado({ precioMaxInicial }: { precioMaxInicial: number }) {
       activo = false;
     };
   }, [intento]);
+
+  useEffect(() => {
+    const consulta = escribirEstadoCatalogo({ filtros, orden, pagina }, precioMaxInicial);
+    try {
+      sessionStorage.setItem(CLAVE_ULTIMO_CATALOGO, consulta);
+    } catch {
+      // Sin almacenamiento, «Volver al catálogo» abre el catálogo sin filtros.
+    }
+    if (window.location.search.slice(1) !== consulta) {
+      window.history.replaceState(null, "", consulta ? `${window.location.pathname}?${consulta}` : window.location.pathname);
+    }
+  }, [filtros, orden, pagina, precioMaxInicial]);
 
   const resumenOfertas = useResumenOfertas();
   const resumenExperiencia = useResumenExperiencia();

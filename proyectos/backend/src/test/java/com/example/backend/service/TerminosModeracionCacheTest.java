@@ -25,7 +25,7 @@ class TerminosModeracionCacheTest {
   @Test
   void cargaUnaVezYReutiliza() {
     TerminoModeracionRepository repo = mock(TerminoModeracionRepository.class);
-    when(repo.findByActivoTrue()).thenReturn(List.of(termino("imbécil")));
+    when(repo.findByActivoTrue()).thenReturn(List.of(termino("patán")));
     TerminosModeracionCache cache = new TerminosModeracionCache(repo);
 
     assertEquals(1, cache.activos().size());
@@ -36,7 +36,7 @@ class TerminosModeracionCacheTest {
   @Test
   void invalidarFuerzaRecargar() {
     TerminoModeracionRepository repo = mock(TerminoModeracionRepository.class);
-    when(repo.findByActivoTrue()).thenReturn(List.of(termino("imbécil")), List.of());
+    when(repo.findByActivoTrue()).thenReturn(List.of(termino("patán")), List.of());
     TerminosModeracionCache cache = new TerminosModeracionCache(repo);
 
     assertEquals(1, cache.activos().size());
@@ -48,7 +48,7 @@ class TerminosModeracionCacheTest {
   void siLaBaseFallaConservaLaUltimaCarga() {
     TerminoModeracionRepository repo = mock(TerminoModeracionRepository.class);
     when(repo.findByActivoTrue())
-      .thenReturn(List.of(termino("imbécil")))
+      .thenReturn(List.of(termino("patán")))
       .thenThrow(new IllegalStateException("base caída"));
     TerminosModeracionCache cache = new TerminosModeracionCache(repo);
 

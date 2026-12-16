@@ -68,15 +68,8 @@ class ResenaServiceConcurrencyTest {
     }
 
     private static String getJdbcUrl() {
-        String host = "localhost";
-        var bindings = postgres.getContainerInfo().getNetworkSettings().getPorts().getBindings();
-        int port = 5432;
-        for (var entry : bindings.entrySet()) {
-            if (entry.getKey().getPort() == 5432) {
-                port = Integer.parseInt(entry.getValue()[0].getHostPortSpec());
-                break;
-            }
-        }
+        String host = postgres.getHost();
+        Integer port = postgres.getMappedPort(5432);
         return String.format("jdbc:postgresql://%s:%d/testdb", host, port);
     }
 

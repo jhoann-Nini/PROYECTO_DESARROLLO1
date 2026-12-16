@@ -118,6 +118,14 @@ interface ErroresFormularioMarca {
   nombre?: string;
 }
 
+/** Que nadie la haya ocultado no basta para ser pública: también debe estar publicada y activa. */
+function textoVisibilidadResena(resena: ResenaReportadaResponse): string {
+  if (resena.estado === false) return "🗑️ Eliminada por su autor";
+  if (resena.estadoModeracion === "PENDIENTE") return "⏳ En revisión: no es pública";
+  if (resena.estadoModeracion === "RECHAZADA") return "⛔ Rechazada: no es pública";
+  return "✅ Visible al público";
+}
+
 export default function AdminPanelModal({
   isOpen,
   onClose,
@@ -2518,7 +2526,7 @@ export default function AdminPanelModal({
                             )}
                             {!estaOculta && (
                               <span className="px-2 py-0.5 rounded-full border border-surface-border-strong bg-surface-2 text-ink text-[10px] font-medium">
-                                ✅ Visible al público
+                                {textoVisibilidadResena(resena)}
                               </span>
                             )}
                             <span className="px-2 py-0.5 rounded-full border border-line bg-paper text-ink text-[10px] font-medium">

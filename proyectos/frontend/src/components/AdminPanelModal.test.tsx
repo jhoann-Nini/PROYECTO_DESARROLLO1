@@ -362,6 +362,17 @@ describe("AdminPanelModal - CRUD Integral (Fase 3.3)", () => {
       expect(screen.getByText(/no hay reseñas reportadas en este momento/i)).toBeDefined();
     });
 
+    it.each([
+      ["PUBLICADA", /✅ Visible al público/],
+      ["PENDIENTE", /En revisión: no es pública/],
+      ["RECHAZADA", /Rechazada: no es pública/],
+    ] as const)("dice si el público ve una reseña %s", async (estadoModeracion, texto) => {
+      vi.mocked(api.obtenerResenasReportadas).mockResolvedValueOnce([{ ...resenaReportada, estadoModeracion }]);
+      render(<AdminPanelModal isOpen onClose={vi.fn()} usuarioSesion={adminUser} />);
+      fireEvent.click(screen.getByRole("tab", { name: /cola de reportes/i }));
+      expect(await screen.findByText(texto)).toBeDefined();
+    });
+
     it("exige una justificación al ocultar sin enviarla vacía al backend", async () => {
       vi.mocked(api.obtenerResenasReportadas).mockResolvedValueOnce([resenaReportada]);
       render(<AdminPanelModal isOpen onClose={vi.fn()} usuarioSesion={adminUser} />);

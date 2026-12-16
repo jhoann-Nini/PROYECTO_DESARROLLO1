@@ -33,6 +33,9 @@ import com.example.backend.entity.EstadoModeracion;
 public class ResenaService {
 
     public static final int MAX_RESENAS_POR_HORA = 5;
+    public static final String MENSAJE_RESENA_EXISTENTE =
+            "Ya tienes una opinión sobre este producto.";
+
     public static final String MENSAJE_LIMITE_RESENAS = "Has alcanzado el límite de 5 reseñas por hora. Intenta de nuevo más tarde.";
 
     private final ResenaRepository resenaRepository;
@@ -101,6 +104,9 @@ public class ResenaService {
                 constraintName = cve.getConstraintName();
             }
             if ("uk_resena_usuario_producto_activa".equals(constraintName)) {
+                if (Boolean.TRUE.equals(request.soloCrear())) {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, MENSAJE_RESENA_EXISTENTE);
+                }
                 // Recuperar y actualizar en nueva transacción
                 Usuario usuario = usuarioService.obtenerUsuarioDesdeJwt(jwt);
         validarUsuarioActivo(usuario);

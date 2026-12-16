@@ -27,7 +27,14 @@ public record ResenaRequest(
          */
         @Size(max = ResenaRequest.MAX_ETIQUETAS, message = "Una reseña admite como máximo 5 etiquetas.")
         List<@NotBlank(message = "La clave de una etiqueta no puede estar vacía.")
-             @Size(max = 60, message = "La clave de una etiqueta no puede superar los 60 caracteres.") String> etiquetas
+             @Size(max = 60, message = "La clave de una etiqueta no puede superar los 60 caracteres.") String> etiquetas,
+
+        /*
+         * Opcional. Con true, si la persona ya tiene una opinión activa del
+         * producto se responde 409 en vez de reemplazarla. Sin el campo se
+         * conserva el comportamiento anterior (crear o actualizar).
+         */
+        Boolean soloCrear
 ) {
     public static final int MAX_ETIQUETAS = 5;
 
@@ -36,6 +43,10 @@ public record ResenaRequest(
 
     /** Compatibilidad con los clientes anteriores a la fase 3: sin etiquetas. */
     public ResenaRequest(Long idProducto, String comentario, Integer puntuacion) {
-        this(idProducto, comentario, puntuacion, null);
+        this(idProducto, comentario, puntuacion, null, null);
+    }
+
+    public ResenaRequest(Long idProducto, String comentario, Integer puntuacion, List<String> etiquetas) {
+        this(idProducto, comentario, puntuacion, etiquetas, null);
     }
 }

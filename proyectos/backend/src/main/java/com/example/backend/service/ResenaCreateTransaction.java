@@ -91,6 +91,10 @@ public class ResenaCreateTransaction {
         producto.getIdProducto()
       );
 
+    if (existenteOpt.isPresent() && Boolean.TRUE.equals(request.soloCrear())) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, ResenaService.MENSAJE_RESENA_EXISTENTE);
+    }
+
     // Fase 3: las etiquetas se validan antes de tocar la reseña (null = sin cambios).
     ResenaEtiquetasService.EtiquetasValidadas etiquetas = resenaEtiquetasService.preparar(
       producto, existenteOpt.map(Resena::getIdResena).orElse(null), request.etiquetas());

@@ -67,7 +67,8 @@ public class ResenaController {
                 idProducto,
                 request.comentario(),
                 request.puntuacion(),
-                request.etiquetas()
+                request.etiquetas(),
+                request.soloCrear()
         );
         return resenaService.crearOActualizar(requestEfectivo, jwt);
     }

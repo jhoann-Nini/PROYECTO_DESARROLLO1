@@ -54,7 +54,7 @@ class ResenaServiceConcurrencyTest {
             .withEnv("POSTGRES_DB", "testdb")
             .withEnv("POSTGRES_USER", "test")
             .withEnv("POSTGRES_PASSWORD", "test")
-            .waitingFor(Wait.forLogMessage(".*database system is ready to accept connections.*\\n", 1)
+            .waitingFor(Wait.forSuccessfulCommand("pg_isready -U test -d testdb")
                     .withStartupTimeout(Duration.ofMinutes(2)));
 
     @DynamicPropertySource

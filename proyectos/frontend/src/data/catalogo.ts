@@ -164,8 +164,8 @@ function compactar(texto: string): string {
 }
 
 /**
- * Palabras genéricas de tipo de dispositivo (ya normalizadas). Solas no
- * identifican un dispositivo; junto a otras palabras limitan la categoría.
+ * Palabras genéricas de tipo de dispositivo (ya normalizadas). Las que tienen
+ * categoría la limitan, solas o junto a otras palabras; las demás no identifican nada.
  */
 const PALABRAS_GENERICAS: Record<string, CategoriaDispositivo | null> = {
   telefono: "moviles", telefonos: "moviles", celular: "moviles", celulares: "moviles",
@@ -188,7 +188,7 @@ const PALABRAS_VACIAS = new Set(["un", "una", "unos", "unas", "el", "la", "los",
  * comillas «», sin doble negación.
  */
 
-/** Búsqueda solo con palabras genéricas («teléfono», «audífonos»). */
+/** Búsqueda que no dice ni categoría ni modelo («dispositivo», «equipos»). */
 export const MENSAJE_BUSQUEDA_GENERICA = "Escribe la marca o el modelo del dispositivo.";
 
 export function ayudaBusquedaGenerica(termino: string): string {
@@ -213,7 +213,7 @@ export interface AnalisisBusqueda {
   palabras: string[];
   /** Categoría indicada por una palabra genérica («celular» → móviles). */
   categoria: CategoriaDispositivo | null;
-  /** La búsqueda solo tiene palabras genéricas: hay que pedir marca o nombre. */
+  /** Solo palabras genéricas sin categoría («dispositivo»): hay que pedir marca o nombre. */
   generica: boolean;
   vacia: boolean;
 }
@@ -233,7 +233,7 @@ export function analizarBusqueda(busqueda: string): AnalisisBusqueda {
       palabras.push(palabra);
     }
   }
-  return { palabras, categoria, generica: palabras.length === 0 && hayGenerica, vacia: false };
+  return { palabras, categoria, generica: palabras.length === 0 && hayGenerica && categoria === null, vacia: false };
 }
 
 /** Nombre, marca y categoría del producto: lo único que identifica al dispositivo. */
@@ -271,6 +271,7 @@ export function coincideProductoConBusqueda(
   const analisis = analizarBusqueda(busqueda);
   if (analisis.vacia) return true;
   if (analisis.categoria && producto.categoria !== analisis.categoria) return false;
+  if (analisis.categoria && analisis.palabras.length === 0) return true;
   return coincideConBusqueda(textoIdentidad(producto), busqueda);
 }
 

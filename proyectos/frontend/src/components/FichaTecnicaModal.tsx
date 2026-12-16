@@ -12,6 +12,7 @@ import type { FichaTecnicaV2 } from "@/types/fichaTecnica";
 import FichaTecnicaV2Panel from "@/components/FichaTecnicaV2Panel";
 import {
   agregarResenaCreada,
+  esOpinionExistente,
   esResenaPublica,
   esPuntuacionValida,
   MENSAJE_PUNTUACION_OBLIGATORIA,
@@ -31,6 +32,7 @@ import { obtenerAtribucionImagen } from "@/data/atribucionImagenes";
 import AtribucionImagenProducto from "@/components/AtribucionImagenProducto";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import { buttonClassName } from "@/components/ui/Button";
+import AvisoReemplazoResena from "@/components/ui/AvisoReemplazoResena";
 import AvisoTerminosResena from "@/components/ui/AvisoTerminosResena";
 import FichaTecnicaV3Panel from "@/components/FichaTecnicaV3Panel";
 import { clasificarFichaTecnicaProducto, type EstadoFichaTecnicaProducto } from "@/data/fichaTecnicaProducto";
@@ -74,6 +76,8 @@ export default function FichaTecnicaModal({
   const [errorCargaResenas, setErrorCargaResenas] = useState<string>("");
   const [nuevaResenaTexto, setNuevaResenaTexto] = useState<string>("");
   const [enviandoResena, setEnviandoResena] = useState<boolean>(false);
+  // Producto cuya opinión anterior se reemplazaría: espera confirmación.
+  const [reemplazoPendiente, setReemplazoPendiente] = useState<number | null>(null);
   const [errorResena, setErrorResena] = useState<string>("");
   const [exitoResena, setExitoResena] = useState<string>("");
 
@@ -191,8 +195,13 @@ export default function FichaTecnicaModal({
     };
   }, [idProductoApi]);
 
-  const manejarGuardarResena = async (e: React.FormEvent) => {
+  const manejarGuardarResena = (e: React.FormEvent) => {
     e.preventDefault();
+    void guardarResena();
+  };
+
+  const guardarResena = async (reemplazar = false) => {
+    setReemplazoPendiente(null);
     if (!usuarioSesion) {
       setErrorResena("Debes iniciar sesión para publicar una opinión.");
       return;
@@ -221,6 +230,7 @@ export default function FichaTecnicaModal({
         idProducto: idProductoApi,
         comentario: nuevaResenaTexto.trim(),
         puntuacion: puntuacionSeleccionada,
+        ...(reemplazar ? { reemplazar: true } : {}),
       });
       setNuevaResenaTexto("");
       if (puntuacionSeleccionada > 0) {
@@ -241,6 +251,10 @@ export default function FichaTecnicaModal({
       onResenaGuardada?.(res);
       onValoracionGuardada?.();
     } catch (err) {
+      if (!reemplazar && esOpinionExistente(err)) {
+        setReemplazoPendiente(idProductoApi);
+        return;
+      }
       setErrorResena(
         err instanceof Error
           ? err.message
@@ -842,7 +856,7 @@ export default function FichaTecnicaModal({
                                 : ""}
                             </span>
                           </div>
-                          <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink sm:text-sm">
+                          <p className="whitespace-pre-wrap text-xs leading-relaxed text-ink sm:text-sm [overflow-wrap:anywhere]">
                             {r.comentario}
                           </p>
                         </div>
@@ -935,6 +949,13 @@ export default function FichaTecnicaModal({
                           className="min-h-16 w-full resize-none rounded-input border-0 border-b border-ink bg-transparent px-0 py-3 text-xs text-ink placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-brand-blue sm:text-sm"
                         />
                         <AvisoTerminosResena riesgo={riesgoComentario} />
+                        {reemplazoPendiente !== null && reemplazoPendiente === idProductoApi && (
+                          <AvisoReemplazoResena
+                            enviando={enviandoResena}
+                            onReemplazar={() => void guardarResena(true)}
+                            onCancelar={() => setReemplazoPendiente(null)}
+                          />
+                        )}
                         {errorResena && (
                           <p className="text-xs text-status-error font-medium" role="alert">
                             ⚠️ {errorResena}

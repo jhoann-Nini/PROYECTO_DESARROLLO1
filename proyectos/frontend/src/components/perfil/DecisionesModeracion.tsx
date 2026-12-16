@@ -125,7 +125,7 @@ export default function DecisionesModeracion({ idUsuario }: { idUsuario: number 
                 )}
               </div>
               {decision.comentarioRevisado && (
-                <p className="mt-2 whitespace-pre-line rounded-card bg-canvas p-2 text-xs text-text-body">
+                <p className="mt-2 whitespace-pre-line rounded-card bg-canvas p-2 text-xs text-text-body [overflow-wrap:anywhere]">
                   {decision.comentarioRevisado}
                 </p>
               )}

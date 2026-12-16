@@ -16,6 +16,7 @@ import EtiquetasDeResena from "@/components/detalle/EtiquetasDeResena";
 import {
   agregarResenaCreada,
   aplicarResenaEditada,
+  esOpinionExistente,
   esResenaPublica,
   esPuntuacionValida,
   MENSAJE_PUNTUACION_OBLIGATORIA,
@@ -24,6 +25,7 @@ import {
   analizarComentario,
 } from "@/data/resenas";
 import { CLASE_FOCO } from "@/components/ui/foco";
+import AvisoReemplazoResena from "@/components/ui/AvisoReemplazoResena";
 import AvisoTerminosResena from "@/components/ui/AvisoTerminosResena";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
@@ -100,6 +102,8 @@ export default function OpinionesProducto({
   const [filtro, setFiltro] = useState("");
   const [aspectoFiltro, setAspectoFiltro] = useState<AspectoExperiencia | "">("");
   const [enviando, setEnviando] = useState(false);
+  // Producto cuya opinión anterior se reemplazaría: espera confirmación.
+  const [reemplazoPendiente, setReemplazoPendiente] = useState<number | null>(null);
   const [errorEnvio, setErrorEnvio] = useState("");
   const [exito, setExito] = useState("");
   const [resenaAReportar, setResenaAReportar] = useState<number | null>(null);
@@ -185,8 +189,13 @@ export default function OpinionesProducto({
     return Array.from(new Map(etiquetas.map((etiqueta) => [etiqueta.aspecto, etiqueta.etiquetaAspecto] as const)).entries());
   }, [etiquetasDisponibles, resenasLocales]);
 
-  async function manejarEnvio(evento: React.FormEvent<HTMLFormElement>) {
+  function manejarEnvio(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    void publicar();
+  }
+
+  async function publicar(reemplazar = false) {
+    setReemplazoPendiente(null);
 
     if (!usuario) {
       setErrorEnvio("Debes iniciar sesión para publicar una opinión.");
@@ -214,6 +223,7 @@ export default function OpinionesProducto({
         comentario: texto.trim(),
         puntuacion,
         ...(etiquetasDisponibles ? { etiquetas: etiquetasNueva } : {}),
+        ...(reemplazar ? { reemplazar: true } : {}),
       });
       setTexto("");
       setPuntuacion(null);
@@ -228,6 +238,10 @@ export default function OpinionesProducto({
       }
       onActualizarStats?.();
     } catch (err) {
+      if (!reemplazar && esOpinionExistente(err)) {
+        setReemplazoPendiente(idProducto);
+        return;
+      }
       setErrorEnvio(
         err instanceof Error
           ? err.message
@@ -445,6 +459,13 @@ export default function OpinionesProducto({
           </Button>
         </div>
 
+        {reemplazoPendiente === idProducto && (
+          <AvisoReemplazoResena
+            enviando={enviando}
+            onReemplazar={() => void publicar(true)}
+            onCancelar={() => setReemplazoPendiente(null)}
+          />
+        )}
         {errorEnvio && (
           <p role="alert" className="mt-3 text-sm text-status-error">
             {errorEnvio}
@@ -673,7 +694,7 @@ export default function OpinionesProducto({
                         {formatearFecha(resena.fechaCreacion)}
                       </time>
                     </div>
-                    <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink">
+                    <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
                       {resena.comentario}
                     </p>
                     <EtiquetasDeResena etiquetas={resena.etiquetas} />

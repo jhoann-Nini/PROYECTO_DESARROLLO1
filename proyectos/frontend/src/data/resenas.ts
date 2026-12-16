@@ -281,6 +281,11 @@ export function agregarResenaCreada<T extends { idResena: number; estadoModeraci
   return esResenaPublica(nueva) ? [nueva, ...sinDuplicado] : sinDuplicado;
 }
 
+/** El backend responde 409 si la persona ya tiene una opinión del producto. */
+export function esOpinionExistente(error: unknown): boolean {
+  return error instanceof Error && (error as { status?: number }).status === 409;
+}
+
 /**
  * Reemplaza una reseña editada en una lista pública. Si tras editarla quedó en
  * revisión, se retira de la lista para no mostrarla como publicada.

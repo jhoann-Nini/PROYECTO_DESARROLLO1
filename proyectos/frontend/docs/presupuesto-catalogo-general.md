@@ -101,11 +101,13 @@ pendientes de atender.
 - Cada palabra debe ser el inicio de una palabra del nombre («16» coincide con
   «16», no «18» con «16»), en cualquier orden («pro iphone»). También vale la
   búsqueda sin espacios («iphone16» → «iPhone 16»).
-- **Palabras genéricas** (teléfono, celular, móvil, smartphone, audífonos,
-  auriculares, portátil, laptop, computador, PC, tablet, tableta, dispositivo…):
-  si la búsqueda solo tiene esas palabras, no se muestran productos y aparece
-  «Escribe la marca o el modelo del dispositivo» con ejemplos. Si van con otras
-  palabras («audífonos sony»), limitan la categoría.
+- **Palabras de categoría** (teléfono, celular, móvil, smartphone, audífonos,
+  auriculares, portátil, laptop, computador, PC, tablet, tableta): solas
+  muestran todos los productos de esa categoría; con otras palabras
+  («audífonos sony») la limitan. Antes, solas no mostraban nada.
+- **Palabras genéricas sin categoría** (dispositivo, equipo, producto): solas no
+  muestran productos y aparece «Escribe la marca o el modelo del dispositivo»
+  con ejemplos.
 - Aplica en el buscador de la barra, la portada y sus rankings, el catálogo,
   las páginas de categoría y el selector del comparador. Los textos de ayuda
   de los campos dicen «Busca por marca o modelo».
@@ -136,3 +138,12 @@ pendientes de atender.
   `textoProductosEncontrados`) para que la portada, la barra superior y el
   catálogo digan lo mismo. Criterio: tuteo e imperativo («Escribe», «Busca»,
   «Revisa»), comillas «», sin doble negación y «…» en lugar de «...».
+
+## Lecturas compartidas de la API
+
+`services/api.ts` comparte durante 60 segundos, dentro de la misma pestaña, las
+listas públicas que repiten varias páginas: productos, categorías, marcas,
+resumen de ofertas y resumen de experiencia. Así la navegación normal gasta
+menos del límite general de la API (100 peticiones por minuto). Los errores no
+se guardan y cualquier escritura vacía lo guardado. Un cambio hecho por otra
+persona puede tardar hasta un minuto en verse sin recargar la página.

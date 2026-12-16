@@ -17,6 +17,7 @@ import { normalizarTexto } from "@/data/productoViewModel";
 import {
   agregarResenaCreada,
   aplicarResenaEditada,
+  esOpinionExistente,
   esResenaPublica,
   esPuntuacionValida,
   MENSAJE_PUNTUACION_OBLIGATORIA,
@@ -28,6 +29,7 @@ import { useSesionTecReview } from "@/hooks/useSesionTecReview";
 import AuthModal from "@/components/AuthModal";
 import RatingStars from "@/components/catalogo/RatingStars";
 import { CLASE_FOCO } from "@/components/ui/foco";
+import AvisoReemplazoResena from "@/components/ui/AvisoReemplazoResena";
 import AvisoTerminosResena from "@/components/ui/AvisoTerminosResena";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import Input from "@/components/ui/Input";
@@ -80,6 +82,8 @@ export default function ResenasCliente() {
     "",
   );
   const [enviando, setEnviando] = useState(false);
+  // Producto cuya opinión anterior se reemplazaría: espera confirmación.
+  const [reemplazoPendiente, setReemplazoPendiente] = useState<number | null>(null);
   const [errorEnvio, setErrorEnvio] = useState("");
   const [exito, setExito] = useState("");
   const [resenaAReportar, setResenaAReportar] = useState<number | null>(null);
@@ -181,8 +185,13 @@ export default function ResenasCliente() {
     setIntento((valor) => valor + 1);
   }
 
-  async function manejarEnvio(evento: React.FormEvent<HTMLFormElement>) {
+  function manejarEnvio(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    void publicar();
+  }
+
+  async function publicar(reemplazar = false) {
+    setReemplazoPendiente(null);
     setErrorEnvio("");
     setExito("");
 
@@ -214,6 +223,7 @@ export default function ResenasCliente() {
         idProducto: Number(idProductoComentario),
         comentario: comentario.trim(),
         puntuacion,
+        ...(reemplazar ? { reemplazar: true } : {}),
       });
 
       setResenas((previas) => agregarResenaCreada(previas, nueva));
@@ -228,6 +238,10 @@ export default function ResenasCliente() {
       setFiltroProducto("todas");
       setOrden("recientes");
     } catch (err) {
+      if (!reemplazar && esOpinionExistente(err)) {
+        setReemplazoPendiente(Number(idProductoComentario));
+        return;
+      }
       setErrorEnvio(
         err instanceof Error
           ? err.message
@@ -420,6 +434,13 @@ export default function ResenasCliente() {
                 )}
               </div>
 
+              {reemplazoPendiente !== null && reemplazoPendiente === idProductoComentario && (
+                <AvisoReemplazoResena
+                  enviando={enviando}
+                  onReemplazar={() => void publicar(true)}
+                  onCancelar={() => setReemplazoPendiente(null)}
+                />
+              )}
               {errorEnvio && (
                 <p role="alert" className="text-sm text-status-error">
                   {errorEnvio}
@@ -595,7 +616,7 @@ export default function ResenasCliente() {
                       )}
                     </div>
 
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
                       {resena.comentario}
                     </p>
 

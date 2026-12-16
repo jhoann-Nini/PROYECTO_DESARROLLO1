@@ -134,7 +134,7 @@ export default function SiteHeader({
             )}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <BotonBusquedaGlobal
               variante={esInicio ? "icono" : "encabezado"}
               abierto={busquedaAbierta}

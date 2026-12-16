@@ -153,11 +153,26 @@ describe("Shell de TecReview", () => {
     });
     expect(comparador.getAttribute("href")).toBe("/comparador");
 
-    const favoritos = within(nav).getByRole("link", { name: "Favoritos" });
-    expect(favoritos.getAttribute("href")).toBe("/favoritos");
+    expect(within(nav).getByRole("link", { name: "Comunidad" }).getAttribute("href")).toBe("/comunidad");
+  });
 
-    const perfil = within(nav).getByRole("link", { name: "Perfil" });
-    expect(perfil.getAttribute("href")).toBe("/perfil");
+  it("el menú móvil abre «Más» con las demás secciones y se cierra con Escape", () => {
+    render(<BottomNav />);
+
+    const nav = screen.getByRole("navigation", { name: /Navegación principal móvil/i });
+    const mas = within(nav).getByRole("button", { name: "Más" });
+    expect(mas.getAttribute("aria-expanded")).toBe("false");
+    expect(within(nav).queryByRole("link", { name: "Reseñas" })).toBeNull();
+
+    fireEvent.click(mas);
+    expect(mas.getAttribute("aria-expanded")).toBe("true");
+    for (const [nombre, href] of [["Reseñas", "/resenas"], ["Blog", "/blog"], ["Favoritos", "/favoritos"], ["Perfil", "/perfil"]]) {
+      expect(within(nav).getByRole("link", { name: nombre }).getAttribute("href")).toBe(href);
+    }
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(mas.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(mas);
   });
 
   it("el footer muestra la marca y el tagline", () => {

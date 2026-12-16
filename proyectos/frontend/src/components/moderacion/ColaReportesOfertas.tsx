@@ -258,7 +258,7 @@ export default function ColaReportesOfertas({ onCambio }: { onCambio?: () => voi
                 </dl>
 
                 {reporte.descripcion && (
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink">
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
                     {reporte.descripcion}
                   </p>
                 )}

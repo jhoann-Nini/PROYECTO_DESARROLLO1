@@ -146,7 +146,7 @@ export default function DetallePublicacionCliente({ idPublicacion }: { idPublica
           </form>
         ) : (
           <>
-            <h1 className="text-xl font-bold text-[var(--color-ink)]">{publicacion.titulo}</h1>
+            <h1 className="text-xl font-bold text-[var(--color-ink)] [overflow-wrap:anywhere]">{publicacion.titulo}</h1>
             <p className="text-xs text-[var(--color-subtle)]">
               {`${publicacion.autor} · ${formatearFecha(publicacion.fechaCreacion)}`}
               {publicacion.fechaEdicion && " · editada"}

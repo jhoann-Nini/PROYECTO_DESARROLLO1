@@ -334,7 +334,15 @@ describe("PanelBusquedaModal", () => {
       expect(similares.textContent).not.toContain("Sony");
     });
 
-    it.each(["teléfono", "audífonos", "celular", "portátil"])(
+    it("muestra los productos de la categoría cuando solo se busca su nombre", () => {
+      render(<PanelBusquedaModal abierto onCerrar={vi.fn()} productos={catalogo()} />);
+      buscar("audífonos");
+
+      expect(screen.getByText("Sony WH-1000XM5")).toBeDefined();
+      expect(screen.queryByText("Apple iPhone 16")).toBeNull();
+    });
+
+    it.each(["dispositivo", "equipos"])(
       "pide marca o nombre cuando solo se busca «%s»",
       (termino) => {
         render(<PanelBusquedaModal abierto onCerrar={vi.fn()} productos={catalogo()} />);

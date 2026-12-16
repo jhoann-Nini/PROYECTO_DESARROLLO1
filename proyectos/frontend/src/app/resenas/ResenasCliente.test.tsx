@@ -294,7 +294,7 @@ describe("ResenasCliente", () => {
     expect(screen.getByText("Mi nueva reseña.")).toBeDefined();
   });
 
-  it("muestra el mensaje oficial cuando la reseña ya existe (409)", async () => {
+  it("pide confirmar antes de reemplazar una reseña que ya existe (409)", async () => {
     sesionMock.usuario = usuarioMock;
     mockCrear.mockRejectedValueOnce(
       new ApiError(REGLAS_RESENAS.mensajes.duplicada, 409),
@@ -319,10 +319,14 @@ describe("ResenasCliente", () => {
     fireEvent.click(botonEnviar);
 
     const alerta = await screen.findByRole("alert");
-    expect(alerta.textContent).toBe(
-      "Ya has valorado este producto. Puedes editar tu reseña existente.",
-    );
+    expect(alerta.textContent).toContain("Ya tienes una opinión sobre este producto.");
     await waitFor(() => expect(botonEnviar.disabled).toBe(false));
+
+    // Al conservar la anterior no se envía nada más y el texto sigue escrito.
+    fireEvent.click(screen.getByRole("button", { name: "Conservar la anterior" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(mockCrear).toHaveBeenCalledTimes(1);
+    expect((screen.getByLabelText("Tu reseña") as HTMLTextAreaElement).value).toBe("Mi experiencia con este producto.");
   });
 
   it("muestra el mensaje oficial al superar el límite por hora (429)", async () => {

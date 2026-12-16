@@ -131,7 +131,7 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
             <li key={decision.idAuditoria} className="rounded-card border border-line bg-paper p-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-medium text-ink">
+                  <p className="text-sm font-medium text-ink [overflow-wrap:anywhere]">
                     {`${decision.tipo === "PUBLICACION" ? "Publicación" : "Respuesta en"} «${decision.titulo}»`}
                   </p>
                   <p className="text-xs text-subtle">
@@ -145,7 +145,7 @@ export default function DecisionesComunidad({ idUsuario }: { idUsuario: number |
                 )}
               </div>
               {decision.contenidoRevisado && (
-                <p className="mt-2 whitespace-pre-line rounded-card bg-canvas p-2 text-xs text-text-body">
+                <p className="mt-2 whitespace-pre-line rounded-card bg-canvas p-2 text-xs text-text-body [overflow-wrap:anywhere]">
                   {decision.contenidoRevisado}
                 </p>
               )}

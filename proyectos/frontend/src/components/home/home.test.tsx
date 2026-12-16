@@ -526,7 +526,7 @@ describe("EstadoBusquedaHome", () => {
   it("pide marca o modelo cuando la búsqueda es genérica", () => {
     render(
       <EstadoBusquedaHome
-        busqueda="Teléfono"
+        busqueda="dispositivo"
         totalResultados={0}
         hayAlternativas={false}
         onVerResultados={vi.fn()}

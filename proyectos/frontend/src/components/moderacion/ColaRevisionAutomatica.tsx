@@ -186,7 +186,7 @@ export default function ColaRevisionAutomatica({ onCambio }: { onCambio?: () => 
                   </span>
                 </div>
 
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink">
+                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
                   {resena.comentario}
                 </p>
 

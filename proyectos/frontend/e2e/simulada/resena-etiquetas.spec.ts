@@ -65,7 +65,7 @@ test("publica una reseña con estrellas y etiquetas, y las muestra en la reseña
   await expect(lista.getByRole("listitem")).toHaveText([/La batería dura poco/, /Buena cámara/]);
   expect(enviadas).toEqual([{
     idProducto: 42, comentario: "Muy buen teléfono", puntuacion: 4,
-    etiquetas: ["camara-positiva", "bateria-negativa"],
+    etiquetas: ["camara-positiva", "bateria-negativa"], soloCrear: true,
   }]);
   expect(noPrevistas).toEqual([]);
 });

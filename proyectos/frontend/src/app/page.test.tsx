@@ -1395,7 +1395,7 @@ describe("Página principal / (Home)", () => {
       const inputReabierto = within(screen.getByRole("dialog")).getByRole("searchbox", {
         name: /Buscar dispositivos por marca o modelo/i,
       });
-      fireEvent.change(inputReabierto, { target: { value: "audífonos" } });
+      fireEvent.change(inputReabierto, { target: { value: "dispositivo" } });
       expect(screen.getByRole("status", { name: "Resultado de la búsqueda" }).textContent).toMatch(/Escribe la marca o el modelo del dispositivo/);
 
       fireEvent.change(inputReabierto, { target: { value: "" } });

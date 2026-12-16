@@ -33,12 +33,15 @@ Fuente de verdad: `construirFilasV3` y `evidenciaCompatibleConEspecificacion` en
   `magnitud` en la unidad de la regla.
 - `igualdad_estructural`: igualdad JSON estructural (`valoresEstructuralmenteIgualesV3`).
 
-Si falla alguna condición, la fila se muestra con `difiere = false` y una nota
+Sin una regla común habilitada la fila no declara ganador, pero `difiere` indica si
+los textos mostrados son distintos (nota: "Dato informativo: no señala un ganador.").
+Si falla otra condición (dato, conflicto, evidencia o tolerancia), la fila se muestra con `difiere = false` y una nota
 `comparabilidad` que empieza por "No comparable: …".
 
 ## Nota de una fila numérica comparable
 
-`Regla <direccion> · <unidad>[ · tolerancia <v> <u>]. Sin ganador global.`
+`Mayor es mejor`, `Menor es mejor` o `Mejor cuanto más cerca de <objetivo> <unidad>`, más
+`[ · tolerancia <v> <u>]`.
 
 ## Para diseñar insignias por criterio (Fase 4)
 

@@ -3,5 +3,5 @@
  * escapa el contenido y los enlaces no se convierten en vínculos.
  */
 export default function TextoPlano({ texto, className = "" }: { texto: string; className?: string }) {
-  return <p className={`whitespace-pre-line break-words text-sm leading-relaxed text-[var(--color-ink)] ${className}`}>{texto}</p>;
+  return <p className={`whitespace-pre-line [overflow-wrap:anywhere] text-sm leading-relaxed text-[var(--color-ink)] ${className}`}>{texto}</p>;
 }

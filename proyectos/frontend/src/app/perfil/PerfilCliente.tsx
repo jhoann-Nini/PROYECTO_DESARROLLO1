@@ -429,7 +429,7 @@ export default function PerfilCliente() {
                     {formatearFecha(resena.fechaCreacion)}
                   </span>
                 </div>
-                <p className="mt-2 whitespace-pre-line border-t border-dotted border-line pt-3 text-sm leading-relaxed text-text-body">
+                <p className="mt-2 whitespace-pre-line border-t border-dotted border-line pt-3 text-sm leading-relaxed text-text-body [overflow-wrap:anywhere]">
                   {resena.comentario}
                 </p>
               </li>

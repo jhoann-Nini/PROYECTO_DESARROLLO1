@@ -69,6 +69,58 @@ describe("api.ts - Cliente API del frontend", () => {
     return await import("@/services/api");
   }
 
+  describe("Lecturas públicas compartidas", () => {
+    const responder = () => fetchMock.mockImplementation(async () => new Response("[]", { status: 200 }));
+
+    it("no repite la misma consulta al cambiar de página", async () => {
+      const { obtenerCategorias, obtenerMarcas } = await loadApi(DEFAULT_API_URL);
+      responder();
+      await Promise.all([obtenerCategorias(), obtenerCategorias()]);
+      await obtenerCategorias();
+      await obtenerMarcas();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("vuelve a consultar al pasar un minuto", async () => {
+      vi.useFakeTimers();
+      try {
+        const { obtenerCategorias } = await loadApi(DEFAULT_API_URL);
+        responder();
+        await obtenerCategorias();
+        vi.advanceTimersByTime(60_001);
+        await obtenerCategorias();
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("no guarda los errores ni conserva datos después de una escritura", async () => {
+      const { obtenerCategorias, eliminarResena } = await loadApi(DEFAULT_API_URL);
+      mockGetSession.mockResolvedValue({ data: { session: { access_token: "t" } }, error: null });
+      fetchMock.mockResolvedValueOnce(new Response("{}", { status: 500 }));
+      await expect(obtenerCategorias()).rejects.toThrow();
+      responder();
+      await obtenerCategorias();
+      await eliminarResena(1);
+      await obtenerCategorias();
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+    });
+  });
+
+  describe("Reemplazo de una opinión", () => {
+    it("pide solo crear, salvo que la persona confirme el reemplazo", async () => {
+      const { crearResena } = await loadApi(DEFAULT_API_URL);
+      mockGetSession.mockResolvedValue({ data: { session: { access_token: "t" } }, error: null });
+      fetchMock.mockImplementation(async () => new Response("{}", { status: 201 }));
+      const datos = { idProducto: 1, comentario: "Bien", puntuacion: 5 };
+      await crearResena(datos);
+      await crearResena({ ...datos, reemplazar: true });
+      const cuerpos = fetchMock.mock.calls.map(([, init]) => JSON.parse((init as RequestInit).body as string));
+      expect(cuerpos).toEqual([{ ...datos, soloCrear: true }, datos]);
+    });
+  });
+
   describe("Construcción de la URL de productos", () => {
     it("debe construir la URL correctamente sin barra final en NEXT_PUBLIC_API_URL", async () => {
       const { obtenerProductos } = await loadApi("http://localhost:8080");
@@ -656,7 +708,7 @@ describe("api.ts - Cliente API del frontend", () => {
         expect.objectContaining({
           method: "POST",
           headers: expect.any(Headers),
-          body: JSON.stringify({ idProducto: 12, comentario: "Gran diseño transparente", puntuacion: 4 }),
+          body: JSON.stringify({ idProducto: 12, comentario: "Gran diseño transparente", puntuacion: 4, soloCrear: true }),
         }),
       );
 
@@ -716,6 +768,7 @@ describe("api.ts - Cliente API del frontend", () => {
             idProducto: 12,
             comentario: "Excelente producto",
             puntuacion: 5,
+            soloCrear: true,
           }),
         }),
       );

@@ -502,7 +502,7 @@ export default function PanelModeracionModal({
                     </Tag>
                   </div>
 
-                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-text-body">
+                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-text-body [overflow-wrap:anywhere]">
                     {resena.comentario}
                   </p>
 
@@ -534,7 +534,7 @@ export default function PanelModeracionModal({
                               {formatearFecha(reporte.fechaCreacion)}
                             </p>
                             {reporte.descripcion && (
-                              <p className="mt-1 text-ink">
+                              <p className="mt-1 text-ink [overflow-wrap:anywhere]">
                                 {reporte.descripcion}
                               </p>
                             )}

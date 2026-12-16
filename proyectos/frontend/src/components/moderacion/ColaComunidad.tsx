@@ -149,7 +149,7 @@ function TarjetaRevision({ elemento, onResuelto, onDesactualizado }: {
   }
 
   return (
-    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm">
+    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm [overflow-wrap:anywhere]">
       <p className="text-xs text-[var(--color-subtle)]">
         {`${elemento.tipo === "PUBLICACION" ? "Publicación" : "Respuesta en"} «${elemento.titulo}» · ${elemento.autor} · ${formatearFecha(elemento.fechaCreacion)}`}
       </p>
@@ -271,7 +271,7 @@ function TarjetaReporte({ reporte, onResuelto, onDesactualizado }: {
   }
 
   return (
-    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm">
+    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm [overflow-wrap:anywhere]">
       <p className="text-xs text-[var(--color-subtle)]">
         {`${reporte.tipo === "PUBLICACION" ? "Publicación" : "Respuesta en"} «${reporte.titulo}» · autor ${reporte.autorContenido}`}
       </p>
@@ -432,7 +432,7 @@ function TarjetaApelacion({ apelacion, onResuelta, onDesactualizado }: {
   }
 
   return (
-    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm">
+    <article className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 text-sm [overflow-wrap:anywhere]">
       <p className="text-xs text-[var(--color-subtle)]">
         {`${apelacion.tipo === "PUBLICACION" ? "Publicación" : "Respuesta en"} «${apelacion.titulo}» · ${apelacion.nombreAutor} · apelada el ${formatearFecha(apelacion.fechaSolicitud)}`}
       </p>

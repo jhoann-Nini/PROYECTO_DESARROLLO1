@@ -23,6 +23,10 @@ Mejora 2. Se mantiene la restricción de misma categoría de la mejora 1.
 - Fase 4 (H-11): si a un producto le falta el dato, la fila no se marca
   «Distinto», sino «Datos incompletos». Sigue visible en la tabla completa y
   queda fuera de «Solo diferencias».
+- En las fichas V3, dos datos conocidos, normalizados y sin conflictos cuyo
+  texto es distinto se marcan «Distinto» aunque no tengan regla de orden. Esa
+  fila dice «Dato informativo: no señala un ganador» y nunca da insignias. Con
+  regla numérica manda la tolerancia: dentro de ella no hay diferencia.
 
 ## Categorías y campos
 

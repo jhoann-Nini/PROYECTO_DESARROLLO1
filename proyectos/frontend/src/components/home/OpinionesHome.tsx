@@ -209,7 +209,7 @@ export default function OpinionesHome({
                     </span>
                     {resena.puntuacion && (
                       <span
-                        className="text-[11px] text-star"
+                        className="text-lg leading-none text-star"
                         aria-label={`${resena.puntuacion} de 5 estrellas`}
                       >
                         {"★".repeat(resena.puntuacion)}

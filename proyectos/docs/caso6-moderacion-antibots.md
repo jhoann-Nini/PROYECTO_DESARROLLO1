@@ -25,7 +25,9 @@ Es un **filtro por reglas, sin IA ni aprendizaje automático**, presente en el b
 | Letras repetidas | «idiooooota», «mieeerda» | Sí |
 | Homoglifos | «idiоta» con «о» cirílica, caracteres de ancho completo | Sí |
 | Palabras pegadas | «eresidiota» | **No**: detectarlas marcaría «computadora» por «puta» |
-| Insultos fuera de la lista, otros idiomas, discriminación | «imbécil», «idiot» | **No** |
+| Insultos comunes en Colombia | «imbécil», «hijueputa», «malparido», «gonorrea», «pendejo» | Sí (en la lista base desde el 14 de diciembre de 2026) |
+| Abreviaturas «hp» y «hpta» | «hp» | **No**: HP es una marca del catálogo |
+| Insultos fuera de la lista, otros idiomas, discriminación | «zoquete», «idiot» | **No**: un administrador puede agregarlos |
 
 ## 2. Qué se implementó (prioridad 1)
 

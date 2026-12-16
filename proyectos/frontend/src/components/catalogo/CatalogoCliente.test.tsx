@@ -14,6 +14,7 @@ vi.mock("@/services/api", async (importOriginal) => {
     obtenerProductos: vi.fn(),
     obtenerCategorias: vi.fn(),
     obtenerMarcas: vi.fn(),
+    obtenerResumenExperiencia: vi.fn(),
   };
 });
 
@@ -30,6 +31,7 @@ import {
   obtenerCategorias,
   obtenerMarcas,
   obtenerProductos,
+  obtenerResumenExperiencia,
 } from "@/services/api";
 import CatalogoCliente from "./CatalogoCliente";
 
@@ -128,6 +130,7 @@ const productosFiltros: Producto[] = [
 describe("CatalogoCliente", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(obtenerResumenExperiencia).mockResolvedValue([]);
     mockSearchParams = new URLSearchParams();
   });
 
@@ -816,6 +819,29 @@ describe("CatalogoCliente", () => {
         }) as HTMLInputElement
       ).checked
     ).toBe(false);
+  });
+
+  it("ordena y filtra por las valoraciones reales de los usuarios", async () => {
+    const resumen = (idProducto: number, promedio: number, cantidadResenas: number, puntuacionAjustada: number) => ({
+      idProducto, promedio, cantidadResenas, puntuacionAjustada, limiteInferior: 0,
+      distribucion: [0, 0, 0, 0, 0], fechaUltimaResena: null, versionFormula: "dirichlet-v1", aspectos: [],
+    });
+    vi.mocked(obtenerResumenExperiencia).mockResolvedValue([resumen(3, 4.6, 20, 4.28), resumen(2, 2.5, 4, 2.7)]);
+    configurarExito(productosFiltros);
+    render(<CatalogoCliente />);
+
+    const casilla = await screen.findByRole("checkbox", { name: "4 estrellas o más (1)" });
+    expect(screen.getByText("(20 opiniones)")).toBeDefined();
+
+    const titulos = () => screen.getAllByRole("heading", { level: 3 }).map((titulo) => titulo.textContent);
+    fireEvent.change(screen.getByLabelText("Ordenar por"), { target: { value: "mejor-valorados" } });
+    expect(titulos().slice(0, 2)).toEqual(["Dell XPS 13", "Samsung Galaxy S25"]);
+
+    fireEvent.click(casilla);
+    expect(titulos()).toEqual(["Dell XPS 13"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Quitar filtro 4 estrellas o más" }));
+    expect(titulos()).toHaveLength(4);
   });
 
   it("navega al detalle real al pulsar Ver detalle", async () => {

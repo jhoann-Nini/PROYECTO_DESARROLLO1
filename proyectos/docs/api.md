@@ -1858,15 +1858,15 @@ Los administradores agregan términos al filtro automático sin desplegar códig
   - `AMENAZA` → riesgo `ALTO`, primero en la cola;
   - `ACOSO`, `DISCRIMINACION`, `INSULTO` y `SPAM` → riesgo `MEDIO`;
   - en todos los casos la reseña queda en `PENDIENTE`.
-- **Detección:** sin importar mayúsculas ni tildes, y detectando números en lugar de letras, separadores, letras repetidas y plural simple. Siempre palabra completa: «imbécil» no marca «imbecilidad», y «carro» no marca «caro». Las frases admiten cualquier separador entre palabras.
-- **Motivo en la cola (§30.1):** `Contiene «imbécil», de la lista de moderación (Insulto)`. Solo lo ven los moderadores.
+- **Detección:** sin importar mayúsculas ni tildes, y detectando números en lugar de letras, separadores, letras repetidas y plural simple. Siempre palabra completa: «patán» no marca «patanería», y «carro» no marca «caro». Las frases admiten cualquier separador entre palabras.
+- **Motivo en la cola (§30.1):** `Contiene «patán», de la lista de moderación (Insulto)`. Solo lo ven los moderadores.
 - **Efecto:** aplica a reseñas nuevas o editadas. El backend guarda los términos en memoria y los recarga tras cada cambio o cada 5 minutos; si la base de datos falla, conserva la última carga.
 
 ### `GET /api/admin/terminos-moderacion?estado=ACTIVOS|INACTIVOS|TODOS`
 Solo `Administrador`. Por defecto devuelve los `ACTIVOS`. Cada elemento trae `idTermino`, `termino`, `categoria`, `etiquetaCategoria`, `activo`, `creadoPor`, `fechaCreacion`, `desactivadoPor` y `fechaDesactivacion`.
 
 ### `POST /api/admin/terminos-moderacion`
-Cuerpo: `{ "termino": "imbécil", "categoria": "INSULTO" }`. El término tiene de 2 a 60 caracteres y debe incluir letras.
+Cuerpo: `{ "termino": "patán", "categoria": "INSULTO" }`. El término tiene de 2 a 60 caracteres y debe incluir letras.
 - **Respuesta `201`.**
 - **Errores:**
   - `400` término inválido o categoría desconocida;

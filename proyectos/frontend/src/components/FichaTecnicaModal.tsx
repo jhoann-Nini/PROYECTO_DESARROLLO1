@@ -904,7 +904,7 @@ export default function FichaTecnicaModal({
                                   onMouseEnter={() => setHoverEstrella(estrella)}
                                   onMouseLeave={() => setHoverEstrella(0)}
                                   aria-label={`Calificar con ${estrella} ${estrella === 1 ? "estrella" : "estrellas"}`}
-                                  className={`cursor-pointer rounded-card p-1 text-xl leading-none transition-transform hover:scale-110 focus:outline-none disabled:opacity-50 ${CLASE_FOCO}`}
+                                  className={`cursor-pointer rounded-card p-1 text-3xl leading-none transition-transform hover:scale-110 focus:outline-none disabled:opacity-50 ${CLASE_FOCO}`}
                                 >
                                   <span
                                     aria-hidden="true"

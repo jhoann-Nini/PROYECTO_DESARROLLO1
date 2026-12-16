@@ -282,6 +282,16 @@ describe("ordenarProductos", () => {
     ).toEqual([13, 12, 11, 15, 14]);
   });
 
+  it("con puntuación ajustada, una sola opinión de 5 no supera a muchas de 4,6", () => {
+    const valorados = [
+      crearVista({ idProducto: 21, rating: 5, cantidadResenas: 1, puntuacionAjustada: 3.33 }),
+      crearVista({ idProducto: 22, rating: 4.6, cantidadResenas: 20, puntuacionAjustada: 4.28 }),
+    ];
+    expect(
+      ordenarProductos(valorados, "mejor-valorados").map((producto) => producto.idProducto)
+    ).toEqual([22, 21]);
+  });
+
   it("no muta el arreglo original", () => {
     const copia = [...productos];
     const resultado = ordenarProductos(productos, "menor-precio");
@@ -318,6 +328,32 @@ describe("paginar", () => {
       pagina: 1,
       totalPaginas: 1,
       total: 0,
+    });
+  });
+});
+
+describe("filtro «4 estrellas o más»", () => {
+  const valorados = [
+    crearVista({ idProducto: 31, rating: 4, cantidadResenas: 1 }),
+    crearVista({ idProducto: 32, rating: 3.99, cantidadResenas: 9 }),
+    crearVista({ idProducto: 33, rating: null, cantidadResenas: null }),
+    crearVista({ idProducto: 34, rating: 4.7, cantidadResenas: 3 }),
+  ];
+
+  it("deja solo los productos con promedio de 4 o más y los cuenta", () => {
+    expect(
+      filtrarProductos(valorados, { ...filtrosVacios(), soloMejorValorados: true })
+        .map((producto) => producto.idProducto)
+    ).toEqual([31, 34]);
+    expect(filtrarProductos(valorados, filtrosVacios())).toHaveLength(4);
+    expect(prepararCatalogo(valorados).mejorValorados).toBe(2);
+  });
+
+  it("cuenta como filtro activo y tiene su chip", () => {
+    const filtros = { ...filtrosVacios(), soloMejorValorados: true };
+    expect(hayFiltrosActivos(filtros, { min: 0, max: 0 })).toBe(true);
+    expect(construirChips(filtros)).toContainEqual({
+      tipo: "valoracion", valor: "4", etiqueta: "4 estrellas o más",
     });
   });
 });

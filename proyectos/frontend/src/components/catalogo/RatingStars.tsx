@@ -25,7 +25,7 @@ export default function RatingStars({
       ? Math.round(cantidadResenas)
       : null;
   const textoValor = valor.toFixed(1).replace(".", ",");
-  const dimension = tamano === "md" ? "h-4 w-4" : "h-3.5 w-3.5";
+  const dimension = tamano === "md" ? "h-6 w-6" : "h-5 w-5";
   const [singular, plural] = ETIQUETAS[etiquetaCantidad];
   const textoCantidad =
     cantidad === null ? "Sin opiniones" : `(${cantidad} ${cantidad === 1 ? singular : plural})`;

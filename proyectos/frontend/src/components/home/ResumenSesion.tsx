@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { CLASE_FOCO } from "@/components/ui/foco";
 import type { UsuarioSesion } from "@/types/producto";
 
 interface ResumenSesionProps {
@@ -64,14 +66,13 @@ export default function ResumenSesion({
           }}
           aria-label="Panel de administración"
           title="Panel de administración (Rol verificado en servidor)"
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-card border border-line bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-2"
+          className="hidden cursor-pointer items-center gap-1.5 sm:inline-flex rounded-card border border-line bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface-2"
         >
           <span
             className="h-1.5 w-1.5 animate-pulse rounded-full bg-star"
             aria-hidden="true"
           />
-          <span className="hidden sm:inline">Administración</span>
-          <span className="sm:hidden">Admin</span>
+          Administración
         </a>
       )}
 
@@ -84,7 +85,16 @@ export default function ResumenSesion({
         </span>
       ) : usuario ? (
         <div className="flex min-w-0 items-center gap-2">
-          <span className="flex min-w-0 items-center gap-1.5 rounded-full border border-hairline bg-canvas px-2.5 py-1 text-xs font-medium text-ink">
+          {/* En el móvil no caben el nombre ni «Cerrar sesión»: están en el perfil. */}
+          <Link
+            href="/perfil"
+            aria-label="Ver mi perfil"
+            title="Ver mi perfil"
+            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-sm font-medium uppercase text-ink sm:hidden ${CLASE_FOCO}`}
+          >
+            <span aria-hidden="true">{usuario.nombre.trim().charAt(0) || "?"}</span>
+          </Link>
+          <span className="hidden min-w-0 items-center gap-1.5 rounded-full border border-hairline bg-canvas px-2.5 py-1 text-xs font-medium text-ink sm:flex">
             <span
               className={`h-2 w-2 shrink-0 rounded-full ${colorPunto}`}
               aria-hidden="true"
@@ -100,7 +110,7 @@ export default function ResumenSesion({
             type="button"
             onClick={onCerrarSesion}
             title="Cerrar sesión"
-            className="cursor-pointer text-xs text-subtle transition-colors hover:text-ink"
+            className="hidden cursor-pointer text-xs text-subtle transition-colors hover:text-ink sm:inline"
           >
             Cerrar sesión
           </button>

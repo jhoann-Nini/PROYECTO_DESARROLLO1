@@ -527,6 +527,7 @@ Cuerpo de la solicitud (JSON - ResenaRequest):
 - `comentario`: Obligatorio, no vacío, máx. 1000 caracteres.
 - `puntuacion`: Obligatoria, entero entre 1 y 5. Si falta o es nula, la API responde `400 Bad Request` con el mensaje «La puntuación es obligatoria.» y no crea la reseña. Antes se asignaba 5 por defecto, lo que inflaba las calificaciones; las reseñas creadas antes de este cambio pueden tener ese 5 artificial y no se distinguen de un 5 elegido.
 - `etiquetas`: Opcional (fase 3), claves de etiquetas de experiencia; reglas en §36.3. Si se omite y el usuario ya tenía una reseña activa del producto (el `POST` la actualiza), sus etiquetas no cambian.
+- `soloCrear`: Opcional, booleano. Con `true`, si el usuario ya tiene una reseña activa del producto (también en revisión), la API responde `409 Conflict` con «Ya tienes una opinión sobre este producto.» y no la modifica. Si se omite, el `POST` actualiza la existente, como antes. El frontend lo envía siempre y solo lo omite cuando la persona confirma el reemplazo.
 - `POST /api/productos/{productoId}/resenas` pasa las etiquetas igual que `POST /api/resenas`. Nota: hoy esa ruta responde `403` a quien no es administrador, porque `SecurityConfig` reserva todo `POST /api/productos/**` a la escritura de catálogo; el frontend usa `POST /api/resenas`.
 
 ### 14.3 Actualizar reseña por ID (S2-17)

@@ -268,6 +268,28 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
   });
 
   // 8. Confirmar eliminación llama a eliminarResena, quita la reseña de la lista y actualiza stats
+  it("avisa antes de reemplazar una opinión anterior y solo la reemplaza al confirmar", async () => {
+    mockCrear.mockRejectedValueOnce(Object.assign(new Error("Ya tienes una opinión sobre este producto."), { status: 409 }));
+    mockCrear.mockResolvedValueOnce({ ...resenaAna, comentario: "Cambié de idea", puntuacion: 2 });
+    renderComponente({ usuario: usuarioAutor, resenas: [resenaAna] });
+
+    const texto = screen.getByLabelText(/Escribe tu opinión sobre/) as HTMLTextAreaElement;
+    fireEvent.change(texto, { target: { value: "Cambié de idea" } });
+    fireEvent.click(screen.getByRole("button", { name: "Calificar con 2 estrellas" }));
+    fireEvent.submit(texto.closest("form")!);
+
+    const reemplazar = await screen.findByRole("button", { name: "Reemplazar mi opinión" });
+    expect(mockCrear).toHaveBeenCalledTimes(1);
+    expect(mockCrear.mock.calls[0][0]).not.toHaveProperty("reemplazar");
+    expect(texto.value).toBe("Cambié de idea");
+
+    fireEvent.click(reemplazar);
+    await waitFor(() => expect(mockCrear).toHaveBeenCalledTimes(2));
+    expect(mockCrear.mock.calls[1][0]).toMatchObject({ comentario: "Cambié de idea", puntuacion: 2, reemplazar: true });
+    expect(await screen.findByText("Tu opinión fue publicada.")).toBeDefined();
+    expect(screen.queryByRole("button", { name: "Reemplazar mi opinión" })).toBeNull();
+  });
+
   it("elimina la reseña de la lista y actualiza estadísticas al confirmar en el modal", async () => {
     const onResenaEliminada = vi.fn();
     const onActualizarStats = vi.fn();

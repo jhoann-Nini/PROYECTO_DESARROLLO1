@@ -512,8 +512,20 @@ describe("búsqueda por identidad del dispositivo (corrección de buscadores)", 
   });
 
   it("no usa la descripción ni las especificaciones para palabras genéricas", () => {
-    expect(buscar("audífonos")).toEqual([]);
-    expect(buscar("teléfono")).toEqual([]);
+    // El MacBook menciona «audifonos» en su ficha, pero no es un auricular.
+    expect(buscar("audífonos")).toEqual([23]);
+    expect(buscar("teléfono")).toEqual([20]);
+  });
+
+  it.each([
+    ["audífonos", 23], ["auriculares", 23], ["celular", 20], ["celulares", 20], ["telefono", 20],
+    ["portátil", 22], ["laptop", 22], ["un computador", 22], ["tablet", 21],
+  ])("la palabra de una categoría muestra los productos de esa categoría: «%s»", (termino, id) => {
+    expect(buscar(termino)).toEqual([id]);
+  });
+
+  it("una palabra sin categoría sigue pidiendo marca o modelo", () => {
+    expect(buscar("dispositivo")).toEqual([]);
   });
 
   it("usa la palabra genérica para limitar la categoría cuando hay otras palabras", () => {
@@ -533,10 +545,11 @@ describe("búsqueda por identidad del dispositivo (corrección de buscadores)", 
     expect(buscarEn("s10 ultra")).toEqual([31]);
   });
 
-  it("detecta las búsquedas que solo tienen palabras genéricas", () => {
-    expect(analizarBusqueda("Teléfono").generica).toBe(true);
-    expect(analizarBusqueda("audifonos").generica).toBe(true);
-    expect(analizarBusqueda("un celular").generica).toBe(true);
+  it("solo es genérica la búsqueda que no indica ni categoría ni modelo", () => {
+    expect(analizarBusqueda("un dispositivo").generica).toBe(true);
+    expect(analizarBusqueda("equipos").generica).toBe(true);
+    expect(analizarBusqueda("Teléfono").generica).toBe(false);
+    expect(analizarBusqueda("Teléfono").categoria).toBe("moviles");
     expect(analizarBusqueda("celular apple").generica).toBe(false);
     expect(analizarBusqueda("celular apple").categoria).toBe("moviles");
     expect(analizarBusqueda("iphone 16").generica).toBe(false);

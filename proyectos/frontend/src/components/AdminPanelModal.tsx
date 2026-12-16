@@ -2528,7 +2528,7 @@ export default function AdminPanelModal({
                         </div>
 
                         {/* Comentario de la reseña */}
-                        <div className="p-3 rounded-card border border-line bg-paper text-xs text-ink leading-relaxed italic">
+                        <div className="p-3 rounded-card border border-line bg-paper text-xs text-ink leading-relaxed italic [overflow-wrap:anywhere]">
                           &ldquo;{resena.comentario}&rdquo;
                         </div>
 

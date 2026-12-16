@@ -337,6 +337,12 @@ export function construirFilasComparacion(
   ];
 }
 
+const TEXTO_DIRECCION_REGLA = {
+  mayor_es_mejor: "Mayor es mejor",
+  menor_es_mejor: "Menor es mejor",
+  objetivo: "Mejor cuanto más cerca de",
+} as const;
+
 function construirFilasV3(productos: ProductoViewModel[], variantes: Record<number, string>): FilaComparacion[] {
   if (productos.length < 2) return [];
   const fichas = productos.map((p) => p.fichaTecnica?.version === "v3" && p.fichaTecnica.estado === "valida" ? p.fichaTecnica.ficha : null);
@@ -373,13 +379,21 @@ function construirFilasV3(productos: ProductoViewModel[], variantes: Record<numb
       rule.tolerancia.unidad === rule.unidad && Number.isFinite(rule.tolerancia.valor) && rule.tolerancia.valor >= 0
     );
     let comparable = Boolean(allApplicable && sameRule && toleranciaCompatible);
-    let differs = false;
+    // Sin una regla común no hay ganador, pero dos datos conocidos y sin
+    // conflictos sí pueden ser distintos: se compara lo que se muestra.
+    const valoresDistintos = Boolean(allApplicable && toleranciaCompatible)
+      && new Set(valores.map(normalizarValorComparado)).size > 1;
+    let differs = valoresDistintos;
     let destacados: number[] | undefined;
     let note = !evidenciasCompatibles
       ? "No comparable: una evidencia enlazada no cubre la variante de la especificación."
       : !toleranciaCompatible
       ? "No comparable: la tolerancia no es válida o no usa la unidad de la regla."
-      : "No comparable: faltan datos normalizados, hay conflictos o la regla no coincide.";
+      : specs.some((s) => s?.revision_conflicto.estado === "conflicto_pendiente" || s?.verificacion.estado === "requiere_revision")
+      ? "No comparable: el dato tiene conflictos o revisiones pendientes."
+      : !allApplicable
+      ? "No comparable: falta el dato o no aplica en algún producto."
+      : "Dato informativo: no señala un ganador.";
     if (comparable && rule.habilitada && rule.modo === "orden_numerico") {
       const numeric = specs.map((s) => {
         if (!s || s.normalizacion.estado !== "normalizada") return null;
@@ -400,14 +414,15 @@ function construirFilasV3(productos: ProductoViewModel[], variantes: Record<numb
             .map((score, indice) => (Math.abs(score - mejor) <= tol ? indice : -1))
             .filter((indice) => indice >= 0);
         }
-        note = `Regla ${rule.direccion} · ${rule.unidad}${rule.tolerancia ? ` · tolerancia ${rule.tolerancia.valor} ${rule.tolerancia.unidad}` : ""}. Sin ganador global.`;
+        note = `${TEXTO_DIRECCION_REGLA[rule.direccion]}${rule.direccion === "objetivo" ? ` ${rule.objetivo} ${rule.unidad}` : ""}${rule.tolerancia ? ` · tolerancia ${rule.tolerancia.valor} ${rule.tolerancia.unidad}` : ""}`;
+      } else {
+        note = "No comparable: el valor no es una magnitud escalar en la unidad definida.";
       }
     } else if (comparable && rule.habilitada && rule.modo === "igualdad_estructural") {
       differs = specs.slice(1).some((s) => !s || !valoresEstructuralmenteIgualesV3(specs[0]?.normalizacion.estado === "normalizada" ? specs[0].normalizacion.valor : null, s.normalizacion.estado === "normalizada" ? s.normalizacion.valor : null));
       note = "Igualdad estructural según la regla V3; no determina un ganador.";
     }
-    if (comparable && rule.habilitada && rule.modo === "orden_numerico" && !note.startsWith("Regla")) note = "No comparable: el valor no es una magnitud escalar en la unidad definida.";
-    const resultado: FilaComparacion = { clave: claveFilaTecnica("v3", clave), etiqueta: primera.nombre, valores, difiere: comparable && differs, comparabilidad: note };
+    const resultado: FilaComparacion = { clave: claveFilaTecnica("v3", clave), etiqueta: primera.nombre, valores, difiere: differs, comparabilidad: note };
     if (comparable && destacados && destacados.length < productos.length && rule.habilitada && rule.modo === "orden_numerico") {
       resultado.destacados = destacados;
       resultado.direccionRegla = rule.direccion;

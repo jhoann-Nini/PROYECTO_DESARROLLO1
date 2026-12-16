@@ -428,9 +428,27 @@ registradas:
   ninguno lo tiene, no se añade esa fila.
 - Cuando faltan todas las características técnicas, se informa y solo se
   muestran los datos generales. No se rellenan especificaciones de ejemplo.
-- «Solo diferencias» oculta filas iguales sin cambiar la selección ni la
+- Debajo de cada dato se indica cómo se compara: «Mayor es mejor», «Dato
+  informativo: no señala un ganador» o el motivo por el que no se compara.
+- «Solo diferencias» muestra también los datos informativos que son distintos
+  (por ejemplo, el procesador) y oculta filas iguales sin cambiar la selección ni la
   sugerencia informativa. La cantidad de información registrada no es una
   puntuación de calidad.
+
+---
+
+## 18.3 Navegación en el móvil
+
+La barra inferior lleva a Inicio, Catálogo, Comparador y Comunidad. El botón
+«Más» abre Reseñas, Blog, Favoritos y Perfil. En la portada, el nombre, «Cerrar
+sesión» y «Administración» solo aparecen en pantallas anchas; en el móvil están
+en el perfil.
+
+## 18.4 Una opinión por producto
+
+Cada usuario tiene una sola opinión por producto. Si ya hay una y se publica
+otra, la aplicación avisa y pide elegir entre «Reemplazar mi opinión» y
+«Conservar la anterior». Nada se reemplaza sin confirmarlo.
 
 ---
 

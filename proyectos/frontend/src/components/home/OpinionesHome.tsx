@@ -5,6 +5,7 @@ import type { ResenaResponse } from "@/services/api";
 import { analizarComentario } from "@/data/resenas";
 import EditarResena from "@/app/resenas/EditarResena";
 import ReportarResenaModal from "@/app/resenas/ReportarResenaModal";
+import AvisoReemplazoResena from "@/components/ui/AvisoReemplazoResena";
 import AvisoTerminosResena from "@/components/ui/AvisoTerminosResena";
 import SelectorEstrellas from "@/components/ui/SelectorEstrellas";
 import type { Producto, UsuarioSesion } from "@/types/producto";
@@ -30,6 +31,10 @@ export interface OpinionesHomeProps {
   /** Mensaje informativo tras publicar o editar (por ejemplo, reseña en revisión). */
   aviso?: string | null;
   onPublicar: (evento: FormEvent<HTMLFormElement>) => void;
+  /** La persona ya tiene una opinión del producto: pide confirmar el reemplazo. */
+  confirmarReemplazo?: boolean;
+  onReemplazar?: () => void;
+  onCancelarReemplazo?: () => void;
   onPedirLogin: () => void;
   onResenaEditada: (resena: ResenaResponse) => void;
   onResenaEliminada: (idResena: number) => void;
@@ -54,6 +59,9 @@ export default function OpinionesHome({
   error,
   aviso = null,
   onPublicar,
+  confirmarReemplazo = false,
+  onReemplazar = () => {},
+  onCancelarReemplazo = () => {},
   onPedirLogin,
   onResenaEditada,
   onResenaEliminada,
@@ -179,6 +187,9 @@ export default function OpinionesHome({
             </div>
           </div>
           <AvisoTerminosResena riesgo={riesgoComentario} className="mt-2" />
+          {confirmarReemplazo && (
+            <AvisoReemplazoResena enviando={enviando} onReemplazar={onReemplazar} onCancelar={onCancelarReemplazo} />
+          )}
           {error && (
             <p className="mt-2 text-xs text-ink" role="alert">
               ⚠️ {error}
@@ -200,7 +211,7 @@ export default function OpinionesHome({
             {resenasFiltradas.map((resena) => (
               <div
                 key={resena.idResena}
-                className="rounded-card border border-hairline bg-paper p-5 text-xs transition-colors hover:border-line"
+                className="rounded-card border border-hairline bg-paper p-5 text-xs transition-colors hover:border-line [overflow-wrap:anywhere]"
               >
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-subtle">
                   <div className="flex flex-wrap items-center gap-2">

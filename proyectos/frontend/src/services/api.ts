@@ -183,6 +183,11 @@ export async function apiFetch<T>(
     throw new ApiError(mensajeError, respuesta.status);
   }
 
+  // Una escritura puede cambiar lo que muestran las listas: se vuelven a pedir.
+  if (options?.method && options.method.toUpperCase() !== "GET") {
+    lecturasCompartidas.clear();
+  }
+
   if (respuesta.status === 204) {
     return undefined as unknown as T;
   }
@@ -203,6 +208,30 @@ export async function apiFetch<T>(
   }
 }
 
+const DURACION_LECTURA_COMPARTIDA_MS = 60_000;
+const lecturasCompartidas = new Map<string, { vence: number; promesa: Promise<unknown> }>();
+
+/**
+ * Lectura pública que varias páginas repiten (catálogo, categorías, marcas y
+ * resúmenes). Se comparte durante un minuto en la pestaña para no gastar el
+ * límite de peticiones de la API. Los errores no se guardan y cualquier
+ * escritura la vacía. En el servidor no se comparte nada entre visitas.
+ */
+function consultarCompartido(endpoint: string): Promise<unknown> {
+  if (typeof window === "undefined") return apiFetch<unknown>(endpoint);
+
+  const guardada = lecturasCompartidas.get(endpoint);
+  if (guardada && guardada.vence > Date.now()) return guardada.promesa;
+
+  const promesa = apiFetch<unknown>(endpoint);
+  const entrada = { vence: Date.now() + DURACION_LECTURA_COMPARTIDA_MS, promesa };
+  lecturasCompartidas.set(endpoint, entrada);
+  promesa.catch(() => {
+    if (lecturasCompartidas.get(endpoint) === entrada) lecturasCompartidas.delete(endpoint);
+  });
+  return promesa;
+}
+
 /**
  * Helper tipado para peticiones que requieren obligatoriamente autenticación Bearer.
  */
@@ -214,7 +243,7 @@ export async function apiFetchAutenticado<T>(
 }
 
 export async function obtenerProductos<T = unknown>(): Promise<T[]> {
-  const datos = await apiFetch<unknown>("/api/productos");
+  const datos = await consultarCompartido("/api/productos");
 
   if (!Array.isArray(datos)) {
     throw new ApiError(
@@ -222,7 +251,7 @@ export async function obtenerProductos<T = unknown>(): Promise<T[]> {
     );
   }
 
-  return datos as T[];
+  return [...datos] as T[];
 }
 
 /**
@@ -379,6 +408,11 @@ export interface CrearResenaRequest {
    * Si se omite, una reseña que ya existía conserva sus etiquetas.
    */
   etiquetas?: string[];
+  /**
+   * Confirma que la opinión reemplaza a la anterior del mismo producto. Sin
+   * ella, el backend responde 409 si la persona ya tiene una.
+   */
+  reemplazar?: boolean;
 }
 
 /**
@@ -407,10 +441,10 @@ export async function obtenerResenas(idProducto?: number): Promise<ResenaRespons
  * @param request Datos de la reseña (idProducto y comentario).
  * @returns La reseña persistida en la base de datos.
  */
-export async function crearResena(request: CrearResenaRequest): Promise<ResenaResponse> {
+export async function crearResena({ reemplazar, ...request }: CrearResenaRequest): Promise<ResenaResponse> {
   return apiFetchAutenticado<ResenaResponse>("/api/resenas", {
     method: "POST",
-    body: JSON.stringify(request),
+    body: JSON.stringify(reemplazar ? request : { ...request, soloCrear: true }),
   });
 }
 
@@ -479,11 +513,11 @@ export async function crearReporteResena(
  * Un producto ausente de la lista no tiene ofertas disponibles.
  */
 export async function obtenerResumenOfertas(): Promise<ResumenOfertasProducto[]> {
-  const datos = await apiFetch<unknown>("/api/productos/resumen-ofertas");
+  const datos = await consultarCompartido("/api/productos/resumen-ofertas");
   if (!Array.isArray(datos)) {
     throw new ApiError("La respuesta del servidor no tiene el formato esperado (resumen de ofertas).");
   }
-  return datos as ResumenOfertasProducto[];
+  return [...datos] as ResumenOfertasProducto[];
 }
 
 /**
@@ -491,11 +525,11 @@ export async function obtenerResumenOfertas(): Promise<ResumenOfertasProducto[]>
  * reseñas válidas de cada producto que tiene alguna.
  */
 export async function obtenerResumenExperiencia(): Promise<ResumenExperienciaProducto[]> {
-  const datos = await apiFetch<unknown>("/api/productos/resumen-experiencia");
+  const datos = await consultarCompartido("/api/productos/resumen-experiencia");
   if (!Array.isArray(datos)) {
     throw new ApiError("La respuesta del servidor no tiene el formato esperado (resumen de experiencia).");
   }
-  return datos as ResumenExperienciaProducto[];
+  return [...datos] as ResumenExperienciaProducto[];
 }
 
 /** Consulta las ofertas de producto/establecimiento con IDs reales de TEC-134. */
@@ -936,13 +970,13 @@ export async function actualizarFichaTecnicaProducto(
  * Consulta el listado público de categorías activas registradas en el backend.
  */
 export async function obtenerCategorias(): Promise<CategoriaResponse[]> {
-  const datos = await apiFetch<unknown>("/api/categorias");
+  const datos = await consultarCompartido("/api/categorias");
   if (!Array.isArray(datos)) {
     throw new ApiError(
       "La respuesta del servidor no tiene el formato esperado (lista de categorías).",
     );
   }
-  return datos as CategoriaResponse[];
+  return [...datos] as CategoriaResponse[];
 }
 
 /**
@@ -992,13 +1026,13 @@ export async function eliminarCategoria(id: number): Promise<void> {
  * Consulta el listado público de marcas activas registradas en el backend.
  */
 export async function obtenerMarcas(): Promise<MarcaResponse[]> {
-  const datos = await apiFetch<unknown>("/api/marcas");
+  const datos = await consultarCompartido("/api/marcas");
   if (!Array.isArray(datos)) {
     throw new ApiError(
       "La respuesta del servidor no tiene el formato esperado (lista de marcas).",
     );
   }
-  return datos as MarcaResponse[];
+  return [...datos] as MarcaResponse[];
 }
 
 /**

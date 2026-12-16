@@ -106,6 +106,26 @@ class ResenaEtiquetasIntegrationTest {
     }
 
     @Test
+    @DisplayName("Con soloCrear no reemplaza en silencio una opinión anterior: responde 409 y la conserva")
+    void soloCrearNoReemplaza() throws Exception {
+        publicarSoloCrear("Primera opinión", 5).andExpect(status().isCreated());
+
+        publicarSoloCrear("Segunda opinión", 1)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message", containsString("Ya tienes una opinión")));
+        mockMvc.perform(get("/api/resenas").param("idProducto", producto.getIdProducto().toString()))
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].comentario").value("Primera opinión"))
+                .andExpect(jsonPath("$[0].puntuacion").value(5));
+
+        // Sin el campo se conserva el contrato anterior: actualiza la existente.
+        publicar(null).andExpect(status().isCreated());
+        mockMvc.perform(get("/api/resenas").param("idProducto", producto.getIdProducto().toString()))
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].comentario", org.hamcrest.Matchers.not("Primera opinión")));
+    }
+
+    @Test
     @DisplayName("Sin el campo etiquetas la reseña se crea igual, con una lista vacía")
     void sinEtiquetas() throws Exception {
         publicar(null)
@@ -211,6 +231,14 @@ class ResenaEtiquetasIntegrationTest {
                 .with(TestJwtHelper.jwtUsuario(autor))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(cuerpo(producto.getIdProducto(), etiquetasJson)));
+    }
+
+    private ResultActions publicarSoloCrear(String comentario, int puntuacion) throws Exception {
+        return mockMvc.perform(post("/api/resenas")
+                .with(TestJwtHelper.jwtUsuario(autor))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"idProducto\":" + producto.getIdProducto() + ",\"comentario\":\"" + comentario
+                        + "\",\"puntuacion\":" + puntuacion + ",\"soloCrear\":true}"));
     }
 
     private ResultActions editar(long idResena, String etiquetasJson) throws Exception {

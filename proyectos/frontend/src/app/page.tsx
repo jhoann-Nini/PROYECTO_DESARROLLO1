@@ -32,6 +32,7 @@ import { rutaCatalogoPresupuesto } from "@/data/presupuesto";
 import { seleccionarDestacados } from "@/data/destacados";
 import {
   aplicarResenaEditada,
+  esOpinionExistente,
   esResenaPublica,
   MENSAJE_RESENA_EDITADA_EN_REVISION,
   MENSAJE_PUNTUACION_OBLIGATORIA,
@@ -183,6 +184,8 @@ export default function Home() {
   const [resenas, setResenas] = useState<ResenaResponse[]>([]);
   const [cargandoResenas, setCargandoResenas] = useState(true);
   const [enviandoComentario, setEnviandoComentario] = useState(false);
+  // Producto cuya opinión anterior se reemplazaría: espera confirmación.
+  const [reemplazoPendiente, setReemplazoPendiente] = useState<number | null>(null);
   const [errorComentario, setErrorComentario] = useState("");
   const [avisoComentario, setAvisoComentario] = useState("");
   const [filtroComentarios, setFiltroComentarios] = useState("");
@@ -613,10 +616,13 @@ export default function Home() {
         ? productosBackend[0].idProducto
         : "";
 
-  const manejarEnvioComentario = async (
-    evento: React.FormEvent<HTMLFormElement>,
-  ) => {
+  const manejarEnvioComentario = (evento: React.FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
+    void publicarComentario();
+  };
+
+  const publicarComentario = async (reemplazar = false) => {
+    setReemplazoPendiente(null);
 
     if (!usuarioSesion) {
       setModalAuthAbierto(true);
@@ -650,6 +656,7 @@ export default function Home() {
         idProducto: Number(idProductoEfectivo),
         comentario: comentario.trim(),
         puntuacion: puntuacionComentario,
+        ...(reemplazar ? { reemplazar: true } : {}),
       });
       setComentario("");
       setPuntuacionComentario(null);
@@ -660,6 +667,10 @@ export default function Home() {
       );
       await Promise.all([cargarResenas(), recargarRankingsResenas()]);
     } catch (err) {
+      if (!reemplazar && esOpinionExistente(err)) {
+        setReemplazoPendiente(Number(idProductoEfectivo));
+        return;
+      }
       setErrorComentario(
         err instanceof Error
           ? err.message
@@ -867,6 +878,9 @@ export default function Home() {
           error={errorComentario || null}
           aviso={avisoComentario || null}
           onPublicar={manejarEnvioComentario}
+          confirmarReemplazo={reemplazoPendiente !== null && reemplazoPendiente === idProductoEfectivo}
+          onReemplazar={() => void publicarComentario(true)}
+          onCancelarReemplazo={() => setReemplazoPendiente(null)}
           onPedirLogin={() => setModalAuthAbierto(true)}
           onResenaEditada={(actualizada) => {
             setResenas((previas) => aplicarResenaEditada(previas, actualizada));

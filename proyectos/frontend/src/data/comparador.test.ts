@@ -193,6 +193,30 @@ describe("comparación V3", () => {
     expect(diferente?.difiere).toBe(true);
   });
 
+  it("marca como distintos los datos informativos que difieren, sin declarar un ganador", () => {
+    const a = viewV3Estructural(161, { tipo: "texto", valor: "Snapdragon 8 Gen 3" });
+    const b = viewV3Estructural(162, { tipo: "texto", valor: "Apple A18" });
+    const c = viewV3Estructural(163, { tipo: "texto", valor: "Apple A18" });
+    for (const vista of [a, b, c]) {
+      if (vista.fichaTecnica?.version !== "v3" || vista.fichaTecnica.estado !== "valida") throw new Error("Ficha inesperada.");
+      vista.fichaTecnica.ficha.especificaciones[0].comparacion = { habilitada: false } as never;
+    }
+    const buscarFila = (productos: ProductoViewModel[]) => construirFilasComparacion(productos).find((item) => item.clave === "tecnica:v3:display.diagonal");
+    const distinta = buscarFila([a, b]);
+    expect(distinta?.difiere).toBe(true);
+    expect(distinta?.destacados).toBeUndefined();
+    expect(distinta?.comparabilidad).toBe("Dato informativo: no señala un ganador.");
+    expect(buscarFila([b, c])?.difiere).toBe(false);
+  });
+
+  it("explica con palabras comunes la regla y el dato que falta", () => {
+    const fila = construirFilasComparacion([viewV3(171, 5), viewV3(172, 6)]).find((item) => item.clave === "tecnica:v3:display.diagonal");
+    expect(fila?.comparabilidad).toBe("Mayor es mejor · tolerancia 0.1 in");
+    const sinDato = construirFilasComparacion([viewV3(173, 5), crearVista({ idProducto: 174 })]).find((item) => item.clave === "tecnica:v3:display.diagonal");
+    expect(sinDato?.difiere).toBe(false);
+    expect(sinDato?.comparabilidad).toBe("No comparable: falta el dato o no aplica en algún producto.");
+  });
+
   it("no compara conflictos pendientes ni tolerancias incompatibles", () => {
     const pending = viewV3(131, 5);
     const other = viewV3(132, 6);

@@ -194,7 +194,7 @@ public class LecturaNotificacionesService {
       || n.getTipo() == TipoNotificacion.RESPUESTA_RESPUESTA;
     return new NotificacionResponse(n.getIdNotificacion(), n.getTipo().name(), n.isLeida(), n.getFecha(),
       n.getCantidad(), hilo.getIdPublicacion(), respuesta != null ? respuesta.getIdRespuesta() : null,
-      hilo.getTitulo(), conActor && respuesta != null ? respuesta.getAutor().getNombre() : null, resultado, true);
+      hilo.getTitulo(), conActor && respuesta != null ? NombrePublico.de(respuesta.getAutor()) : null, resultado, true);
   }
 
   private static PreferenciasNotificacionDto dto(PreferenciaNotificacion p) {

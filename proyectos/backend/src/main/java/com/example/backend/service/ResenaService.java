@@ -1,5 +1,6 @@
 package com.example.backend.service;
 
+import com.example.backend.dto.MiResenaResponse;
 import com.example.backend.dto.EtiquetaResenaResponse;
 import com.example.backend.dto.ResenaRequest;
 import com.example.backend.dto.ResenaResponse;
@@ -87,6 +88,30 @@ public class ResenaService {
                 resenaEtiquetasService.deResenas(resenas.stream().map(Resena::getIdResena).toList());
         return resenas.stream()
                 .map(r -> toResponse(r, etiquetas.getOrDefault(r.getIdResena(), List.of())))
+                .toList();
+    }
+
+    /**
+     * Reseñas activas del usuario autenticado, incluidas las que están en
+     * revisión, rechazadas u ocultas: el autor debe saber qué pasó con ellas.
+     */
+    @Transactional(readOnly = true)
+    public List<MiResenaResponse> listarMias(Jwt jwt) {
+        Usuario usuario = usuarioService.obtenerUsuarioDesdeJwt(jwt);
+        List<Resena> resenas = resenaRepository.findActivasDelAutor(usuario.getIdUsuario());
+        Map<Long, List<EtiquetaResenaResponse>> etiquetas =
+                resenaEtiquetasService.deResenas(resenas.stream().map(Resena::getIdResena).toList());
+        return resenas.stream()
+                .map(r -> new MiResenaResponse(
+                        r.getIdResena(),
+                        r.getProducto().getIdProducto(),
+                        r.getProducto().getNombre(),
+                        r.getComentario(),
+                        r.getPuntuacion(),
+                        r.getFechaCreacion(),
+                        r.getEstadoModeracion(),
+                        Boolean.TRUE.equals(r.getOcultaPorModeracion()),
+                        etiquetas.getOrDefault(r.getIdResena(), List.of())))
                 .toList();
     }
 
@@ -359,7 +384,7 @@ public class ResenaService {
                 r.getProducto().getIdProducto(),
                 r.getProducto().getNombre(),
                 r.getUsuario().getIdUsuario(),
-                r.getUsuario().getNombre(),
+                NombrePublico.de(r.getUsuario()),
                 r.getComentario(),
                 r.getPuntuacion(),
                 r.getFechaCreacion(),

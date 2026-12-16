@@ -21,7 +21,7 @@ test("una moderadora rechaza lo retenido y acepta un reporte ocultando el conten
   const decisiones: { ruta: string; cuerpo: unknown }[] = [];
   const { noPrevistas } = await simularApi(page, API, {
     // Lo que /perfil y el panel cargan al abrirse, vacío: esta prueba no trata de reseñas.
-    "GET /api/resenas": (r) => json(r, 200, []),
+    "GET /api/resenas/mias": (r) => json(r, 200, []),
     "GET /api/usuarios/me/reincidencia": (r) => json(r, 200, { faltas: 0, nivel: "NINGUNO", ultimaFalta: null,
       revisionPreviaHasta: null, bloqueoHasta: null, proximaCaducidad: null }),
     "GET /api/apelaciones/mias": (r) => json(r, 200, []),

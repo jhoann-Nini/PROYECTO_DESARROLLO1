@@ -63,6 +63,7 @@ vi.mock("@/services/api", async (importOriginal) => {
     obtenerCategorias: vi.fn(),
     obtenerMarcas: vi.fn(),
     obtenerResenas: vi.fn(),
+    obtenerMisResenas: vi.fn(),
     obtenerMejorValorados: vi.fn(),
     crearResena: vi.fn(),
     editarResena: vi.fn(),
@@ -75,6 +76,7 @@ import {
   obtenerMarcas,
   obtenerMejorValorados,
   obtenerProductos,
+  obtenerMisResenas,
   obtenerResenas,
   type ResenaResponse as ResenaApi,
 } from "@/services/api";
@@ -202,6 +204,9 @@ function configurarApi() {
   vi.mocked(obtenerCategorias).mockResolvedValue(CATEGORIAS);
   vi.mocked(obtenerMarcas).mockResolvedValue(MARCAS);
   vi.mocked(obtenerResenas).mockResolvedValue([RESENA] as ResenaApi[]);
+  vi.mocked(obtenerMisResenas).mockResolvedValue([
+    { ...RESENA, puntuacion: 5, estadoModeracion: "PUBLICADA", ocultaPorModeracion: false },
+  ]);
   vi.mocked(obtenerMejorValorados).mockResolvedValue(RANKING);
 }
 

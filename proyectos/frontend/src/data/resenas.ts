@@ -299,3 +299,20 @@ export function aplicarResenaEditada<T extends { idResena: number; estadoModerac
   }
   return lista.map((resena) => (resena.idResena === editada.idResena ? editada : resena));
 }
+
+/** Qué pasa con una reseña propia que el público no ve; null si es pública. */
+export function estadoDeMiResena(resena: {
+  estadoModeracion: EstadoModeracionResena;
+  ocultaPorModeracion?: boolean;
+}): { etiqueta: string; detalle: string } | null {
+  if (resena.estadoModeracion === "PENDIENTE") {
+    return { etiqueta: "En revisión", detalle: "Solo tú la ves. Se publicará si el equipo de moderación la aprueba." };
+  }
+  if (resena.estadoModeracion === "RECHAZADA") {
+    return { etiqueta: "Rechazada", detalle: "No se publicó. En tu perfil puedes ver el motivo y apelar la decisión." };
+  }
+  if (resena.ocultaPorModeracion) {
+    return { etiqueta: "Oculta por moderación", detalle: "El público ya no la ve. En tu perfil puedes ver el motivo y apelar la decisión." };
+  }
+  return null;
+}

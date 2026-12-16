@@ -434,6 +434,28 @@ export async function obtenerResenas(idProducto?: number): Promise<ResenaRespons
   return datos as ResenaResponse[];
 }
 
+/** Reseña propia con su estado, aunque el público no la vea. */
+export interface MiResena {
+  idResena: number;
+  idProducto: number;
+  nombreProducto: string;
+  comentario: string;
+  puntuacion: number | null;
+  fechaCreacion: string;
+  estadoModeracion: EstadoModeracionResena;
+  ocultaPorModeracion: boolean;
+  etiquetas?: EtiquetaResena[];
+}
+
+/** Reseñas activas de quien inició sesión, también en revisión, rechazadas u ocultas. */
+export async function obtenerMisResenas(): Promise<MiResena[]> {
+  const datos = await apiFetchAutenticado<unknown>("/api/resenas/mias");
+  if (!Array.isArray(datos)) {
+    throw new ApiError("La respuesta del servidor no tiene el formato esperado (mis reseñas).");
+  }
+  return datos as MiResena[];
+}
+
 /**
  * Envía una nueva reseña al backend de Spring Boot requiriendo autenticación Bearer.
  * La identidad del autor se valida en el backend exclusivamente a partir del token JWT.

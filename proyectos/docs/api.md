@@ -492,7 +492,7 @@ Ejemplo de respuesta (200 OK):
     "idProducto": 1,
     "nombreProducto": "Galaxy S25",
     "idUsuario": 5,
-    "nombreUsuario": "Juan Pérez",
+    "nombreUsuario": "Juan P.",
     "comentario": "El producto tiene buen rendimiento para estudiar y trabajar.",
     "puntuacion": 5,
     "fechaCreacion": "2026-11-01T15:30:00",
@@ -504,6 +504,14 @@ Ejemplo de respuesta (200 OK):
 ]
 
 `etiquetas` (fase 3) nunca es nulo: es una lista vacía si la reseña no tiene. Viene en el orden de la categoría e incluye etiquetas que un administrador desactivó después, porque es lo que marcó el autor (§36.3).
+
+`nombreUsuario` es el nombre público: el primer nombre y la inicial del siguiente («Juan P.»). Lo mismo vale para `autor` en el foro y `actor` en las notificaciones. El nombre completo solo aparece en el propio perfil y en los paneles de moderación y administración.
+
+### 14.1.1 Consultar mis reseñas
+
+GET /api/resenas/mias
+
+Requiere sesión (`401` sin token). Devuelve las reseñas activas de quien consulta, también las que el público no ve, de la más reciente a la más antigua: `idResena`, `idProducto`, `nombreProducto`, `comentario`, `puntuacion`, `fechaCreacion`, `estadoModeracion` (`PUBLICADA`, `PENDIENTE` o `RECHAZADA`), `ocultaPorModeracion` y `etiquetas`.
 
 ### 14.2 Publicar reseña
 
@@ -566,7 +574,7 @@ Permite a un usuario autenticado modificar su propia reseña existente.
   "idProducto": 1,
   "nombreProducto": "Galaxy S25",
   "idUsuario": 5,
-  "nombreUsuario": "Juan Pérez",
+  "nombreUsuario": "Juan P.",
   "comentario": "Comentario modificado con observaciones detalladas.",
   "puntuacion": 5,
   "fechaCreacion": "2026-11-01T15:30:00",

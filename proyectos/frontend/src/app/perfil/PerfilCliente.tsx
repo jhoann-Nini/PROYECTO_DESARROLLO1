@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { obtenerResenas, type ResenaResponse } from "@/services/api";
+import { estadoDeMiResena } from "@/data/resenas";
+import { obtenerMisResenas, type MiResena } from "@/services/api";
 import { esAdministrador, esRepresentante, puedeModerar } from "@/types/producto";
 import { useSesionTecReview } from "@/hooks/useSesionTecReview";
 import { useFavoritos } from "@/hooks/useFavoritos";
@@ -49,7 +50,7 @@ export default function PerfilCliente() {
   const [modalModeracionAbierto, setModalModeracionAbierto] = useState(false);
   const [modalRepresentanteAbierto, setModalRepresentanteAbierto] =
     useState(false);
-  const [resenas, setResenas] = useState<ResenaResponse[]>([]);
+  const [resenas, setResenas] = useState<MiResena[]>([]);
   const [cargandoResenas, setCargandoResenas] = useState(false);
   const [errorResenas, setErrorResenas] = useState<string | null>(null);
   const [intentoResenas, setIntentoResenas] = useState(0);
@@ -82,12 +83,10 @@ export default function PerfilCliente() {
       setErrorResenas(null);
 
       try {
-        const todas = await obtenerResenas();
+        const mias = await obtenerMisResenas();
         if (!activo) return;
 
-        setResenas(
-          todas.filter((resena) => resena.idUsuario === idUsuario),
-        );
+        setResenas(mias);
       } catch (err: unknown) {
         if (!activo) return;
 
@@ -389,7 +388,7 @@ export default function PerfilCliente() {
           Mis reseñas
         </h2>
         <p className="mt-1 text-sm text-subtle">
-          Opiniones que has publicado en el catálogo.
+          Opiniones que has escrito, también las que aún no son públicas.
         </p>
 
         {cargandoResenas ? (
@@ -413,7 +412,9 @@ export default function PerfilCliente() {
           />
         ) : (
           <ul className="mt-4 space-y-3">
-            {resenas.map((resena) => (
+            {resenas.map((resena) => {
+              const estado = estadoDeMiResena(resena);
+              return (
               <li
                 key={resena.idResena}
                 className="rounded-card border border-line bg-paper p-4"
@@ -432,8 +433,14 @@ export default function PerfilCliente() {
                 <p className="mt-2 whitespace-pre-line border-t border-dotted border-line pt-3 text-sm leading-relaxed text-text-body [overflow-wrap:anywhere]">
                   {resena.comentario}
                 </p>
+                {estado && (
+                  <p className="mt-2 text-xs text-subtle">
+                    <span className="font-medium text-ink">{estado.etiqueta}.</span> {estado.detalle}
+                  </p>
+                )}
               </li>
-            ))}
+              );
+            })}
           </ul>
         )}
       </section>

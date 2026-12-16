@@ -7,6 +7,8 @@ import {
   editarResena,
   eliminarResena,
   obtenerEtiquetasExperienciaCategoria,
+  obtenerMisResenas,
+  type MiResena,
   type ResenaResponse,
 } from "@/services/api";
 import type { AspectoExperiencia, EtiquetaExperienciaPublica } from "@/types/administracion";
@@ -17,6 +19,7 @@ import {
   agregarResenaCreada,
   aplicarResenaEditada,
   esOpinionExistente,
+  estadoDeMiResena,
   esResenaPublica,
   esPuntuacionValida,
   MENSAJE_PUNTUACION_OBLIGATORIA,
@@ -135,6 +138,28 @@ export default function OpinionesProducto({
     };
   }, [idCategoria]);
 
+  // La opinión propia que el público no ve no llega en la lista: sin esto, a su
+  // autor le parecería que se perdió. `recargaMia` vuelve a pedirla al cambiarla.
+  const [miResena, setMiResena] = useState<MiResena | null>(null);
+  const [recargaMia, setRecargaMia] = useState(0);
+  const idUsuarioActual = usuario?.idUsuario ?? null;
+  useEffect(() => {
+    if (idUsuarioActual === null) return;
+    let vigente = true;
+    obtenerMisResenas()
+      .then((mias) => {
+        if (vigente) setMiResena(mias.find((resena) => resena.idProducto === idProducto) ?? null);
+      })
+      .catch(() => {
+        // Es informativo: si falla, el resto de la sección sigue igual.
+        if (vigente) setMiResena(null);
+      });
+    return () => {
+      vigente = false;
+    };
+  }, [idProducto, idUsuarioActual, recargaMia]);
+  const estadoMia = idUsuarioActual !== null && miResena ? estadoDeMiResena(miResena) : null;
+
   // Aviso preventivo (TEC-98): informa mientras se escribe, sin borrar texto.
   const riesgoComentario = useMemo(
     () => analizarComentario(texto).riesgo,
@@ -236,6 +261,7 @@ export default function OpinionesProducto({
       } else {
         setExito(MENSAJE_RESENA_EN_REVISION);
       }
+      setRecargaMia((valor) => valor + 1);
       onActualizarStats?.();
     } catch (err) {
       if (!reemplazar && esOpinionExistente(err)) {
@@ -306,6 +332,7 @@ export default function OpinionesProducto({
         onResenaEliminada?.(actualizada.idResena);
         setExito(MENSAJE_RESENA_EDITADA_EN_REVISION);
       }
+      setRecargaMia((valor) => valor + 1);
       onActualizarStats?.();
       setIdResenaEnEdicion(null);
     } catch (err) {
@@ -336,6 +363,7 @@ export default function OpinionesProducto({
         previas.filter((r) => r.idResena !== idResena),
       );
       onResenaEliminada?.(idResena);
+      setRecargaMia((valor) => valor + 1);
       onActualizarStats?.();
       setIdResenaAEliminar(null);
       setExito("La opinión fue eliminada correctamente.");
@@ -480,6 +508,17 @@ export default function OpinionesProducto({
           </p>
         )}
       </form>
+
+      {estadoMia && miResena && (
+        <section aria-label="Tu opinión" className="rounded-card border border-line bg-surface-2 p-4 text-sm text-ink">
+          <p className="font-medium">Tu opinión: {estadoMia.etiqueta.toLowerCase()}</p>
+          <p className="mt-1 text-xs text-subtle">{estadoMia.detalle}</p>
+          <p className="mt-3 whitespace-pre-line leading-relaxed [overflow-wrap:anywhere]">{miResena.comentario}</p>
+          {miResena.puntuacion !== null && (
+            <p className="mt-1 text-xs text-subtle">Calificación: {miResena.puntuacion} de 5</p>
+          )}
+        </section>
+      )}
 
       <div>
         <label

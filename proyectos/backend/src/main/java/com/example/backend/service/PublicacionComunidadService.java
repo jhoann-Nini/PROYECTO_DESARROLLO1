@@ -226,7 +226,7 @@ public class PublicacionComunidadService {
       p.getIdPublicacion(), p.getTipo().name(),
       p.getProducto() == null ? null : p.getProducto().getIdProducto(),
       p.getProducto() == null ? null : p.getProducto().getNombre(),
-      p.getTitulo(), extracto(p.getContenido()), p.getAutor().getNombre(),
+      p.getTitulo(), extracto(p.getContenido()), NombrePublico.de(p.getAutor()),
       p.getFechaCreacion(), p.getFechaUltimaActividad(),
       respuestas.getOrDefault(p.getIdPublicacion(), 0L), meGusta.getOrDefault(p.getIdPublicacion(), 0L),
       verEstado(p, usuario) ? p.getEstadoModeracion().name() : null, p.isCerrada())).toList();
@@ -246,7 +246,7 @@ public class PublicacionComunidadService {
     return new PublicacionDetalleResponse(id, p.getTipo().name(),
       p.getProducto() == null ? null : p.getProducto().getIdProducto(),
       p.getProducto() == null ? null : p.getProducto().getNombre(),
-      p.getTitulo(), p.getContenido(), p.getAutor().getNombre(),
+      p.getTitulo(), p.getContenido(), NombrePublico.de(p.getAutor()),
       p.getFechaCreacion(), p.getFechaEdicion(), p.getFechaUltimaActividad(),
       respuestas, meGusta, propio, esAutor(p, usuario),
       verEstado(p, usuario) ? p.getEstadoModeracion().name() : null, p.isCerrada(),

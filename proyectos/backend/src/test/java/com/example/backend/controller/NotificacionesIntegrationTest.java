@@ -82,7 +82,7 @@ class NotificacionesIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$.items[0].idPublicacion").value(hilo))
       .andExpect(jsonPath("$.items[0].idRespuesta").value(r))
       .andExpect(jsonPath("$.items[0].titulo").value("Hilo de Ana"))
-      .andExpect(jsonPath("$.items[0].actor").value("Otro comunidad"))
+      .andExpect(jsonPath("$.items[0].actor").value("Otro C."))
       .andExpect(jsonPath("$.items[0].disponible").value(true))
       .andExpect(jsonPath("$.nextCursor").value(nullValue()));
     listar(otro, null).andExpect(jsonPath("$.items", hasSize(0)));

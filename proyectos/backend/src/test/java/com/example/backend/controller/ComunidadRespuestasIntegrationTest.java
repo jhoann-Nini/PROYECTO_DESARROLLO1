@@ -52,7 +52,7 @@ class ComunidadRespuestasIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(jsonPath("$.profundidad").value(0))
       .andExpect(jsonPath("$.idRespuestaPadre").value(nullValue()))
       .andExpect(jsonPath("$.estadoVisible").value("VISIBLE"))
-      .andExpect(jsonPath("$.autor").value("Otro comunidad"))
+      .andExpect(jsonPath("$.autor").value("Otro C."))
       .andExpect(jsonPath("$.enRespuestaA").value(nullValue()));
   }
 
@@ -76,7 +76,7 @@ class ComunidadRespuestasIntegrationTest extends ComunidadIntegrationTestBase {
       .andExpect(status().isCreated())
       .andExpect(jsonPath("$.profundidad").value(2))
       .andExpect(jsonPath("$.idRespuestaPadre").value(r1))
-      .andExpect(jsonPath("$.enRespuestaA").value("Otro comunidad"));
+      .andExpect(jsonPath("$.enRespuestaA").value("Otro C."));
   }
 
   @Test

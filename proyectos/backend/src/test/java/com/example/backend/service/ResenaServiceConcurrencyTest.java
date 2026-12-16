@@ -37,6 +37,7 @@ import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.time.Duration;
 import java.util.Optional;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -48,12 +49,13 @@ import java.util.concurrent.atomic.AtomicReference;
 class ResenaServiceConcurrencyTest {
 
     @Container
-    static GenericContainer<?> postgres = new GenericContainer<>("postgres:latest")
+    static GenericContainer<?> postgres = new GenericContainer<>("postgres:16-alpine")
             .withExposedPorts(5432)
             .withEnv("POSTGRES_DB", "testdb")
             .withEnv("POSTGRES_USER", "test")
             .withEnv("POSTGRES_PASSWORD", "test")
-            .waitingFor(Wait.forListeningPort());
+            .waitingFor(Wait.forLogMessage(".*database system is ready to accept connections.*\\n", 1)
+                    .withStartupTimeout(Duration.ofMinutes(2)));
 
     @DynamicPropertySource
     static void setDatasourceProperties(DynamicPropertyRegistry registry) {

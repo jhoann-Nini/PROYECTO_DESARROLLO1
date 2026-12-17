@@ -50,6 +50,7 @@ export default function ReportarResenaModal({
   const [detalle, setDetalle] = useState("");
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [enviado, setEnviado] = useState(false);
   const dialogoRef = useRef<HTMLDivElement>(null);
   const primerRadioRef = useRef<HTMLInputElement>(null);
 
@@ -140,7 +141,7 @@ export default function ReportarResenaModal({
         ...(detalle.trim() ? { descripcion: detalle.trim() } : {}),
       });
       onReportado(resenaId);
-      onCerrar();
+      setEnviado(true);
     } catch (err) {
       setError(
         err instanceof Error
@@ -173,6 +174,19 @@ export default function ReportarResenaModal({
         <h2 className="text-base font-medium uppercase text-ink">
           Reportar reseña
         </h2>
+        {enviado ? (
+          <>
+            <p role="status" className="mt-3 text-sm leading-relaxed text-ink">
+              Recibimos tu reporte. El equipo de moderación revisará esta reseña.
+            </p>
+            <div className="mt-5 flex justify-end">
+              <button type="button" autoFocus onClick={onCerrar} className={buttonClassName("primary", "text-sm")}>
+                Entendido
+              </button>
+            </div>
+          </>
+        ) : (
+        <>
         <p className="mt-1 text-sm text-subtle">
           Cuéntanos por qué esta opinión debería revisarse.
         </p>
@@ -247,6 +261,8 @@ export default function ReportarResenaModal({
             </button>
           </div>
         </form>
+        </>
+        )}
       </div>
     </div>
   );

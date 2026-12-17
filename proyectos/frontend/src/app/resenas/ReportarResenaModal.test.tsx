@@ -83,7 +83,7 @@ describe("ReportarResenaModal", () => {
       .toBeDefined();
   });
 
-  it("persiste el reporte y cierra solo después de una respuesta exitosa", async () => {
+  it("persiste el reporte, lo confirma y cierra al pulsar Entendido", async () => {
     const onReportado = vi.fn();
     const onCerrar = vi.fn();
     renderModal({ onReportado, onCerrar });
@@ -97,8 +97,11 @@ describe("ReportarResenaModal", () => {
     await waitFor(() => {
       expect(mockCrearReporte).toHaveBeenCalledWith(7, { motivo: "spam" });
       expect(onReportado).toHaveBeenCalledWith(7);
-      expect(onCerrar).toHaveBeenCalled();
     });
+    expect((await screen.findByRole("status")).textContent).toContain("Recibimos tu reporte");
+    expect(onCerrar).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Entendido" }));
+    expect(onCerrar).toHaveBeenCalledTimes(1);
   });
 
   it("exige descripción cuando el motivo es Otro", async () => {

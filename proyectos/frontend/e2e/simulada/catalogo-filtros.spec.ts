@@ -46,6 +46,24 @@ test("la miga «Productos» vuelve con los filtros y el buscador rápido dice la
   await expect(panel.getByText(/Marca #/)).toHaveCount(0);
 });
 
+test("pulsar «Productos» en el menú quita los filtros, y volver atrás los recupera", async ({ page }) => {
+  const buscador = page.getByRole("searchbox", { name: /Buscar dispositivos tecnológicos/ });
+  await page.goto("/productos");
+  await buscador.pressSequentially("galaxy");
+  await expect(page).toHaveURL(/\?q=galaxy$/);
+  await expect(buscador).toHaveValue("galaxy");
+
+  await page.getByRole("banner").getByRole("link", { name: "Productos", exact: true }).click();
+  await expect(page).toHaveURL(/\/productos$/);
+  await expect(buscador).toHaveValue("");
+  await expect(page.getByText("iPhone E2E").first()).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\?q=galaxy$/);
+  await expect(buscador).toHaveValue("galaxy");
+  await expect(page.getByText("iPhone E2E")).toHaveCount(0);
+});
+
 test("la portada muestra la nota real de un producto con opiniones", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("img", { name: "Valoración 4,7 de 5, 3 opiniones" }).first()).toBeVisible();

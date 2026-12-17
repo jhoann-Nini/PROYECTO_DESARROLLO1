@@ -36,8 +36,9 @@ const b64url = (valor: string | Buffer) => Buffer.from(valor).toString("base64ur
 
 /**
  * Claims que el backend comprueba: iss (supabase.jwt.issuer-uri), aud
- * "authenticated", exp, sub UUID y user_metadata.email_verified = true
- * (UsuarioService rechaza correos sin verificar).
+ * "authenticated", exp, sub UUID y email_verified = true en el nivel superior,
+ * donde lo pone el hook de Supabase (el de user_metadata no cuenta: lo puede
+ * editar el propio usuario).
  */
 export function firmarToken(clave: ClaveE2E, usuario: UsuarioE2E, emisor: string, segundos = 3600): string {
   const ahora = Math.floor(Date.now() / 1000);
@@ -47,6 +48,7 @@ export function firmarToken(clave: ClaveE2E, usuario: UsuarioE2E, emisor: string
     aud: "authenticated",
     sub: usuario.sub,
     email: usuario.email,
+    email_verified: true,
     role: "authenticated",
     iat: ahora,
     exp: ahora + segundos,

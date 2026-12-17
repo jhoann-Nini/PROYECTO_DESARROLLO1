@@ -235,7 +235,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
     }
 
     private String consultar(String sql) throws Exception {
-        Container.ExecResult result = POSTGRES.execInContainer(
+        org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
                 "psql", "-X", "-v", "ON_ERROR_STOP=1", "-A", "-t",
                 "-U", "postgres", "-d", "tecreview_baseline", "-c", sql
         );

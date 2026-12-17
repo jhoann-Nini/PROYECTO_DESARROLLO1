@@ -27,6 +27,7 @@ Es un **filtro por reglas, sin IA ni aprendizaje automático**, presente en el b
 | Palabras pegadas | «eresidiota» | **No**: detectarlas marcaría «computadora» por «puta» |
 | Insultos comunes en Colombia | «imbécil», «hijueputa», «malparido», «gonorrea», «pendejo» | Sí (en la lista base desde el 14 de diciembre de 2026) |
 | Abreviaturas «hp» y «hpta» | «hp» | **No**: HP es una marca del catálogo |
+| Insultos leves y femeninos | «payaso», «tarado»; «eres una tonta», «eres ridículo», «eres un bobo» | Sí (desde el 16 de diciembre de 2026). «Ridículo» y «bobo» solo si se dirigen a una persona: «el precio es ridículo» se publica |
 | Insultos fuera de la lista, otros idiomas, discriminación | «zoquete», «idiot» | **No**: un administrador puede agregarlos |
 
 ## 2. Qué se implementó (prioridad 1)

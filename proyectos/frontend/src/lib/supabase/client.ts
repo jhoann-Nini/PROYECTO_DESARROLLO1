@@ -1,4 +1,5 @@
 import { createClient as createSupabaseClient, SupabaseClient } from "@supabase/supabase-js";
+import { almacenSesion } from "./almacenSesion";
 
 let clientInstance: SupabaseClient | null = null;
 
@@ -25,6 +26,8 @@ export function createClient(): SupabaseClient {
     clientInstance = createSupabaseClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         persistSession: true,
+        // En el servidor no hay almacenamiento: Supabase usa su valor por defecto.
+        ...(typeof window === "undefined" ? {} : { storage: almacenSesion }),
         autoRefreshToken: true,
         detectSessionInUrl: true,
       },

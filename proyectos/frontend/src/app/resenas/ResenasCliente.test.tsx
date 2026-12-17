@@ -609,6 +609,9 @@ describe("ResenasCliente", () => {
 
     await waitFor(() => {
       expect(mockCrearReporte).toHaveBeenCalledWith(2, { motivo: "spam" });
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Entendido" }));
+    await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(screen.getByText("Reporte enviado")).toBeDefined();
     });

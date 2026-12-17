@@ -262,9 +262,8 @@ export default function ResenasCliente() {
           Reseñas de la comunidad
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-subtle">
-          Opiniones escritas por usuarios registrados. Las estrellas provienen
-          de las valoraciones y se muestran por separado: una reseña no crea una
-          valoración automáticamente.
+          Opiniones escritas por usuarios registrados. Las estrellas de cada
+          opinión publicada cuentan para la nota del producto.
         </p>
       </header>
 
@@ -704,7 +703,7 @@ export default function ResenasCliente() {
               Mejor valorados
             </h2>
             <p className="mt-1 text-xs text-subtle">
-              Promedio real de valoraciones, independiente de las reseñas.
+              Según las estrellas de las opiniones publicadas.
             </p>
 
             {mejorValorados.length === 0 ? (

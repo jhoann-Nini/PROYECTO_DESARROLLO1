@@ -29,7 +29,7 @@ Si cualquiera de las dos fuentes no está disponible, registrar la limitación y
 
 ## 2. Archivos SQL: qué se ejecuta y qué no
 
-La copia canónica de trabajo está en `proyectos/docs/sql/`. El backend conserva una copia de las migraciones en `proyectos/backend/src/main/resources/db/migration/`; son duplicados para referencia/pruebas, **no dos conjuntos que deban ejecutarse**.
+La copia canónica de trabajo está en `proyectos/docs/sql/`. El backend conserva los scripts de migración en `proyectos/backend/src/main/resources/db/migration/`; la comparación de Git blobs confirmó 42 archivos con contenido idéntico en ambas carpetas. El archivo `003_custom_access_token_email_verified.sql` existe solo en `proyectos/docs/sql/`, porque es una configuración especial de Auth y no una migración numerada de esquema. Son copias para referencia/pruebas, **no dos conjuntos que deban ejecutarse**.
 
 Reglas:
 
@@ -99,6 +99,6 @@ Por eso **no se puede afirmar que la cadena 001–040 se instala desde cero**. E
 
 - `public.schema_version`: 41 entradas, con dos identificadores distintos que comienzan por 032.
 - Supabase CLI migration history: 4 entradas (015, 019, 033, 034).
-- El proyecto tiene scripts 001–040 en las dos ubicaciones indicadas; no hay un script de esquema inicial en esas carpetas.
+- Las carpetas contienen 42 archivos SQL coincidentes; `003_custom_access_token_email_verified.sql` solo está en la carpeta documental. No hay un script de esquema inicial en esas carpetas.
 - La migración 028 documenta RLS sin políticas y la migración 023 revoca privilegios de API pública; el backend usa conexión PostgreSQL.
 - Ningún SQL fue ejecutado ni modificado en la base conectada durante esta auditoría.

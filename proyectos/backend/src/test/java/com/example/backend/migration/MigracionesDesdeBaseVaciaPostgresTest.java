@@ -221,7 +221,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
         try {
             Files.writeString(archivo, sql, StandardCharsets.UTF_8);
             POSTGRES.copyFileToContainer(MountableFile.forHostPath(archivo.toAbsolutePath().toString()), destino);
-            org.testcontainers.containers.org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
+            org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
                     "psql", "-X", "-v", "ON_ERROR_STOP=1",
                     "-U", "postgres", "-d", "tecreview_baseline",
                     "-f", destino

@@ -28,12 +28,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
+import org.testcontainers.containers.wait.strategy.WaitAllStrategy;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -43,9 +45,10 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
+@Testcontainers
 @SpringBootTest
 @ActiveProfiles("test")
-@Testcontainers
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class ResenaServiceConcurrencyTest {
 
     @Container
@@ -54,7 +57,10 @@ class ResenaServiceConcurrencyTest {
             .withEnv("POSTGRES_DB", "testdb")
             .withEnv("POSTGRES_USER", "test")
             .withEnv("POSTGRES_PASSWORD", "test")
-            .waitingFor(Wait.forSuccessfulCommand("pg_isready -U test -d testdb")
+            .waitingFor(new WaitAllStrategy()
+                    .withStrategy(Wait.forLogMessage(".*database system is ready to accept connections.*", 2))
+                    .withStrategy(Wait.forSuccessfulCommand("pg_isready -h 127.0.0.1 -p 5432 -U test -d testdb"))
+                    .withStrategy(Wait.forListeningPort())
                     .withStartupTimeout(Duration.ofMinutes(2)));
 
     @DynamicPropertySource
@@ -70,7 +76,7 @@ class ResenaServiceConcurrencyTest {
     private static String getJdbcUrl() {
         String host = postgres.getHost();
         Integer port = postgres.getMappedPort(5432);
-        return String.format("jdbc:postgresql://%s:%d/testdb", host, port);
+        return String.format("jdbc:postgresql://%s:%d/testdb?sslmode=disable", host, port);
     }
 
     @Autowired

@@ -596,3 +596,27 @@ Se consultó la ejecución de GitHub Actions asociada al commit 52d3782 de la ra
 - En el log de Maven aparecen avisos durante el cierre de conexiones del pool y un mensaje de Surefire al finalizar el proceso; aun así, el resumen reporta BUILD SUCCESS y 477 pruebas sin fallos ni errores.
 
 El resultado de cinco pruebas fechado el 6 de octubre de 2026, documentado en la sección histórica de este archivo, no representa la última ejecución. Se conserva como antecedente, no como estado actual.
+
+
+
+## Separación explícita entre H2 y PostgreSQL real (TEC-199 / TEC-200 / TEC-204)
+
+El backend mantiene dos perfiles de ejecución para que los resultados no se mezclen:
+
+- **H2:** `./mvnw -Ph2-tests test --no-transfer-progress`. Ejecuta las pruebas unitarias y de integración que usan H2; excluye las clases cuyo nombre contiene `Postgres`.
+- **PostgreSQL 16:** `./mvnw -Ppostgres-tests test --no-transfer-progress`. Ejecuta únicamente las clases `*Postgres*Test`. Requiere Docker; Testcontainers crea bases PostgreSQL desechables por suite y las elimina al terminar.
+- **CI:** los jobs `Backend H2` y `PostgreSQL 16 (Testcontainers)` ejecutan esos perfiles por separado. El job PostgreSQL comprueba primero que Docker esté disponible. Los dos jobs bloquean la PR si sus pruebas fallan.
+
+### Cobertura PostgreSQL añadida
+
+- `Migracion020ReincidenciaPostgresTest`: ejecuta el archivo real `020_revision_resenas_moderacion_automatica.sql` y verifica que el rechazo se audite mientras la reseña está `PENDIENTE`, que luego pueda pasar a `RECHAZADA`, que el orden inverso falle y que una transición sin auditoría no se confirme.
+- `EstadisticasResenasPostgresIntegrationTest`: ejecuta las consultas JPQL reales de `ResenaRepository` contra PostgreSQL y verifica promedio, cantidad, ranking de mejor valorados y más comentados. Una reseña con `oculta_por_reportes = true` sigue contando si permanece publicada y visible; las reseñas pendientes, ocultas por moderación, eliminadas y de cuentas suspendidas quedan excluidas.
+- Se mantienen las pruebas PostgreSQL existentes de las migraciones 030, 033, 034, 035–039 y los flujos de moderación, reportes y apelaciones.
+
+### Estado de la corrección del helper de reincidencia
+
+La secuencia de `ReincidenciaIntegrationTest.faltas()` ya fue corregida en la PR #186: crea la reseña `PENDIENTE`, inserta la auditoría `RECHAZAR` y después actualiza a `RECHAZADA`. La nueva prueba de la migración 020 protege directamente el contrato de los triggers en PostgreSQL.
+
+### Límite de la evidencia
+
+Las pruebas de migración ejecutan scripts reales sobre esquemas previos mínimos y aislados; no equivalen a reproducir desde cero todas las migraciones históricas 001–039 en una sola base. La validación integral de esa cadena y del camino de actualización de una instalación completa requiere una definición de baseline reproducible. No se usan credenciales ni datos de Supabase de producción.

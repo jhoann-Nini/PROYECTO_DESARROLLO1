@@ -83,13 +83,16 @@ export default function ColaComunidad({
       )}
       <div className="flex flex-wrap gap-2" role="group" aria-label="Colas de la comunidad">
         <button type="button" aria-pressed={vista === "revision"} onClick={() => setVista("revision")} className={CLASE_BOTON}>
-          {metricas ? `En revisión (${metricas.revision})` : "En revisión"}
+          En revisión
+          {metricas && <span aria-hidden="true" className="ml-1">({metricas.revision})</span>}
         </button>
         <button type="button" aria-pressed={vista === "reportes"} onClick={() => setVista("reportes")} className={CLASE_BOTON}>
-          {metricas ? `Reportes (${metricas.reportes})` : "Reportes"}
+          Reportes
+          {metricas && <span aria-hidden="true" className="ml-1">({metricas.reportes})</span>}
         </button>
         <button type="button" aria-pressed={vista === "apelaciones"} onClick={() => setVista("apelaciones")} className={CLASE_BOTON}>
-          {metricas ? `Apelaciones (${metricas.apelaciones})` : "Apelaciones"}
+          Apelaciones
+          {metricas && <span aria-hidden="true" className="ml-1">({metricas.apelaciones})</span>}
         </button>
       </div>
       {vista === "revision" && <ColaRevision onCambio={onCambio} />}

@@ -230,8 +230,8 @@ describe("ColaComunidad", () => {
       name: "Métricas de moderación de comunidad",
     });
     expect(resumen.textContent).toContain("10");
-    expect(screen.getByRole("button", { name: "En revisión (3)" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Reportes (5)" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Apelaciones (2)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "En revisión" }).textContent).toContain("(3)");
+    expect(screen.getByRole("button", { name: "Reportes" }).textContent).toContain("(5)");
+    expect(screen.getByRole("button", { name: "Apelaciones" }).textContent).toContain("(2)");
   });
 });

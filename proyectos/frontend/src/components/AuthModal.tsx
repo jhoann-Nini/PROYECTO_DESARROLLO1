@@ -8,6 +8,11 @@ import { obtenerMiPerfil, mapearPerfilABusinessSession } from "@/services/api";
 import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/ui/TurnstileWidget";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
+import {
+  comprobarPasswordFiltrada,
+  MENSAJE_PASSWORD_COMPROMETIDA,
+  MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE,
+} from "@/lib/passwordFiltrada";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -250,6 +255,20 @@ export default function AuthModal({
 
     if (!regTerminos) {
       setError("Debes aceptar los términos y condiciones de uso.");
+      return;
+    }
+
+    // Comprobación gratuita con HIBP: la contraseña y el hash completo
+    // permanecen en el navegador; solo se consulta el prefijo SHA-1.
+    setCargando(true);
+    const resultadoPassword = await comprobarPasswordFiltrada(regPassword);
+    setCargando(false);
+    if (resultadoPassword.estado === "comprometida") {
+      setError(MENSAJE_PASSWORD_COMPROMETIDA);
+      return;
+    }
+    if (resultadoPassword.estado === "servicio-no-disponible") {
+      setError(MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE);
       return;
     }
 

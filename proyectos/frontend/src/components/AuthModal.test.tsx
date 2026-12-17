@@ -3,12 +3,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { CLAVE_SOLO_PESTANA } from "@/lib/supabase/almacenSesion";
 import AuthModal from "./AuthModal";
+import { comprobarPasswordFiltrada } from "@/lib/passwordFiltrada";
 
 const mockSignUp = vi.fn();
 const mockSignInWithPassword = vi.fn();
 const mockSignOut = vi.fn();
 const mockResetPasswordForEmail = vi.fn();
 const mockObtenerMiPerfil = vi.fn();
+
+vi.mock("@/lib/passwordFiltrada", () => ({
+  comprobarPasswordFiltrada: vi.fn().mockResolvedValue({ estado: "segura" }),
+  MENSAJE_PASSWORD_COMPROMETIDA: "Esta contraseña aparece en filtraciones conocidas. Elige una contraseña diferente.",
+  MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE: "No fue posible comprobar la contraseña en este momento. Inténtalo nuevamente más tarde.",
+}));
 
 vi.mock("@/lib/supabase/client", () => ({
   createClient: () => ({
@@ -142,6 +149,24 @@ describe("Componente AuthModal", () => {
         screen.queryByRole("button", { name: /Creando cuenta/i }),
       ).toBeNull();
     });
+  });
+
+  it("bloquea el registro si la contraseña aparece en filtraciones conocidas", async () => {
+    vi.mocked(comprobarPasswordFiltrada).mockResolvedValueOnce({ estado: "comprometida" });
+    render(<AuthModal isOpen={true} onClose={() => {}} onLoginSuccess={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /Crear cuenta/i }));
+    fireEvent.change(screen.getByPlaceholderText(/Ej. Adrian Gómez/i), { target: { value: "Ana" } });
+    fireEvent.change(screen.getByPlaceholderText(/adriang/i), { target: { value: "ana" } });
+    fireEvent.change(screen.getByPlaceholderText(/adrian@mail.com/i), { target: { value: "ana@example.com" } });
+    const claves = screen.getAllByPlaceholderText(/••••••••/i);
+    fireEvent.change(claves[0], { target: { value: "Password123!" } });
+    fireEvent.change(claves[1], { target: { value: "Password123!" } });
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: /Crear mi cuenta/i }));
+
+    expect(await screen.findByText(/aparece en filtraciones conocidas/i)).toBeDefined();
+    expect(comprobarPasswordFiltrada).toHaveBeenCalledWith("Password123!");
+    expect(mockSignUp).not.toHaveBeenCalled();
   });
 
   it("2. Tras iniciar sesión en Supabase debe consultar obtenerMiPerfil y llamar onLoginSuccess con el perfil de negocio", async () => {

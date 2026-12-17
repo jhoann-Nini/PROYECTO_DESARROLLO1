@@ -104,8 +104,8 @@ const migraciones = readdirSync(migrationsDir)
   .filter((nombre) => /^\d{3}_.+\.sql$/.test(nombre) && !nombre.toLowerCase().includes("obsoleta"))
   .sort();
 
-if (migraciones.length !== 41) {
-  throw new Error(`Se esperaban 41 archivos de migración ejecutables y se encontraron ${migraciones.length}. Revisar el orden antes de continuar.`);
+if (migraciones.length !== 42) {
+  throw new Error(`Se esperaban 42 archivos de migración ejecutables y se encontraron ${migraciones.length}. Revisar el orden antes de continuar.`);
 }
 
 for (const migracion of migraciones) {
@@ -113,8 +113,8 @@ for (const migracion of migraciones) {
 }
 
 const versiones = consultar("SELECT count(*) FROM public.schema_version");
-if (versiones !== "41") {
-  throw new Error(`La cadena de migraciones registró ${versiones} versiones; se esperaban 41.`);
+if (versiones !== "42") {
+  throw new Error(`La cadena de migraciones registró ${versiones} versiones; se esperaban 42.`);
 }
 
 const tablasSinRls = consultar(`
@@ -144,4 +144,4 @@ if (privilegiosApi !== "0") {
   throw new Error(`Se detectaron ${privilegiosApi} privilegios directos no permitidos para anon/authenticated.`);
 }
 
-process.stdout.write("[postgres-e2e] Baseline, 41 migraciones, RLS y privilegios validados.\n");
+process.stdout.write("[postgres-e2e] Baseline, 42 migraciones, RLS y privilegios validados.\n");

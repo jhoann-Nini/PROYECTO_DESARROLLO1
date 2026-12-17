@@ -24,6 +24,7 @@ vi.mock("@/services/api", async (importOriginal) => {
     obtenerResumenOfertas: vi.fn(),
     obtenerResumenExperiencia: vi.fn(),
     obtenerEtiquetasExperienciaCategoria: vi.fn(),
+    obtenerResenas: vi.fn(),
   };
 });
 
@@ -33,6 +34,7 @@ import {
   obtenerEtiquetasExperienciaCategoria,
   obtenerMarcas,
   obtenerProductos,
+  obtenerResenas,
   obtenerResumenExperiencia,
   obtenerResumenOfertas,
 } from "@/services/api";
@@ -47,6 +49,7 @@ const mockMarcas = vi.mocked(obtenerMarcas);
 const mockResumen = vi.mocked(obtenerResumenOfertas);
 const mockExperiencia = vi.mocked(obtenerResumenExperiencia);
 const mockEtiquetasCategoria = vi.mocked(obtenerEtiquetasExperienciaCategoria);
+const mockResenas = vi.mocked(obtenerResenas);
 
 function resumenExperiencia(idProducto: number, cantidadResenas: number, promedio: number, puntuacionAjustada: number, limiteInferior: number) {
   return {
@@ -107,6 +110,7 @@ beforeEach(() => {
   mockResumen.mockResolvedValue([]);
   mockExperiencia.mockResolvedValue([]);
   mockEtiquetasCategoria.mockResolvedValue([]);
+  mockResenas.mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -807,6 +811,57 @@ describe("ComparadorCliente", () => {
       expect(within(general).getAllByRole("cell")[0].textContent).toBe("Sin datos suficientes");
       expect(mockEtiquetasCategoria).toHaveBeenCalledWith(1);
     });
+  });
+
+  it("muestra comentarios de usuarios aparte sin alterar las filas ni insignias técnicas", async () => {
+    seleccionarEnStorage([1, 2]);
+    configurarExito([
+      crearProducto(1, { nombre: "Alfa", precioReferencia: 1_200_000 }),
+      crearProducto(2, { nombre: "Beta", precioReferencia: 1_800_000 }),
+    ]);
+    mockResenas.mockImplementation(async (idProducto) => [
+      {
+        idResena: idProducto === 1 ? 101 : 201,
+        idProducto: idProducto ?? 1,
+        nombreProducto: idProducto === 1 ? "Alfa" : "Beta",
+        idUsuario: 9,
+        nombreUsuario: idProducto === 1 ? "Laura" : "Carlos",
+        comentario:
+          idProducto === 1
+            ? "Comentario real sobre Alfa."
+            : "Comentario real sobre Beta.",
+        puntuacion: 5,
+        fechaCreacion: "2026-12-10T10:00:00",
+        estado: true,
+      },
+    ]);
+
+    render(<ComparadorCliente />);
+
+    const regionComentarios = await screen.findByRole("region", {
+      name: "Comentarios de usuarios",
+    });
+    expect(mockResenas).not.toHaveBeenCalled();
+
+    fireEvent.click(
+      within(regionComentarios).getByRole("button", {
+        name: "Ver comentarios recientes",
+      }),
+    );
+
+    expect(
+      await within(regionComentarios).findByText("Comentario real sobre Alfa."),
+    ).toBeDefined();
+    expect(
+      await within(regionComentarios).findByText("Comentario real sobre Beta."),
+    ).toBeDefined();
+
+    const listaInsignias = screen.getByRole("list", {
+      name: "Insignias por criterio",
+    });
+    expect(
+      within(listaInsignias).getByText("Menor precio de referencia: Alfa"),
+    ).toBeDefined();
   });
 
   describe("HA-03: Presentación no navegable de productos mock en ComparadorCliente", () => {

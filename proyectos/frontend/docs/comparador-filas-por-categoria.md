@@ -182,6 +182,18 @@ Pruebas: `data/decisionComparador.test.ts`, evaluaciones en `comparador.test.ts`
 `experienciaComparador.test.ts`, panel en `ComparadorCliente.test.tsx` y la E2E
 `e2e/simulada/comparador-prioridades.spec.ts`.
 
+### Comentarios de usuarios (TEC-160)
+
+Cuando hay 2 o más productos seleccionados, `ComparadorCliente` muestra debajo del
+panel de prioridades la sección independiente «Comentarios de usuarios»
+(`app/comparador/ComentariosComparador.tsx` y `hooks/useComentariosComparador.ts`):
+
+- Carga bajo demanda al pulsar «Ver comentarios recientes» mediante
+  `GET /api/resenas?idProducto={id}`, evitando peticiones adicionales al entrar a `/comparador`.
+- Muestra hasta 2 reseñas públicas recientes por producto (autor, puntuación, fecha y
+  comentario) junto con un enlace a `/productos/[id]` cuando el ID es positivo.
+- Es información complementaria: no altera filas técnicas, insignias ni la matriz de prioridades.
+
 ## Alcance y pruebas
 
 No cambia el modelo compartido del catálogo, el almacenamiento local, las APIs,

@@ -673,17 +673,6 @@ export default function ResenasCliente() {
                           Reportar
                         </button>
                       ))}
-
-                    {!usuario && !cargandoSesion && (
-                      <button
-                        type="button"
-                        onClick={() => setModalAuthAbierto(true)}
-                        aria-label="Iniciar sesión para reportar reseña"
-                        className={`mt-3 inline-flex cursor-pointer items-center rounded-card px-2 py-1 text-xs font-medium text-brand-blue transition-colors hover:bg-canvas ${CLASE_FOCO}`}
-                      >
-                        Iniciar sesión para reportar
-                      </button>
-                    )}
                   </li>
                 ))}
               </ul>
@@ -708,7 +697,7 @@ export default function ResenasCliente() {
 
             {mejorValorados.length === 0 ? (
               <p className="mt-3 text-sm text-subtle">
-                Todavía no hay valoraciones registradas.
+                Aún no hay productos con al menos 3 opiniones.
               </p>
             ) : (
               <ol className="mt-3 space-y-3">

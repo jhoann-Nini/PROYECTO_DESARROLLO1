@@ -11,7 +11,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.Container;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
+import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.MountableFile;
@@ -26,10 +28,12 @@ import org.testcontainers.utility.MountableFile;
 class MigracionesDesdeBaseVaciaPostgresTest {
 
     @Container
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:17-alpine")
-            .withDatabaseName("tecreview_baseline")
-            .withUsername("postgres")
-            .withPassword("postgres");
+    static final GenericContainer<?> POSTGRES = new GenericContainer<>(DockerImageName.parse("postgres:17-alpine"))
+            .withEnv("POSTGRES_DB", "tecreview_baseline")
+            .withEnv("POSTGRES_USER", "postgres")
+            .withEnv("POSTGRES_PASSWORD", "postgres")
+            .withExposedPorts(5432)
+            .waitingFor(Wait.forSuccessfulCommand("pg_isready -U postgres -d tecreview_baseline"));
 
     private static final List<String> MIGRACIONES = List.of(
             "001_sincronizacion_modelo_s1_18.sql",
@@ -218,7 +222,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
         Path archivo = Files.createTempFile("tecreview-migracion-", ".sql");
         try {
             Files.writeString(archivo, sql, StandardCharsets.UTF_8);
-            POSTGRES.copyFileToContainer(MountableFile.forHostPath(archivo.toAbsolutePath()), destino);
+            POSTGRES.copyFileToContainer(MountableFile.forHostPath(archivo.toAbsolutePath().toString()), destino);
             Container.ExecResult result = POSTGRES.execInContainer(
                     "psql", "-X", "-v", "ON_ERROR_STOP=1",
                     "-U", "postgres", "-d", "tecreview_baseline",

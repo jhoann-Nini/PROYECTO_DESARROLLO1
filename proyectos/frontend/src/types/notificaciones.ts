@@ -5,7 +5,8 @@ export type TipoNotificacion =
   | "RESPUESTA_RESPUESTA"
   | "REACCION_AGRUPADA"
   | "ACTIVIDAD_HILO"
-  | "REPORTE_RESUELTO";
+  | "REPORTE_RESUELTO"
+  | "RESENA_REVISADA";
 
 /**
  * Tal como la ve su destinatario. Si ya no puede ver el contenido,
@@ -23,6 +24,9 @@ export interface NotificacionComunidad {
   actor: string | null;
   resultadoReporte: "ACEPTADO" | "RECHAZADO" | null;
   disponible: boolean;
+  /** Solo en RESENA_REVISADA; ahí `titulo` es el nombre del producto. */
+  idProducto?: number | null;
+  resultadoResena?: "APROBADA" | "RECHAZADA" | null;
 }
 
 export interface PaginaNotificaciones {

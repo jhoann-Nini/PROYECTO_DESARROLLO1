@@ -25,7 +25,7 @@ import {
 } from "@/data/catalogo";
 import { construirCatalogo } from "@/data/catalogoApi";
 import type { ProductoViewModel } from "@/data/productoViewModel";
-import { obtenerProductos } from "@/services/api";
+import { obtenerCategorias, obtenerMarcas, obtenerProductos } from "@/services/api";
 import type { CategoriaDispositivo, Producto } from "@/types/producto";
 
 type FiltroCategoria = "todos" | CategoriaDispositivo;
@@ -209,12 +209,15 @@ export default function PanelBusquedaModal({
     catalogoSolicitadoRef.current = true;
     let activo = true;
 
-    obtenerProductos<Producto>()
-      .then((datos) => {
+    // Sin categorías o marcas la búsqueda sigue sirviendo con los productos.
+    Promise.all([
+      obtenerProductos<Producto>(),
+      obtenerCategorias().catch(() => []),
+      obtenerMarcas().catch(() => []),
+    ])
+      .then(([datos, categorias, marcas]) => {
         if (!activo) return;
-        setProductosInternos(
-          construirCatalogo({ productos: datos, categorias: [], marcas: [] }),
-        );
+        setProductosInternos(construirCatalogo({ productos: datos, categorias, marcas }));
       })
       .catch(() => {
         if (!activo) return;

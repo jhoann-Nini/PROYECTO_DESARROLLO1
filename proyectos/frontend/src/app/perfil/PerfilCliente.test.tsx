@@ -8,7 +8,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import type { UsuarioSesion } from "@/types/producto";
-import type { ResenaResponse } from "@/services/api";
+import type { MiResena } from "@/services/api";
 
 const sesionMock = vi.hoisted(() => ({
   usuario: null as UsuarioSesion | null,
@@ -88,7 +88,7 @@ vi.mock("@/services/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/services/api")>();
   return {
     ...actual,
-    obtenerResenas: vi.fn(),
+    obtenerMisResenas: vi.fn(),
     obtenerMisDecisiones: vi.fn().mockResolvedValue([]),
     obtenerMiReincidencia: vi.fn().mockResolvedValue({
       faltas: 0, nivel: "NINGUNO", ultimaFalta: null, revisionPreviaHasta: null, bloqueoHasta: null, proximaCaducidad: null,
@@ -96,10 +96,10 @@ vi.mock("@/services/api", async (importOriginal) => {
   };
 });
 
-import { obtenerMiReincidencia, obtenerResenas } from "@/services/api";
+import { obtenerMiReincidencia, obtenerMisResenas } from "@/services/api";
 import PerfilCliente from "./PerfilCliente";
 
-const mockResenas = vi.mocked(obtenerResenas);
+const mockResenas = vi.mocked(obtenerMisResenas);
 
 const USUARIO: UsuarioSesion = {
   id: "auth-1",
@@ -112,26 +112,14 @@ const USUARIO: UsuarioSesion = {
   fechaRegistro: "2026-01-15T12:00:00",
 };
 
-const RESENAS: ResenaResponse[] = [
+const RESENAS: MiResena[] = [
   {
-    idResena: 1,
-    idProducto: 1,
-    nombreProducto: "Galaxy S25",
-    idUsuario: 10,
-    nombreUsuario: "Ana Torres",
-    comentario: "Mi reseña sobre el Galaxy.",
-    fechaCreacion: "2026-10-20T12:00:00",
-    estado: true,
+    idResena: 1, idProducto: 1, nombreProducto: "Galaxy S25", comentario: "Mi reseña sobre el Galaxy.",
+    puntuacion: 5, fechaCreacion: "2026-10-20T12:00:00", estadoModeracion: "PUBLICADA", ocultaPorModeracion: false,
   },
   {
-    idResena: 2,
-    idProducto: 2,
-    nombreProducto: "iPhone 16",
-    idUsuario: 99,
-    nombreUsuario: "Otra persona",
-    comentario: "Reseña de otra persona.",
-    fechaCreacion: "2026-10-21T12:00:00",
-    estado: true,
+    idResena: 2, idProducto: 2, nombreProducto: "iPhone 16", comentario: "Mi reseña en revisión.",
+    puntuacion: 2, fechaCreacion: "2026-10-21T12:00:00", estadoModeracion: "PENDIENTE", ocultaPorModeracion: false,
   },
 ];
 
@@ -179,7 +167,7 @@ describe("PerfilCliente", () => {
     ).toBeDefined();
   });
 
-  it("muestra los datos reales del perfil y solo las reseñas propias", async () => {
+  it("muestra los datos reales del perfil y sus reseñas, también la que está en revisión", async () => {
     sesionMock.usuario = USUARIO;
 
     render(<PerfilCliente />);
@@ -201,9 +189,11 @@ describe("PerfilCliente", () => {
     expect(
       screen.queryByRole("img", { name: "Avatar de Ana Torres" }),
     ).toBeNull();
-    expect(screen.queryByText("Reseña de otra persona.")).toBeNull();
+    expect(screen.getByText("Mi reseña en revisión.")).toBeDefined();
+    expect(screen.getAllByText("En revisión.")).toHaveLength(1);
     expect(screen.getByText("3")).toBeDefined();
-    expect(screen.getByText("2")).toBeDefined();
+    // Comparador y reseñas: dos cada uno.
+    expect(screen.getAllByText("2")).toHaveLength(2);
   });
 
   it("muestra el panel de administración solo para administradores", () => {

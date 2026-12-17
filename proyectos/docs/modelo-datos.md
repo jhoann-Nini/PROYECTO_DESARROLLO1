@@ -729,6 +729,7 @@ A la fecha de esta actualización, el repositorio contiene las migraciones 001�
   - `notificacion`: un aviso por fila, solo con identificadores; los textos se arman al leer.
     - Columnas: `id_destinatario`, `tipo` (RESPUESTA_PUBLICACION, RESPUESTA_RESPUESTA, REACCION_AGRUPADA, ACTIVIDAD_HILO o REPORTE_RESUELTO), `id_publicacion`, `id_respuesta`, `id_reporte`, `id_actor`, `cantidad`, `leida`, `fecha`, `fecha_lectura` y `clave_deduplicacion`.
     - `CHECK`: el actor es obligatorio y distinto del destinatario, salvo en REPORTE_RESUELTO, que no lo guarda; la clave se deriva del tipo (`RESP:{id_respuesta}`, `MG_PUB:{id}`, `MG_RESP:{id}`, `HILO:{id_publicacion}`, `REPORTE:{id_reporte}`); `leida` va con `fecha_lectura`.
+    - Migración 040 (**pendiente de aplicar**): `id_auditoria_resena` (FK a `resena_moderacion_auditoria`) y el tipo RESENA_REVISADA, sin actor y con clave `RESENA:{id_auditoria}`, para avisar al autor de cada decisión sobre su reseña.
     - FK compuesta `(id_respuesta, id_publicacion)`: la respuesta es del hilo de la notificación.
     - Índice único parcial `uq_notificacion_sin_leer (id_destinatario, clave_deduplicacion) WHERE NOT leida`: una sola sin leer por clave. El backend agrupa con `INSERT … ON CONFLICT … WHERE NOT leida DO UPDATE SET cantidad = cantidad + 1`.
     - Trigger: sin leer, solo cambian `cantidad` (sin bajar), `id_actor`, `leida` y `fecha_lectura`; una leída ya no cambia.

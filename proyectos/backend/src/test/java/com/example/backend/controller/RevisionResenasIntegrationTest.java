@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -176,6 +177,47 @@ class RevisionResenasIntegrationTest {
 
         mockMvc.perform(get("/api/productos/" + producto.getIdProducto() + "/resenas"))
                 .andExpect(jsonPath("$[*].idResena").value(hasItem(pendiente.getIdResena().intValue())));
+    }
+
+    @Test
+    @DisplayName("Cada decisión avisa una vez al autor, sin decir quién decidió")
+    void avisaAlAutorDeCadaDecision() throws Exception {
+        Resena resena = resena("Visita www.ejemplo.com", EstadoModeracion.PENDIENTE);
+        String url = BASE + "/" + resena.getIdResena() + "/revision/";
+        mockMvc.perform(put(url + "rechazar").with(como(moderador)).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"motivo\":\"Incluye un enlace externo\"}")).andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/notificaciones").with(como(autor)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items", hasSize(1)))
+                .andExpect(jsonPath("$.items[0].tipo").value("RESENA_REVISADA"))
+                .andExpect(jsonPath("$.items[0].resultadoResena").value("RECHAZADA"))
+                .andExpect(jsonPath("$.items[0].titulo").value(producto.getNombre()))
+                .andExpect(jsonPath("$.items[0].idProducto").value(producto.getIdProducto()))
+                .andExpect(jsonPath("$.items[0].actor").isEmpty());
+        mockMvc.perform(get("/api/notificaciones").with(como(moderador)))
+                .andExpect(jsonPath("$.items", hasSize(0)));
+
+        // Repetir la decisión se rechaza y no avisa otra vez.
+        mockMvc.perform(put(url + "aprobar").with(como(moderador))).andExpect(status().isConflict());
+        mockMvc.perform(get("/api/notificaciones/resumen").with(como(autor)))
+                .andExpect(jsonPath("$.noLeidas").value(1));
+    }
+
+    @Test
+    @DisplayName("Si el autor elimina la reseña, el aviso conserva el resultado sin datos del producto")
+    void avisoDeResenaEliminada() throws Exception {
+        Resena resena = resena("Visita www.ejemplo.com", EstadoModeracion.PENDIENTE);
+        mockMvc.perform(put(BASE + "/" + resena.getIdResena() + "/revision/aprobar").with(como(moderador)))
+                .andExpect(status().isOk());
+        mockMvc.perform(delete("/api/resenas/" + resena.getIdResena()).with(como(autor)))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/notificaciones").with(como(autor)))
+                .andExpect(jsonPath("$.items[0].disponible").value(false))
+                .andExpect(jsonPath("$.items[0].resultadoResena").value("APROBADA"))
+                .andExpect(jsonPath("$.items[0].titulo").isEmpty())
+                .andExpect(jsonPath("$.items[0].idProducto").isEmpty());
     }
 
     @Test

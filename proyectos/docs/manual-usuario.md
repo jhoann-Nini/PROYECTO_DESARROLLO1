@@ -315,6 +315,11 @@ Seleccionar la opción para agregar una reseña.
 Escribir el contenido.
 Enviar la reseña.
 
+Los demás usuarios ven el primer nombre y una inicial (por ejemplo, «Juan P.»),
+no el nombre completo. Si la reseña queda en revisión, se rechaza o se oculta,
+su autor la sigue viendo con su estado en la ficha del producto y en
+«Mis reseñas» del perfil.
+
 Ejemplo:
 
 Título:
@@ -449,6 +454,12 @@ en el perfil.
 Cada usuario tiene una sola opinión por producto. Si ya hay una y se publica
 otra, la aplicación avisa y pide elegir entre «Reemplazar mi opinión» y
 «Conservar la anterior». Nada se reemplaza sin confirmarlo.
+
+## 18.5 Filtros del catálogo
+
+La búsqueda, los filtros, el orden y la página quedan en la dirección del
+navegador. Al volver de un producto siguen puestos, y el enlace se puede
+compartir.
 
 ---
 

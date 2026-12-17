@@ -22,6 +22,12 @@ public interface ResenaRepository extends JpaRepository<Resena, Long> {
   // Consulta privada: incluye reseñas pendientes.
   List<Resena> findByUsuarioIdUsuario(Long idUsuario);
 
+  // Reseñas activas del autor, también las que el público no ve.
+  @EntityGraph(attributePaths = {"producto"})
+  @Query("SELECT r FROM Resena r WHERE r.usuario.idUsuario = :idUsuario AND r.estado = true " +
+    "ORDER BY r.fechaCreacion DESC, r.idResena DESC")
+  List<Resena> findActivasDelAutor(@Param("idUsuario") Long idUsuario);
+
   // Evita duplicados incluso cuando la reseña está pendiente.
   Optional<Resena> findByUsuarioIdUsuarioAndProductoIdProductoAndEstadoTrue(
     Long idUsuario, Long idProducto);

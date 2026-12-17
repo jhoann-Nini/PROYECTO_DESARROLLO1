@@ -25,7 +25,8 @@ import {
   type ProductoMejorValorado,
   type ProductoOferta,
 } from "@/types/producto";
-import { construirCatalogo } from "@/data/catalogoApi";
+import { aplicarResumenExperiencia, construirCatalogo } from "@/data/catalogoApi";
+import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
 import { buscarAlternativas, coincideConBusqueda, filtrarProductos, type FiltrosCatalogo } from "@/data/catalogo";
 import { rutaCatalogoPresupuesto } from "@/data/presupuesto";
@@ -486,15 +487,19 @@ export default function Home() {
   const limitePresupuestoCOP = presupuestoMax;
 
   const resumenOfertas = useResumenOfertas();
+  const resumenExperiencia = useResumenExperiencia();
   const vistas = useMemo(
     () =>
-      construirCatalogo({
-        productos: productosBackend,
-        categorias: categoriasApi,
-        marcas: marcasApi,
-        resumenOfertas,
-      }),
-    [productosBackend, categoriasApi, marcasApi, resumenOfertas],
+      aplicarResumenExperiencia(
+        construirCatalogo({
+          productos: productosBackend,
+          categorias: categoriasApi,
+          marcas: marcasApi,
+          resumenOfertas,
+        }),
+        resumenExperiencia,
+      ),
+    [productosBackend, categoriasApi, marcasApi, resumenOfertas, resumenExperiencia],
   );
 
   // Productos activos del catálogo. TecReview no tiene un proceso de verificación de productos.

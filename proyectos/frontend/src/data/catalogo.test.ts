@@ -446,6 +446,12 @@ describe("coincideConBusqueda (Fase 4, H-12)", () => {
     expect(coincideConBusqueda(texto, "iPhone16Pro")).toBe(true);
   });
 
+  it("no encuentra la búsqueda a caballo entre el final de una palabra y la siguiente", () => {
+    expect(coincideConBusqueda("samsung galaxy z fold6", "xyz")).toBe(false);
+    expect(coincideConBusqueda("samsung galaxy z fold6", "galaxyz")).toBe(true);
+    expect(coincideConBusqueda("samsung galaxy z fold6", "zfold6")).toBe(true);
+  });
+
   it("exige todas las palabras", () => {
     expect(coincideConBusqueda(texto, "iphone 18")).toBe(false);
     expect(coincideConBusqueda(texto, "galaxy pro")).toBe(false);

@@ -22,7 +22,7 @@ test("Ana ve en su perfil una respuesta ocultada y la apela", async ({ page }) =
   await inyectarSesion(page, SUPABASE, token, ana);
   const apelaciones: unknown[] = [];
   const { noPrevistas } = await simularApi(page, API, {
-    "GET /api/resenas": (r) => json(r, 200, []),
+    "GET /api/resenas/mias": (r) => json(r, 200, []),
     "GET /api/usuarios/me/reincidencia": (r) => json(r, 200, SIN_FALTAS),
     "GET /api/apelaciones/mias": (r) => json(r, 200, []),
     "GET /api/comunidad/apelaciones/mias": (r) => json(r, 200, [ocultada]),
@@ -64,7 +64,7 @@ test("una moderadora acepta la apelación desde la pestaña «Comunidad»", asyn
   };
   const resueltas: unknown[] = [];
   const { noPrevistas } = await simularApi(page, API, {
-    "GET /api/resenas": (r) => json(r, 200, []),
+    "GET /api/resenas/mias": (r) => json(r, 200, []),
     "GET /api/usuarios/me/reincidencia": (r) => json(r, 200, { ...SIN_FALTAS, faltas: 0, ultimaFalta: null, proximaCaducidad: null }),
     "GET /api/apelaciones/mias": (r) => json(r, 200, []),
     "GET /api/comunidad/apelaciones/mias": (r) => json(r, 200, []),

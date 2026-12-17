@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import EnlaceCatalogo from "@/components/catalogo/EnlaceCatalogo";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ApiError,
@@ -352,12 +353,9 @@ export default function DetalleProductoCliente({
           Inicio
         </Link>
         <span aria-hidden="true">/</span>
-        <Link
-          href="/productos"
-          className="transition-colors hover:text-brand-blue"
-        >
+        <EnlaceCatalogo className="transition-colors hover:text-brand-blue">
           Productos
-        </Link>
+        </EnlaceCatalogo>
         <span aria-hidden="true">/</span>
         <span className="font-medium text-ink">
           {producto.nombre}

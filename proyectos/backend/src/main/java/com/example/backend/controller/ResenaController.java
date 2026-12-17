@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import com.example.backend.dto.MiResenaResponse;
 import com.example.backend.dto.ResenaRequest;
 import com.example.backend.dto.ResenaResponse;
 import com.example.backend.dto.ResenaUpdateRequest;
@@ -32,6 +33,14 @@ public class ResenaController {
     @GetMapping("/api/resenas")
     public List<ResenaResponse> listar(@RequestParam(required = false) Long idProducto) {
         return resenaService.listar(idProducto);
+    }
+
+    /**
+     * Reseñas activas de quien consulta, con su estado de moderación.
+     */
+    @GetMapping("/api/resenas/mias")
+    public List<MiResenaResponse> listarMias(@AuthenticationPrincipal Jwt jwt) {
+        return resenaService.listarMias(jwt);
     }
 
     /**

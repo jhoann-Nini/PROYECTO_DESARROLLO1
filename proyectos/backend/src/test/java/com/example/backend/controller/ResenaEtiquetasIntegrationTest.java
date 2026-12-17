@@ -106,6 +106,28 @@ class ResenaEtiquetasIntegrationTest {
     }
 
     @Test
+    @DisplayName("El autor ve sus reseñas en revisión; el público y otras personas no")
+    void misResenasIncluyenLasQueNoSonPublicas() throws Exception {
+        publicar(null).andExpect(status().isCreated());
+        var resena = resenaRepository.findByUsuarioIdUsuarioAndProductoIdProductoAndEstadoTrue(
+                autor.getIdUsuario(), producto.getIdProducto()).orElseThrow();
+        resena.setEstadoModeracion(com.example.backend.entity.EstadoModeracion.PENDIENTE);
+        resenaRepository.saveAndFlush(resena);
+
+        mockMvc.perform(get("/api/resenas/mias").with(TestJwtHelper.jwtUsuario(autor)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].idProducto").value(producto.getIdProducto()))
+                .andExpect(jsonPath("$[0].estadoModeracion").value("PENDIENTE"))
+                .andExpect(jsonPath("$[0].ocultaPorModeracion").value(false));
+        mockMvc.perform(get("/api/resenas/mias").with(TestJwtHelper.jwtUsuario(usuario())))
+                .andExpect(jsonPath("$", hasSize(0)));
+        mockMvc.perform(get("/api/resenas/mias")).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/resenas").param("idProducto", producto.getIdProducto().toString()))
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
     @DisplayName("Con soloCrear no reemplaza en silencio una opinión anterior: responde 409 y la conserva")
     void soloCrearNoReemplaza() throws Exception {
         publicarSoloCrear("Primera opinión", 5).andExpect(status().isCreated());

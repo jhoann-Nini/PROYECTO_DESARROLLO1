@@ -19,11 +19,13 @@ vi.mock("@/services/api", async (importOriginal) => {
     crearResena: vi.fn(),
     editarResena: vi.fn(),
     eliminarResena: vi.fn(),
+    obtenerMisResenas: vi.fn().mockResolvedValue([]),
     obtenerEtiquetasExperienciaCategoria: vi.fn(),
   };
 });
 
 import {
+  obtenerMisResenas,
   crearResena,
   editarResena,
   eliminarResena,
@@ -268,6 +270,27 @@ describe("OpinionesProducto — Permisos y Operaciones de Edición y Eliminació
   });
 
   // 8. Confirmar eliminación llama a eliminarResena, quita la reseña de la lista y actualiza stats
+  it("muestra a su autor la opinión que está en revisión, aunque no esté en la lista pública", async () => {
+    vi.mocked(obtenerMisResenas).mockResolvedValueOnce([
+      { idResena: 5, idProducto: resenaAna.idProducto, nombreProducto: "Galaxy", comentario: "Texto retenido", puntuacion: 2,
+        fechaCreacion: "2026-12-10T10:00:00", estadoModeracion: "PENDIENTE", ocultaPorModeracion: false },
+    ]);
+    renderComponente({ usuario: usuarioAutor, resenas: [] });
+    const mia = await screen.findByRole("region", { name: "Tu opinión" });
+    expect(mia.textContent).toContain("Tu opinión: en revisión");
+    expect(mia.textContent).toContain("Texto retenido");
+  });
+
+  it("no repite la opinión propia que ya es pública", async () => {
+    vi.mocked(obtenerMisResenas).mockResolvedValueOnce([
+      { idResena: 1, idProducto: resenaAna.idProducto, nombreProducto: "Galaxy", comentario: resenaAna.comentario, puntuacion: 5,
+        fechaCreacion: "2026-12-10T10:00:00", estadoModeracion: "PUBLICADA", ocultaPorModeracion: false },
+    ]);
+    renderComponente({ usuario: usuarioAutor, resenas: [resenaAna] });
+    await waitFor(() => expect(obtenerMisResenas).toHaveBeenCalled());
+    expect(screen.queryByRole("region", { name: "Tu opinión" })).toBeNull();
+  });
+
   it("avisa antes de reemplazar una opinión anterior y solo la reemplaza al confirmar", async () => {
     mockCrear.mockRejectedValueOnce(Object.assign(new Error("Ya tienes una opinión sobre este producto."), { status: 409 }));
     mockCrear.mockResolvedValueOnce({ ...resenaAna, comentario: "Cambié de idea", puntuacion: 2 });

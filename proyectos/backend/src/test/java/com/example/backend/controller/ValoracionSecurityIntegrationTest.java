@@ -439,7 +439,7 @@ class ValoracionSecurityIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.puntuacion").value(4))
                 .andExpect(jsonPath("$.idProducto").value(idProductoValido))
-                .andExpect(jsonPath("$.nombreUsuario").value("Usuario Valoraciones Test"));
+                .andExpect(jsonPath("$.nombreUsuario").value("Usuario V."));
     }
 
 

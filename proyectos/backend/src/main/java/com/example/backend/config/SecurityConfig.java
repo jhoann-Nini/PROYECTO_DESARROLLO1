@@ -86,7 +86,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/categorias/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/marcas/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/establecimientos/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/resenas/reportadas", "/api/resenas/pendientes").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/resenas/reportadas", "/api/resenas/pendientes", "/api/resenas/mias").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/resenas/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/usuarios/me").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/comunidad/apelaciones/**").authenticated()

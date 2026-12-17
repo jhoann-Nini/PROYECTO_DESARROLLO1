@@ -260,7 +260,9 @@ export function coincideConBusqueda(texto: string, busqueda: string): boolean {
     return limpia.length > 0 && palabrasTexto.some((actual) => actual.startsWith(limpia));
   })) return true;
   const terminoCompacto = compactar(analisis.palabras.join(""));
-  return terminoCompacto.length >= 3 && compactar(normalizado).includes(terminoCompacto);
+  // La búsqueda pegada empieza donde empieza una palabra: «xyz» no es «gala(xy z) fold».
+  return terminoCompacto.length >= 3
+    && palabrasTexto.some((_, inicio) => palabrasTexto.slice(inicio).join("").startsWith(terminoCompacto));
 }
 
 /** Búsqueda de productos del catálogo por identidad y categoría genérica. */

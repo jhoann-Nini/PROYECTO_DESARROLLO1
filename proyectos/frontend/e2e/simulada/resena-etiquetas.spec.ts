@@ -27,6 +27,7 @@ test("publica una reseña con estrellas y etiquetas, y las muestra en la reseña
     "GET /api/marcas": (r) => json(r, 200, [{ idMarca: 1, nombre: "Samsung", estado: true }]),
     "GET /api/productos/42/valoracion-stats": (r) => json(r, 200, { idProducto: 42, promedioPuntuacion: null, cantidadValoraciones: 0 }),
     "GET /api/resenas": (r) => json(r, 200, []),
+    "GET /api/resenas/mias": (r) => json(r, 200, []),
     "GET /api/productos": (r) => json(r, 200, []),
     "GET /api/productos/42/establecimientos": (r) => json(r, 200, []),
     "GET /api/productos/42/comunidad/publicaciones": (r) => json(r, 200, { items: [], nextCursor: null, total: 0 }),

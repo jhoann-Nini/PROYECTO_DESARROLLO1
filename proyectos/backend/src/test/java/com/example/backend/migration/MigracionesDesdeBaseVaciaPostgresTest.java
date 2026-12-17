@@ -27,11 +27,11 @@ class MigracionesDesdeBaseVaciaPostgresTest {
 
     @org.testcontainers.junit.jupiter.Container
     static final GenericContainer<?> POSTGRES = new GenericContainer<>(DockerImageName.parse("postgres:17-alpine"))
-            .withEnv("POSTGRES_DB", "tecreview_baseline")
+            .withEnv("POSTGRES_DB", "postgres")
             .withEnv("POSTGRES_USER", "postgres")
             .withEnv("POSTGRES_PASSWORD", "postgres")
             .withExposedPorts(5432)
-            .waitingFor(Wait.forSuccessfulCommand("pg_isready -U postgres -d tecreview_baseline"));
+            .waitingFor(Wait.forSuccessfulCommand("pg_isready -U postgres -d postgres"));
 
     private static final List<String> MIGRACIONES = List.of(
             "001_sincronizacion_modelo_s1_18.sql",
@@ -223,7 +223,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
             POSTGRES.copyFileToContainer(MountableFile.forHostPath(archivo.toAbsolutePath().toString()), destino);
             org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
                     "psql", "-X", "-v", "ON_ERROR_STOP=1",
-                    "-U", "postgres", "-d", "tecreview_baseline",
+                    "-U", "postgres", "-d", "postgres",
                     "-f", destino
             );
             assertEquals(0, result.getExitCode(),
@@ -237,7 +237,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
     private String consultar(String sql) throws Exception {
         org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
                 "psql", "-X", "-v", "ON_ERROR_STOP=1", "-A", "-t",
-                "-U", "postgres", "-d", "tecreview_baseline", "-c", sql
+                "-U", "postgres", "-d", "postgres", "-c", sql
         );
         assertEquals(0, result.getExitCode(),
                 "Falló consulta de verificación:\n" + result.getStdout() + "\n" + result.getStderr());

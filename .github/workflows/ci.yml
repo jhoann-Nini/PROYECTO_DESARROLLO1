@@ -15,7 +15,7 @@ jobs:
   # contra H2 en memoria; no toca Supabase.
   # ─────────────────────────────────────────────
   backend:
-    name: Backend (Java 21 / Maven)
+    name: Backend H2 (Java 21 / Maven)
     runs-on: ubuntu-latest
 
     defaults:
@@ -34,10 +34,40 @@ jobs:
           cache: maven
 
       - name: Ejecutar pruebas
-        run: ./mvnw test --no-transfer-progress
+        run: ./mvnw -Ph2-tests test --no-transfer-progress
+
 
   # ─────────────────────────────────────────────
-  # JOB 2: Frontend — Next.js + Node 22
+  # JOB 2: PostgreSQL real — pruebas Testcontainers
+  # Cada suite levanta su PostgreSQL 16 desechable.
+  # No usa Supabase ni secretos externos.
+  # ─────────────────────────────────────────────
+  postgresql:
+    name: PostgreSQL 16 (Testcontainers)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proyectos/backend
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Verificar Docker disponible
+        run: docker info
+
+      - name: Ejecutar suites PostgreSQL aisladas
+        run: ./mvnw -Ppostgres-tests test --no-transfer-progress
+
+  # ─────────────────────────────────────────────
+  # JOB 3: Frontend — Next.js + Node 22
   # Instala dependencias, valida linting y
   # compila la aplicación.
   # ─────────────────────────────────────────────
@@ -76,7 +106,7 @@ jobs:
         run: npm run build
 
   # ─────────────────────────────────────────────
-  # JOB 3: E2E — Playwright, capa simulada
+  # JOB 4: E2E — Playwright, capa simulada
   # Navegador real contra la app compilada con
   # hosts ficticios; el backend y la sesión se
   # simulan (skill pruebas-e2e-tecreview). No

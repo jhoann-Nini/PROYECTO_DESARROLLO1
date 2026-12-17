@@ -342,7 +342,18 @@ export default function PanelModeracionModal({
             aria-labelledby={`${tituloId}-tab-comunidad`}
             className="overflow-y-auto pr-1"
           >
-            <ColaComunidad onCambio={recargarResumen} />
+            <ColaComunidad
+              onCambio={recargarResumen}
+              metricas={
+                resumen
+                  ? {
+                      revision: resumen.comunidadRevision ?? 0,
+                      reportes: resumen.comunidadReportes ?? 0,
+                      apelaciones: resumen.comunidadApelaciones ?? 0,
+                    }
+                  : undefined
+              }
+            />
           </div>
         ) : pestana === "apelaciones" ? (
           <div

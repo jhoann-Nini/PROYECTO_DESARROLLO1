@@ -32,26 +32,64 @@ const ETIQUETA_RIESGO: Record<ElementoRevisionComunidad["riesgo"], string> = {
 
 const rutaDe = (tipo: "PUBLICACION" | "RESPUESTA") => (tipo === "PUBLICACION" ? "publicaciones" : "respuestas");
 
+export interface MetricasModeracionComunidad {
+  revision: number;
+  reportes: number;
+  apelaciones: number;
+}
+
 /**
  * Pestaña «Comunidad» del panel de moderación: lo retenido por el filtro
  * (aprobar o rechazar), los reportes (aceptar, con ocultar o eliminar, o
  * rechazar) y las apelaciones del foro (fase 3). Toda decisión lleva motivo,
  * justificación o respuesta y queda auditada.
  */
-export default function ColaComunidad({ onCambio }: { onCambio: () => void }) {
+export default function ColaComunidad({
+  onCambio,
+  metricas,
+}: {
+  onCambio: () => void;
+  metricas?: MetricasModeracionComunidad;
+}) {
   const [vista, setVista] = useState<Vista>("revision");
+  const totalPendientes = metricas
+    ? metricas.revision + metricas.reportes + metricas.apelaciones
+    : null;
 
   return (
     <div className="space-y-3 pt-3">
-      <div className="flex gap-2" role="group" aria-label="Colas de la comunidad">
+      {metricas && (
+        <section
+          aria-label="Métricas de moderación de comunidad"
+          className="grid grid-cols-2 gap-2 rounded-card border border-line bg-paper p-3 sm:grid-cols-4"
+        >
+          <div>
+            <p className="text-[11px] text-subtle">Total pendiente</p>
+            <p className="text-base font-semibold text-ink">{totalPendientes}</p>
+          </div>
+          <div>
+            <p className="text-[11px] text-subtle">En revisión</p>
+            <p className="text-base font-semibold text-ink">{metricas.revision}</p>
+          </div>
+          <div>
+            <p className="text-[11px] text-subtle">Reportes</p>
+            <p className="text-base font-semibold text-ink">{metricas.reportes}</p>
+          </div>
+          <div>
+            <p className="text-[11px] text-subtle">Apelaciones</p>
+            <p className="text-base font-semibold text-ink">{metricas.apelaciones}</p>
+          </div>
+        </section>
+      )}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Colas de la comunidad">
         <button type="button" aria-pressed={vista === "revision"} onClick={() => setVista("revision")} className={CLASE_BOTON}>
-          En revisión
+          {metricas ? `En revisión (${metricas.revision})` : "En revisión"}
         </button>
         <button type="button" aria-pressed={vista === "reportes"} onClick={() => setVista("reportes")} className={CLASE_BOTON}>
-          Reportes
+          {metricas ? `Reportes (${metricas.reportes})` : "Reportes"}
         </button>
         <button type="button" aria-pressed={vista === "apelaciones"} onClick={() => setVista("apelaciones")} className={CLASE_BOTON}>
-          Apelaciones
+          {metricas ? `Apelaciones (${metricas.apelaciones})` : "Apelaciones"}
         </button>
       </div>
       {vista === "revision" && <ColaRevision onCambio={onCambio} />}

@@ -216,4 +216,22 @@ describe("ColaComunidad", () => {
       await waitFor(() => expect(api.obtenerApelacionesComunidad).toHaveBeenCalledTimes(2));
     });
   });
+
+  it("TEC-173: muestra el resumen de métricas y conteos por subcola cuando recibe métricas", async () => {
+    api.obtenerColaRevisionComunidad.mockResolvedValue([]);
+    render(
+      <ColaComunidad
+        onCambio={vi.fn()}
+        metricas={{ revision: 3, reportes: 5, apelaciones: 2 }}
+      />,
+    );
+
+    const resumen = await screen.findByRole("region", {
+      name: "Métricas de moderación de comunidad",
+    });
+    expect(resumen.textContent).toContain("10");
+    expect(screen.getByRole("button", { name: "En revisión (3)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Reportes (5)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Apelaciones (2)" })).toBeTruthy();
+  });
 });

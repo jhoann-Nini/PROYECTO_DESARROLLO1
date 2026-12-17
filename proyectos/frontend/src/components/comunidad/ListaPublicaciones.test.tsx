@@ -115,4 +115,32 @@ describe("ListaPublicaciones", () => {
     render(<ListaPublicaciones idProducto={4} />);
     await waitFor(() => expect(api.obtenerPublicacionesProducto).toHaveBeenCalledWith(4, { orden: "actividad", cursor: null, limite: 20 }));
   });
+
+  it("TEC-173: filtra conversaciones por palabra clave y permite limpiar la búsqueda", async () => {
+    api.obtenerPublicacionesComunidad.mockResolvedValue({
+      items: [
+        publicacion(1, "Batería del Galaxy S25"),
+        publicacion(2, "Audífonos con cancelación de ruido"),
+      ],
+      nextCursor: null,
+      total: 2,
+    });
+    render(<ListaPublicaciones />);
+
+    await screen.findByText("Batería del Galaxy S25");
+    fireEvent.change(screen.getByLabelText(/buscar conversaciones/i), {
+      target: { value: "bateria" },
+    });
+
+    expect(screen.getByText("Batería del Galaxy S25")).toBeTruthy();
+    expect(screen.queryByText("Audífonos con cancelación de ruido")).toBeNull();
+
+    fireEvent.change(screen.getByLabelText(/buscar conversaciones/i), {
+      target: { value: "inexistente" },
+    });
+    expect(screen.getByText(/sin coincidencias para/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /limpiar búsqueda/i }));
+    expect(screen.getByText("Audífonos con cancelación de ruido")).toBeTruthy();
+  });
 });

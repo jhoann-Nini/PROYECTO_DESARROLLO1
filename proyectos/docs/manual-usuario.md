@@ -459,7 +459,7 @@ otra, la aplicación avisa y pide elegir entre «Reemplazar mi opinión» y
 
 La búsqueda, los filtros, el orden y la página quedan en la dirección del
 navegador. Al volver de un producto siguen puestos, y el enlace se puede
-compartir.
+compartir. Al pulsar «Productos» en el menú, el catálogo se abre sin filtros.
 
 Dos características se calculan con la ficha técnica, y basta con que una
 versión del producto las cumpla:

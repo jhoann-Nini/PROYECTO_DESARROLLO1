@@ -86,6 +86,18 @@ function CatalogoFiltrado({ precioMaxInicial }: { precioMaxInicial: number }) {
   const [orden, setOrden] = useState<OrdenCatalogo>(inicial.orden);
   const [pagina, setPagina] = useState(inicial.pagina);
   const [drawerAbierto, setDrawerAbierto] = useState(false);
+  const consultaEscrita = useRef<string | null>(null);
+
+  // Si la dirección cambió sin que la escribiera esta página (menú «Productos»,
+  // atrás o adelante), mandan los filtros de la dirección.
+  useEffect(() => {
+    const consulta = window.location.search.slice(1);
+    if (consultaEscrita.current === null || consulta === consultaEscrita.current) return;
+    const estado = leerEstadoCatalogo(new URLSearchParams(consulta), precioMaxInicial);
+    setFiltros(estado.filtros);
+    setOrden(estado.orden);
+    setPagina(estado.pagina);
+  }, [parametros, precioMaxInicial]);
 
   useEffect(() => {
     let activo = true;
@@ -132,6 +144,7 @@ function CatalogoFiltrado({ precioMaxInicial }: { precioMaxInicial: number }) {
 
   useEffect(() => {
     const consulta = escribirEstadoCatalogo({ filtros, orden, pagina }, precioMaxInicial);
+    consultaEscrita.current = consulta;
     try {
       sessionStorage.setItem(CLAVE_ULTIMO_CATALOGO, consulta);
     } catch {

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { firmarToken, generarClave, inyectarSesion } from "../soporte/sesion";
-import { json, simularApi } from "../soporte/api-simulada";
+import { json, simularApi, type Manejador } from "../soporte/api-simulada";
 import { API, SUPABASE, mod } from "../soporte/datos";
 import type {
   ApelacionModeracion,
@@ -67,7 +67,7 @@ function resumen(overrides: Partial<ResumenPendientesModeracion> = {}): ResumenP
   };
 }
 
-function rutasBase() {
+function rutasBase(): Record<string, Manejador> {
   return {
     "GET /api/resenas/mias": (r) => json(r, 200, []),
     "GET /api/usuarios/me/reincidencia": (r) => json(r, 200, SIN_FALTAS),

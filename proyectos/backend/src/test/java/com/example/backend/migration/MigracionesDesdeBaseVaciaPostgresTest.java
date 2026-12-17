@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.utility.DockerImageName;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.MountableFile;
 
@@ -26,7 +25,7 @@ import org.testcontainers.utility.MountableFile;
 @Testcontainers
 class MigracionesDesdeBaseVaciaPostgresTest {
 
-    @Container
+    @org.testcontainers.junit.jupiter.Container
     static final GenericContainer<?> POSTGRES = new GenericContainer<>(DockerImageName.parse("postgres:17-alpine"))
             .withEnv("POSTGRES_DB", "tecreview_baseline")
             .withEnv("POSTGRES_USER", "postgres")
@@ -222,7 +221,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
         try {
             Files.writeString(archivo, sql, StandardCharsets.UTF_8);
             POSTGRES.copyFileToContainer(MountableFile.forHostPath(archivo.toAbsolutePath().toString()), destino);
-            org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
+            org.testcontainers.containers.org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
                     "psql", "-X", "-v", "ON_ERROR_STOP=1",
                     "-U", "postgres", "-d", "tecreview_baseline",
                     "-f", destino

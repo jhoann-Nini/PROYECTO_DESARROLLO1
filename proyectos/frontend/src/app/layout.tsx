@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "TecReview | Encuentra tu próximo dispositivo",
+  title: "TecReview | Comparador de tecnología",
   description:
-    "TecReview: explora dispositivos tecnológicos, consulta especificaciones técnicas, precios de referencia en COP y opiniones de la comunidad.",
+    "TecReview es una plataforma informativa para consultar características técnicas, comparar dispositivos y revisar precios de referencia en COP con datos registrados y opiniones de la comunidad.",
 };
 
 export default function RootLayout({

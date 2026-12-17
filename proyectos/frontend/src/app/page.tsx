@@ -745,11 +745,11 @@ export default function Home() {
                   </span>
 
                   <h1 className="mt-5 max-w-2xl text-[27px] font-medium uppercase leading-[1.05] tracking-normal text-ink sm:text-[40px] lg:text-[52px]">
-                    Encuentra y compara tu próximo dispositivo.
+                    Compara dispositivos con información técnica.
                   </h1>
 
                   <p className="mt-4 max-w-xl text-sm font-normal leading-relaxed text-text-body">
-                    Consulta las características técnicas disponibles, compara productos con base en los datos registrados y revisa precios de referencia en pesos colombianos (COP).
+                    Consulta las características disponibles, analiza las diferencias entre productos y compara precios de referencia en pesos colombianos (COP) con los datos registrados en TecReview. Encuentra información para tomar una decisión informada.
                   </p>
                 </div>
 

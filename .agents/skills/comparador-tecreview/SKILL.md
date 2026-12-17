@@ -96,5 +96,5 @@ Después, `tecreview-qa` (tsc, lint, build).
 |---|---|
 | Habilitar `orden_numerico` en un valor `rango` o `lista` | Solo `magnitud` escalar; si no, deshabilitar o usar `igualdad_estructural` |
 | Reglas con el mismo `id` pero distinta `unidad` o `direccion` entre productos | Todas las propiedades de la regla deben coincidir, si no la fila no compara |
-| Suponer que "Sin ficha V3", "Selecciona una variante" o "Sin dato en la ficha" son errores | Son los resultados esperados si falta la ficha, falta elegir variante o la ficha no trae ese dato |
+| Suponer que "Sin ficha técnica", "Selecciona una variante" o "Sin dato en la ficha" son errores | Son los resultados esperados si falta la ficha, falta elegir variante o la ficha no trae ese dato |
 | Cambiar `generarInsignias` sin pruebas | Es conducta visible; prueba primero y documenta |

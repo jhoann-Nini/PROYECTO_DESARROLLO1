@@ -5,6 +5,7 @@ import type {
   TiendaPrecio,
 } from "@/types/producto";
 import type { FichaTecnicaV2 } from "@/types/fichaTecnica";
+import type { DatosFichaTecnicaV3, ValorFichaV3 } from "@/types/fichaTecnicaV3";
 import { categoriaProductoDesdeNombre, clasificarFichaTecnicaProducto, type EstadoFichaTecnicaProducto } from "./fichaTecnicaProducto";
 import type { IdProductoGlobal } from "./identificadores";
 import {
@@ -323,6 +324,48 @@ function extraerHoras(bateria: string | null): number {
   );
 }
 
+/** Valores normalizados de una especificación V3, en cualquiera de las variantes. */
+function valoresV3(ficha: DatosFichaTecnicaV3, clave: string): ValorFichaV3[] {
+  return ficha.especificaciones.flatMap((dato) =>
+    dato.clave === clave && dato.estado_dato === "conocido" && dato.normalizacion.estado === "normalizada"
+      ? [dato.normalizacion.valor]
+      : [],
+  );
+}
+
+const PROCESADOR_MOVIL_ALTO = /snapdragon (8|x)\b|dimensity 9\d{3}|\ba(1[7-9]|[2-9]\d)\b|\bm[2-9]\b/;
+/** Series H, HX y HS, Apple Pro y Max, y Snapdragon X Elite: casi todos los portátiles tienen «7» o «9» en el nombre. */
+const PROCESADOR_PORTATIL_ALTO = /\d(h|hx|hs)\b|\bu o h\b|\bm\d+ (pro|max)\b|x elite/;
+
+/**
+ * Filtros a partir de la ficha V3: basta con que una variante lo cumpla.
+ * - Alto rendimiento: gama del procesador. La RAM no sirve aquí: casi todo
+ *   el catálogo tiene 8 GB o más.
+ * - Gran batería: 5000 mAh en celulares; en el resto, donde los mAh no dicen
+ *   cuánto dura, 12 horas o más según el fabricante.
+ * Sin dato publicado (p. ej. los mAh de los iPhone) no se marca.
+ */
+function caracteristicasV3(ficha: DatosFichaTecnicaV3): CaracteristicaClave[] {
+  const textos = (clave: string) =>
+    valoresV3(ficha, clave).flatMap((valor) => (valor.tipo === "texto" ? [valor.valor] : []));
+  const supera = (clave: string, unidad: string, minimo: number) =>
+    valoresV3(ficha, clave).some((valor) => valor.tipo === "magnitud" && valor.unidad === unidad && valor.valor >= minimo);
+
+  const procesadorAlto = ficha.categoria === "portatiles" ? PROCESADOR_PORTATIL_ALTO : PROCESADOR_MOVIL_ALTO;
+  const granBateria = ficha.categoria === "celulares"
+    ? supera("battery.capacity", "mAh", 5000)
+    : ficha.categoria === "auriculares"
+      ? supera("battery.playback_anc_on", "h", 12) || supera("battery.playback_anc_off", "h", 12)
+      : textos("battery.life").some((texto) =>
+          [...texto.matchAll(/(\d+(?:[.,]\d+)?)\s*h\b/g)].some((c) => Number(c[1].replace(",", ".")) >= 12));
+
+  return [
+    ...(textos("processor.model").some((texto) => procesadorAlto.test(normalizarTexto(texto)))
+      ? ["alto-rendimiento" as const] : []),
+    ...(granBateria ? ["gran-bateria" as const] : []),
+  ];
+}
+
 function detectarCaracteristicas(
   especificaciones: EspecificacionesClave,
   textoBusqueda: string
@@ -488,10 +531,10 @@ export function crearProductoViewModel(
     datosFichaTecnica,
     fichaTecnicaV2,
     fichaTecnica,
-    caracteristicas: detectarCaracteristicas(
-      especificaciones,
-      textoBusqueda
-    ),
+    caracteristicas: [...new Set([
+      ...detectarCaracteristicas(especificaciones, textoBusqueda),
+      ...(fichaTecnica.version === "v3" && fichaTecnica.estado === "valida" ? caracteristicasV3(fichaTecnica.ficha) : []),
+    ])],
     textoBusqueda,
     numeroTiendas: tiendas.length,
     precioDesdeCOP:

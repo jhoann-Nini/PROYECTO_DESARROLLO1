@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { UsuarioSesion } from "@/types/producto";
+import { recordarSesion } from "@/lib/supabase/almacenSesion";
 import { createClient } from "@/lib/supabase/client";
 import { obtenerMiPerfil, mapearPerfilABusinessSession } from "@/services/api";
 import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/ui/TurnstileWidget";
@@ -54,6 +55,7 @@ export default function AuthModal({
   // Formulario Login
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  const [recordar, setRecordar] = useState(true);
 
   // Formulario Registro
   const [regNombre, setRegNombre] = useState("");
@@ -88,6 +90,7 @@ export default function AuthModal({
     cambiarModo("login");
     setLoginEmail("");
     setLoginPassword("");
+    setRecordar(true);
     setRegNombre("");
     setRegEmail("");
     setRegUsuario("");
@@ -113,6 +116,9 @@ export default function AuthModal({
   if (!isOpen) return null;
 
   const captchaActivo = Boolean(captchaSiteKey);
+  const hayDatosEscritos = [
+    loginEmail, loginPassword, regNombre, regEmail, regUsuario, regPassword, regConfirmPassword,
+  ].some((valor) => valor !== "");
 
   /** Devuelve false y muestra el motivo si falta completar el CAPTCHA. */
   const captchaListo = (): boolean => {
@@ -161,6 +167,7 @@ export default function AuthModal({
     setCargando(true);
     try {
       const supabase = createClient();
+      recordarSesion(recordar);
       const { data, error: authError } = await esperarRespuestaAuth(
         supabase.auth.signInWithPassword({
           email: loginEmail.trim(),
@@ -384,7 +391,8 @@ export default function AuthModal({
   return (
     <div
       onClick={(e) => {
-        if (e.target === e.currentTarget) manejarCierre();
+        // Un clic fuera por error no debe borrar lo escrito: para eso está «Cerrar».
+        if (e.target === e.currentTarget && !hayDatosEscritos) manejarCierre();
       }}
       className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-ink/45 p-4 backdrop-blur-sm"
       role="dialog"
@@ -510,6 +518,8 @@ export default function AuthModal({
                 <input
                   id="login-recordar"
                   type="checkbox"
+                  checked={recordar}
+                  onChange={(e) => setRecordar(e.target.checked)}
                   className="rounded-card accent-brand-blue"
                 />
                 <span>Recordar sesión</span>

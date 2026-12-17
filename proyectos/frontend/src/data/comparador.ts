@@ -364,7 +364,7 @@ function construirFilasV3(productos: ProductoViewModel[], variantes: Record<numb
     const valores = specs.map((s, i) => {
       if (!s) {
         const ficha = fichas[i];
-        if (!ficha) return "Sin ficha V3";
+        if (!ficha) return "Sin ficha técnica";
         return variantesElegidas[i] === null && ficha.especificaciones.some((e) => e.clave === clave) ? "Selecciona una variante" : "Sin dato en la ficha";
       }
       if (s.estado_dato !== "conocido") return s.estado_dato === "no_aplica" ? "No aplica" : s.estado_dato === "no_publicado" ? "No publicado" : "Desconocido";
@@ -685,7 +685,7 @@ export function generarInsignias(
     if (!filaV3.destacados || !filaV3.direccionRegla) {
       // Fase 6: filas V3 con orden numérico que no dieron insignia.
       if (filaV3.ordenNumerico && filaV3.clave.startsWith("tecnica:v3:")) {
-        evaluar(idV3, `Destaca en «${filaV3.etiqueta}»`, "Ficha técnica V3",
+        evaluar(idV3, `Destaca en «${filaV3.etiqueta}»`, "Ficha técnica",
           filaV3.ordenNumerico.comparable ? "sin_diferencia" : "datos_insuficientes");
       }
       continue;
@@ -694,7 +694,7 @@ export function generarInsignias(
     if (elegidos.length === 0) continue;
     const dato = filaV3.destacados.map((indice) => filaV3.valores[indice]).filter(Boolean).join(" · ");
     otorgar(idV3, insignia(`Destaca en «${filaV3.etiqueta}»`, elegidos, dato,
-      `Ficha técnica V3 · ${TEXTO_DIRECCION[filaV3.direccionRegla]}`), elegidos);
+      `Ficha técnica · ${TEXTO_DIRECCION[filaV3.direccionRegla]}`), elegidos);
   }
 
   // Cantidad de datos: solo informativa.

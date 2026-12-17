@@ -47,7 +47,7 @@ describe("Componente FichaTecnicaModal — Fase 4.2: Fichas técnicas dinámicas
       caracteristicas: { version_esquema: 3, categoria: "Smartwatch" },
     };
     render(<FichaTecnicaModal producto={producto} onClose={vi.fn()} />);
-    expect(screen.getByRole("alert").textContent).toContain("No se pudo interpretar la ficha técnica V3");
+    expect(screen.getByRole("alert").textContent).toContain("No se pudo interpretar la ficha técnica");
     expect(screen.queryByText("Ficha técnica detallada")).toBeNull();
   });
 

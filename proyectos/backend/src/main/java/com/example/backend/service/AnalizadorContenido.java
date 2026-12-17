@@ -73,7 +73,7 @@ public class AnalizadorContenido {
    */
   static final List<String> PALABRAS_AMBIGUAS = List.of(
     "timo", "insulto", "odio", "tonto", "basura", "inutil", "perra", "asqueroso",
-    "marica", "huevon", "guevon"
+    "marica", "huevon", "guevon", "tonta", "asquerosa", "ridiculo", "ridicula", "bobo", "boba"
   );
 
   /**
@@ -84,7 +84,7 @@ public class AnalizadorContenido {
     "estupido", "estupida", "idiota", "mierda", "puta", "cabron",
     "imbecil", "hijueputa", "jueputa", "hijodeputa", "malparido", "malparida", "gonorrea",
     "pendejo", "pendeja", "puto", "pirobo", "piroba", "carechimba", "careverga", "verga",
-    "maricon", "gilipollas", "malnacido", "malnacida"
+    "maricon", "gilipollas", "malnacido", "malnacida", "payaso", "payasa", "tarado", "tarada"
   );
 
   /** Lista completa, en el orden en que se informan. */

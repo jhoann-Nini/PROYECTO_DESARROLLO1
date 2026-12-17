@@ -27,8 +27,9 @@ public class Usuario {
     private String supabaseUid;
 
     /**
-     * Relación heredada conservada durante la transición al modelo multirrol.
-     * El origen de permisos será usuario_roles cuando la migración esté aplicada.
+     * Relación heredada conservada por compatibilidad con el esquema anterior.
+     * Nunca es fuente de autorización: los permisos efectivos provienen de
+     * las asignaciones vigentes en usuario_rol.
      */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_rol", nullable = false)
@@ -62,17 +63,20 @@ public class Usuario {
         establecimientos.add(vinculacion);
     }
 
+    /**
+     * Comprueba exclusivamente asignaciones multirrol vigentes.
+     * El rol heredado (usuario.id_rol) no puede restaurar permisos revocados
+     * ni conceder permisos cuando no existe una asignación activa.
+     */
     public boolean tieneRol(String nombreRol) {
-        if (roles != null && !roles.isEmpty()) {
-            boolean tieneEnRoles = roles.stream()
-                    .filter(ur -> Boolean.TRUE.equals(ur.getEstado()))
-                    .map(UsuarioRol::getRol)
-                    .anyMatch(r -> r != null && nombreRol.equalsIgnoreCase(r.getNombre()));
-            if (tieneEnRoles) {
-                return true;
-            }
+        if (nombreRol == null || nombreRol.isBlank() || roles == null) {
+            return false;
         }
-        return rol != null && nombreRol.equalsIgnoreCase(rol.getNombre());
+        return roles.stream()
+                .filter(asignacion -> Boolean.TRUE.equals(asignacion.getEstado()))
+                .map(UsuarioRol::getRol)
+                .anyMatch(rolAsignado -> rolAsignado != null
+                        && nombreRol.equalsIgnoreCase(rolAsignado.getNombre()));
     }
 
     public boolean esModeradorOAdmin() {

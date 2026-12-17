@@ -61,17 +61,19 @@ export default function ListaPublicaciones({ idProducto }: { idProducto?: number
           {`Publicaciones${paginacion.ultima ? ` (${paginacion.ultima.total})` : ""}`}
         </h2>
         <div className="flex flex-wrap items-end gap-3">
-          <label htmlFor="buscar-publicaciones" className="text-xs font-medium text-[var(--color-subtle)]">
-            Buscar conversaciones
-            <input
-              id="buscar-publicaciones"
-              type="search"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Tema, producto o autor…"
-              className={CLASE_CAMPO}
-            />
-          </label>
+          {paginacion.items.length > 0 && (
+            <label htmlFor="buscar-publicaciones" className="text-xs font-medium text-[var(--color-subtle)]">
+              Buscar en cargadas
+              <input
+                id="buscar-publicaciones"
+                type="search"
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+                placeholder="Tema, producto o autor…"
+                className={CLASE_CAMPO}
+              />
+            </label>
+          )}
           <label htmlFor="orden-publicaciones" className="text-xs font-medium text-[var(--color-subtle)]">
             Ordenar por
             <select
@@ -119,11 +121,22 @@ export default function ListaPublicaciones({ idProducto }: { idProducto?: number
           descripcion="Sé la primera persona en abrir una conversación."
         />
       ) : visibles.length === 0 && termino ? (
-        <EstadoVacio
-          titulo={`Sin coincidencias para «${busqueda.trim()}»`}
-          descripcion="Prueba con otra palabra clave o limpia el filtro para ver todas las publicaciones cargadas."
-          accion={{ etiqueta: "Limpiar búsqueda", onClick: () => setBusqueda("") }}
-        />
+        <div className="space-y-3">
+          <EstadoVacio
+            titulo={`Sin coincidencias para «${busqueda.trim()}»`}
+            descripcion={
+              paginacion.hayMas
+                ? `No hubo resultados entre las ${paginacion.items.length} publicaciones cargadas. Puedes cargar más publicaciones o limpiar el filtro.`
+                : "Prueba con otra palabra clave o limpia el filtro para ver todas las publicaciones cargadas."
+            }
+            accion={{ etiqueta: "Limpiar búsqueda", onClick: () => setBusqueda("") }}
+          />
+          {paginacion.hayMas && (
+            <button type="button" onClick={paginacion.cargarMas} disabled={paginacion.cargandoMas} className={CLASE_BOTON}>
+              {paginacion.cargandoMas ? "Cargando…" : "Cargar más"}
+            </button>
+          )}
+        </div>
       ) : (
         <>
           <ul className="space-y-3">

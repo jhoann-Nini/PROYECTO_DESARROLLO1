@@ -638,4 +638,15 @@ describe("DetalleProductoCliente", () => {
     expect(await screen.findByText("Consultar disponibilidad")).toBeDefined();
     expect(screen.getByText("Sin tiendas con disponibilidad registrada")).toBeDefined();
   });
+
+  it("muestra estado de carga de opiniones en lugar de 0,0 · Sin opiniones mientras cargan", async () => {
+    mockResenas.mockImplementation(() => new Promise(() => {}));
+    mockStats.mockImplementation(() => new Promise(() => {}));
+
+    render(<DetalleProductoCliente idProducto={204} />);
+
+    expect((await screen.findAllByText("Cargando opiniones…")).length).toBeGreaterThan(0);
+    expect(screen.queryByText("Sin opiniones")).toBeNull();
+    expect(screen.getByRole("tab", { name: "Opiniones" })).toBeDefined();
+  });
 });

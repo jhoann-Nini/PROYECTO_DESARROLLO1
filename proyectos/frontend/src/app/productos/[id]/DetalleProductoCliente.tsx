@@ -406,12 +406,18 @@ export default function DetalleProductoCliente({
           </p>
 
           <div className="mt-4">
-            <RatingStars
-              rating={stats?.promedioPuntuacion ?? null}
-              cantidadResenas={stats?.cantidadValoraciones ?? null}
-              etiquetaCantidad="opiniones"
-              tamano="md"
-            />
+            {cargandoResenas ? (
+              <p role="status" aria-busy="true" className="text-xs text-subtle">
+                Cargando opiniones…
+              </p>
+            ) : (
+              <RatingStars
+                rating={stats?.promedioPuntuacion ?? null}
+                cantidadResenas={stats?.cantidadValoraciones ?? null}
+                etiquetaCantidad="opiniones"
+                tamano="md"
+              />
+            )}
           </div>
 
           <p className="mt-5 text-xs font-medium uppercase tracking-normal text-subtle">
@@ -623,7 +629,7 @@ export default function DetalleProductoCliente({
                 : "text-subtle hover:text-ink"
             }`}
           >
-            Opiniones ({resenas.length})
+            {cargandoResenas ? "Opiniones" : `Opiniones (${resenas.length})`}
           </button>
         </div>
         <p className="mt-3 text-sm text-[var(--color-subtle)]">

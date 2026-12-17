@@ -83,6 +83,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
     void instalaCadenaCompletaDesdeBaseVaciaYValidaActualizacionDesde034() throws Exception {
         ejecutarRecurso("db/baseline/000_esquema_base.sql", "/tmp/000_esquema_base.sql");
         prepararCatalogoDesdeFixturesDeMigracion();
+        ejecutarRecurso("db/baseline/001_datos_resenas.sql", "/tmp/001_datos_resenas.sql");
 
         for (String migracion : MIGRACIONES) {
             ejecutarMigracion(migracion);

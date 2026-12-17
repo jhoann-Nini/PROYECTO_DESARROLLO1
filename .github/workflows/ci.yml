@@ -150,3 +150,95 @@ jobs:
             proyectos/frontend/playwright-report/
             proyectos/frontend/test-results/
           retention-days: 7
+
+  # ─────────────────────────────────────────────
+  # JOB 5: E2E de pila completa — backend real,
+  # PostgreSQL 17 con migraciones y navegador real.
+  # Base desechable; no usa Supabase de producción.
+  # ─────────────────────────────────────────────
+  e2e-pila:
+    name: E2E (pila completa, PostgreSQL 17)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: [backend, postgresql, frontend, e2e]
+
+    defaults:
+      run:
+        working-directory: proyectos/frontend
+
+    env:
+      CI: "true"
+      E2E_PILA: "1"
+      E2E_PG_CONTENEDOR: tecreview-pg-e2e
+      E2E_PG_DB: postgres
+      E2E_PG_URL: jdbc:postgresql://127.0.0.1:55433/postgres
+      E2E_PG_PASSWORD: local
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: proyectos/backend/pom.xml
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: proyectos/frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar Chromium de Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Levantar PostgreSQL 17 desechable
+        run: |
+          docker run -d --name "$E2E_PG_CONTENEDOR" \
+            -e POSTGRES_DB="$E2E_PG_DB" \
+            -e POSTGRES_USER=postgres \
+            -e POSTGRES_PASSWORD="$E2E_PG_PASSWORD" \
+            -p 55433:5432 postgres:17-alpine
+
+          for intento in $(seq 1 120); do
+            listos=$(docker logs "$E2E_PG_CONTENEDOR" 2>&1 | grep -c "database system is ready to accept connections" || true)
+            if [ "$listos" -ge 2 ]; then
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$listos" -lt 2 ]; then
+            docker logs "$E2E_PG_CONTENEDOR"
+            echo "PostgreSQL no terminó initdb."
+            exit 1
+          fi
+
+          docker exec "$E2E_PG_CONTENEDOR" pg_isready -U postgres -d "$E2E_PG_DB"
+
+      - name: Preparar baseline y migraciones 001–040
+        run: node ../backend/scripts/preparar-postgres-e2e.mjs
+
+      - name: Ejecutar E2E de pila completa
+        run: npm run test:e2e:pila
+
+      - name: Subir informe de pila completa si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-pila-completa
+          path: |
+            proyectos/frontend/playwright-report/
+            proyectos/frontend/test-results/
+          retention-days: 7
+
+      - name: Detener PostgreSQL E2E
+        if: always()
+        run: docker rm -f "$E2E_PG_CONTENEDOR" || true

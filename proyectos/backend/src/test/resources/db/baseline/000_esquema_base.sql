@@ -31,7 +31,7 @@ CREATE TABLE public.marca (
 
 CREATE TABLE public.rol (
     id_rol BIGSERIAL PRIMARY KEY,
-    nombre VARCHAR(80) NOT NULL,
+    nombre VARCHAR(50) NOT NULL,
     descripcion TEXT
 );
 
@@ -52,12 +52,14 @@ CREATE TABLE public.establecimiento (
     telefono VARCHAR(30),
     correo VARCHAR(150),
     descripcion TEXT,
+    latitud NUMERIC(10,6),
+    longitud NUMERIC(10,6),
     estado BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE public.producto (
     id_producto BIGSERIAL PRIMARY KEY,
-    nombre VARCHAR(200) NOT NULL,
+    nombre VARCHAR(150) NOT NULL,
     descripcion TEXT,
     imagen VARCHAR(1000),
     precio_referencia NUMERIC(12,2),
@@ -70,7 +72,7 @@ CREATE TABLE public.producto_establecimiento (
     id_producto BIGINT NOT NULL REFERENCES public.producto(id_producto),
     id_establecimiento BIGINT NOT NULL REFERENCES public.establecimiento(id_establecimiento),
     precio NUMERIC(12,2),
-    disponible BOOLEAN NOT NULL DEFAULT TRUE,
+    disponibilidad BOOLEAN NOT NULL DEFAULT TRUE,
     PRIMARY KEY (id_producto, id_establecimiento)
 );
 

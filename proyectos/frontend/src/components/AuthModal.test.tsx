@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { CLAVE_SOLO_PESTANA } from "@/lib/supabase/almacenSesion";
 import AuthModal from "./AuthModal";
 
 const mockSignUp = vi.fn();
@@ -46,6 +47,37 @@ describe("Componente AuthModal", () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+  });
+
+  it("un clic fuera cierra la ventana vacía, pero no borra lo que ya se escribió", () => {
+    const onClose = vi.fn();
+    render(<AuthModal isOpen={true} onClose={onClose} onLoginSuccess={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /Crear cuenta/i }));
+    const nombre = screen.getByPlaceholderText(/Ej. Adrian Gómez/i) as HTMLInputElement;
+    fireEvent.change(nombre, { target: { value: "Juan Pérez" } });
+
+    fireEvent.click(screen.getByRole("dialog"));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(nombre.value).toBe("Juan Pérez");
+
+    fireEvent.change(nombre, { target: { value: "" } });
+    fireEvent.click(screen.getByRole("dialog"));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([[true, null], [false, "1"]])("«Recordar sesión» en %s decide dónde se guarda la sesión", async (recordar, marca) => {
+    sessionStorage.clear();
+    mockSignInWithPassword.mockResolvedValueOnce({ data: {}, error: { message: "Invalid login credentials" } });
+    render(<AuthModal isOpen={true} onClose={() => {}} onLoginSuccess={() => {}} />);
+    const casilla = screen.getByRole("checkbox", { name: "Recordar sesión" }) as HTMLInputElement;
+    expect(casilla.checked).toBe(true);
+    if (!recordar) fireEvent.click(casilla);
+    fireEvent.change(screen.getByPlaceholderText(/••••••••/i), { target: { value: "Password123!" } });
+    fireEvent.change(document.querySelector("input[type=email]")!, { target: { value: "juan@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: /Entrar a TecReview/i }));
+    await waitFor(() => expect(mockSignInWithPassword).toHaveBeenCalled());
+    expect(sessionStorage.getItem(CLAVE_SOLO_PESTANA)).toBe(marca);
+    sessionStorage.clear();
   });
 
   it("1. Debe invocar signUp incluyendo emailRedirectTo hacia /auth/callback", async () => {

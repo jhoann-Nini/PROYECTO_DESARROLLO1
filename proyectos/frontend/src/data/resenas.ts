@@ -49,7 +49,7 @@ export type RiesgoModeracion = "ninguno" | "bajo" | "medio" | "alto";
  */
 export const PALABRAS_AMBIGUAS = [
   "timo", "insulto", "odio", "tonto", "basura", "inutil", "perra", "asqueroso",
-  "marica", "huevon", "guevon",
+  "marica", "huevon", "guevon", "tonta", "asquerosa", "ridiculo", "ridicula", "bobo", "boba",
 ] as const;
 
 /**
@@ -60,7 +60,7 @@ export const PALABRAS_OFENSIVAS = [
   "estupido", "estupida", "idiota", "mierda", "puta", "cabron",
   "imbecil", "hijueputa", "jueputa", "hijodeputa", "malparido", "malparida", "gonorrea",
   "pendejo", "pendeja", "puto", "pirobo", "piroba", "carechimba", "careverga", "verga",
-  "maricon", "gilipollas", "malnacido", "malnacida",
+  "maricon", "gilipollas", "malnacido", "malnacida", "payaso", "payasa", "tarado", "tarada",
 ] as const;
 
 export const PALABRAS_NO_PERMITIDAS = [...PALABRAS_AMBIGUAS, ...PALABRAS_OFENSIVAS] as const;

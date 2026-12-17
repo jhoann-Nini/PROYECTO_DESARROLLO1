@@ -10,7 +10,6 @@ import java.nio.file.Path;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
-import org.testcontainers.containers.Container;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.utility.DockerImageName;
@@ -223,7 +222,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
         try {
             Files.writeString(archivo, sql, StandardCharsets.UTF_8);
             POSTGRES.copyFileToContainer(MountableFile.forHostPath(archivo.toAbsolutePath().toString()), destino);
-            Container.ExecResult result = POSTGRES.execInContainer(
+            org.testcontainers.containers.Container.ExecResult result = POSTGRES.execInContainer(
                     "psql", "-X", "-v", "ON_ERROR_STOP=1",
                     "-U", "postgres", "-d", "tecreview_baseline",
                     "-f", destino

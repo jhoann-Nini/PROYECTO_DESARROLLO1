@@ -6,6 +6,11 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import Button from "@/components/ui/Button";
 import InputContrasena from "@/components/ui/InputContrasena";
+import {
+  comprobarPasswordFiltrada,
+  MENSAJE_PASSWORD_COMPROMETIDA,
+  MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE,
+} from "@/lib/passwordFiltrada";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -64,6 +69,18 @@ export default function ResetPasswordPage() {
     }
 
     setCargando(true);
+    const resultadoPassword = await comprobarPasswordFiltrada(password);
+    if (resultadoPassword.estado === "comprometida") {
+      setError(MENSAJE_PASSWORD_COMPROMETIDA);
+      setCargando(false);
+      return;
+    }
+    if (resultadoPassword.estado === "servicio-no-disponible") {
+      setError(MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE);
+      setCargando(false);
+      return;
+    }
+
     try {
       const supabase = createClient();
       const { error: updateError } = await supabase.auth.updateUser({ password });

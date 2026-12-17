@@ -7,8 +7,8 @@ import { urlPostgresE2E } from "./e2e/soporte/postgres";
  * - Capa A, "simulada" (npm run test:e2e): la app compilada con hosts
  *   ficticios y el backend simulado con page.route. Corre en la CI.
  * - Capa B, "pila-completa" (npm run test:e2e:pila, E2E_PILA=1): Next.js,
- *   Spring Boot y un PostgreSQL local con las migraciones. Solo local; ver
- *   la skill (references/pila-completa.md) para preparar la base.
+ *   Spring Boot y PostgreSQL 17 con las migraciones. Corre localmente y en CI
+ *   sobre un contenedor desechable; no usa Supabase de producción.
  *
  * webServer es de toda la corrida: se elige según E2E_PILA y las dos capas
  * nunca corren a la vez (compilan el mismo .next con variables distintas).

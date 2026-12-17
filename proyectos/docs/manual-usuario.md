@@ -461,6 +461,21 @@ La búsqueda, los filtros, el orden y la página quedan en la dirección del
 navegador. Al volver de un producto siguen puestos, y el enlace se puede
 compartir.
 
+Dos características se calculan con la ficha técnica, y basta con que una
+versión del producto las cumpla:
+
+- «Alto rendimiento»: por la gama del procesador. En portátiles, series H, HX y
+  HS, Apple Pro o Max y Snapdragon X Elite.
+- «Gran batería»: 5000 mAh o más en celulares; en tablets, portátiles y
+  audífonos, 12 horas o más según el fabricante. Si el fabricante no publica el
+  dato (por ejemplo, los mAh de los iPhone), el producto no aparece.
+
+## 18.6 Recordar sesión
+
+Con «Recordar sesión» marcada, como viene por defecto, la sesión sigue abierta
+al volver. Sin marcarla, se cierra al cerrar la pestaña: conviene en
+computadores compartidos.
+
 ---
 
 # 19. Consulta de establecimientos

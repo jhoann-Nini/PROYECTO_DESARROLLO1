@@ -120,7 +120,7 @@ describe("comparación V3", () => {
     expect(diagonal?.comparabilidad).toContain("tolerancia 0.1 in");
     const resultado = generarInsignias(productos, filas);
     // Dentro de la tolerancia empatan: no hay insignia exclusiva ni ganador global.
-    expect(resultado.insignias.filter((i) => i.criterio.includes("Diagonal") || i.fuente.includes("V3"))).toEqual([]);
+    expect(resultado.insignias.filter((i) => i.criterio.includes("Diagonal") || i.fuente.startsWith("Ficha técnica"))).toEqual([]);
     expect(resultado).not.toHaveProperty("idProducto");
   });
   it("da una insignia V3 al producto que destaca fuera de la tolerancia, con dato y fuente", () => {
@@ -128,7 +128,7 @@ describe("comparación V3", () => {
     const filas = construirFilasComparacion(productos);
     const diagonal = filas.find((item) => item.clave === "tecnica:v3:display.diagonal");
     expect(diagonal?.destacados).toEqual([1]);
-    const insignia = generarInsignias(productos, filas).insignias.find((i) => i.fuente.includes("V3"));
+    const insignia = generarInsignias(productos, filas).insignias.find((i) => i.fuente.startsWith("Ficha técnica"));
     expect(insignia?.idsProductos).toEqual([132]);
     expect(insignia?.criterio).toContain(diagonal!.etiqueta);
     expect(insignia?.dato).toBe(diagonal!.valores[1]);

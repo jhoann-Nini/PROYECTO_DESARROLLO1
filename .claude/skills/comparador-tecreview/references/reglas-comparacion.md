@@ -14,7 +14,7 @@ Fuente de verdad: `construirFilasV3` y `evidenciaCompatibleConEspecificacion` en
 
 | Situación | Texto |
 |---|---|
-| El producto no tiene ficha V3 | "Sin ficha V3" |
+| El producto no tiene ficha V3 | "Sin ficha técnica" |
 | La ficha tiene el dato solo por variante y no se ha elegido variante | "Selecciona una variante" |
 | La ficha no tiene ese dato (ni general ni de la variante elegida) | "Sin dato en la ficha" |
 | `estado_dato` = `no_aplica` / `no_publicado` / `desconocido` | "No aplica" / "No publicado" / "Desconocido" |

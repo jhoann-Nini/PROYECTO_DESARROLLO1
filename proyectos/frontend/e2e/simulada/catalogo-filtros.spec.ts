@@ -50,3 +50,9 @@ test("la portada muestra la nota real de un producto con opiniones", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("img", { name: "Valoración 4,7 de 5, 3 opiniones" }).first()).toBeVisible();
 });
+
+test("el inspector de desarrollo no existe en la versión publicada", async ({ page }) => {
+  const respuesta = await page.goto("/debug/productos");
+  expect(respuesta?.status()).toBe(404);
+  await expect(page.getByText("Inspector de API")).toHaveCount(0);
+});

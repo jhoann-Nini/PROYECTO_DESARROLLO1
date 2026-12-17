@@ -22,7 +22,7 @@ export default function FichaTecnicaV2Panel({ ficha }: { ficha: FichaTecnicaV2 }
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dotted border-line pb-3">
         <div>
           <h3 className="text-sm font-medium text-ink">Ficha técnica detallada</h3>
-          <p className="mt-0.5 text-[11px] text-subtle">Datos normalizados · Esquema V2</p>
+          <p className="mt-0.5 text-[11px] text-subtle">Datos normalizados</p>
         </div>
         <Tag variant={ficha.estado_verificacion === "verificado" ? "verified" : "pending"}>{estado}</Tag>
       </div>

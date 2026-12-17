@@ -121,7 +121,7 @@ function describirComparabilidad(dato: EspecificacionFichaV3, ficha: DatosFichaT
 
   return `Comparación numérica en ${regla.unidad} (${dirTexto})${
     regla.tolerancia ? `, tolerancia ±${regla.tolerancia.valor} ${regla.tolerancia.unidad}` : ""
-  }. Sin ganador global automático.`;
+  }.`;
 }
 
 function BadgeVerificacion({ estado }: { estado: EspecificacionFichaV3["verificacion"]["estado"] }) {
@@ -426,7 +426,7 @@ function FichaTecnicaV3Invalida({ errores }: { errores: string[] }) {
       role="alert"
       className="rounded-card border border-status-error bg-paper p-4 text-sm text-status-error dark:border-status-error dark:bg-paper dark:text-status-error"
     >
-      <h3 className="font-medium text-status-error">No se pudo interpretar la ficha técnica V3</h3>
+      <h3 className="font-medium text-status-error">No se pudo interpretar la ficha técnica</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         {errores.map((error, index) => (
           <li key={`${index}-${error}`}>{error}</li>
@@ -490,19 +490,16 @@ function FichaTecnicaV3Valida({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dotted border-line pb-3">
           <div>
             <span className="text-[11px] font-medium uppercase tracking-normal text-brand-blue">
-              Ficha técnica V3 · {CATEGORIAS[ficha.categoria]}
+              Ficha técnica · {CATEGORIAS[ficha.categoria]}
             </span>
             <h3 className="mt-0.5 text-base font-medium text-ink">
               Especificaciones técnicas
             </h3>
           </div>
-          <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[11px] font-medium text-subtle">
-            Esquema V3
-          </span>
         </div>
 
         <p className="mt-2.5 text-xs leading-relaxed text-subtle">
-          Los estados y responsables mostrados son datos declarados en la ficha; esta interfaz no verifica autorizaciones.
+          «Con fuente» indica que el dato tiene un documento que lo respalda.
         </p>
 
         {/* Selector de variantes con alto contraste y opciones diferenciadas */}

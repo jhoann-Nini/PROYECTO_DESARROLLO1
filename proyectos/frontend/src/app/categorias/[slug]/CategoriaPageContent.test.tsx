@@ -12,6 +12,7 @@ vi.mock("@/services/api", async (importOriginal) => {
     obtenerCategorias: vi.fn(),
     obtenerMarcas: vi.fn(),
     obtenerProductosPorCategoria: vi.fn(),
+    obtenerResumenExperiencia: vi.fn().mockResolvedValue([]),
   };
 });
 

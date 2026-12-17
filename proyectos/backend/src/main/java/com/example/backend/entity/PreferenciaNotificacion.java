@@ -62,6 +62,8 @@ public class PreferenciaNotificacion {
             case REACCION_AGRUPADA -> reacciones;
             case ACTIVIDAD_HILO -> actividadHilo;
             case REPORTE_RESUELTO -> reporteResuelto;
+            // Una decisión sobre contenido propio se avisa siempre.
+            case RESENA_REVISADA -> true;
         };
     }
 

@@ -71,7 +71,7 @@ class ComunidadPublicacionesIntegrationTest extends ComunidadIntegrationTestBase
       .andExpect(jsonPath("$.tipo").value("GENERAL"))
       .andExpect(jsonPath("$.estadoModeracion").value("PUBLICADA"))
       .andExpect(jsonPath("$.esAutor").value(true))
-      .andExpect(jsonPath("$.autor").value("Autor comunidad"));
+      .andExpect(jsonPath("$.autor").value("Autor C."));
   }
 
   @Test

@@ -179,7 +179,7 @@ public class ResenaCreateTransaction {
       guardada.getProducto().getIdProducto(),
       guardada.getProducto().getNombre(),
       guardada.getUsuario().getIdUsuario(),
-      guardada.getUsuario().getNombre(),
+      NombrePublico.de(guardada.getUsuario()),
       guardada.getComentario(),
       guardada.getPuntuacion(),
       guardada.getFechaCreacion(),

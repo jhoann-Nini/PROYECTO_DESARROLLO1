@@ -17,8 +17,9 @@ import {
   crearProductoViewModel,
   type ProductoViewModel,
 } from "@/data/productoViewModel";
-import { aplicarResumenOfertasAVistas } from "@/data/catalogoApi";
+import { aplicarResumenExperiencia, aplicarResumenOfertasAVistas } from "@/data/catalogoApi";
 import { coincideProductoConBusqueda } from "@/data/catalogo";
+import { useResumenExperiencia } from "@/hooks/useResumenExperiencia";
 import { useResumenOfertas } from "@/hooks/useResumenOfertas";
 import TarjetaProducto from "@/components/catalogo/TarjetaProducto";
 import Button from "@/components/ui/Button";
@@ -134,8 +135,12 @@ export default function CategoriaPageContent({
 
   // Fase 4 (H-04, H-12): disponibilidad desde las ofertas y búsqueda por palabras.
   const resumenOfertas = useResumenOfertas();
+  const resumenExperiencia = useResumenExperiencia();
   const productosFiltrados = useMemo(() => {
-    const conOfertas = aplicarResumenOfertasAVistas(productos, resumenOfertas);
+    const conOfertas = aplicarResumenExperiencia(
+      aplicarResumenOfertasAVistas(productos, resumenOfertas),
+      resumenExperiencia,
+    );
     const filtrados = busqueda.trim()
       ? conOfertas.filter((producto) => coincideProductoConBusqueda(producto, busqueda))
       : conOfertas;
@@ -151,7 +156,7 @@ export default function CategoriaPageContent({
       }
       return a.nombre.localeCompare(b.nombre, "es");
     });
-  }, [productos, resumenOfertas, busqueda, orden]);
+  }, [productos, resumenOfertas, resumenExperiencia, busqueda, orden]);
 
   const nombreCategoria =
     categoria?.categorias.map((item) => item.nombre).join(" · ") ||

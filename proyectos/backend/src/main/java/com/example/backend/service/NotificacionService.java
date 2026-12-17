@@ -5,6 +5,7 @@ import com.example.backend.entity.Notificacion;
 import com.example.backend.entity.PreferenciaNotificacion;
 import com.example.backend.entity.PublicacionComunidad;
 import com.example.backend.entity.ReporteComunidad;
+import com.example.backend.entity.ResenaModeracionAuditoria;
 import com.example.backend.entity.RespuestaComunidad;
 import com.example.backend.entity.TipoNotificacion;
 import com.example.backend.entity.Usuario;
@@ -149,6 +150,22 @@ public class NotificacionService {
     }
     registrarUnaVez(reportante, TipoNotificacion.REPORTE_RESUELTO, null, null, reporte.getIdReporte(), null,
       "REPORTE:" + reporte.getIdReporte(), PublicacionComunidad.ahora());
+  }
+
+  /** Se aprobó o rechazó una reseña. Sin actor: no se revela quién decidió. */
+  @Transactional(propagation = Propagation.MANDATORY)
+  public void resenaRevisada(ResenaModeracionAuditoria decision) {
+    long autor = decision.getResena().getUsuario().getIdUsuario();
+    String clave = "RESENA:" + decision.getIdAuditoria();
+    if (notificacionRepository.existsByIdDestinatarioAndClaveDeduplicacion(autor, clave)) {
+      return;
+    }
+    LocalDateTime ahora = PublicacionComunidad.ahora();
+    if (postgres) {
+      notificacionRepository.registrarResenaRevisada(autor, decision.getIdAuditoria(), ahora, clave);
+    } else {
+      notificacionRepository.saveAndFlush(Notificacion.resenaRevisada(autor, decision.getIdAuditoria(), clave, ahora));
+    }
   }
 
   // ---------- Preferencias ----------

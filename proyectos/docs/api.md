@@ -492,7 +492,7 @@ Ejemplo de respuesta (200 OK):
     "idProducto": 1,
     "nombreProducto": "Galaxy S25",
     "idUsuario": 5,
-    "nombreUsuario": "Juan Pérez",
+    "nombreUsuario": "Juan P.",
     "comentario": "El producto tiene buen rendimiento para estudiar y trabajar.",
     "puntuacion": 5,
     "fechaCreacion": "2026-11-01T15:30:00",
@@ -504,6 +504,14 @@ Ejemplo de respuesta (200 OK):
 ]
 
 `etiquetas` (fase 3) nunca es nulo: es una lista vacía si la reseña no tiene. Viene en el orden de la categoría e incluye etiquetas que un administrador desactivó después, porque es lo que marcó el autor (§36.3).
+
+`nombreUsuario` es el nombre público: el primer nombre y la inicial del siguiente («Juan P.»). Lo mismo vale para `autor` en el foro y `actor` en las notificaciones. El nombre completo solo aparece en el propio perfil y en los paneles de moderación y administración.
+
+### 14.1.1 Consultar mis reseñas
+
+GET /api/resenas/mias
+
+Requiere sesión (`401` sin token). Devuelve las reseñas activas de quien consulta, también las que el público no ve, de la más reciente a la más antigua: `idResena`, `idProducto`, `nombreProducto`, `comentario`, `puntuacion`, `fechaCreacion`, `estadoModeracion` (`PUBLICADA`, `PENDIENTE` o `RECHAZADA`), `ocultaPorModeracion` y `etiquetas`.
 
 ### 14.2 Publicar reseña
 
@@ -566,7 +574,7 @@ Permite a un usuario autenticado modificar su propia reseña existente.
   "idProducto": 1,
   "nombreProducto": "Galaxy S25",
   "idUsuario": 5,
-  "nombreUsuario": "Juan Pérez",
+  "nombreUsuario": "Juan P.",
   "comentario": "Comentario modificado con observaciones detalladas.",
   "puntuacion": 5,
   "fechaCreacion": "2026-11-01T15:30:00",
@@ -2134,6 +2142,7 @@ Solo dentro de la aplicación, sin correo ni push. Todo exige sesión (`401` sin
 | `ACTIVIDAD_HILO` | Igual, pero solo la primera vez que la respuesta queda visible (reaprobarla tras una edición no cuenta) | Quienes respondieron en el hilo, activaron esta preferencia (desactivada por defecto) y no recibieron una de las anteriores por esta respuesta; agrupa |
 | `REACCION_AGRUPADA` | Un «Me gusta» nuevo (dar dos veces no cuenta) | El autor del contenido; agrupa en la fila sin leer |
 | `REPORTE_RESUELTO` | Un reporte del foro pasa a ACEPTADO o RECHAZADO | Quien reportó |
+| `RESENA_REVISADA` | Se aprueba o rechaza una reseña en revisión (migración 040) | Su autor; no se puede desactivar |
 
 Nunca se notifica al actor, ni por contenido o hilos que no sean visibles para todos. Cada destinatario recibe una sola notificación por respuesta, la más específica que acepte. Las de respuesta y reporte se generan una vez aunque ya estén leídas; restaurar un contenido oculto no vuelve a notificar. Agrupar suma `cantidad` sin cambiar la `fecha`, así que la lista no se reordena.
 
@@ -2143,6 +2152,7 @@ De la más reciente a la más antigua; `limite` de 1 a 50 (por defecto 20). Devu
 - `idPublicacion`, `idRespuesta` y `titulo` (el de la publicación);
 - `actor`: el autor de la respuesta, solo en los dos tipos de respuesta; los «Me gusta» no dicen quién los dio;
 - `resultadoReporte`: `ACEPTADO` o `RECHAZADO`, solo en REPORTE_RESUELTO; no dice qué moderador lo resolvió;
+- `resultadoResena` (`APROBADA` o `RECHAZADA`) e `idProducto`: solo en RESENA_REVISADA, donde `titulo` es el nombre del producto; no dice quién decidió, y `resultadoResena` llega aunque la reseña ya no esté;
 - `disponible`: false si el destinatario ya no puede ver el contenido; entonces `titulo`, `actor` e identificadores llegan nulos. En REPORTE_RESUELTO, `resultadoReporte` llega igual (un reporte aceptado suele ocultar el contenido).
 
 ### `GET /api/notificaciones/resumen`

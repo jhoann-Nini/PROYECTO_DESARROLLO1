@@ -394,7 +394,7 @@ class ResenaSecurityIntegrationTest {
                 .andExpect(jsonPath("$.idProducto").value(idProductoValido))
                 .andExpect(jsonPath("$.comentario").value("Excelente producto verificado"))
                 .andExpect(jsonPath("$.puntuacion").value(5))
-                .andExpect(jsonPath("$.nombreUsuario").value("Usuario Resenas Test"));
+                .andExpect(jsonPath("$.nombreUsuario").value("Usuario R."));
     }
 
     @Test

@@ -33,6 +33,7 @@ import {
   obtenerProductos,
   obtenerResumenExperiencia,
 } from "@/services/api";
+import { urlUltimoCatalogo } from "@/data/filtrosUrl";
 import CatalogoCliente from "./CatalogoCliente";
 
 const mockProductos = vi.mocked(obtenerProductos);
@@ -132,6 +133,8 @@ describe("CatalogoCliente", () => {
     vi.clearAllMocks();
     vi.mocked(obtenerResumenExperiencia).mockResolvedValue([]);
     mockSearchParams = new URLSearchParams();
+    window.history.replaceState(null, "", "/productos");
+    sessionStorage.clear();
   });
 
   afterEach(() => {
@@ -871,5 +874,22 @@ describe("CatalogoCliente", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ver detalle" }));
 
     expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it("guarda los filtros en la dirección y los recupera al volver", async () => {
+    configurarExito(productosFiltros);
+    const { unmount } = render(<CatalogoCliente />);
+    await waitFor(() => expect(screen.getByText("Dell XPS 13")).toBeDefined());
+
+    fireEvent.change(screen.getByRole("searchbox", { name: /Buscar dispositivos tecnológicos/ }), { target: { value: "galaxy" } });
+    await waitFor(() => expect(window.location.search).toBe("?q=galaxy"));
+    expect(urlUltimoCatalogo()).toBe("/productos?q=galaxy");
+    unmount();
+
+    mockSearchParams = new URLSearchParams(window.location.search);
+    render(<CatalogoCliente />);
+    await waitFor(() => expect(screen.getByText("Samsung Galaxy S25")).toBeDefined());
+    expect((screen.getByRole("searchbox", { name: /Buscar dispositivos tecnológicos/ }) as HTMLInputElement).value).toBe("galaxy");
+    expect(screen.queryByText("Dell XPS 13")).toBeNull();
   });
 });

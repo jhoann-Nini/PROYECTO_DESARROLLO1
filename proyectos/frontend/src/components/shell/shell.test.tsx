@@ -15,6 +15,8 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("@/services/api", () => ({
   obtenerProductos: vi.fn().mockResolvedValue([]),
+  obtenerCategorias: vi.fn().mockResolvedValue([]),
+  obtenerMarcas: vi.fn().mockResolvedValue([]),
 }));
 
 import SiteHeader from "./SiteHeader";

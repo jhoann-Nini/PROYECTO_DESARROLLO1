@@ -68,7 +68,7 @@ public class ValoracionService {
                 r.getProducto().getIdProducto(),
                 r.getProducto().getNombre(),
                 r.getUsuario().getIdUsuario(),
-                r.getUsuario().getNombre(),
+                NombrePublico.de(r.getUsuario()),
                 r.getPuntuacion(),
                 r.getFechaCreacion(),
                 r.getEstado()

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
+import java.time.Duration;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,7 +32,8 @@ class MigracionesDesdeBaseVaciaPostgresTest {
             .withEnv("POSTGRES_USER", "postgres")
             .withEnv("POSTGRES_PASSWORD", "postgres")
             .withExposedPorts(5432)
-            .waitingFor(Wait.forSuccessfulCommand("pg_isready -U postgres -d postgres"));
+            .waitingFor(Wait.forLogMessage(".*database system is ready to accept connections.*\\\\n", 2)
+                    .withStartupTimeout(Duration.ofMinutes(2)));
 
     private static final List<String> MIGRACIONES = List.of(
             "001_sincronizacion_modelo_s1_18.sql",

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import InputContrasena from "@/components/ui/InputContrasena";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -112,28 +112,30 @@ export default function ResetPasswordPage() {
               <label htmlFor="new-password" className="mb-1 block text-sm font-medium text-ink">
                 Nueva contraseña
               </label>
-              <Input
+              <InputContrasena
                 id="new-password"
-                type="password"
                 autoComplete="new-password"
                 minLength={6}
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
+                etiquetaMostrar="Mostrar nueva contraseña"
+                etiquetaOcultar="Ocultar nueva contraseña"
               />
             </div>
             <div>
               <label htmlFor="confirm-password" className="mb-1 block text-sm font-medium text-ink">
                 Confirmar contraseña
               </label>
-              <Input
+              <InputContrasena
                 id="confirm-password"
-                type="password"
                 autoComplete="new-password"
                 minLength={6}
                 required
                 value={confirmacion}
                 onChange={(event) => setConfirmacion(event.target.value)}
+                etiquetaMostrar="Mostrar confirmación de contraseña"
+                etiquetaOcultar="Ocultar confirmación de contraseña"
               />
             </div>
             <Button

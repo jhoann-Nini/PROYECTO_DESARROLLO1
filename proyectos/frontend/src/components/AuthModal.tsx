@@ -8,6 +8,7 @@ import { obtenerMiPerfil, mapearPerfilABusinessSession } from "@/services/api";
 import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/ui/TurnstileWidget";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
+import InputContrasena from "@/components/ui/InputContrasena";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -502,9 +503,8 @@ export default function AuthModal({
               <label htmlFor="login-password" className="mb-1 block font-medium text-ink">
                 Contraseña (*)
               </label>
-              <Input
+              <InputContrasena
                 id="login-password"
-                type="password"
                 autoComplete="current-password"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
@@ -651,9 +651,8 @@ export default function AuthModal({
                 <label htmlFor="reg-password" className="mb-1 block font-medium text-ink">
                   Contraseña (*)
                 </label>
-                <Input
+                <InputContrasena
                   id="reg-password"
-                  type="password"
                   autoComplete="new-password"
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
@@ -665,13 +664,14 @@ export default function AuthModal({
                 <label htmlFor="reg-confirm" className="mb-1 block font-medium text-ink">
                   Confirmar (*)
                 </label>
-                <Input
+                <InputContrasena
                   id="reg-confirm"
-                  type="password"
                   autoComplete="new-password"
                   value={regConfirmPassword}
                   onChange={(e) => setRegConfirmPassword(e.target.value)}
                   placeholder="••••••••"
+                  etiquetaMostrar="Mostrar confirmación de contraseña"
+                  etiquetaOcultar="Ocultar confirmación de contraseña"
                   required
                 />
               </div>

@@ -438,4 +438,28 @@ describe("AuthModal con CAPTCHA (Cloudflare Turnstile)", () => {
     expect(mockResetPasswordForEmail.mock.calls[0][0]).toBe("olvido@example.com");
     expect(mockResetPasswordForEmail.mock.calls[0][1].captchaToken).toBe("token-captcha-prueba");
   });
+
+  it("permite mostrar y ocultar la contraseña en inicio de sesión y registro", () => {
+    render(<AuthModal isOpen={true} onClose={() => {}} onLoginSuccess={() => {}} />);
+
+    const loginPass = screen.getByLabelText(/Contraseña \(\*\)/i) as HTMLInputElement;
+    expect(loginPass.type).toBe("password");
+
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar contraseña" }));
+    expect(loginPass.type).toBe("text");
+
+    fireEvent.click(screen.getByRole("button", { name: "Ocultar contraseña" }));
+    expect(loginPass.type).toBe("password");
+
+    fireEvent.click(screen.getByRole("button", { name: /Crear cuenta/i }));
+    const regPass = document.getElementById("reg-password") as HTMLInputElement;
+    const regConfirm = document.getElementById("reg-confirm") as HTMLInputElement;
+    expect(regPass.type).toBe("password");
+    expect(regConfirm.type).toBe("password");
+
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar contraseña" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar confirmación de contraseña" }));
+    expect(regPass.type).toBe("text");
+    expect(regConfirm.type).toBe("text");
+  });
 });

@@ -619,4 +619,20 @@ describe("ResenasCliente", () => {
       screen.queryByRole("button", { name: "Reportar reseña" })
     ).toBeNull();
   });
+
+  it("sin sesión no duplica botones de reportar y aclara el mínimo de 3 opiniones en Mejor valorados", async () => {
+    sesionMock.usuario = null;
+    mockRanking.mockResolvedValue([]);
+
+    render(<ResenasCliente />);
+
+    expect(await screen.findByText("La batería me dura todo el día.")).toBeDefined();
+    expect(screen.getAllByRole("button", { name: "Reportar reseña" }).length).toBeGreaterThan(0);
+    expect(
+      screen.queryByRole("button", { name: "Iniciar sesión para reportar reseña" }),
+    ).toBeNull();
+    expect(
+      screen.getByText("Aún no hay productos con al menos 3 opiniones."),
+    ).toBeDefined();
+  });
 });

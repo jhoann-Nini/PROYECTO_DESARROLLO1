@@ -31,6 +31,7 @@ import { usePrioridadesComparador } from "@/hooks/usePrioridadesComparador";
 import { useAspectosCategoria } from "@/hooks/useAspectosCategoria";
 import { construirMatrizDecision } from "@/data/decisionComparador";
 import PanelPrioridades from "./PanelPrioridades";
+import ComentariosComparador from "./ComentariosComparador";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import Button from "@/components/ui/Button";
@@ -675,6 +676,10 @@ export default function ComparadorCliente() {
                 onAlternar={alternarPrioridad}
                 onLimpiar={limpiarPrioridades}
               />
+            )}
+
+            {seleccionados.length >= 2 && (
+              <ComentariosComparador productos={seleccionados} />
             )}
           </>
         )}

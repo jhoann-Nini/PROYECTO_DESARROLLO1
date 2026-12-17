@@ -19,6 +19,7 @@ import {
 import type { CategoriaResponse, MarcaResponse, Producto, TiendaPrecio } from "@/types/producto";
 import type { TiendaProductoResponse } from "@/types/reporteOferta";
 import { formatearCOP, normalizarFichaProducto } from "@/data/specsHelper";
+import { evaluarVigenciaPrecio } from "@/data/precios";
 import { useSesionTecReview } from "@/hooks/useSesionTecReview";
 import AuthModal from "@/components/AuthModal";
 import ProductImagePlaceholder from "@/components/ProductImagePlaceholder";
@@ -33,20 +34,13 @@ import BotonFavorito from "@/components/favoritos/BotonFavorito";
 import ReportarOfertaModal, { type OfertaReportable } from "@/components/ReportarOfertaModal";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import Button, { buttonClassName } from "@/components/ui/Button";
+import Tag from "@/components/ui/Tag";
 
 interface DetalleProductoClienteProps {
   idProducto: number;
 }
 
 type PestanaDetalle = "especificaciones" | "opiniones";
-
-/** Fecha corta de la última actualización del precio; null si no hay o no es válida. */
-function formatearFechaPrecio(valor: string | null): string | null {
-  if (!valor) return null;
-  const fecha = new Date(valor);
-  if (Number.isNaN(fecha.getTime())) return null;
-  return new Intl.DateTimeFormat("es-CO", { dateStyle: "medium" }).format(fecha);
-}
 
 function enriquecerProducto(
   producto: Producto,
@@ -412,12 +406,18 @@ export default function DetalleProductoCliente({
           </p>
 
           <div className="mt-4">
-            <RatingStars
-              rating={stats?.promedioPuntuacion ?? null}
-              cantidadResenas={stats?.cantidadValoraciones ?? null}
-              etiquetaCantidad="opiniones"
-              tamano="md"
-            />
+            {cargandoResenas ? (
+              <p role="status" aria-busy="true" className="text-xs text-subtle">
+                Cargando opiniones…
+              </p>
+            ) : (
+              <RatingStars
+                rating={stats?.promedioPuntuacion ?? null}
+                cantidadResenas={stats?.cantidadValoraciones ?? null}
+                etiquetaCantidad="opiniones"
+                tamano="md"
+              />
+            )}
           </div>
 
           <p className="mt-5 text-xs font-medium uppercase tracking-normal text-subtle">
@@ -426,6 +426,11 @@ export default function DetalleProductoCliente({
           <p className="mt-1 text-3xl font-medium uppercase tracking-normal text-ink">
             {precio}
           </p>
+          {producto.precioReferencia && producto.precioReferencia > 0 && (
+            <p className="mt-1 text-xs text-subtle">
+              Referencia del catálogo · los precios vigentes se confirman en las tiendas.
+            </p>
+          )}
 
           <section
             aria-labelledby="titulo-donde-comprar"
@@ -476,6 +481,7 @@ export default function DetalleProductoCliente({
                     tienda.url && /^https?:\/\//i.test(tienda.url)
                       ? tienda.url
                       : null;
+                  const vigencia = evaluarVigenciaPrecio(tienda.fechaActualizacionPrecio);
 
                   return (
                     <li
@@ -492,11 +498,18 @@ export default function DetalleProductoCliente({
                               <span aria-hidden="true">✓</span> Verificada
                             </span>
                           )}
+                          {vigencia.estado === "desactualizado" && (
+                            <Tag variant="missing" className="ml-2 text-[10px]">
+                              Precio desactualizado
+                            </Tag>
+                          )}
                         </p>
                         <p className="mt-1 text-sm text-subtle">
                           Envío no especificado
-                          {formatearFechaPrecio(tienda.fechaActualizacionPrecio) && (
-                            <> · Precio actualizado el {formatearFechaPrecio(tienda.fechaActualizacionPrecio)}</>
+                          {vigencia.fechaFormateada ? (
+                            <> · Precio actualizado el {vigencia.fechaFormateada}</>
+                          ) : (
+                            <> · Fecha de observación sin confirmar</>
                           )}
                         </p>
                       </div>
@@ -616,7 +629,7 @@ export default function DetalleProductoCliente({
                 : "text-subtle hover:text-ink"
             }`}
           >
-            Opiniones ({resenas.length})
+            {cargandoResenas ? "Opiniones" : `Opiniones (${resenas.length})`}
           </button>
         </div>
         <p className="mt-3 text-sm text-[var(--color-subtle)]">

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { sanearPrecioCOP } from "./precios";
+import {
+  DIAS_PRECIO_DESACTUALIZADO,
+  esPrecioDesactualizado,
+  evaluarVigenciaPrecio,
+  formatearFechaObservacionPrecio,
+  sanearPrecioCOP,
+} from "./precios";
 import { formatearCOP } from "./specsHelper";
 
 describe("sanearPrecioCOP", () => {
@@ -28,5 +34,35 @@ describe("sanearPrecioCOP", () => {
     expect(formatearCOP(1_749_000)).toContain("1.749.000");
     expect(formatearCOP(1_749_000)).toContain("COP");
     expect(formatearCOP(null)).toBe("Consultar disponibilidad");
+  });
+});
+
+describe("vigencia y trazabilidad de precios (TEC-170)", () => {
+  const ahora = new Date("2026-12-16T12:00:00Z");
+
+  it("considera vigente una fecha dentro del umbral de 30 días", () => {
+    expect(DIAS_PRECIO_DESACTUALIZADO).toBe(30);
+    expect(esPrecioDesactualizado("2026-12-01T12:00:00Z", ahora)).toBe(false);
+    expect(esPrecioDesactualizado("2026-11-16T12:00:00Z", ahora)).toBe(false);
+    const vigencia = evaluarVigenciaPrecio("2026-12-01T12:00:00Z", ahora);
+    expect(vigencia.estado).toBe("vigente");
+    expect(vigencia.fechaFormateada).toMatch(/2026/);
+  });
+
+  it("marca como desactualizado un precio con más de 30 días", () => {
+    expect(esPrecioDesactualizado("2026-11-10T12:00:00Z", ahora)).toBe(true);
+    const vigencia = evaluarVigenciaPrecio("2026-11-10T12:00:00Z", ahora);
+    expect(vigencia.estado).toBe("desactualizado");
+    expect(vigencia.fechaFormateada).toMatch(/2026/);
+  });
+
+  it("trata fechas ausentes o inválidas como sin_fecha sin lanzar error", () => {
+    expect(formatearFechaObservacionPrecio(null)).toBeNull();
+    expect(formatearFechaObservacionPrecio("no-es-fecha")).toBeNull();
+    expect(esPrecioDesactualizado(null, ahora)).toBe(false);
+    expect(evaluarVigenciaPrecio(undefined, ahora)).toEqual({
+      estado: "sin_fecha",
+      fechaFormateada: null,
+    });
   });
 });

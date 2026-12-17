@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import AuthModal from "@/components/AuthModal";
 import EstadoVacio from "@/components/ui/EstadoVacio";
@@ -15,11 +15,20 @@ import { mensajeError } from "./errores";
 
 const LIMITE = 20;
 
-/** Foro general o de un producto: lista por cursor, orden y nueva publicación. */
+function normalizarBusqueda(valor: string): string {
+  return valor
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+/** Foro general o de un producto: lista por cursor, orden, búsqueda y nueva publicación. */
 export default function ListaPublicaciones({ idProducto }: { idProducto?: number }) {
   const router = useRouter();
   const { usuario, establecerUsuario } = useSesionTecReview();
   const [orden, setOrden] = useState<OrdenComunidad>("actividad");
+  const [busqueda, setBusqueda] = useState("");
   const [formularioAbierto, setFormularioAbierto] = useState(false);
   const [modalAuth, setModalAuth] = useState(false);
 
@@ -30,6 +39,15 @@ export default function ListaPublicaciones({ idProducto }: { idProducto?: number
     },
     `${idProducto ?? "general"}-${orden}`,
   );
+
+  const termino = useMemo(() => normalizarBusqueda(busqueda), [busqueda]);
+  const visibles = useMemo(() => {
+    if (!termino) return paginacion.items;
+    return paginacion.items.filter((pub) => {
+      const campos = [pub.titulo, pub.extracto, pub.autor, pub.nombreProducto ?? ""];
+      return campos.some((campo) => normalizarBusqueda(campo).includes(termino));
+    });
+  }, [paginacion.items, termino]);
 
   function nuevaPublicacion() {
     if (!usuario) setModalAuth(true);
@@ -43,6 +61,19 @@ export default function ListaPublicaciones({ idProducto }: { idProducto?: number
           {`Publicaciones${paginacion.ultima ? ` (${paginacion.ultima.total})` : ""}`}
         </h2>
         <div className="flex flex-wrap items-end gap-3">
+          {paginacion.items.length > 0 && (
+            <label htmlFor="buscar-publicaciones" className="text-xs font-medium text-[var(--color-subtle)]">
+              Buscar en cargadas
+              <input
+                id="buscar-publicaciones"
+                type="search"
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+                placeholder="Tema, producto o autor…"
+                className={CLASE_CAMPO}
+              />
+            </label>
+          )}
           <label htmlFor="orden-publicaciones" className="text-xs font-medium text-[var(--color-subtle)]">
             Ordenar por
             <select
@@ -89,10 +120,27 @@ export default function ListaPublicaciones({ idProducto }: { idProducto?: number
           titulo="Todavía no hay publicaciones"
           descripcion="Sé la primera persona en abrir una conversación."
         />
+      ) : visibles.length === 0 && termino ? (
+        <div className="space-y-3">
+          <EstadoVacio
+            titulo={`Sin coincidencias para «${busqueda.trim()}»`}
+            descripcion={
+              paginacion.hayMas
+                ? `No hubo resultados entre las ${paginacion.items.length} publicaciones cargadas. Puedes cargar más publicaciones o limpiar el filtro.`
+                : "Prueba con otra palabra clave o limpia el filtro para ver todas las publicaciones cargadas."
+            }
+            accion={{ etiqueta: "Limpiar búsqueda", onClick: () => setBusqueda("") }}
+          />
+          {paginacion.hayMas && (
+            <button type="button" onClick={paginacion.cargarMas} disabled={paginacion.cargandoMas} className={CLASE_BOTON}>
+              {paginacion.cargandoMas ? "Cargando…" : "Cargar más"}
+            </button>
+          )}
+        </div>
       ) : (
         <>
           <ul className="space-y-3">
-            {paginacion.items.map((publicacion) => (
+            {visibles.map((publicacion) => (
               <li key={publicacion.idPublicacion}>
                 <TarjetaPublicacion publicacion={publicacion} />
               </li>

@@ -64,7 +64,7 @@ Las estadísticas observadas en `pg_stat_user_tables` muestran un catálogo pequ
 
 | Tabla | Filas estimadas | Tamaño total |
 |---|---:|---:|
-| producto | 85 | 2.688 kB |
+| producto | 85 | 2,6 MB |
 | etiqueta_experiencia | 48 | 56 kB |
 | marca | 22 | 32 kB |
 | categoria | 5 | 32 kB |

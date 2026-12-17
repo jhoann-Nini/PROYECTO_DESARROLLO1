@@ -37,13 +37,16 @@ public class RevisionResenasService {
     private final ResenaModerationService resenaModerationService;
     private final UsuarioService usuarioService;
     private final ReincidenciaService reincidenciaService;
+    private final NotificacionService notificacionService;
 
     public RevisionResenasService(
             ResenaRepository resenaRepository,
             ResenaModeracionAuditoriaRepository moderacionAuditoriaRepository,
             ResenaModerationService resenaModerationService,
             UsuarioService usuarioService,
-            ReincidenciaService reincidenciaService) {
+            ReincidenciaService reincidenciaService,
+            NotificacionService notificacionService) {
+        this.notificacionService = notificacionService;
         this.reincidenciaService = reincidenciaService;
         this.resenaRepository = resenaRepository;
         this.moderacionAuditoriaRepository = moderacionAuditoriaRepository;
@@ -124,6 +127,7 @@ public class RevisionResenasService {
 
         resena.setEstadoModeracion(estadoFinal);
         Resena guardada = resenaRepository.saveAndFlush(resena);
+        notificacionService.resenaRevisada(evento);
         return toResponse(guardada);
     }
 

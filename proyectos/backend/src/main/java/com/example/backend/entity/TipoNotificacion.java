@@ -6,5 +6,7 @@ public enum TipoNotificacion {
     RESPUESTA_RESPUESTA,
     REACCION_AGRUPADA,
     ACTIVIDAD_HILO,
-    REPORTE_RESUELTO
+    REPORTE_RESUELTO,
+    /** Decisión sobre una reseña propia (migración 040). */
+    RESENA_REVISADA
 }

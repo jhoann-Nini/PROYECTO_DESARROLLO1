@@ -9,6 +9,8 @@ import com.example.backend.entity.Notificacion;
 import com.example.backend.entity.PreferenciaNotificacion;
 import com.example.backend.entity.PublicacionComunidad;
 import com.example.backend.entity.ReporteComunidad;
+import com.example.backend.entity.Resena;
+import com.example.backend.entity.ResenaModeracionAuditoria;
 import com.example.backend.entity.RespuestaComunidad;
 import com.example.backend.entity.TipoNotificacion;
 import com.example.backend.entity.Usuario;
@@ -17,6 +19,7 @@ import com.example.backend.repository.NotificacionRepository;
 import com.example.backend.repository.PreferenciaNotificacionRepository;
 import com.example.backend.repository.PublicacionComunidadRepository;
 import com.example.backend.repository.ReporteComunidadRepository;
+import com.example.backend.repository.ResenaModeracionAuditoriaRepository;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.repository.RespuestaComunidadRepository;
 import java.util.HashMap;
@@ -52,12 +55,14 @@ public class LecturaNotificacionesService {
   private final NotificacionService notificacionService;
   private final UsuarioService usuarioService;
   private final UsuarioRepository usuarioRepository;
+  private final ResenaModeracionAuditoriaRepository decisionRepository;
 
   public LecturaNotificacionesService(NotificacionRepository notificacionRepository,
       PreferenciaNotificacionRepository preferenciaRepository, PublicacionComunidadRepository publicacionRepository,
       RespuestaComunidadRepository respuestaRepository, ReporteComunidadRepository reporteRepository,
       PublicacionComunidadService publicacionService, RespuestaComunidadService respuestaService,
-      NotificacionService notificacionService, UsuarioService usuarioService, UsuarioRepository usuarioRepository) {
+      NotificacionService notificacionService, UsuarioService usuarioService, UsuarioRepository usuarioRepository,
+      ResenaModeracionAuditoriaRepository decisionRepository) {
     this.notificacionRepository = notificacionRepository;
     this.preferenciaRepository = preferenciaRepository;
     this.publicacionRepository = publicacionRepository;
@@ -68,6 +73,7 @@ public class LecturaNotificacionesService {
     this.notificacionService = notificacionService;
     this.usuarioService = usuarioService;
     this.usuarioRepository = usuarioRepository;
+    this.decisionRepository = decisionRepository;
   }
 
   @Transactional(readOnly = true)
@@ -136,17 +142,20 @@ public class LecturaNotificacionesService {
 
   // ---------- Vista ----------
 
-  /** Lo que muestran las notificaciones de una página, cargado en tres consultas (no tres por notificación). */
+  /** Lo que muestran las notificaciones de una página, cargado en cuatro consultas (no tres por notificación). */
   private record Contexto(Map<Long, PublicacionComunidad> publicaciones, Map<Long, RespuestaComunidad> respuestas,
-      Map<Long, ReporteComunidad> reportes) {}
+      Map<Long, ReporteComunidad> reportes, Map<Long, ResenaModeracionAuditoria> decisiones) {}
 
   private Contexto contexto(List<Notificacion> pagina) {
     Set<Long> idsPublicacion = new HashSet<>();
     Set<Long> idsRespuesta = new HashSet<>();
     Set<Long> idsReporte = new HashSet<>();
+    Set<Long> idsDecision = new HashSet<>();
     for (Notificacion n : pagina) {
       if (n.getTipo() == TipoNotificacion.REPORTE_RESUELTO) {
         idsReporte.add(n.getIdReporte());
+      } else if (n.getTipo() == TipoNotificacion.RESENA_REVISADA) {
+        idsDecision.add(n.getIdAuditoriaResena());
       } else {
         if (n.getIdPublicacion() != null) idsPublicacion.add(n.getIdPublicacion());
         if (n.getIdRespuesta() != null) idsRespuesta.add(n.getIdRespuesta());
@@ -164,10 +173,17 @@ public class LecturaNotificacionesService {
     if (!idsReporte.isEmpty()) {
       reporteRepository.conContenido(idsReporte).forEach(r -> reportes.put(r.getIdReporte(), r));
     }
-    return new Contexto(publicaciones, respuestas, reportes);
+    Map<Long, ResenaModeracionAuditoria> decisiones = new HashMap<>();
+    if (!idsDecision.isEmpty()) {
+      decisionRepository.conResenaYProducto(idsDecision).forEach(d -> decisiones.put(d.getIdAuditoria(), d));
+    }
+    return new Contexto(publicaciones, respuestas, reportes, decisiones);
   }
 
   private NotificacionResponse vista(Notificacion n, Usuario usuario, Contexto contexto) {
+    if (n.getTipo() == TipoNotificacion.RESENA_REVISADA) {
+      return vistaResena(n, contexto.decisiones().get(n.getIdAuditoriaResena()));
+    }
     PublicacionComunidad hilo = null;
     RespuestaComunidad respuesta = null;
     String resultado = null;
@@ -188,13 +204,25 @@ public class LecturaNotificacionesService {
       && (respuesta == null || respuestaService.puedeLeer(respuesta, usuario));
     if (!disponible) {
       return new NotificacionResponse(n.getIdNotificacion(), n.getTipo().name(), n.isLeida(), n.getFecha(),
-        n.getCantidad(), null, null, null, null, resultado, false);
+        n.getCantidad(), null, null, null, null, resultado, false, null, null);
     }
     boolean conActor = n.getTipo() == TipoNotificacion.RESPUESTA_PUBLICACION
       || n.getTipo() == TipoNotificacion.RESPUESTA_RESPUESTA;
     return new NotificacionResponse(n.getIdNotificacion(), n.getTipo().name(), n.isLeida(), n.getFecha(),
       n.getCantidad(), hilo.getIdPublicacion(), respuesta != null ? respuesta.getIdRespuesta() : null,
-      hilo.getTitulo(), conActor && respuesta != null ? NombrePublico.de(respuesta.getAutor()) : null, resultado, true);
+      hilo.getTitulo(), conActor && respuesta != null ? NombrePublico.de(respuesta.getAutor()) : null, resultado, true,
+      null, null);
+  }
+
+  /** El resultado se informa aunque la reseña o el producto ya no estén: es lo que se decidió. */
+  private static NotificacionResponse vistaResena(Notificacion n, ResenaModeracionAuditoria decision) {
+    Resena resena = decision == null ? null : decision.getResena();
+    boolean disponible = resena != null && Boolean.TRUE.equals(resena.getEstado())
+      && Boolean.TRUE.equals(resena.getProducto().getEstado());
+    String resultado = decision == null ? null : "APROBAR".equals(decision.getAccion()) ? "APROBADA" : "RECHAZADA";
+    return new NotificacionResponse(n.getIdNotificacion(), n.getTipo().name(), n.isLeida(), n.getFecha(),
+      n.getCantidad(), null, null, disponible ? resena.getProducto().getNombre() : null, null, null, disponible,
+      disponible ? resena.getProducto().getIdProducto() : null, resultado);
   }
 
   private static PreferenciasNotificacionDto dto(PreferenciaNotificacion p) {

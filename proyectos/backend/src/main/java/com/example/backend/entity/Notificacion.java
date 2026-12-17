@@ -44,6 +44,9 @@ public class Notificacion {
     @Column(name = "id_reporte", updatable = false)
     private Long idReporte;
 
+    @Column(name = "id_auditoria_resena", updatable = false)
+    private Long idAuditoriaResena;
+
     @Column(name = "id_actor")
     private Long idActor;
 
@@ -77,6 +80,14 @@ public class Notificacion {
         this.fecha = PublicacionComunidad.micros(fecha);
     }
 
+    /** Aviso al autor de la decisión {@code idAuditoria} sobre su reseña. Sin actor. */
+    public static Notificacion resenaRevisada(Long idDestinatario, Long idAuditoria, String clave, LocalDateTime fecha) {
+        Notificacion n = new Notificacion(idDestinatario, TipoNotificacion.RESENA_REVISADA, null, null, null, null,
+            clave, fecha);
+        n.idAuditoriaResena = idAuditoria;
+        return n;
+    }
+
     /** Agrupa un evento más sobre esta fila sin leer: suma uno y guarda el último actor. */
     public void agrupar(Long actor) {
         this.cantidad++;
@@ -89,6 +100,7 @@ public class Notificacion {
     public Long getIdPublicacion() { return idPublicacion; }
     public Long getIdRespuesta() { return idRespuesta; }
     public Long getIdReporte() { return idReporte; }
+    public Long getIdAuditoriaResena() { return idAuditoriaResena; }
     public Long getIdActor() { return idActor; }
     public int getCantidad() { return cantidad; }
     public boolean isLeida() { return leida; }

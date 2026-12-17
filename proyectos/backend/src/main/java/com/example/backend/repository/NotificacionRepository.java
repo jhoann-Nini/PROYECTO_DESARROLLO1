@@ -35,6 +35,14 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
     @Param("resp") Long respuesta, @Param("rep") Long reporte, @Param("actor") Long actor,
     @Param("fecha") LocalDateTime fecha, @Param("clave") String clave);
 
+  /** PostgreSQL: aviso de una reseña revisada (migración 040); no hace nada si ya hay uno sin leer de esa decisión. */
+  @Modifying(flushAutomatically = true)
+  @Query(value = "INSERT INTO notificacion (id_destinatario, tipo, id_auditoria_resena, cantidad, leida, fecha,"
+    + " clave_deduplicacion) VALUES (:dest, 'RESENA_REVISADA', :auditoria, 1, FALSE, :fecha, :clave)"
+    + " ON CONFLICT (id_destinatario, clave_deduplicacion) WHERE NOT leida DO NOTHING", nativeQuery = true)
+  int registrarResenaRevisada(@Param("dest") long destinatario, @Param("auditoria") long auditoria,
+    @Param("fecha") LocalDateTime fecha, @Param("clave") String clave);
+
   /** PostgreSQL: agrupa sobre la fila sin leer (suma uno y guarda el último actor) o crea una nueva. Sin vaciar el contexto. */
   @Modifying(flushAutomatically = true)
   @Query(value = "INSERT INTO notificacion (id_destinatario, tipo, id_publicacion, id_respuesta, id_reporte, id_actor,"

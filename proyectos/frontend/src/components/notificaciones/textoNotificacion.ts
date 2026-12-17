@@ -9,6 +9,11 @@ export function textoNotificacion(n: NotificacionComunidad): string {
         ? "Revisamos un reporte tuyo: tomamos medidas."
         : "Revisamos un reporte tuyo: no incumple las normas.";
     }
+    if (n.tipo === "RESENA_REVISADA" && n.resultadoResena) {
+      return n.resultadoResena === "APROBADA"
+        ? "Revisamos una reseña tuya y la aprobamos."
+        : "Revisamos una reseña tuya y no la publicamos.";
+    }
     return "Este contenido ya no está disponible.";
   }
   const titulo = `«${n.titulo ?? ""}»`;
@@ -27,10 +32,18 @@ export function textoNotificacion(n: NotificacionComunidad): string {
       return n.resultadoReporte === "ACEPTADO"
         ? `Revisamos tu reporte sobre ${titulo}: tomamos medidas.`
         : `Revisamos tu reporte sobre ${titulo}: no incumple las normas.`;
+    case "RESENA_REVISADA":
+      return n.resultadoResena === "APROBADA"
+        ? `Aprobamos tu reseña de ${titulo}: ya es pública.`
+        : `No publicamos tu reseña de ${titulo}. En tu perfil puedes ver el motivo y apelar.`;
   }
 }
 
-/** Enlace a la publicación de la notificación, o null si ya no está disponible. */
+/** Enlace al contenido de la notificación, o null si ya no está disponible. */
 export function enlaceNotificacion(n: NotificacionComunidad): string | null {
+  if (n.tipo === "RESENA_REVISADA") {
+    if (n.resultadoResena === "RECHAZADA") return "/perfil";
+    return n.disponible && n.idProducto ? `/productos/${n.idProducto}` : null;
+  }
   return n.disponible && n.idPublicacion !== null ? `/comunidad/publicacion/${n.idPublicacion}` : null;
 }

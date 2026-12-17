@@ -14,6 +14,10 @@ public interface ResenaModeracionAuditoriaRepository
     @EntityGraph(attributePaths = {"moderador"})
     List<ResenaModeracionAuditoria> findByResenaIdResenaOrderByFechaEventoDescIdAuditoriaDesc(Long idResena);
 
+    /** Decisiones con su reseña y producto, para armar los avisos de una página en una consulta. */
+    @Query("SELECT a FROM ResenaModeracionAuditoria a JOIN FETCH a.resena r JOIN FETCH r.producto WHERE a.idAuditoria IN :ids")
+    List<ResenaModeracionAuditoria> conResenaYProducto(@Param("ids") java.util.Collection<Long> ids);
+
     /**
      * Caso 6, reincidencia: fechas de las faltas del autor desde {@code desde}.
      * Falta = RECHAZAR, u OCULTAR sin un RESTAURAR posterior en la misma

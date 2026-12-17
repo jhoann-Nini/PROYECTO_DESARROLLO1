@@ -49,6 +49,19 @@ describe("textoNotificacion", () => {
       .toBe("Revisamos un reporte tuyo: no incumple las normas.");
   });
 
+  it("reseña revisada: aprobada lleva al producto y rechazada al perfil", () => {
+    const base = { tipo: "RESENA_REVISADA" as const, titulo: "Galaxy S25", actor: null, idPublicacion: null, idRespuesta: null, idProducto: 8 };
+    const aprobada = n({ ...base, resultadoResena: "APROBADA" });
+    expect(textoNotificacion(aprobada)).toBe("Aprobamos tu reseña de «Galaxy S25»: ya es pública.");
+    expect(enlaceNotificacion(aprobada)).toBe("/productos/8");
+    const rechazada = n({ ...base, resultadoResena: "RECHAZADA" });
+    expect(textoNotificacion(rechazada)).toBe("No publicamos tu reseña de «Galaxy S25». En tu perfil puedes ver el motivo y apelar.");
+    expect(enlaceNotificacion(rechazada)).toBe("/perfil");
+    const eliminada = n({ ...base, disponible: false, titulo: null, idProducto: null, resultadoResena: "APROBADA" });
+    expect(textoNotificacion(eliminada)).toBe("Revisamos una reseña tuya y la aprobamos.");
+    expect(enlaceNotificacion(eliminada)).toBeNull();
+  });
+
   it("no disponible", () => {
     expect(textoNotificacion(n({ disponible: false, titulo: null, actor: null, idPublicacion: null })))
       .toBe("Este contenido ya no está disponible.");

@@ -147,3 +147,21 @@ resumen de ofertas y resumen de experiencia. Así la navegación normal gasta
 menos del límite general de la API (100 peticiones por minuto). Los errores no
 se guardan y cualquier escritura vacía lo guardado. Un cambio hecho por otra
 persona puede tardar hasta un minuto en verse sin recargar la página.
+
+## Trazabilidad y vigencia de precios (TEC-170)
+
+Para evitar presentar precios desactualizados o de demostración como ofertas
+vigentes, `src/data/precios.ts` define `DIAS_PRECIO_DESACTUALIZADO = 30` y las
+utilidades `formatearFechaObservacionPrecio`, `esPrecioDesactualizado` y
+`evaluarVigenciaPrecio`:
+
+- **Detalle de producto (`DetalleProductoCliente.tsx`):** el bloque de «Precio
+  de referencia» aclara que es una referencia del catálogo. En «Dónde comprar»,
+  cada tienda muestra `Precio actualizado el <fecha>` cuando existe fecha de
+  observación, `Fecha de observación sin confirmar` si falta, y la etiqueta
+  «Precio desactualizado» si supera los 30 días.
+- **Tarjetas del catálogo (`TarjetaProducto.tsx`):** cuando muestran precio en
+  tiendas, añaden la fecha de observación más reciente o el aviso «Precio
+  desactualizado (<fecha>)». Cuando no hay tiendas confirmadas y hay precio de
+  referencia, distinguen «Precio de referencia» de «Referencia de demostración»
+  en productos con `idProducto <= 0`.

@@ -4,6 +4,7 @@
 import { useState } from "react";
 import type { ProductoViewModel } from "@/data/productoViewModel";
 import { obtenerAtribucionImagen } from "@/data/atribucionImagenes";
+import { evaluarVigenciaPrecio } from "@/data/precios";
 import { formatearCOP } from "@/data/specsHelper";
 import ProductImagePlaceholder from "@/components/ProductImagePlaceholder";
 import AtribucionImagenProducto from "@/components/AtribucionImagenProducto";
@@ -50,6 +51,9 @@ export default function TarjetaProducto({
   const numeroTiendas = producto.numeroTiendas ?? 0;
   const precioDesde = producto.precioDesdeCOP ?? producto.precioCOP;
   const mostrarPrecioTiendas = numeroTiendas > 0 && precioDesde > 0;
+  const vigenciaPrecio = mostrarPrecioTiendas
+    ? evaluarVigenciaPrecio(producto.fechaPrecioTiendas)
+    : null;
   const precioTexto = mostrarPrecioTiendas
     ? `Desde ${formatearCOP(precioDesde)}`
     : producto.precioCOP > 0
@@ -213,6 +217,18 @@ export default function TarjetaProducto({
             {mostrarPrecioTiendas && (
               <span className="mt-0.5 block text-[11px] font-medium text-subtle">
                 · {textoCantidadTiendas(numeroTiendas)}
+                {vigenciaPrecio?.estado === "desactualizado" && vigenciaPrecio.fechaFormateada
+                  ? ` · Precio desactualizado (${vigenciaPrecio.fechaFormateada})`
+                  : vigenciaPrecio?.estado === "vigente" && vigenciaPrecio.fechaFormateada
+                    ? ` · ${vigenciaPrecio.fechaFormateada}`
+                    : ""}
+              </span>
+            )}
+            {!mostrarPrecioTiendas && producto.precioCOP > 0 && (
+              <span className="mt-0.5 block text-[11px] text-subtle">
+                {producto.idProducto <= 0
+                  ? "Referencia de demostración"
+                  : "Precio de referencia"}
               </span>
             )}
           </div>

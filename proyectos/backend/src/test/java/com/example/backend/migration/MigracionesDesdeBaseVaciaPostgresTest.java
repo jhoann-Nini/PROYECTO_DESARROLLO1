@@ -178,15 +178,46 @@ class MigracionesDesdeBaseVaciaPostgresTest {
      */
     private void seedProductos(String migracion, String categoria) throws Exception {
         String script = leerRecurso("db/migration/" + migracion);
+        String bloqueFixtures;
+        String sql;
         int inicio = script.indexOf("CREATE TEMP TABLE fase3_carga");
         int fin = script.indexOf("\nDO $$", inicio);
-        assertTrue(inicio >= 0 && fin > inicio,
-                "No se encontró el bloque de fixtures fase3_carga en " + migracion);
 
-        String bloqueFixtures = script.substring(inicio, fin);
-        String sql = """
-                BEGIN;
-                %s
+        if (inicio >= 0 && fin > inicio) {
+            // 035 y 036 declaran la tabla temporal y sus fixtures fuera del DO.
+            bloqueFixtures = script.substring(inicio, fin);
+            sql = """
+                    BEGIN;
+                    %s
+                    %s
+                    COMMIT;
+                    """.formatted(bloqueFixtures, insertarProductosDesdeCarga(categoria));
+        } else {
+            // 037 y 038 encapsulan todo en un único DO para que Supabase SQL
+            // Editor ejecute la migración atómicamente. Se extrae solo la carga
+            // de datos y se añade el INSERT de la baseline dentro del mismo DO.
+            int inicioBloque = script.indexOf("DROP TABLE IF EXISTS pg_temp.fase3_carga;");
+            int finBloque = script.indexOf("SELECT id_categoria INTO v_categoria", inicioBloque);
+            assertTrue(inicioBloque >= 0 && finBloque > inicioBloque,
+                    "No se encontró el bloque de fixtures encapsulado en " + migracion);
+            bloqueFixtures = script.substring(inicioBloque, finBloque);
+            sql = """
+                    BEGIN;
+                    DO $seed$
+                    BEGIN
+                    %s
+                    %s
+                    END
+                    $seed$;
+                    COMMIT;
+                    """.formatted(bloqueFixtures, insertarProductosDesdeCarga(categoria));
+        }
+
+        ejecutarSql(sql, "/tmp/seed_" + migracion);
+    }
+
+    private String insertarProductosDesdeCarga(String categoria) {
+        return """
                 INSERT INTO public.producto
                     (id_producto, nombre, descripcion, imagen, precio_referencia,
                      id_categoria, id_marca, estado)
@@ -196,10 +227,7 @@ class MigracionesDesdeBaseVaciaPostgresTest {
                 JOIN public.categoria c ON c.nombre = '%s'
                 CROSS JOIN (SELECT id_marca FROM public.marca ORDER BY id_marca LIMIT 1) m
                 ON CONFLICT (id_producto) DO NOTHING;
-                COMMIT;
-                """.formatted(bloqueFixtures, categoria);
-
-        ejecutarSql(sql, "/tmp/seed_" + migracion);
+                """.formatted(categoria);
     }
 
     private void ejecutarMigracion(String migracion) throws Exception {

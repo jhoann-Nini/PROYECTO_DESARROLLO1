@@ -76,7 +76,8 @@ class MigracionesDesdeBaseVaciaPostgresTest {
             "037_fichas_v3_portatiles.sql",
             "038_fichas_v3_auriculares.sql",
             "039_etiquetas_experiencia.sql",
-            "040_notificacion_resena_revisada.sql"
+            "040_notificacion_resena_revisada.sql",
+            "041_productos_2026.sql"
     );
 
     @Test
@@ -104,8 +105,8 @@ class MigracionesDesdeBaseVaciaPostgresTest {
             }
         }
 
-        assertEquals("41", consultar("SELECT count(*) FROM public.schema_version"),
-                "La instalación completa debe registrar 41 migraciones, contando las dos versiones 032.");
+        assertEquals("42", consultar("SELECT count(*) FROM public.schema_version"),
+                "La instalación completa debe registrar 42 migraciones, contando las dos versiones 032.");
 
         assertEquals("1", consultar("""
                 SELECT count(*) FROM public.schema_version
@@ -146,10 +147,10 @@ class MigracionesDesdeBaseVaciaPostgresTest {
                     '%Publicar algo rechazado exige aceptar su apelacion%'
                 """), "La función de auditoría debe conservar la versión protegida por 031.");
 
-        assertEquals("21", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Móviles' AND p.caracteristicas IS NOT NULL"));
-        assertEquals("20", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Tablets' AND p.caracteristicas IS NOT NULL"));
-        assertEquals("22", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Laptops / Portátiles' AND p.caracteristicas IS NOT NULL"));
-        assertEquals("21", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Auriculares' AND p.caracteristicas IS NOT NULL"));
+        assertEquals("27", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Móviles' AND p.caracteristicas IS NOT NULL"));
+        assertEquals("25", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Tablets' AND p.caracteristicas IS NOT NULL"));
+        assertEquals("27", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Laptops / Portátiles' AND p.caracteristicas IS NOT NULL"));
+        assertEquals("27", consultar("SELECT count(*) FROM public.producto p JOIN public.categoria c USING (id_categoria) WHERE c.nombre = 'Auriculares' AND p.caracteristicas IS NOT NULL"));
 
         assertTrue(Integer.parseInt(consultar("SELECT count(*) FROM public.etiqueta_experiencia")) >= 48,
                 "La migración 039 debe cargar el catálogo de etiquetas de experiencia.");

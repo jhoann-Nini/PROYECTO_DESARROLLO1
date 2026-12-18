@@ -29,7 +29,7 @@ function ProductoSugerido({
         aria-label={`Buscar ${producto.nombre}`}
         className={`flex w-full items-center gap-3 rounded-card px-2 py-2 text-left transition-colors hover:bg-canvas ${CLASE_FOCO}`}
       >
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-card border border-hairline bg-paper p-1">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-card border border-hairline bg-foto p-1">
           {tieneImagen ? (
             <img
               src={producto.imagen ?? ""}

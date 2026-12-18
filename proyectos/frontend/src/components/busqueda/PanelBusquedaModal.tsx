@@ -94,7 +94,7 @@ function FilaResultado({
 
   const contenido = (
     <>
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-surface-0">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-foto">
         {tieneImagen ? (
           <img
             src={producto.imagen!}

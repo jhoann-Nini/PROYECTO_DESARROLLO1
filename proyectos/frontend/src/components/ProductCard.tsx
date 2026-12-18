@@ -7,7 +7,6 @@ import { useState } from "react";
 import { formatearCOP } from "@/data/specsHelper";
 import { sanearPrecioCOP } from "@/data/precios";
 import ProductImagePlaceholder from "@/components/ProductImagePlaceholder";
-import AtribucionImagenProducto from "@/components/AtribucionImagenProducto";
 import Button from "@/components/ui/Button";
 
 interface ProductCardProps {
@@ -44,7 +43,7 @@ export default function ProductCard({
       className="group flex cursor-pointer flex-col overflow-hidden rounded-card border border-line bg-surface-1 transition-colors duration-200 hover:border-brand-blue"
     >
       {/* Contenedor de Fotografía */}
-      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-b border-dotted border-line bg-surface-0 p-5">
+      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-b border-dotted border-line bg-foto p-5">
         {tieneImagenValida ? (
           <img
             src={producto.imagen!}
@@ -83,7 +82,6 @@ export default function ProductCard({
           </span>
         )}
       </div>
-      <AtribucionImagenProducto src={producto.imagen} className="px-3 py-1" />
 
       {/* Contenido descriptivo del producto */}
       <div className="flex flex-1 flex-col p-5">

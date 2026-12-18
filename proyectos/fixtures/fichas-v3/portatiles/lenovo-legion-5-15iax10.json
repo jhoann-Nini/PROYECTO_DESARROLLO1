@@ -1,0 +1,1407 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "83f00027lm",
+      "modelo": "Legion 5 15IAX10",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "referencia": "83F00027LM",
+        "ram": "32 GB",
+        "almacenamiento": "1 TB",
+        "grafica": "RTX 5060"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-lenovo-legion-5-15iax10-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "15.1\" OLED",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 15.1,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "15.1\" OLED",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(2560x1600)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 2560,
+          "alto": 1600,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1,000,000:1 DCI- 165Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 165,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1000nits / (HDR",
+        "unidad": "nits"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 1000,
+          "unidad": "nits"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-05"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-06-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Touchscreen Non-touch",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No táctil"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-07-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Modelo del Procesador 255HX, 20C / Hasta 5,2 GHz",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Core Ultra 7 255HX"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-08-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Modelo Tarjeta de Video/Grafica RTX 5060 8GB G7",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "NVIDIA GeForce RTX 5060 Laptop (8 GB GDDR7)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-09-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Integrated Intel® AI Boost, up to 13 TOPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel AI Boost, hasta 13 TOPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-10-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Memoria RAM 32 GB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "32 GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-11-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "DDR5-4800 / DDR5-5600",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "DDR5-4800 o DDR5-5600, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-12-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Two DDR5 SODIMM slots",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Sí: dos ranuras SO-DIMM"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-13-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Capacidad de Disco Estado Solido SSD 1 TB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD de 1 TB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-14-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "80Wh Rechargeable Li-ion Battery",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 80,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-15-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "245W slim tip (3-pin) AC adapter / 10min charge 0~30% capacity, 30min charge 0~70%",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador de 245 W; carga rápida 0-70 % en 30 min"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-16-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "MobileMark® 30@250nits: 4.4 hr / Local video (1080p) playback@150nits: 10.8 hr",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 10,8 h de video local; 4,4 h en MobileMark 30"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-17-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi7 y Bluetooth 5.4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 7"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-18-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi7 y Bluetooth 5.4",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.4"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-19-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "2x USB-A (USB 5Gbps / USB 3.2 Gen 1) / 1x USB-A (USB 5Gbps / USB 3.2 Gen 1), Always On / 1x USB-C® (USB 10Gbps / USB 3.2 Gen 2) / 1x USB-C® (Thunderbolt™ 4 / USB4® 40Gbps) / 1x HDMI® 2.1, up to 8K/60Hz / 1x Ethernet (RJ-45)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "3 USB-A, 1 Thunderbolt 4, 1 USB-C (USB 3.2 Gen 2), HDMI 2.1, Ethernet y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-20-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Resolucion Camara WEB 5MP",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "5 MP"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-21-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Stereo speakers, 2W x2, audio by HARMAN, optimized with Nahimic Audio",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Estéreo 2 x 2 W (HARMAN), Nahimic Audio"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-22-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "344.9 x 255.35 x 19.95-21.54 mm",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "344,9 x 255,35 x 19,95-21,54 mm (grosor variable; no se compara)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-23-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Starting at 1.9 kg",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Desde 1,9 kg (no se compara: es un mínimo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-legion-5-15iax10-24-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Sistema Operativo Windows / Versión Sistema Operativo 11 home",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Home"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-legion-5-15iax10-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "om",
+      "tipo": "fabricante",
+      "nombre": "Lenovo PSREF — Legion 5 15IAX10, especificaciones (2026-11-06)",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+      "localizador": null,
+      "consultada_en": "2026-12-16",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "ti",
+      "tipo": "comercio",
+      "nombre": "Alkosto — Lenovo Legion 5 15.1\" 83F00027LM, ficha del producto",
+      "url": "https://www.alkosto.com/computador-portatil-gamer-lenovo-legion-5-151-pulgadas/p/198158424431",
+      "localizador": null,
+      "consultada_en": "2026-12-16",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-lenovo-legion-5-15iax10-01",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "15.1\" OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-02",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "15.1\" OLED",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-03",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "(2560x1600)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-04",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "1,000,000:1 DCI- 165Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-05",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Display · Aclaración: pico en HDR; 500 nits típicos en SDR",
+      "extracto": "1000nits / (HDR",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-06",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Touchscreen Non-touch",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-07",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Modelo del Procesador 255HX, 20C / Hasta 5,2 GHz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-08",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Modelo Tarjeta de Video/Grafica RTX 5060 8GB G7",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-09",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Integrated Intel® AI Boost, up to 13 TOPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-10",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Memoria RAM 32 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-11",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "DDR5-4800 / DDR5-5600",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-12",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Two DDR5 SODIMM slots",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-13",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Capacidad de Disco Estado Solido SSD 1 TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-14",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Battery",
+      "extracto": "80Wh Rechargeable Li-ion Battery",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-15",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "245W slim tip (3-pin) AC adapter / 10min charge 0~30% capacity, 30min charge 0~70%",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-16",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "MobileMark® 30@250nits: 4.4 hr / Local video (1080p) playback@150nits: 10.8 hr",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-17",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Wi-Fi7 y Bluetooth 5.4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-18",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Wi-Fi7 y Bluetooth 5.4",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-19",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "2x USB-A (USB 5Gbps / USB 3.2 Gen 1) / 1x USB-A (USB 5Gbps / USB 3.2 Gen 1), Always On / 1x USB-C® (USB 10Gbps / USB 3.2 Gen 2) / 1x USB-C® (Thunderbolt™ 4 / USB4® 40Gbps) / 1x HDMI® 2.1, up to 8K/60Hz / 1x Ethernet (RJ-45)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-20",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Resolucion Camara WEB 5MP",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-21",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Stereo speakers, 2W x2, audio by HARMAN, optimized with Nahimic Audio",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-22",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "344.9 x 255.35 x 19.95-21.54 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-23",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Starting at 1.9 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-legion-5-15iax10-24",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83f00027lm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Sistema Operativo Windows / Versión Sistema Operativo 11 home",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

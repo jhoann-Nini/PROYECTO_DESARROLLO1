@@ -28,7 +28,7 @@ describe("etiquetaVarianteFichaV3", () => {
     expect(variantes.map((x) => etiquetaVarianteFichaV3(x, variantes))).toEqual(["Redmi Note 13 (4G) (uno)", "Redmi Note 13 (4G) (dos)"]);
   });
 
-  it("da una etiqueta distinta a cada variante de las 84 fichas del catálogo", () => {
+  it("da una etiqueta distinta a cada variante de las 106 fichas del catálogo", () => {
     const raiz = resolve(process.cwd(), "../fixtures/fichas-v3");
     for (const categoria of ["celulares", "tablets", "portatiles", "auriculares"]) {
       for (const archivo of readdirSync(resolve(raiz, categoria)).filter((a) => a.endsWith(".json"))) {

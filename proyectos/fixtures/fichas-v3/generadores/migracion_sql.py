@@ -29,9 +29,14 @@ cat, num, version, requiere = C['categoria'], C['numero'], C['version'], C['requ
 
 ids = {}
 for r in csv.DictReader(open(os.path.join(fv3, cat, f'{cat}.csv'), encoding='utf-8')):
-    ids.setdefault(r['producto'], int(r['id_producto']))
+    if r['id_producto'].isdigit():  # los N01… son altas nuevas (alta_sql.py)
+        ids.setdefault(r['producto'], int(r['id_producto']))
+altas = {p['ficha'] for a in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'alta', '*.json'))
+         for p in json.load(open(a, encoding='utf-8'))['productos']}
 fichas = {}
 for f in sorted(glob.glob(os.path.join(fv3, cat, '*.json'))):
+    if f'{cat}/{os.path.basename(f)}' in altas:
+        continue
     d = json.load(open(f, encoding='utf-8'))
     assert d['version_esquema'] == 3 and d['categoria'] == cat, f
     pid = {ids[v['modelo']] for v in d['variantes'] if v['modelo'] in ids}

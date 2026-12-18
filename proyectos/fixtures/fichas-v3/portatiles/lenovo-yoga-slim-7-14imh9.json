@@ -1,0 +1,1407 @@
+{
+  "version_esquema": 3,
+  "categoria": "portatiles",
+  "variantes": [
+    {
+      "id": "83cv002glm",
+      "modelo": "Yoga Slim 7 14IMH9",
+      "sku": null,
+      "mercado": null,
+      "identificadores": {
+        "referencia": "83CV002GLM",
+        "ram": "16 GB",
+        "almacenamiento": "1 TB"
+      }
+    }
+  ],
+  "especificaciones": [
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-01-display.diagonal",
+      "clave": "display.diagonal",
+      "nombre": "Diagonal",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" OLED 400nits",
+        "unidad": "in"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 14.0,
+          "unidad": "in"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-01"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-02-display.technology",
+      "clave": "display.technology",
+      "nombre": "Tecnología de pantalla",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "14\" OLED 400nits",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "OLED (400 nits)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-02"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-03-display.resolution",
+      "clave": "display.resolution",
+      "nombre": "Resolución",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "(1920x1200)",
+        "unidad": "px"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "resolucion",
+          "ancho": 1920,
+          "alto": 1200,
+          "unidad": "px"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-03"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-04-display.refresh_rate",
+      "clave": "display.refresh_rate",
+      "nombre": "Tasa de refresco máxima",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "100,000:1 DCI- 60Hz",
+        "unidad": "Hz"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 60,
+          "unidad": "Hz"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-04"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "refresco-max-hz",
+        "modo": "orden_numerico",
+        "unidad": "Hz",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-05-display.brightness_peak",
+      "clave": "display.brightness_peak",
+      "nombre": "Brillo máximo",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "no_publicado",
+      "justificacion_estado": "La fuente oficial consultada no publica este dato. Lenovo da el brillo sin indicar que sea máximo.",
+      "valor_original": null,
+      "normalizacion": {
+        "estado": "no_procesada",
+        "valor": null,
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "pendiente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-06-display.touch",
+      "clave": "display.touch",
+      "nombre": "Pantalla táctil",
+      "grupo": "pantalla",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Models with non-touch panel Starting at 1.39 kg",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No táctil (la versión vendida pesa 1,39 kg, el peso de la pantalla no táctil)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-06"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-07-processor.model",
+      "clave": "processor.model",
+      "nombre": "Procesador",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Modelo del Procesador 155H / Max Turbo up to 4.8GHz",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Core Ultra 7 155H"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-07"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-08-gpu.model",
+      "clave": "gpu.model",
+      "nombre": "Gráfica",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Intel® Arc™ Graphics Integrated",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel Arc (integrada)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-08"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-09-processor.npu",
+      "clave": "processor.npu",
+      "nombre": "Unidad de IA (NPU)",
+      "grupo": "rendimiento",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Integrated Intel® AI Boost, up to 11 TOPS",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Intel AI Boost, hasta 11 TOPS"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-09"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-10-memory.ram",
+      "clave": "memory.ram",
+      "nombre": "Memoria RAM",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Memoria RAM 16 GB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "16 GB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-10"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-11-memory.type",
+      "clave": "memory.type",
+      "nombre": "Tipo de memoria",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "LPDDR5-6400 / LPDDR5X-7467",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "LPDDR5-6400 o LPDDR5X-7467, según la versión"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-11"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-12-memory.upgradeable",
+      "clave": "memory.upgradeable",
+      "nombre": "Memoria ampliable",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "16GB soldered memory, not upgradable",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "No: memoria soldada"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-12"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-13-storage.capacity",
+      "clave": "storage.capacity",
+      "nombre": "Almacenamiento",
+      "grupo": "memoria",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Capacidad de Disco Estado Solido SSD 1 TB",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "SSD de 1 TB"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-13"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-14-battery.capacity",
+      "clave": "battery.capacity",
+      "nombre": "Capacidad de batería",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "65Wh Rechargeable Li-ion Battery",
+        "unidad": "Wh"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "magnitud",
+          "valor": 65,
+          "unidad": "Wh"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-14"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": true,
+        "id": "bateria-wh",
+        "modo": "orden_numerico",
+        "unidad": "Wh",
+        "direccion": "mayor_es_mejor",
+        "objetivo": null,
+        "tolerancia": null
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-15-battery.charging",
+      "clave": "battery.charging",
+      "nombre": "Carga",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "supports Rapid Charge Boost (get 2 hours of runtime with a 15-minute charge) / 65W USB-C® (3-pin) AC adapter",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Adaptador USB-C de 65 W; 15 min de carga dan 2 h de uso"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-15"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-16-battery.life",
+      "clave": "battery.life",
+      "nombre": "Autonomía declarada",
+      "grupo": "batería",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "MobileMark® 25@250nits: 10.3 hr / Local video (1080p) playback@150nits: 20.8 hr",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Hasta 20,8 h de video local; 10,3 h en MobileMark 25"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-16"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-17-connectivity.wifi",
+      "clave": "connectivity.wifi",
+      "nombre": "Wi-Fi",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi® 6E, 802.11ax 2x2 Wi-Fi® + Bluetooth® 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Wi-Fi 6E"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-17"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-18-connectivity.bluetooth",
+      "clave": "connectivity.bluetooth",
+      "nombre": "Bluetooth",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Wi-Fi® 6E, 802.11ax 2x2 Wi-Fi® + Bluetooth® 5.3",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Bluetooth 5.3"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-18"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-19-connectivity.ports",
+      "clave": "connectivity.ports",
+      "nombre": "Puertos",
+      "grupo": "conectividad",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "1x USB-A (USB 5Gbps), Always On / 2x Thunderbolt™ 4, with USB PD 45-65W and DisplayPort™ 1.4 / 1x HDMI® 2.1, up to 4K/60Hz / 1x Headphone / microphone combo jack (3.5mm)",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "2 Thunderbolt 4, 1 USB-A, HDMI 2.1 y audífonos 3,5 mm"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-19"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-20-camera.front",
+      "clave": "camera.front",
+      "nombre": "Cámara web",
+      "grupo": "cámaras",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "FHD 1080p + IR, with E-shutter",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "FHD 1080p + IR"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-20"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-21-audio.speakers",
+      "clave": "audio.speakers",
+      "nombre": "Altavoces",
+      "grupo": "sonido",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Stereo speakers, 2W x4, optimized with Dolby Atmos®",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Cuatro altavoces de 2 W, Dolby Atmos"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-21"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-22-dimensions.body",
+      "clave": "dimensions.body",
+      "nombre": "Dimensiones",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "312 x 221 x 14.9 mm",
+        "unidad": "mm"
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "dimensiones",
+          "ejes": [
+            {
+              "eje": "ancho",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 312,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "profundidad",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 221,
+                "unidad": "mm"
+              }
+            },
+            {
+              "eje": "grosor",
+              "magnitud": {
+                "tipo": "magnitud",
+                "valor": 14.9,
+                "unidad": "mm"
+              }
+            }
+          ]
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-22"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-23-weight",
+      "clave": "weight",
+      "nombre": "Peso",
+      "grupo": "diseño",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Models with non-touch panel Starting at 1.39 kg",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Desde 1,39 kg (no se compara: es un mínimo)"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-23"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    },
+    {
+      "id": "spec-lenovo-yoga-slim-7-14imh9-24-software.os",
+      "clave": "software.os",
+      "nombre": "Sistema operativo",
+      "grupo": "software",
+      "variante_id": null,
+      "estado_dato": "conocido",
+      "justificacion_estado": null,
+      "valor_original": {
+        "texto": "Sistema Operativo Windows / Versión Sistema Operativo 11 home",
+        "unidad": null
+      },
+      "normalizacion": {
+        "estado": "normalizada",
+        "valor": {
+          "tipo": "texto",
+          "valor": "Windows 11 Home"
+        },
+        "regla_conversion_id": null,
+        "precision": null
+      },
+      "evidencia_ids": [
+        "ev-lenovo-yoga-slim-7-14imh9-24"
+      ],
+      "revision_conflicto": {
+        "estado": "sin_conflicto",
+        "resuelto_en": null,
+        "resuelto_por": null,
+        "resolucion": null
+      },
+      "verificacion": {
+        "estado": "con_fuente",
+        "verificado_en": null,
+        "verificado_por": null,
+        "evento_auditoria_id": null,
+        "motivo_revision": null
+      },
+      "comparacion": {
+        "habilitada": false
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "om",
+      "tipo": "fabricante",
+      "nombre": "Lenovo PSREF — Yoga Slim 7 14IMH9, especificaciones (2026-01-13)",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Slim_7_14IMH9/Yoga_Slim_7_14IMH9_Spec.PDF",
+      "localizador": null,
+      "consultada_en": "2026-12-16",
+      "variante_id": null,
+      "mercado": null
+    },
+    {
+      "id": "ti",
+      "tipo": "comercio",
+      "nombre": "Alkosto — Lenovo Yoga Slim 7 14\" 83CV002GLM, ficha del producto",
+      "url": "https://www.alkosto.com/computador-portatil-lenovo-14-pulgadas-yoga-slim-7-intel/p/197530189111",
+      "localizador": null,
+      "consultada_en": "2026-12-16",
+      "variante_id": null,
+      "mercado": "Colombia"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-01",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "14\" OLED 400nits",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-02",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "14\" OLED 400nits",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-03",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "(1920x1200)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-04",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Display",
+      "extracto": "100,000:1 DCI- 60Hz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-06",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Models with non-touch panel Starting at 1.39 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-07",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Modelo del Procesador 155H / Max Turbo up to 4.8GHz",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-08",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Intel® Arc™ Graphics Integrated",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-09",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Integrated Intel® AI Boost, up to 11 TOPS",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-10",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Memoria RAM 16 GB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-11",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "LPDDR5-6400 / LPDDR5X-7467",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-12",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "16GB soldered memory, not upgradable",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-13",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Capacidad de Disco Estado Solido SSD 1 TB",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-14",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Battery",
+      "extracto": "65Wh Rechargeable Li-ion Battery",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-15",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "supports Rapid Charge Boost (get 2 hours of runtime with a 15-minute charge) / 65W USB-C® (3-pin) AC adapter",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-16",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "MobileMark® 25@250nits: 10.3 hr / Local video (1080p) playback@150nits: 20.8 hr",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-17",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Wi-Fi® 6E, 802.11ax 2x2 Wi-Fi® + Bluetooth® 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-18",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Wi-Fi® 6E, 802.11ax 2x2 Wi-Fi® + Bluetooth® 5.3",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-19",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "1x USB-A (USB 5Gbps), Always On / 2x Thunderbolt™ 4, with USB PD 45-65W and DisplayPort™ 1.4 / 1x HDMI® 2.1, up to 4K/60Hz / 1x Headphone / microphone combo jack (3.5mm)",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-20",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "FHD 1080p + IR, with E-shutter",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-21",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Stereo speakers, 2W x4, optimized with Dolby Atmos®",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-22",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Mechanical",
+      "extracto": "312 x 221 x 14.9 mm",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-23",
+      "fuente_id": "om",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Models with non-touch panel Starting at 1.39 kg",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    },
+    {
+      "id": "ev-lenovo-yoga-slim-7-14imh9-24",
+      "fuente_id": "ti",
+      "alcance": {
+        "tipo": "todas_las_variantes",
+        "variante_ids": [
+          "83cv002glm"
+        ]
+      },
+      "localizador": "Especificaciones",
+      "extracto": "Sistema Operativo Windows / Versión Sistema Operativo 11 home",
+      "postura": "respalda",
+      "registrada_en": "2026-12-16",
+      "registrada_por": null
+    }
+  ],
+  "benchmarks": []
+}

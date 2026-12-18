@@ -32,7 +32,7 @@ Espera a que PostgreSQL complete la inicialización. La imagen oficial levanta u
 docker exec tecreview-pg-e2e pg_isready -U postgres -d postgres
 ```
 
-Prepara la baseline sintética y aplica las migraciones 001–040:
+Prepara la baseline sintética y aplica las migraciones 001–042:
 
 ```bash
 E2E_PG_CONTENEDOR=tecreview-pg-e2e \
@@ -63,8 +63,8 @@ docker rm -f tecreview-pg-e2e
 El job `E2E (pila completa, PostgreSQL 17)` de `.github/workflows/ci.yml`:
 
 1. Espera a que PostgreSQL 17 complete `initdb`.
-2. Ejecuta `preparar-postgres-e2e.mjs`, que crea la baseline, siembra los fixtures sintéticos y aplica los 41 archivos SQL ejecutables (incluidas las dos migraciones 032).
-3. Comprueba las 41 entradas de `schema_version`, RLS en todas las tablas públicas y ausencia de privilegios directos de `anon` y `authenticated`.
+2. Ejecuta `preparar-postgres-e2e.mjs`, que crea la baseline, siembra los fixtures sintéticos y aplica los 43 archivos SQL ejecutables (incluidas las dos migraciones 032).
+3. Comprueba las 43 entradas de `schema_version`, RLS en todas las tablas públicas y ausencia de privilegios directos de `anon` y `authenticated`.
 4. Ejecuta `npm run test:e2e:pila` contra backend, frontend y PostgreSQL reales.
 5. Sube el informe de Playwright si falla y elimina el contenedor al terminar.
 
@@ -73,6 +73,6 @@ El job depende de que pasen las suites H2, PostgreSQL, frontend y E2E simulada. 
 ## Límites de seguridad
 
 - Los usuarios y reseñas de la baseline son sintéticos.
-- Los productos se siembran a partir de los fixtures incluidos en las migraciones 035–038.
+- Los productos se siembran a partir de los fixtures incluidos en las migraciones 035–038; la 042 añade 22 productos más con sus ofertas.
 - El contenedor se crea y elimina dentro de la ejecución.
 - No configurar una URL de Supabase ni copiar secretos de desarrollo/producción en estas variables.

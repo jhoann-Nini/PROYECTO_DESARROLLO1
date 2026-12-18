@@ -39,7 +39,7 @@ Reglas:
 - La versión activa 004 es `004_resenas_titulo_ventajas_desventajas.sql`.
 - `003_custom_access_token_email_verified.sql` es una función/configuración especial de Supabase Auth. No es una versión de la cadena `schema_version`; se gestiona por separado junto con la configuración del Custom Access Token Hook.
 - Existen dos migraciones con prefijo 032: `032_auditoria_decisiones_automaticas_resenas` y `032_notificaciones`. Son versiones diferentes por su nombre completo. La primera se aplicó antes que la segunda y la migración 033 depende expresamente de la primera. No renombrar ni reescribir versiones ya aplicadas.
-- Las migraciones 035–038 son generadas desde fixtures de catálogo; no editar sus SQL a mano. Regenerar desde sus fuentes JSON y preservar sus respaldos/reversiones documentados.
+- Las migraciones 035–038 son generadas desde fixtures de catálogo; no editar sus SQL a mano. Regenerar desde sus fuentes JSON y preservar sus respaldos/reversiones documentados. La 042 también es generada (`generadores/alta_sql.py`).
 
 ## 3. Dependencias que deben respetarse
 
@@ -61,6 +61,7 @@ La cadena de comunidad y moderación comprobada en los encabezados es:
 | 038 `fichas_v3_auriculares` | Preflight exige 037. |
 | 039 `etiquetas_experiencia` | Preflight exige 038. |
 | 040 `notificacion_resena_revisada` | Preflight exige 039. |
+| 042 `productos_2026` | Preflight exige `041_traducir_evidencias_fichas_v3`. Inserta 22 productos y 44 ofertas; exige que existan las categorías, marcas y tiendas que usa y que no haya productos con esos nombres. **Pendiente de aplicar en Supabase.** |
 
 Las migraciones 001–027 también contienen precondiciones de esquema y datos; antes de ejecutarlas se deben revisar sus encabezados, preflight y scripts de verificación. En particular, la migración 005 transforma datos de valoraciones/reseñas de prueba; las cargas de catálogo 035–038 requieren las categorías y productos esperados.
 
@@ -88,7 +89,7 @@ Por eso **no se puede afirmar que la cadena 001–040 se instala desde cero**. E
 
 ## 6. Próximo estándar para nuevas migraciones
 
-- Usar un identificador único y creciente: la siguiente migración debe ser 041, sin reutilizar prefijos.
+- Usar un identificador único y creciente: la siguiente migración debe ser 043, sin reutilizar prefijos.
 - Incluir preflight explícito, dependencias, idempotencia cuando aplique, restricciones de bloqueo, estrategia de reversión y verificación PostgreSQL.
 - Registrar la versión exacta en `public.schema_version`.
 - Alinear el historial de Supabase CLI de forma deliberada y documentar las diferencias; no reparar el historial con versiones ficticias.

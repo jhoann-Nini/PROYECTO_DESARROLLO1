@@ -14,7 +14,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Valida con el validador del backend las fichas V3 del catálogo que cargan las
- * migraciones 035 a 038 (proyectos/fixtures/fichas-v3). El frontend valida los
+ * migraciones 035 a 038 y 041 (proyectos/fixtures/fichas-v3). El frontend valida los
  * mismos archivos en fichasTecnicasV3Catalogo.test.ts.
  */
 class FichasTecnicasV3CatalogoTest {
@@ -27,7 +27,7 @@ class FichasTecnicasV3CatalogoTest {
     }
 
     @ParameterizedTest(name = "{0}: {1} fichas V3 válidas")
-    @CsvSource({"celulares, 21", "tablets, 20", "portatiles, 22", "auriculares, 21"})
+    @CsvSource({"celulares, 27", "tablets, 25", "portatiles, 27", "auriculares, 27"})
     void todasLasFichasDeLaCategoriaSonV3Validas(String categoria, int total) throws Exception {
         List<Path> archivos;
         try (Stream<Path> listado = Files.list(raiz().resolve(categoria))) {

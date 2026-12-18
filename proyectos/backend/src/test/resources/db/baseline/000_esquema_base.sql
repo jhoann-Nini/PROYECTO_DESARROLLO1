@@ -102,6 +102,14 @@ INSERT INTO public.categoria (nombre, descripcion) VALUES
 INSERT INTO public.marca (nombre, descripcion)
 VALUES ('Marca baseline', 'Marca sintética para pruebas de migraciones');
 
+-- La 042 busca estas marcas y tiendas por nombre.
+INSERT INTO public.marca (nombre)
+VALUES ('Samsung'), ('Xiaomi'), ('JBL'), ('Lenovo'), ('HP'), ('Apple'), ('Bose'), ('Sony');
+
+INSERT INTO public.establecimiento (nombre, descripcion)
+VALUES ('Ktronix', 'Tienda sintética para pruebas de migraciones'),
+       ('Alkosto', 'Tienda sintética para pruebas de migraciones');
+
 INSERT INTO public.rol (id_rol, nombre, descripcion)
 VALUES (1, 'Usuario registrado', 'Rol base para fixtures de migración');
 

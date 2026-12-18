@@ -1,0 +1,322 @@
+{
+  "numero": "042",
+  "version": "042_productos_2026",
+  "requiere": "041_traducir_evidencias_fichas_v3",
+  "precios_consultados": "2026-12-16",
+  "categorias": {
+    "celulares": "Móviles",
+    "tablets": "Tablets",
+    "portatiles": "Laptops / Portátiles",
+    "auriculares": "Auriculares"
+  },
+  "productos": [
+    {
+      "ficha": "celulares/apple-iphone-17.json",
+      "nombre": "Apple iPhone 17",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: OLED de 6,3″ y hasta 120 Hz; chip A19; cámara principal y ultra gran angular de 48 MP; USB‑C, 5G, Wi‑Fi 7 y resistencia IP68.",
+      "precio_referencia": 4199010,
+      "imagen": "https://upload.wikimedia.org/wikipedia/commons/5/56/Black_iPhone_17.jpg",
+      "version_vendida": "256 GB, negro",
+      "codigo": "195950643480",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/iphone-17-256gb-5g-negro-ram-8gb-camara-48mpx/p/195950643480",
+        "Ktronix": "https://www.ktronix.com/iphone-17-256gb-5g-negro-ram-8gb-camara-48mpx/p/195950643480"
+      }
+    },
+    {
+      "ficha": "celulares/apple-iphone-18-pro.json",
+      "nombre": "Apple iPhone 18 Pro",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: OLED de 6,3″ y hasta 120 Hz; chip A20 Pro; cámara principal de 48 MP con apertura variable y teleobjetivo 4x de 48 MP; USB‑C, 5G, Wi‑Fi 7 y resistencia IP68.",
+      "precio_referencia": 5399010,
+      "imagen": "https://upload.wikimedia.org/wikipedia/commons/3/36/Apple_iPhone_18_Pro_%282026-11-13%29_2.jpg",
+      "version_vendida": "256 GB, negro",
+      "codigo": "195951415024",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/iphone-18-pro-256gb-5g-negro-camara-48mpx/p/195951415024",
+        "Ktronix": "https://www.ktronix.com/iphone-18-pro-256gb-5g-negro-camara-48mpx/p/195951415024"
+      }
+    },
+    {
+      "ficha": "celulares/samsung-galaxy-s26-ultra.json",
+      "nombre": "Samsung Galaxy S26 Ultra",
+      "marca": "Samsung",
+      "descripcion": "Ficha técnica: Dynamic AMOLED 2X de 6,9″, QHD+ y 120 Hz; Snapdragon 8 Elite Gen 5 for Galaxy; cámara principal de 200 MP y teleobjetivos 3x y 5x; 5G, Wi‑Fi 7 y resistencia IP68.",
+      "precio_referencia": 6599990,
+      "imagen": "https://upload.wikimedia.org/wikipedia/commons/8/87/Galaxy_S26_Ultra_-_1.jpg",
+      "version_vendida": "12 GB + 512 GB, blanco",
+      "codigo": "8806097885078",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/celular-samsung-galaxy-s26-ultra-512gb-5g-blanco-ram-12gb/p/8806097885078",
+        "Ktronix": "https://www.ktronix.com/celular-samsung-galaxy-s26-ultra-512gb-5g-blanco-ram-12gb/p/8806097885078"
+      }
+    },
+    {
+      "ficha": "celulares/samsung-galaxy-s26-fe.json",
+      "nombre": "Samsung Galaxy S26 FE",
+      "marca": "Samsung",
+      "descripcion": "Ficha técnica: Dynamic AMOLED 2X de 6,7″, FHD+ y 120 Hz; Exynos 2500; cámara principal de 50 MP y teleobjetivo 3x; batería de 4900 mAh, 5G y resistencia IP68.",
+      "precio_referencia": 3199990,
+      "imagen": null,
+      "version_vendida": "8 GB + 256 GB, violeta",
+      "codigo": "8806099417574",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/celular-samsung-galaxy-s26-fe-256gb-5g-violeta-ram-8gb/p/8806099417574",
+        "Ktronix": "https://www.ktronix.com/celular-samsung-galaxy-s26-fe-256gb-5g-violeta-ram-8gb/p/8806099417574"
+      }
+    },
+    {
+      "ficha": "celulares/samsung-galaxy-a57-5g.json",
+      "nombre": "Samsung Galaxy A57 5G",
+      "marca": "Samsung",
+      "descripcion": "Ficha técnica: Super AMOLED Plus de 6,7″, FHD+ y 120 Hz; Exynos 1680; cámara principal de 50 MP con OIS; batería de 5000 mAh, 5G y resistencia IP68.",
+      "precio_referencia": 1999990,
+      "imagen": "https://upload.wikimedia.org/wikipedia/commons/5/50/Galaxy_A57_back.jpg",
+      "version_vendida": "8 GB + 256 GB, morado",
+      "codigo": "8806099057206",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/celular-samsung-galaxy-a57-256gb-5g-morado-ram-8gb-bateria/p/8806099057206",
+        "Ktronix": "https://www.ktronix.com/celular-samsung-galaxy-a57-256gb-5g-morado-ram-8gb-bateria/p/8806099057206"
+      }
+    },
+    {
+      "ficha": "celulares/xiaomi-redmi-note-17-5g.json",
+      "nombre": "Xiaomi Redmi Note 17 5G",
+      "marca": "Xiaomi",
+      "descripcion": "Ficha técnica: AMOLED de 6,99″, FHD+ y hasta 120 Hz; Snapdragon 4 Gen 4; cámara principal de 50 MP; batería de 7700 mAh con carga de 45 W, 5G y resistencia IP65.",
+      "precio_referencia": 1149050,
+      "imagen": null,
+      "version_vendida": "6 GB + 256 GB, negro",
+      "codigo": "6939093020579",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/celular-redmi-note-17-256gb-5g-negro-ram-6gb-bateria/p/6939093020579",
+        "Ktronix": "https://www.ktronix.com/celular-redmi-note-17-256gb-5g-negro-ram-6gb-bateria/p/6939093020579"
+      }
+    },
+    {
+      "ficha": "tablets/apple-ipad-air-11-m4.json",
+      "nombre": "Apple iPad Air 11 M4",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: pantalla LCD IPS de 10,86″ y 500 nits; chip M4 con 12 GB de memoria; cámara frontal de 12 MP en horizontal; USB‑C, Wi‑Fi 7 y versión con 5G.",
+      "precio_referencia": 4109010,
+      "imagen": null,
+      "version_vendida": "256 GB, Wi-Fi, blanco estelar",
+      "codigo": "195950824889",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/ipad-air-11-pulgadas-256gb-chip-m4-wifi-blanco-estelar/p/195950824889",
+        "Ktronix": "https://www.ktronix.com/ipad-air-11-pulgadas-256gb-chip-m4-wifi-blanco-estelar/p/195950824889"
+      }
+    },
+    {
+      "ficha": "tablets/apple-ipad-mini-a20-pro.json",
+      "nombre": "Apple iPad mini A20 Pro",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: pantalla OLED de 8,5″; chip A20 Pro; cámaras de 12 MP; USB‑C, Wi‑Fi 7, resistencia IP67 y versión con 5G.",
+      "precio_referencia": 3249010,
+      "imagen": null,
+      "version_vendida": "128 GB, Wi-Fi, azul medianoche",
+      "codigo": "195951205304",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/ipadmini-85-pulgadas-128gb-wifi-azul-medianoche/p/195951205304",
+        "Ktronix": "https://www.ktronix.com/ipadmini-85-pulgadas-128gb-wifi-azul-medianoche/p/195951205304"
+      }
+    },
+    {
+      "ficha": "tablets/samsung-galaxy-tab-s12-plus.json",
+      "nombre": "Samsung Galaxy Tab S12+",
+      "marca": "Samsung",
+      "descripcion": "Ficha técnica: Dynamic AMOLED 2X de 12,6″; MediaTek Dimensity 9500; 12 GB de RAM; batería de 10600 mAh, S Pen incluido y resistencia IP68.",
+      "precio_referencia": 5474900,
+      "imagen": null,
+      "version_vendida": "12 GB + 256 GB, Wi-Fi, gris",
+      "codigo": "8806099441371",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/tablet-samsung-galaxy-s12-256gb-wi-fi-gris/p/8806099441371",
+        "Ktronix": "https://www.ktronix.com/tablet-samsung-galaxy-s12-256gb-wi-fi-gris/p/8806099441371"
+      }
+    },
+    {
+      "ficha": "tablets/samsung-galaxy-tab-s10-fe.json",
+      "nombre": "Samsung Galaxy Tab S10 FE",
+      "marca": "Samsung",
+      "descripcion": "Ficha técnica: pantalla LCD de 10,9″ y 90 Hz; Exynos 1580; 8 GB de RAM; batería de 8000 mAh, S Pen incluido y resistencia IP68.",
+      "precio_referencia": 1799990,
+      "imagen": null,
+      "version_vendida": "8 GB + 128 GB, Wi-Fi, gris",
+      "codigo": "8806097213840",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/tablet-samsung-109-pulgadas-s10-fe-128gb-gris/p/8806097213840",
+        "Ktronix": "https://www.ktronix.com/tablet-samsung-109-pulgadas-s10-fe-128gb-gris/p/8806097213840"
+      }
+    },
+    {
+      "ficha": "tablets/samsung-galaxy-tab-a11.json",
+      "nombre": "Samsung Galaxy Tab A11",
+      "marca": "Samsung",
+      "descripcion": "Ficha técnica: pantalla LCD de 8,7″ y 90 Hz; procesador de ocho núcleos; 8 GB de RAM y 128 GB; batería de 5100 mAh y 335 g de peso.",
+      "precio_referencia": 599930,
+      "imagen": null,
+      "version_vendida": "8 GB + 128 GB, Wi-Fi, gris",
+      "codigo": "8806097808077",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/tablet-samsung-87-pulgadas-tab-a11-128gb-wifi-gris/p/8806097808077",
+        "Ktronix": "https://www.ktronix.com/tablet-samsung-87-pulgadas-tab-a11-128gb-wifi-gris/p/8806097808077"
+      }
+    },
+    {
+      "ficha": "portatiles/apple-macbook-neo.json",
+      "nombre": "Apple MacBook Neo",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: portátil de 13″ con chip A18 Pro y 8 GB de memoria unificada; pantalla de 2408 x 1506 y 500 nits; batería de 36,5 Wh y 1,23 kg de peso.",
+      "precio_referencia": 3699010,
+      "imagen": "https://upload.wikimedia.org/wikipedia/commons/2/2b/MacBook_Neo_Blush.jpg",
+      "version_vendida": "8 GB + 512 GB, rosa rubor",
+      "codigo": "195950854039",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/macbook-neo-chip-a18-pro-cpu-6-nucleos-gpu-5-nucleos-ram/p/195950854039",
+        "Ktronix": "https://www.ktronix.com/macbook-neo-chip-a18-pro-cpu-6-nucleos-gpu-5-nucleos-ram/p/195950854039"
+      }
+    },
+    {
+      "ficha": "portatiles/lenovo-yoga-slim-7-14imh9.json",
+      "nombre": "Lenovo Yoga Slim 7 14IMH9",
+      "marca": "Lenovo",
+      "descripcion": "Ficha técnica: portátil de 14″ con OLED WUXGA; Intel Core Ultra 7 155H; 16 GB de RAM y SSD de 1 TB; batería de 65 Wh, Wi‑Fi 6E y dos puertos Thunderbolt 4.",
+      "precio_referencia": 5299070,
+      "imagen": null,
+      "version_vendida": "Core Ultra 7, 16 GB + 1 TB (83CV002GLM)",
+      "codigo": "197530189111",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/computador-portatil-lenovo-14-pulgadas-yoga-slim-7-intel/p/197530189111",
+        "Ktronix": "https://www.ktronix.com/computador-portatil-lenovo-14-pulgadas-yoga-slim-7-intel/p/197530189111"
+      }
+    },
+    {
+      "ficha": "portatiles/hp-omnibook-x-14-ka0071la.json",
+      "nombre": "HP OmniBook X 14-ka0071la",
+      "marca": "HP",
+      "descripcion": "Ficha técnica: portátil de 14″ con pantalla OLED; Intel Core Ultra 7 356H; 16 GB de RAM y SSD de 512 GB; batería de 59 Wh, Wi‑Fi 7 y 1,3 kg de peso.",
+      "precio_referencia": 6799070,
+      "imagen": null,
+      "version_vendida": "Core Ultra 7, 16 GB + 512 GB, azul",
+      "codigo": "826581044604",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/computador-portatil-hp-omnibook-x-14-pulgadas-14-ka0071la/p/826581044604",
+        "Ktronix": "https://www.ktronix.com/computador-portatil-hp-omnibook-x-14-pulgadas-14-ka0071la/p/826581044604"
+      }
+    },
+    {
+      "ficha": "portatiles/lenovo-legion-5-15iax10.json",
+      "nombre": "Lenovo Legion 5 15IAX10",
+      "marca": "Lenovo",
+      "descripcion": "Ficha técnica: portátil para juegos de 15,1″ con OLED WQXGA de 165 Hz; Intel Core Ultra 7 255HX; GeForce RTX 5060; 32 GB de RAM y SSD de 1 TB; batería de 80 Wh.",
+      "precio_referencia": 7999070,
+      "imagen": null,
+      "version_vendida": "RTX 5060, 32 GB + 1 TB (83F00027LM)",
+      "codigo": "198158424431",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/computador-portatil-gamer-lenovo-legion-5-151-pulgadas/p/198158424431",
+        "Ktronix": "https://www.ktronix.com/computador-portatil-gamer-lenovo-legion-5-151-pulgadas/p/198158424431"
+      }
+    },
+    {
+      "ficha": "portatiles/hp-victus-15-fb3058la.json",
+      "nombre": "HP Victus 15-fb3058la",
+      "marca": "HP",
+      "descripcion": "Ficha técnica: portátil para juegos de 15,6″ FHD a 144 Hz; AMD Ryzen 5 7535HS; GeForce RTX 3050 de 6 GB; 12 GB de RAM y SSD de 512 GB.",
+      "precio_referencia": 4599070,
+      "imagen": null,
+      "version_vendida": "RTX 3050, 12 GB + 512 GB",
+      "codigo": "199896869249",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/computador-portatil-gamer-hp-victus-15-fb3058la-amd-ryzen/p/199896869249",
+        "Ktronix": "https://www.ktronix.com/computador-portatil-gamer-hp-victus-15-fb3058la-amd-ryzen/p/199896869249"
+      }
+    },
+    {
+      "ficha": "auriculares/apple-airpods-5-estuche-inalambrico.json",
+      "nombre": "Apple AirPods 5 con estuche de carga inalámbrica",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: earbuds con chip H2, cancelación activa de ruido y audio espacial; Bluetooth 5.3; hasta 5 h con cancelación activada y resistencia IP57.",
+      "precio_referencia": 589000,
+      "imagen": null,
+      "version_vendida": "única",
+      "codigo": "195951378565",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/audifonos-apple-airpods-5-con-cancelacion-activa-ruido/p/195951378565",
+        "Ktronix": "https://www.ktronix.com/audifonos-apple-airpods-5-con-cancelacion-activa-ruido/p/195951378565"
+      }
+    },
+    {
+      "ficha": "auriculares/apple-airpods-pro-3.json",
+      "nombre": "Apple AirPods Pro 3",
+      "marca": "Apple",
+      "descripcion": "Ficha técnica: earbuds con chip H2, cancelación activa de ruido y audio espacial; Bluetooth 5.3; hasta 8 h con cancelación activada, estuche MagSafe y resistencia IP57.",
+      "precio_referencia": 799010,
+      "imagen": null,
+      "version_vendida": "única",
+      "codigo": "195950543612",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/audifonos-apple-airpods-pro-3-estuche-magsafe-usb-c-blanco/p/195950543612",
+        "Ktronix": "https://www.ktronix.com/audifonos-apple-airpods-pro-3-estuche-magsafe-usb-c-blanco/p/195950543612"
+      }
+    },
+    {
+      "ficha": "auriculares/sony-wh-1000xm6.json",
+      "nombre": "Sony WH-1000XM6",
+      "marca": "Sony",
+      "descripcion": "Ficha técnica: audífonos de diadema con cancelación de ruido; Bluetooth 5.3 con LDAC y LC3; hasta 30 h con cancelación activada y conexión con dos dispositivos.",
+      "precio_referencia": 1299900,
+      "imagen": null,
+      "version_vendida": "negro",
+      "codigo": "027242930698",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/audifonos-diadema-sony-inalambricos-bluetooth-over-ear-wh/p/027242930698",
+        "Ktronix": "https://www.ktronix.com/audifonos-diadema-sony-inalambricos-bluetooth-over-ear-wh/p/027242930698"
+      }
+    },
+    {
+      "ficha": "auriculares/sony-wf-1000xm6.json",
+      "nombre": "Sony WF-1000XM6",
+      "marca": "Sony",
+      "descripcion": "Ficha técnica: earbuds con cancelación de ruido; LDAC y LC3; hasta 8 h con cancelación activada, carga inalámbrica Qi y resistencia IPX4.",
+      "precio_referencia": 949900,
+      "imagen": null,
+      "version_vendida": "negro",
+      "codigo": "027242933460",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/audifonos-sony-inalambricos-bluetooth-in-ear-wf1000xm6/p/027242933460",
+        "Ktronix": "https://www.ktronix.com/audifonos-sony-inalambricos-bluetooth-in-ear-wf1000xm6/p/027242933460"
+      }
+    },
+    {
+      "ficha": "auriculares/bose-quietcomfort-ultra-headphones-2.json",
+      "nombre": "Bose QuietComfort Ultra Headphones (2.ª gen.)",
+      "marca": "Bose",
+      "descripcion": "Ficha técnica: audífonos circumaurales con cancelación activa de ruido e Immersive Audio; Bluetooth 5.4; hasta 30 h y audio por USB‑C.",
+      "precio_referencia": 1649900,
+      "imagen": null,
+      "version_vendida": "blanco",
+      "codigo": "017817859561",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/audifonos-bose-quietcomfort-ultra-generacion-2-blanco/p/017817859561",
+        "Ktronix": "https://www.ktronix.com/audifonos-bose-quietcomfort-ultra-generacion-2-blanco/p/017817859561"
+      }
+    },
+    {
+      "ficha": "auriculares/jbl-tune-780nc.json",
+      "nombre": "JBL Tune 780NC",
+      "marca": "JBL",
+      "descripcion": "Ficha técnica: audífonos de diadema con cancelación de ruido adaptativa; controlador de 40 mm; Bluetooth 6.0; hasta 50 h con cancelación activada y conexión con dos dispositivos.",
+      "precio_referencia": 363900,
+      "imagen": null,
+      "version_vendida": "negro",
+      "codigo": "1200130032424",
+      "ofertas": {
+        "Alkosto": "https://www.alkosto.com/audifonos-diadema-jbl-inalambricos-bluetooth-over-ear/p/1200130032424",
+        "Ktronix": "https://www.ktronix.com/audifonos-diadema-jbl-inalambricos-bluetooth-over-ear/p/1200130032424"
+      }
+    }
+  ]
+}

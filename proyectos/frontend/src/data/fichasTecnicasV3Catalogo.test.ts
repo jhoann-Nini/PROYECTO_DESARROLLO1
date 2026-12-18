@@ -3,10 +3,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { validarDatosFichaTecnicaV3, type DatosFichaTecnicaV3 } from "@/types/fichaTecnicaV3";
 
-// Fichas V3 del catálogo (fase 2), las que cargan las migraciones 035 a 038.
+// Fichas V3 del catálogo (fase 2), las que cargan las migraciones 035 a 038 y 041.
 // El backend valida los mismos archivos en FichasTecnicasV3CatalogoTest.
 const RAIZ = resolve(process.cwd(), "../fixtures/fichas-v3");
-const ESPERADAS = { celulares: 21, tablets: 20, portatiles: 22, auriculares: 21 } as const;
+const ESPERADAS = { celulares: 27, tablets: 25, portatiles: 27, auriculares: 27 } as const;
 
 function leer(categoria: string): Array<[string, DatosFichaTecnicaV3]> {
   return readdirSync(resolve(RAIZ, categoria))

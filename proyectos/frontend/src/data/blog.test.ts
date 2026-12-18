@@ -94,7 +94,7 @@ describe("contenido del blog", () => {
 
   it("mantiene profundidad editorial y consejos aplicables en cada guía", () => {
     for (const articulo of ARTICULOS_BLOG) {
-      const palabras = textoArticulo(articulo).trim().split(/\\s+/).filter(Boolean);
+      const palabras = textoArticulo(articulo).trim().split(/\s+/).filter(Boolean);
       expect(palabras.length).toBeGreaterThan(650);
       expect(articulo.casoPractico.titulo.trim().length).toBeGreaterThan(0);
       expect(articulo.casoPractico.descripcion.trim().length).toBeGreaterThan(100);

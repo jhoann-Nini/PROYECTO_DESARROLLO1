@@ -583,4 +583,70 @@ describe("DetalleProductoCliente", () => {
       [],
     );
   });
+
+  it("TEC-170: advierte precios desactualizados y fechas sin confirmar en las tiendas", async () => {
+    mockTiendas.mockResolvedValue([
+      {
+        idEstablecimiento: 17,
+        nombre: "Tienda Antigua",
+        precio: 4_800_000,
+        disponibilidad: true,
+        direccion: null,
+        telefono: null,
+        correo: null,
+        latitud: null,
+        longitud: null,
+        verificado: true,
+        urlOferta: "https://tienda.example.com/antigua",
+        fechaActualizacionPrecio: "2024-01-10T09:00:00",
+      },
+      {
+        idEstablecimiento: 18,
+        nombre: "Tienda Sin Fecha",
+        precio: 4_900_000,
+        disponibilidad: true,
+        direccion: null,
+        telefono: null,
+        correo: null,
+        latitud: null,
+        longitud: null,
+        verificado: false,
+        urlOferta: null,
+        fechaActualizacionPrecio: null,
+      },
+    ]);
+
+    render(<DetalleProductoCliente idProducto={204} />);
+
+    expect(await screen.findByText("Precio desactualizado")).toBeDefined();
+    expect(screen.getByText(/Precio actualizado el 10\b.*2024/)).toBeDefined();
+    expect(screen.getByText(/Fecha de observación sin confirmar/)).toBeDefined();
+    expect(
+      screen.getByText(/Referencia del catálogo · los precios vigentes se confirman en las tiendas/),
+    ).toBeDefined();
+  });
+
+  it("TEC-170: distingue producto incompleto sin precio ni tiendas registradas", async () => {
+    mockProducto.mockResolvedValue({
+      ...PRODUCTO,
+      precioReferencia: null,
+    });
+    mockTiendas.mockResolvedValue([]);
+
+    render(<DetalleProductoCliente idProducto={204} />);
+
+    expect(await screen.findByText("Consultar disponibilidad")).toBeDefined();
+    expect(screen.getByText("Sin tiendas con disponibilidad registrada")).toBeDefined();
+  });
+
+  it("muestra estado de carga de opiniones en lugar de 0,0 · Sin opiniones mientras cargan", async () => {
+    mockResenas.mockImplementation(() => new Promise(() => {}));
+    mockStats.mockImplementation(() => new Promise(() => {}));
+
+    render(<DetalleProductoCliente idProducto={204} />);
+
+    expect((await screen.findAllByText("Cargando opiniones…")).length).toBeGreaterThan(0);
+    expect(screen.queryByText("Sin opiniones")).toBeNull();
+    expect(screen.getByRole("tab", { name: "Opiniones" })).toBeDefined();
+  });
 });

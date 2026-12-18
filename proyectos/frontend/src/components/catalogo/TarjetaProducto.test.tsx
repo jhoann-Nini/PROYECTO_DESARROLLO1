@@ -227,4 +227,49 @@ describe("TarjetaProducto", () => {
     expect(screen.queryByText("✓ En presupuesto")).toBeNull();
     expect(screen.queryByText("Supera presupuesto")).toBeNull();
   });
+
+  it("TEC-170: advierte precio desactualizado en tarjetas con ofertas antiguas", () => {
+    render(
+      <TarjetaProducto
+        producto={crearProducto({
+          disponibilidadConsultada: true,
+          numeroTiendas: 2,
+          precioDesdeCOP: 900_000,
+          fechaPrecioTiendas: "2024-01-10T10:00:00",
+        })}
+      />
+    );
+
+    expect(screen.getByText(/Precio desactualizado/)).toBeDefined();
+  });
+
+  it("TEC-170: muestra fecha de observación cuando el precio en tiendas es reciente", () => {
+    const reciente = new Date().toISOString();
+    render(
+      <TarjetaProducto
+        producto={crearProducto({
+          disponibilidadConsultada: true,
+          numeroTiendas: 1,
+          precioDesdeCOP: 900_000,
+          fechaPrecioTiendas: reciente,
+        })}
+      />
+    );
+
+    expect(screen.getByText(/1 tienda ·/)).toBeDefined();
+    expect(screen.queryByText(/Precio desactualizado/)).toBeNull();
+  });
+
+  it("TEC-170: distingue precio de demostración en productos con ID no positivo", () => {
+    render(
+      <TarjetaProducto
+        producto={crearProducto({
+          idProducto: -10,
+          precioCOP: 1_200_000,
+        })}
+      />
+    );
+
+    expect(screen.getByText("Referencia de demostración")).toBeDefined();
+  });
 });

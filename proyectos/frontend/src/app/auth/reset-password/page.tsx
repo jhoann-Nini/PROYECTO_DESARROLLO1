@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import InputContrasena from "@/components/ui/InputContrasena";
+import {
+  comprobarPasswordFiltrada,
+  MENSAJE_PASSWORD_COMPROMETIDA,
+  MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE,
+} from "@/lib/passwordFiltrada";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -64,6 +69,18 @@ export default function ResetPasswordPage() {
     }
 
     setCargando(true);
+    const resultadoPassword = await comprobarPasswordFiltrada(password);
+    if (resultadoPassword.estado === "comprometida") {
+      setError(MENSAJE_PASSWORD_COMPROMETIDA);
+      setCargando(false);
+      return;
+    }
+    if (resultadoPassword.estado === "servicio-no-disponible") {
+      setError(MENSAJE_SERVICIO_PASSWORD_NO_DISPONIBLE);
+      setCargando(false);
+      return;
+    }
+
     try {
       const supabase = createClient();
       const { error: updateError } = await supabase.auth.updateUser({ password });
@@ -112,28 +129,30 @@ export default function ResetPasswordPage() {
               <label htmlFor="new-password" className="mb-1 block text-sm font-medium text-ink">
                 Nueva contraseña
               </label>
-              <Input
+              <InputContrasena
                 id="new-password"
-                type="password"
                 autoComplete="new-password"
                 minLength={6}
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
+                etiquetaMostrar="Mostrar nueva contraseña"
+                etiquetaOcultar="Ocultar nueva contraseña"
               />
             </div>
             <div>
               <label htmlFor="confirm-password" className="mb-1 block text-sm font-medium text-ink">
                 Confirmar contraseña
               </label>
-              <Input
+              <InputContrasena
                 id="confirm-password"
-                type="password"
                 autoComplete="new-password"
                 minLength={6}
                 required
                 value={confirmacion}
                 onChange={(event) => setConfirmacion(event.target.value)}
+                etiquetaMostrar="Mostrar confirmación de contraseña"
+                etiquetaOcultar="Ocultar confirmación de contraseña"
               />
             </div>
             <Button

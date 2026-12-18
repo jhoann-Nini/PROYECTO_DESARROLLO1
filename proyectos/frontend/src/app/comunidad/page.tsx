@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ListaPublicaciones from "@/components/comunidad/ListaPublicaciones";
+import { CLASE_FOCO } from "@/components/ui/foco";
 
 export const metadata: Metadata = {
   title: "Comunidad | TecReview",
@@ -15,6 +17,20 @@ export default function ComunidadPage() {
         <p className="mt-2 text-sm leading-relaxed text-[var(--color-subtle)]">
           Pregunta, comparte experiencias y ayuda a otras personas. Las publicaciones no cambian las calificaciones de los productos.
         </p>
+        <nav aria-label="Explorar comunidades" className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/productos"
+            className={`rounded-card border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand-blue hover:text-brand-blue ${CLASE_FOCO}`}
+          >
+            Explorar comunidades por producto
+          </Link>
+          <Link
+            href="/resenas"
+            className={`rounded-card border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand-blue hover:text-brand-blue ${CLASE_FOCO}`}
+          >
+            Ver reseñas de productos
+          </Link>
+        </nav>
       </header>
       <ListaPublicaciones />
     </main>

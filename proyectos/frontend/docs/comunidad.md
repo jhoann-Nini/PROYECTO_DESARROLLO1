@@ -98,3 +98,10 @@ Los límites de texto (`LIMITES_COMUNIDAD`) coinciden con el backend: título de
   - `e2e/simulada/notificaciones.spec.ts` (la API simulada responde el contador de la campana por defecto);
   - `e2e/pila-completa/notificaciones.spec.ts` (`npm run test:e2e:pila`, con la 032 en el PostgreSQL local).
 
+## Descubrimiento y métricas de moderación (TEC-173)
+
+Definición de indicadores, permisos y criterios en `proyectos/docs/comunidad-descubrimiento-metricas-TEC-173.md`.
+
+- **Descubrimiento (`/comunidad` y `ListaPublicaciones`):** filtro por palabra clave sobre las publicaciones cargadas (título, extracto, autor y producto) con botón «Limpiar búsqueda» y accesos de exploración hacia `/productos` y `/resenas`.
+- **Métricas para moderadores (`PanelModeracionModal` + `ColaComunidad`):** desglose visible de pendientes por subcola (`Total pendiente`, `En revisión`, `Reportes` y `Apelaciones`) reutilizando `GET /api/moderacion/resumen`, accesible solo para roles con `puedeModerar`.
+

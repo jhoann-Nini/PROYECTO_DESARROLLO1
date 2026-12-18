@@ -379,3 +379,45 @@ Logitech ya no tiene página de producto de los G FITS, y razer.com devuelve "no
 - Auriculares, lote 4 (Bose): Bose no publica tamaño del controlador, respuesta en frecuencia ni resistencia de los QC Ultra Headphones. En los QC Ultra Earbuds no hay peso publicado, y las 6 h no dicen si la cancelación está activada, por lo que no se comparan. Los pesos de Bose vienen en libras y se guardan como texto, sin comparar.
 - Auriculares, lote 5 (JBL): JBL no publica códecs (salvo LDAC en los Tour Pro 3), protección IP de los Tour Pro 3 y del Tune 770NC, ni multipunto de los Tune Buds y los Tour Pro 3. En los Tour Pro 3 se compara la autonomía con ANC normal (8 h); con True Adaptive ANC son 7 h.
 - Auriculares, lote 6: el Pro X 2 y los G FITS se comparan por la autonomía sin cancelación (50 h y 10 h por Bluetooth; 7 h por LIGHTSPEED en los G FITS). Los Hammerhead Pro HyperSpeed no comparan nada. La ficha de Nothing Ear (2) en Supabase debe sustituirse por la nueva en la fase 3.
+
+## Productos nuevos de 2026 (migración 041)
+
+22 modelos a la venta en Alkosto y Ktronix. Fuentes consultadas el 16 y el 17 de diciembre de 2026. Precio y existencias leídos el 16 de diciembre de 2026, con el mismo precio en las dos tiendas.
+
+| Producto | Versión con oferta | Fuentes |
+|---|---|---|
+| Apple iPhone 17 | 256 GB, negro | [Apple Soporte Colombia](https://support.apple.com/es-co/125089) |
+| Apple iPhone 18 Pro | 256 GB, negro | [Apple Soporte Colombia](https://support.apple.com/es-co/148590) |
+| Samsung Galaxy S26 Ultra | 12 GB + 512 GB, blanco | [Samsung Latinoamérica (empresas)](https://www.samsung.com/latin_en/business/smartphones/galaxy-s/galaxy-s26-ultra-black-512gb-sm-s948bzkkgto/); [Samsung Latinoamérica](https://www.samsung.com/latin_en/smartphones/galaxy-s26-ultra/) |
+| Samsung Galaxy S26 FE | 8 GB + 256 GB, violeta | [Samsung Latinoamérica (empresas)](https://www.samsung.com/latin_en/business/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgkgto/); [Samsung Newsroom Global](https://news.samsung.com/global/samsung-galaxy-s26-fe-delivering-the-latest-flagship-experience-focused-on-what-matters-most) |
+| Samsung Galaxy A57 5G | 8 GB + 256 GB, morado | [Samsung Emiratos Árabes Unidos](https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzapmea/); [Samsung Reino Unido Soporte](https://www.samsung.com/uk/support/mobile-devices/what-are-the-differences-between-the-galaxy-a57-5g-and-a37-5g/) |
+| Xiaomi Redmi Note 17 5G | 6 GB + 256 GB, negro | [Xiaomi Colombia](https://www.mi.com/co/product/redmi-note-17-5g/specs/) |
+| Apple iPad Air 11 M4 | 256 GB, Wi-Fi, blanco estelar | [Apple Soporte Colombia](https://support.apple.com/es-co/126471) |
+| Apple iPad mini A20 Pro | 128 GB, Wi-Fi, azul medianoche | [Apple Soporte Colombia](https://support.apple.com/es-co/149482) |
+| Samsung Galaxy Tab S12+ | 12 GB + 256 GB, Wi-Fi, gris | [Samsung Reino Unido](https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s12-plus-grey-256gb-sm-x840nzareub/) |
+| Samsung Galaxy Tab S10 FE | 8 GB + 128 GB, Wi-Fi, gris | [Samsung Latinoamérica](https://www.samsung.com/latin_en/tablets/galaxy-tab-s/galaxy-tab-s10-fe-gray-128gb-sm-x520nzadgto/) |
+| Samsung Galaxy Tab A11 | 8 GB + 128 GB, Wi-Fi, gris | [Samsung España](https://www.samsung.com/es/tablets/galaxy-tab-a/galaxy-tab-a11-gray-128gb-sm-x130nzaeeub/) |
+| Apple MacBook Neo | 8 GB + 512 GB, rosa rubor | [Apple Soporte Colombia](https://support.apple.com/es-co/126322) |
+| Lenovo Yoga Slim 7 14IMH9 | Core Ultra 7, 16 GB + 1 TB (83CV002GLM) | [Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Slim_7_14IMH9/Yoga_Slim_7_14IMH9_Spec.PDF); [Alkosto](https://www.alkosto.com/computador-portatil-lenovo-14-pulgadas-yoga-slim-7-intel/p/197530189111) |
+| HP OmniBook X 14-ka0071la | Core Ultra 7, 16 GB + 512 GB, azul | [HP](https://pcb.inc.hp.com/dc/api/productsheet/pe-mx/2103923107/pdf/DG0D0LA.pdf) |
+| Lenovo Legion 5 15IAX10 | RTX 5060, 32 GB + 1 TB (83F00027LM) | [Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF); [Alkosto](https://www.alkosto.com/computador-portatil-gamer-lenovo-legion-5-151-pulgadas/p/198158424431) |
+| HP Victus 15-fb3058la | RTX 3050, 12 GB + 512 GB | [HP](https://pcb.inc.hp.com/dc/api/productsheet/pe-mx/2103734527/pdf/D57CNLA.pdf); [HP Colombia](https://www.hp.com/co-es/shop/victus-gaming-laptop-15-fb3058la-d57cnla.html) |
+| Apple AirPods 5 con estuche de carga inalámbrica | única | [Apple Soporte Colombia](https://support.apple.com/es-co/148760) |
+| Apple AirPods Pro 3 | única | [Apple Soporte Colombia](https://support.apple.com/es-co/125135) |
+| Sony WH-1000XM6 | negro | [Sony](https://helpguide.sony.net/mdr/2984/v1/es/print.pdf) |
+| Sony WF-1000XM6 | negro | [Sony](https://helpguide.sony.net/mdr/2985/v1/es/print.pdf) |
+| Bose QuietComfort Ultra Headphones (2.ª gen.) | blanco | [Bose](https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html) |
+| JBL Tune 780NC | negro | [JBL Indonesia](https://id.jbl.com/en/over-ear-headphones/TUNE780NC.html) |
+
+Datos que faltan o que hay que leer con cuidado:
+
+- **HP OmniBook X 14-ka0071la:** la misma ficha de HP da dos resoluciones (1920 x 1200 en la tabla y 2880 x 1800 en la descripción). Queda como conflicto pendiente, sin comparar.
+- **Lenovo Yoga Slim 7 y Legion 5:** la configuración vendida (procesador, RAM, SSD y, en el Legion, gráfica, cámara, Wi-Fi y Bluetooth) sale de la ficha de Alkosto, porque PSREF lista todas las opciones. El Yoga es un modelo de 2024 que sigue a la venta.
+- **Galaxy A57 5G:** ficha de Emiratos Árabes Unidos, la que publica la versión de 8 GB + 256 GB; procesador y cámaras, de Samsung Reino Unido. Brillo y carga inalámbrica no publicados.
+- **Galaxy Tab S12+ (Reino Unido) y Tab A11 (España):** no se usó página de Colombia. Refresco de la Tab S12+ y nombre del procesador de la Tab A11 no publicados.
+- **Redmi Note 17 5G:** Wi-Fi, Bluetooth y otras cámaras traseras no publicados en la página de Colombia.
+- **iPhone, iPad y MacBook Neo:** RAM de los iPhone y del iPad mini, y refresco de los iPad y del MacBook Neo, no publicados.
+- **Bose QC Ultra Headphones (2.ª gen.):** multipunto, controlador y autonomía sin cancelación no publicados en la página. **JBL Tune 780NC:** códecs y resistencia no publicados (página de Indonesia).
+- **Sony WF-1000XM6:** versión de Bluetooth y autonomía total con estuche no publicadas en la guía.
+- **Imágenes:** solo cinco productos tienen foto con licencia libre comprobada (iPhone 17, iPhone 18 Pro, Galaxy S26 Ultra, Galaxy A57 y MacBook Neo). Los otros 17 quedan sin imagen.
+- Sin contraste con una segunda fuente, salvo lo indicado.

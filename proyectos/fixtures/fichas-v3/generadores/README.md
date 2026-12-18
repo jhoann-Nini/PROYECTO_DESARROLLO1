@@ -1,4 +1,4 @@
-# Generadores de las fichas V3 (portátiles y auriculares)
+# Generadores de las fichas V3
 
 Scripts que producen los JSON de `../portatiles/` y la tabla `../portatiles/portatiles.csv`
 a partir del texto de las fuentes oficiales. Sirven para revisar de dónde sale cada dato
@@ -16,6 +16,10 @@ No escriben en Supabase. Solo generan archivos locales.
 | `comun.py` | Ayudas compartidas por los lotes 4 y 5 de portátiles y los de auriculares (entradas `t`, `n`, `np` y `na`). |
 | `lote1_apple.py` … `lote5_asus_acer.py`, `lote_aur1_apple.py` … `lote_aur6_gaming_nothing.py` | Los datos de cada lote: producto, versiones, fuente, citas y valores. |
 | `unificar_nombres.py` | Fase 3: deja un nombre fijo por clave en los JSON y pasa el matiz al localizador de la evidencia (la misma regla que aplica `base.py`). |
+| `celulares.py`, `tablets.py` | Igual que `portatiles.py`, para celulares y tablets. Solo sirven para los lotes de 2026. |
+| `lote_2026_*.py` | Los 22 modelos que añade la migración 041 (fuentes consultadas el 16 y el 17 de diciembre de 2026; sus textos van en `web/alta/`). |
+| `alta_sql.py` | Genera una migración que da de alta productos nuevos con ficha y ofertas, su copia en `docs/sql` y su reversión. |
+| `alta/041_productos_2026.json` | Nombre, marca, descripción, precio, imagen y enlaces de tienda de cada producto nuevo. |
 | `migracion_sql.py` | Fase 3: genera la migración de una categoría (`035`–`038`) y su reversión a partir de los JSON y de `fase3/<categoria>.json`. |
 | `fase3/<categoria>.json` | Categoría en la BD, número de migración y cambios de nombre y descripción aprobados por producto. |
 | `extraer/html_a_texto.py` | Convierte una página HTML guardada en texto plano. |
@@ -80,10 +84,23 @@ python3 -I fixtures/fichas-v3/generadores/migracion_sql.py fixtures/fichas-v3 \
 No se editan a mano: si cambia una ficha o un nombre aprobado, se regeneran y se vuelve a pasar
 `MigracionFichasV3PostgresTest`.
 
+## Altas de productos (041)
+
+Desde `proyectos/`:
+
+```bash
+python3 -I fixtures/fichas-v3/generadores/alta_sql.py fixtures/fichas-v3 \
+  fixtures/fichas-v3/generadores/alta/041_productos_2026.json \
+  backend/src/main/resources/db/migration docs/sql
+```
+
+Los productos nuevos aún no tienen id: en los CSV llevan ids provisionales `N01`–`N22`. El id real
+lo da la base al aplicar la 041 y queda en `respaldo.producto_alta`.
+
 ## Estado
 
 - Comprobado el 2026-12-04: con los textos de las fuentes, los lotes 3, 4 y 5 regeneran
   exactamente los JSON y el CSV actuales.
 - Los lotes 1 (Apple) y 2 (Lenovo) se reconstruyeron después de perder la copia de trabajo;
   no se han vuelto a ejecutar porque sus textos de fuente ya no estaban guardados.
-- Los generadores de celulares y tablets no se recuperaron y no están aquí.
+- Los generadores de los 21 celulares y 20 tablets de la fase 2 no se recuperaron y no están aquí.

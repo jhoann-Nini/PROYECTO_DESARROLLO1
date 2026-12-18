@@ -451,6 +451,11 @@ export default function AdminPanelModal({
     return CAMPOS_POR_CATEGORIA[categoriaActualTipo] || CAMPOS_POR_CATEGORIA.moviles;
   }, [categoriaActualTipo]);
 
+  // Una ficha V3 se conserva intacta: el formulario no la carga como campos sueltos.
+  const editandoFichaV3 =
+    modoFormulario === "editar" &&
+    (productoEditando?.caracteristicas as Record<string, unknown> | null | undefined)?.version_esquema === 3;
+
   const resenasReportadasFiltradas = useMemo(() => {
     return resenasReportadas.filter((resena) => {
       if (filtroSoloOcultas && !resena.ocultaPorReportes && !resena.ocultaPorModeracion) {
@@ -641,7 +646,9 @@ export default function AdminPanelModal({
     const inicialCaracteristicas: Record<string, string> = {};
     const inicialPersonalizados: Array<{ id: string; clave: string; valor: string }> = [];
 
-    if (prod.caracteristicas && typeof prod.caracteristicas === "object") {
+    const esFichaV3 =
+      (prod.caracteristicas as Record<string, unknown> | null | undefined)?.version_esquema === 3;
+    if (!esFichaV3 && prod.caracteristicas && typeof prod.caracteristicas === "object") {
       Object.entries(prod.caracteristicas).forEach(([clave, valor]) => {
         if (valor !== null && valor !== undefined) {
           const valorStr = typeof valor === "string" ? valor : JSON.stringify(valor);
@@ -1613,6 +1620,16 @@ export default function AdminPanelModal({
                           </div>
                         </div>
 
+                        {editandoFichaV3 ? (
+                          <p
+                            data-testid="aviso-ficha-v3-conservada"
+                            className="p-3 rounded-card border border-line bg-paper text-[11px] text-ink"
+                          >
+                            Este producto tiene una ficha técnica V3 con fuentes. Se conserva tal cual al
+                            guardar; puedes consultarla con el botón «Ficha Técnica V3» de la lista.
+                          </p>
+                        ) : (
+                        <>
                         {/* Alerta de cambio de categoría y claves incompatibles */}
                         {clavesIncompatiblesDetectadas.length > 0 && (
                           <div
@@ -1748,6 +1765,8 @@ export default function AdminPanelModal({
                             </div>
                           ))}
                         </div>
+                        </>
+                        )}
                       </div>
                     </div>
 

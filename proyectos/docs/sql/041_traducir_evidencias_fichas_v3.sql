@@ -550,9 +550,9 @@ BEGIN
       INTO v_chinos
       FROM public.producto p
      WHERE p.caracteristicas->>'version_esquema' = '3'
-       AND p.caracteristicas::text ~ '[\u4e00-\u9fff]';
+       AND COALESCE(p.caracteristicas->'evidencias', '[]'::jsonb)::text ~ '[\u4e00-\u9fff]';
     IF v_chinos > 0 THEN
-        RAISE EXCEPTION 'Verificacion fallida: aun quedan % fichas V3 con caracteres chinos.', v_chinos;
+        RAISE EXCEPTION 'Verificacion fallida: aun quedan % fichas V3 con caracteres chinos en evidencias.', v_chinos;
     END IF;
 
     SELECT count(*)

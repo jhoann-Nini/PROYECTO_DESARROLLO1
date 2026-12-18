@@ -137,6 +137,60 @@ export default async function ArticuloBlogPage({ params }: ArticuloPageProps) {
             ))}
           </div>
 
+          <section className="mt-10 rounded-card border border-brand-blue/30 bg-brand-blue/5 p-5">
+            <p className="text-[11px] font-medium uppercase tracking-normal text-brand-blue">
+              Ejemplo aplicado
+            </p>
+            <h2 className="mt-2 text-lg font-medium uppercase text-ink">
+              {articulo.casoPractico.titulo}
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-text-body">
+              {articulo.casoPractico.descripcion}
+            </p>
+          </section>
+
+          <section className="mt-8">
+            <h2 className="text-xl font-medium uppercase tracking-normal text-ink">
+              Errores que conviene evitar
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {articulo.erroresFrecuentes.map((error) => (
+                <li
+                  key={error}
+                  className="flex gap-2 text-sm leading-7 text-text-body"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-solid"
+                  />
+                  {error}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-8 rounded-card border border-line bg-paper p-5">
+            <h2 className="text-lg font-medium uppercase tracking-normal text-ink">
+              Lista de comprobación
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-subtle">
+              Antes de elegir, comprueba estos puntos con la ficha y la documentación del modelo.
+            </p>
+            <ul className="mt-4 space-y-3">
+              {articulo.listaVerificacion.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border border-brand-blue/50 text-[10px] text-brand-blue"
+                  >
+                    ✓
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <footer className="mt-10 rounded-card border border-line bg-paper p-5">
             <h2 className="text-sm font-medium uppercase text-ink">
               Continúa en el catálogo

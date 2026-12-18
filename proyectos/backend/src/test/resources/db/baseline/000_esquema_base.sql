@@ -102,7 +102,7 @@ INSERT INTO public.categoria (nombre, descripcion) VALUES
 INSERT INTO public.marca (nombre, descripcion)
 VALUES ('Marca baseline', 'Marca sintética para pruebas de migraciones');
 
--- La 041 busca estas marcas y tiendas por nombre.
+-- La 042 busca estas marcas y tiendas por nombre.
 INSERT INTO public.marca (nombre)
 VALUES ('Samsung'), ('Xiaomi'), ('JBL'), ('Lenovo'), ('HP'), ('Apple'), ('Bose'), ('Sony');
 

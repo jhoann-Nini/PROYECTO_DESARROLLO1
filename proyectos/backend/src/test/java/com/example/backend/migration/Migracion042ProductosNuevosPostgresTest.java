@@ -25,14 +25,14 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 /**
- * Ejecuta contra PostgreSQL real la migración 041 (alta de productos con ficha
+ * Ejecuta contra PostgreSQL real la migración 042 (alta de productos con ficha
  * V3 y ofertas) y su reversión: carga, doble aplicación, controles previos y
  * negativa a revertir cuando ya hay contenido de usuarios.
  */
 @Testcontainers
-class Migracion041ProductosNuevosPostgresTest {
+class Migracion042ProductosNuevosPostgresTest {
 
-    private static final String VERSION = "041_productos_2026";
+    private static final String VERSION = "042_productos_2026";
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     @Container
@@ -73,7 +73,7 @@ class Migracion041ProductosNuevosPostgresTest {
                         id_resena bigint PRIMARY KEY, id_producto bigint NOT NULL REFERENCES public.producto);
                     CREATE TABLE public.schema_version (
                         version varchar PRIMARY KEY, descripcion varchar, aplicado_en timestamp DEFAULT now());
-                    INSERT INTO public.schema_version (version) VALUES ('040_notificacion_resena_revisada');
+                    INSERT INTO public.schema_version (version) VALUES ('041_traducir_evidencias_fichas_v3');
                     INSERT INTO public.categoria VALUES (1, 'Móviles'), (2, 'Laptops / Portátiles'), (3, 'Tablets'), (4, 'Auriculares');
                     INSERT INTO public.marca VALUES (1, 'Samsung'), (3, 'Xiaomi'), (5, 'JBL'), (8, 'Lenovo'),
                         (9, 'HP'), (10, 'Apple'), (11, 'Bose'), (15, 'Sony');

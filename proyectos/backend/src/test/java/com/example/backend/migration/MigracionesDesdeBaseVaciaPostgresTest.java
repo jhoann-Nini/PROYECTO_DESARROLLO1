@@ -77,7 +77,8 @@ class MigracionesDesdeBaseVaciaPostgresTest {
             "038_fichas_v3_auriculares.sql",
             "039_etiquetas_experiencia.sql",
             "040_notificacion_resena_revisada.sql",
-            "041_productos_2026.sql"
+            "041_traducir_evidencias_fichas_v3.sql",
+            "042_productos_2026.sql"
     );
 
     @Test
@@ -105,8 +106,8 @@ class MigracionesDesdeBaseVaciaPostgresTest {
             }
         }
 
-        assertEquals("42", consultar("SELECT count(*) FROM public.schema_version"),
-                "La instalación completa debe registrar 42 migraciones, contando las dos versiones 032.");
+        assertEquals("43", consultar("SELECT count(*) FROM public.schema_version"),
+                "La instalación completa debe registrar 43 migraciones, contando las dos versiones 032.");
 
         assertEquals("1", consultar("""
                 SELECT count(*) FROM public.schema_version

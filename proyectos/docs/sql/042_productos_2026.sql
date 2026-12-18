@@ -1,5 +1,5 @@
 -- ============================================================
--- MIGRACION 041: 22 PRODUCTOS NUEVOS CON FICHA V3 Y 44 OFERTAS
+-- MIGRACION 042: 22 PRODUCTOS NUEVOS CON FICHA V3 Y 44 OFERTAS
 -- ============================================================
 -- Da de alta 22 productos (celulares, tablets, portatiles y auriculares) con
 -- ficha tecnica V3, precio de referencia y sus ofertas en las tiendas.
@@ -11,13 +11,13 @@
 -- varios dias despues de la consulta, comprobar antes los precios.
 --
 -- GENERADA por proyectos/fixtures/fichas-v3/generadores/alta_sql.py a partir de
--- generadores/alta/041_productos_2026.json. No editar a mano: regenerar.
+-- generadores/alta/042_productos_2026.json. No editar a mano: regenerar.
 --
 -- Todo va en un unico bloque DO: si algo falla no queda ningun cambio.
 -- Categorias, marcas y tiendas se buscan por nombre; no se crea ninguna.
 -- Los ids creados se guardan en respaldo.producto_alta para poder revertir.
--- Reversion: proyectos/docs/sql/revertir/041_productos_2026.sql
--- Requisito: 040_notificacion_resena_revisada aplicada.
+-- Reversion: proyectos/docs/sql/revertir/042_productos_2026.sql
+-- Requisito: 041_traducir_evidencias_fichas_v3 aplicada.
 -- ============================================================
 
 BEGIN;
@@ -29,11 +29,11 @@ DECLARE
 BEGIN
     PERFORM set_config('lock_timeout', '5s', true);
 
-    IF NOT EXISTS (SELECT 1 FROM public.schema_version WHERE version = '040_notificacion_resena_revisada') THEN
-        RAISE EXCEPTION 'Preflight fallido: debe estar aplicada la migracion 040_notificacion_resena_revisada.';
+    IF NOT EXISTS (SELECT 1 FROM public.schema_version WHERE version = '041_traducir_evidencias_fichas_v3') THEN
+        RAISE EXCEPTION 'Preflight fallido: debe estar aplicada la migracion 041_traducir_evidencias_fichas_v3.';
     END IF;
-    IF EXISTS (SELECT 1 FROM public.schema_version WHERE version = '041_productos_2026') THEN
-        RAISE EXCEPTION 'La migracion 041 ya esta registrada; no se aplicaran cambios.';
+    IF EXISTS (SELECT 1 FROM public.schema_version WHERE version = '042_productos_2026') THEN
+        RAISE EXCEPTION 'La migracion 042 ya esta registrada; no se aplicaran cambios.';
     END IF;
 
     -- Nadie puede crear productos mientras se comprueban nombres e ids.
@@ -256,11 +256,11 @@ BEGIN
         PRIMARY KEY (migracion, id_producto)
     );
     INSERT INTO respaldo.producto_alta (migracion, id_producto, nombre)
-    SELECT '041_productos_2026', p.id_producto, p.nombre
+    SELECT '042_productos_2026', p.id_producto, p.nombre
       FROM public.producto p JOIN alta_carga a ON a.nombre = p.nombre;
 
     INSERT INTO public.schema_version (version, descripcion)
-    VALUES ('041_productos_2026', 'Alta de 22 productos con ficha V3 y 44 ofertas; ids en respaldo.producto_alta.');
+    VALUES ('042_productos_2026', 'Alta de 22 productos con ficha V3 y 44 ofertas; ids en respaldo.producto_alta.');
 
     DROP TABLE alta_carga;
     DROP TABLE alta_ofertas;

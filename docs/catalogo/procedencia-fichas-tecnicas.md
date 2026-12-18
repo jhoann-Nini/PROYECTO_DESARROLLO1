@@ -380,7 +380,7 @@ Logitech ya no tiene página de producto de los G FITS, y razer.com devuelve "no
 - Auriculares, lote 5 (JBL): JBL no publica códecs (salvo LDAC en los Tour Pro 3), protección IP de los Tour Pro 3 y del Tune 770NC, ni multipunto de los Tune Buds y los Tour Pro 3. En los Tour Pro 3 se compara la autonomía con ANC normal (8 h); con True Adaptive ANC son 7 h.
 - Auriculares, lote 6: el Pro X 2 y los G FITS se comparan por la autonomía sin cancelación (50 h y 10 h por Bluetooth; 7 h por LIGHTSPEED en los G FITS). Los Hammerhead Pro HyperSpeed no comparan nada. La ficha de Nothing Ear (2) en Supabase debe sustituirse por la nueva en la fase 3.
 
-## Productos nuevos de 2026 (migración 041)
+## Productos nuevos de 2026 (migración 042)
 
 22 modelos a la venta en Alkosto y Ktronix. Fuentes consultadas el 16 y el 17 de diciembre de 2026. Precio y existencias leídos el 16 de diciembre de 2026, con el mismo precio en las dos tiendas.
 

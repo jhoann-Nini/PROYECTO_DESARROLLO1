@@ -1,7 +1,7 @@
 {
-  "numero": "041",
-  "version": "041_productos_2026",
-  "requiere": "040_notificacion_resena_revisada",
+  "numero": "042",
+  "version": "042_productos_2026",
+  "requiere": "041_traducir_evidencias_fichas_v3",
   "precios_consultados": "2026-12-16",
   "categorias": {
     "celulares": "Móviles",

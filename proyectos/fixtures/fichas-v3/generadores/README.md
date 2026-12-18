@@ -17,9 +17,9 @@ No escriben en Supabase. Solo generan archivos locales.
 | `lote1_apple.py` … `lote5_asus_acer.py`, `lote_aur1_apple.py` … `lote_aur6_gaming_nothing.py` | Los datos de cada lote: producto, versiones, fuente, citas y valores. |
 | `unificar_nombres.py` | Fase 3: deja un nombre fijo por clave en los JSON y pasa el matiz al localizador de la evidencia (la misma regla que aplica `base.py`). |
 | `celulares.py`, `tablets.py` | Igual que `portatiles.py`, para celulares y tablets. Solo sirven para los lotes de 2026. |
-| `lote_2026_*.py` | Los 22 modelos que añade la migración 041 (fuentes consultadas el 16 y el 17 de diciembre de 2026; sus textos van en `web/alta/`). |
+| `lote_2026_*.py` | Los 22 modelos que añade la migración 042 (fuentes consultadas el 16 y el 17 de diciembre de 2026; sus textos van en `web/alta/`). |
 | `alta_sql.py` | Genera una migración que da de alta productos nuevos con ficha y ofertas, su copia en `docs/sql` y su reversión. |
-| `alta/041_productos_2026.json` | Nombre, marca, descripción, precio, imagen y enlaces de tienda de cada producto nuevo. |
+| `alta/042_productos_2026.json` | Nombre, marca, descripción, precio, imagen y enlaces de tienda de cada producto nuevo. |
 | `migracion_sql.py` | Fase 3: genera la migración de una categoría (`035`–`038`) y su reversión a partir de los JSON y de `fase3/<categoria>.json`. |
 | `fase3/<categoria>.json` | Categoría en la BD, número de migración y cambios de nombre y descripción aprobados por producto. |
 | `extraer/html_a_texto.py` | Convierte una página HTML guardada en texto plano. |
@@ -84,18 +84,18 @@ python3 -I fixtures/fichas-v3/generadores/migracion_sql.py fixtures/fichas-v3 \
 No se editan a mano: si cambia una ficha o un nombre aprobado, se regeneran y se vuelve a pasar
 `MigracionFichasV3PostgresTest`.
 
-## Altas de productos (041)
+## Altas de productos (042)
 
 Desde `proyectos/`:
 
 ```bash
 python3 -I fixtures/fichas-v3/generadores/alta_sql.py fixtures/fichas-v3 \
-  fixtures/fichas-v3/generadores/alta/041_productos_2026.json \
+  fixtures/fichas-v3/generadores/alta/042_productos_2026.json \
   backend/src/main/resources/db/migration docs/sql
 ```
 
 Los productos nuevos aún no tienen id: en los CSV llevan ids provisionales `N01`–`N22`. El id real
-lo da la base al aplicar la 041 y queda en `respaldo.producto_alta`.
+lo da la base al aplicar la 042 y queda en `respaldo.producto_alta`.
 
 ## Estado
 

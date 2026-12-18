@@ -889,6 +889,51 @@ describe("AdminPanelModal - CRUD Integral (Fase 3.3)", () => {
       expect(await screen.findByText(/Producto actualizado exitosamente/i)).toBeDefined();
     });
 
+    it("permite cambiar el precio de un producto con ficha V3 larga sin tocar la ficha", async () => {
+      const fichaV3 = {
+        version_esquema: 3,
+        categoria: "celulares",
+        evidencias: Array.from({ length: 40 }, (_, i) => ({
+          id: `ev-${i}`,
+          extracto: "Texto literal de la fuente oficial del fabricante ".repeat(3),
+        })),
+      };
+      const prodV3: ProductoResponse = {
+        ...mockProductos[0],
+        precioReferencia: 2649990,
+        caracteristicas: fichaV3,
+      };
+      vi.mocked(api.obtenerProductos).mockResolvedValue([prodV3]);
+      vi.mocked(api.actualizarProducto).mockResolvedValue({ ...prodV3, precioReferencia: 2499990 });
+
+      render(
+        <AdminPanelModal
+          isOpen={true}
+          onClose={vi.fn()}
+          usuarioSesion={adminUser}
+        />,
+      );
+
+      await screen.findByText("Nothing Phone (2)");
+      fireEvent.click(screen.getByRole("button", { name: /Editar Nothing Phone \(2\)/i }));
+
+      expect(screen.getByText(/ficha técnica V3/i)).toBeDefined();
+      expect(screen.queryByDisplayValue(/Texto literal de la fuente/)).toBeNull();
+
+      fireEvent.change(screen.getByLabelText(/Precio de Referencia/i), {
+        target: { value: "2499990" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: /Guardar Cambios/i }));
+
+      await waitFor(() => {
+        expect(api.actualizarProducto).toHaveBeenCalledWith(
+          101,
+          expect.objectContaining({ precioReferencia: 2499990, caracteristicas: fichaV3 }),
+        );
+      });
+      expect(screen.queryByText(/no puede superar 2000 caracteres/i)).toBeNull();
+    });
+
     it("debe confirmar antes de eliminar un producto y manejar 204 No Content", async () => {
       vi.mocked(api.eliminarProducto).mockResolvedValue(undefined);
 

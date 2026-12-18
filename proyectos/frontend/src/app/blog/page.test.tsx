@@ -87,6 +87,11 @@ describe("Blog", () => {
     expect(screen.getByText(articulo.secciones[0].titulo)).toBeDefined();
     expect(screen.getByText(articulo.puntosClave[0])).toBeDefined();
     expect(screen.getByText("Puntos clave")).toBeDefined();
+    expect(screen.getByText(articulo.casoPractico.titulo)).toBeDefined();
+    expect(screen.getByText("Errores que conviene evitar")).toBeDefined();
+    expect(screen.getByText("Lista de comprobación")).toBeDefined();
+    expect(screen.getByText(articulo.erroresFrecuentes[0])).toBeDefined();
+    expect(screen.getByText(articulo.listaVerificacion[0])).toBeDefined();
   });
 
   it.each(ARTICULOS_BLOG)(

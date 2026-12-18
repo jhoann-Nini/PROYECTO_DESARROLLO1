@@ -5,8 +5,8 @@ import {
 } from "./atribucionImagenes";
 
 describe("atribuciones de imágenes del catálogo", () => {
-  it("registra veinte fotografías con procedencia, autoría y licencia identificadas", () => {
-    expect(ATRIBUCIONES_IMAGENES).toHaveLength(20);
+  it("registra veinticuatro fotografías con procedencia, autoría y licencia identificadas", () => {
+    expect(ATRIBUCIONES_IMAGENES).toHaveLength(24);
     for (const imagen of ATRIBUCIONES_IMAGENES) {
       expect(imagen.urlImagen).toMatch(/^https:\/\//);
       expect(imagen.paginaOrigen).toMatch(/^https:\/\//);
@@ -92,6 +92,21 @@ describe("atribuciones de imágenes del catálogo", () => {
     expect(redmi?.licencia).toBe("CC BY-SA 4.0");
     expect(redmi?.paginaOrigen).toContain("Redmi_Note_14_ProPlus");
     expect(redmi?.nota).toContain("no especifica color");
+  });
+
+  it("registra las miniaturas de 1280 px de las fotos nuevas de 2026", () => {
+    const nuevas: Array<[string, string, string]> = [
+      ["https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Sage_iPhone_17_%28cropped%29.jpg/1280px-Sage_iPhone_17_%28cropped%29.jpg", "Ahmad Ali Karim", "CC0 1.0"],
+      ["https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/IPhone_18_Pro_-_black_01.jpg/1280px-IPhone_18_Pro_-_black_01.jpg", "Farragutful", "CC BY-SA 4.0"],
+      ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/IPad_mini_%28A20_Pro%29.jpg/1280px-IPad_mini_%28A20_Pro%29.jpg", "茅野ふたば", "CC BY-SA 4.0"],
+      ["https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/MacBook_Neo-5595.jpg/1280px-MacBook_Neo-5595.jpg", "GodeNehler", "CC BY-SA 4.0"],
+    ];
+    for (const [url, autor, licencia] of nuevas) {
+      const atribucion = obtenerAtribucionImagen(url);
+      expect(atribucion?.autor).toBe(autor);
+      expect(atribucion?.licencia).toBe(licencia);
+      expect(atribucion?.cambios).toContain("1280 px");
+    }
   });
 
   it("documenta que la fotografía de Ear (2) muestra el acabado transparente blanco", () => {

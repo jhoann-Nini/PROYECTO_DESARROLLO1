@@ -37,6 +37,32 @@ Las fotos se muestran sobre un marco blanco uniforme (token `--color-foto`).
 | Nothing Ear (a) Black Edition | RuinDig/Yuki Uchida | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nothing-Tokyo-2024-04-18_151.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Fotografía del acabado negro en exhibición; original sin modificaciones |
 | Xiaomi 14T Pro | Petar Milošević | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Xiaomi_14T_Pro.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Fotografía propia del Xiaomi 14T Pro en acabado Titan Blue; original sin modificaciones |
 
+## Productos de 2026: búsqueda del 18 dic 2026
+
+Se buscaron en Wikimedia Commons y Openverse fotos con licencia libre de los 22
+productos de la migración 042. Cuatro mejoran lo que había y se cargan con
+`/home/nini-cambindo/Documentos/imagenes-productos-2026-tecreview-2026-12-18.sql`
+(fuera del repositorio; lo ejecuta una persona en Supabase):
+
+| Producto | Archivo en Commons | Autor | Licencia |
+|---|---|---|---|
+| Apple iPhone 17 | [Sage iPhone 17 (cropped)](https://commons.wikimedia.org/wiki/File:Sage_iPhone_17_(cropped).jpg) | Ahmad Ali Karim | CC0 1.0 |
+| Apple iPhone 18 Pro | [iPhone 18 Pro - black 01](https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_-_black_01.jpg) | Farragutful | CC BY-SA 4.0 |
+| Apple iPad mini A20 Pro | [iPad mini (A20 Pro)](https://commons.wikimedia.org/wiki/File:IPad_mini_(A20_Pro).jpg) | 茅野ふたば | CC BY-SA 4.0 |
+| Apple MacBook Neo | [MacBook Neo-5595](https://commons.wikimedia.org/wiki/File:MacBook_Neo-5595.jpg) | GodeNehler | CC BY-SA 4.0 |
+
+Se enlaza la miniatura de 1280 px que genera Commons, no el original (varios MB).
+Las fotos anteriores siguen en el registro para que su crédito se vea mientras
+no se ejecute el SQL.
+
+Descartadas: Galaxy S26 FE (estantería con precios), Redmi Note 17 (versión
+china, sin confirmar que sea el 5G de la ficha), HP OmniBook X (modelo 2024 con
+Snapdragon), HP Victus (la página indica un Victus 16) y AirPods Pro 3 (captura
+de YouTube sin revisión de licencia en Commons). Sin foto libre del modelo
+exacto: Galaxy Tab S12+, Tab S10 FE, Tab A11, iPad Air M4, Yoga Slim 7,
+Legion 5, Sony WH-1000XM6 y WF-1000XM6, Bose QC Ultra Headphones (2.ª gen.) y
+JBL Tune 780NC; usan el dibujo de reemplazo.
+
 ## Cumplimiento
 
 - Dar crédito al autor y enlazar la página de origen.

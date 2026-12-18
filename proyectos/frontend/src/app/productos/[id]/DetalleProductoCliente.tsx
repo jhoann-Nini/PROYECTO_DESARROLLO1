@@ -358,7 +358,7 @@ export default function DetalleProductoCliente({
 
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
         <div className="overflow-hidden rounded-card border border-line bg-paper p-5">
-          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-card bg-surface-0 p-6">
+          <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-card bg-foto p-6">
             {producto.imagen && !errorImagen ? (
               <img
                 src={producto.imagen}
@@ -375,8 +375,8 @@ export default function DetalleProductoCliente({
                 tema="claro"
               />
             )}
+            <AtribucionImagenProducto src={producto.imagen} />
           </div>
-          <AtribucionImagenProducto src={producto.imagen} className="mt-2" />
         </div>
 
         <div>

@@ -7,7 +7,6 @@ import { obtenerAtribucionImagen } from "@/data/atribucionImagenes";
 import { evaluarVigenciaPrecio } from "@/data/precios";
 import { formatearCOP } from "@/data/specsHelper";
 import ProductImagePlaceholder from "@/components/ProductImagePlaceholder";
-import AtribucionImagenProducto from "@/components/AtribucionImagenProducto";
 import BotonFavorito from "@/components/favoritos/BotonFavorito";
 import { CLASE_FOCO } from "@/components/ui/foco";
 import Button from "@/components/ui/Button";
@@ -78,10 +77,10 @@ export default function TarjetaProducto({
       <div
         className={
           esLista
-            ? "relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-card border border-line bg-surface-0 p-2"
+            ? "relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-card border border-line bg-foto p-2"
             : esInicio
-              ? "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-card border border-hairline bg-surface-0 p-4"
-              : "relative flex h-40 items-center justify-center overflow-hidden border-b border-dotted border-line bg-surface-0 p-4"
+              ? "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-card border border-hairline bg-foto p-4"
+              : "relative flex h-40 items-center justify-center overflow-hidden border-b border-dotted border-line bg-foto p-4"
         }
       >
         <button
@@ -107,10 +106,6 @@ export default function TarjetaProducto({
             />
           )}
         </button>
-        <AtribucionImagenProducto
-          src={producto.imagen}
-          className="absolute bottom-1 left-1 right-1 rounded bg-paper px-1 py-0.5"
-        />
 
         {tienePosicion && (
           <span className="absolute left-2 top-2 rounded-card bg-brand-solid px-2 py-1 text-[10px] font-medium uppercase tracking-normal text-on-solid ">

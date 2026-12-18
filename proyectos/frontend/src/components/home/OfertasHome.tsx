@@ -87,7 +87,7 @@ export default function OfertasHome({
               <button type="button" onClick={() => onVerDetalle(oferta)}
                 className={`group flex min-w-0 cursor-pointer items-center gap-3 text-left ${CLASE_FOCO}`}
               >
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-card border border-hairline bg-canvas p-1">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-card border border-hairline bg-foto p-1">
                 {oferta.imagen && oferta.imagen.trim().length > 0 ? (
                   <img
                     src={oferta.imagen}

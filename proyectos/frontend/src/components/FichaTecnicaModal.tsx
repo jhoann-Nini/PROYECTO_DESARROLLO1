@@ -444,7 +444,7 @@ export default function FichaTecnicaModal({
             
             {/* Columna Izquierda: Imagen y Resumen de Puntuación */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-card border border-line bg-surface-0 p-6">
+              <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-card border border-line bg-foto p-6">
                 {ficha.imagen && ficha.imagen.trim().length > 0 && errorImagenUrl !== ficha.imagen ? (
                   <img
                     src={ficha.imagen}
@@ -460,7 +460,7 @@ export default function FichaTecnicaModal({
                     tamano="lg"
                   />
                 )}
-                <AtribucionImagenProducto src={ficha.imagen} className="absolute bottom-10 left-3 right-3 rounded-card bg-paper/90 px-2 py-1" />
+                <AtribucionImagenProducto src={ficha.imagen} className="absolute bottom-3 left-3" />
 
                 <span className="absolute left-3 top-3 rounded-full border border-line bg-paper/95 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">
                   {ficha.marca}

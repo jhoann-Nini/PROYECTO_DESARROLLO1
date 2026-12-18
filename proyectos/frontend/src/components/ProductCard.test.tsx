@@ -44,6 +44,17 @@ describe("Componente ProductCard — Manejo de imágenes y placeholder", () => {
     expect(img.className).not.toContain("group-hover:scale");
   });
 
+  it("no muestra créditos ni licencias debajo de una foto con atribución", () => {
+    const productoWikimedia = {
+      ...baseProducto,
+      imagen: "https://upload.wikimedia.org/wikipedia/commons/e/e7/SAMSUNG_Galaxy_S24_Ultra.jpg",
+    };
+    const { container } = render(<ProductCard producto={productoWikimedia} />);
+
+    expect(container.textContent).not.toMatch(/Foto:|Wikimedia|CC BY|Dinkun Chen|Sin modificaciones/);
+    expect(screen.queryByRole("button", { name: /Créditos de la imagen/i })).toBeNull();
+  });
+
   it("renderiza ProductImagePlaceholder cuando imagen es null", () => {
     const prodSinImagen = { ...baseProducto, imagen: null };
     render(<ProductCard producto={prodSinImagen} />);

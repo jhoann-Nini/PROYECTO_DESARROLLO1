@@ -60,7 +60,7 @@ export default function RankingItem({
         </div>
 
         {/* Miniatura del producto */}
-        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-card border border-hairline bg-surface-0 p-1">
+        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-card border border-hairline bg-foto p-1">
           {tieneImagenValida ? (
             <img
               src={imagen!}

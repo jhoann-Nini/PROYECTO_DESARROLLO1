@@ -188,4 +188,13 @@ describe("Shell de TecReview", () => {
       within(footer).getByText(/Compara · Analiza · Decide/i),
     ).toBeDefined();
   });
+
+  it("el footer enlaza la página de créditos de imágenes", () => {
+    render(<SiteFooter />);
+
+    const enlace = within(screen.getByRole("contentinfo")).getByRole("link", {
+      name: /Créditos de imágenes/i,
+    });
+    expect(enlace.getAttribute("href")).toBe("/creditos-imagenes");
+  });
 });

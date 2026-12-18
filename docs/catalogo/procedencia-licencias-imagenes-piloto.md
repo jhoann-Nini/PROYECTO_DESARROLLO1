@@ -1,9 +1,21 @@
 # Procedencia y licencias de imágenes del catálogo piloto
 
 Las imágenes con licencia abierta se registran en
-`src/data/atribucionImagenes.ts`. La interfaz muestra el crédito junto a la
-imagen únicamente cuando la URL coincide exactamente con una entrada del
-registro. Las imágenes que no están registradas no reciben atribución inferida.
+`src/data/atribucionImagenes.ts`. Solo reciben crédito las imágenes cuya URL
+coincide exactamente con una entrada del registro; no se infiere atribución.
+
+### Dónde se muestra el crédito (18 dic 2026)
+
+- **Tarjetas, listas y miniaturas:** sin texto de procedencia bajo la foto.
+- **Detalle del producto y ficha técnica:** un botón «i» discreto en la esquina
+  de la foto (`AtribucionImagenProducto`) abre el autor, la fuente, la licencia
+  enlazada y los cambios.
+- **Página `/creditos-imagenes`:** lista todas las entradas del registro, con su
+  nota; se enlaza desde el pie de página de todo el sitio.
+
+CC BY 4.0 y CC BY-SA 4.0 permiten dar el crédito «de cualquier forma razonable
+según el medio»; esta forma cumple sin cargar la presentación del producto.
+Las fotos se muestran sobre un marco blanco uniforme (token `--color-foto`).
 
 ## Fotografías incorporadas
 

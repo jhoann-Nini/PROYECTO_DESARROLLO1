@@ -53,7 +53,7 @@ export default function DeviceListItem({ item, onVerDetalle, esTopDeseado }: Dev
       </div>
 
       {/* Miniatura del Dispositivo */}
-      <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-card border border-line bg-surface-0 p-1 flex items-center justify-center">
+      <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-card border border-line bg-foto p-1 flex items-center justify-center">
         {tieneImagenValida ? (
           <img
             src={item.imagen}

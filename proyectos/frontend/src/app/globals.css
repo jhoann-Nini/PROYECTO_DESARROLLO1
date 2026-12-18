@@ -78,6 +78,8 @@
   --color-canvas: #F6F3DF;
   --color-hairline: #CFCBA9;
   --color-paper: #FCFAEE;
+  /* Marco de fotos de producto: blanco, como el fondo de las fotos de catálogo. */
+  --color-foto: #FFFFFF;
   --color-subtle: #5C5F42;
   /* Overlay fijo: conserva el lienzo oscuro incluso en el tema claro. */
   --color-inverse: #10140A;
@@ -159,6 +161,7 @@ html.dark {
 
   --color-canvas: #10140A;
   --color-paper: #171D0F;
+  --color-foto: #F2F1EA;
   --color-ink: #F4F1DC;
   --color-subtle: #B4B397;
   --color-hairline: #3A4626;

@@ -7,7 +7,7 @@ import { buttonClassName } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Blog editorial | TecReview",
   description:
-    "Guías para entender fichas técnicas, comparar dispositivos y usar el catálogo de TecReview con criterio.",
+    "Análisis y guías prácticas para interpretar especificaciones, detectar límites y evaluar tecnología según tus necesidades.",
 };
 
 function formatearFecha(valor: string): string {
@@ -29,10 +29,11 @@ export default function BlogPage() {
           Blog de TecReview
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-subtle">
-          Explicamos cómo leer una ficha técnica y cómo comparar dispositivos
-          sin inventar datos. Las guías son contenido editorial; las
-          especificaciones, precios y valoraciones siempre salen del catálogo
-          real.
+          Análisis técnicos y consejos prácticos para entender qué significan
+          las especificaciones en el uso cotidiano. Explicamos qué puede
+          concluirse de cada dato, qué requiere pruebas y qué conviene revisar
+          antes de elegir. Los precios y las valoraciones se mantienen
+          separados del criterio editorial.
         </p>
       </header>
 

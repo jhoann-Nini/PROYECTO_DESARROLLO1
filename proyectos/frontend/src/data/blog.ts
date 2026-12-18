@@ -104,7 +104,7 @@ export const ARTICULOS_BLOG: ArticuloBlog[] = [
         titulo: "8. Cierra la comparación con evidencia",
         parrafos: [
           "Haz una tabla con tus prioridades y asigna importancia antes de mirar qué teléfono gana. Por ejemplo, puedes dar prioridad alta a autonomía y soporte, media a cámara y baja a juegos si nunca juegas. Así evitas cambiar los criterios para justificar el modelo que más te gusta.",
-          "En TecReview puedes comparar hasta cuatro productos de la misma categoría. Las filas técnicas se construyen con los datos registrados para esa categoría; si un valor falta, aparece «Sin dato». La ficha omite los campos para los que no existe información registrada: no completa valores por inferencia ni convierte una ausencia en una característica del producto. La sugerencia del comparador es informativa y no reemplaza el análisis de tus necesidades.",
+          "En TecReview puedes comparar hasta 4 productos de la misma categoría. Las filas técnicas se construyen con los datos registrados para esa categoría; si un valor falta, aparece «Sin dato». La ficha omite los campos para los que no existe información registrada: no completa valores por inferencia ni convierte una ausencia en una característica del producto. La sugerencia del comparador es informativa y no reemplaza el análisis de tus necesidades.",
           "El precio de referencia y la disponibilidad también deben revisarse con su contexto y fecha. Un precio registrado no garantiza que siga vigente en el comercio. Antes de decidir, contrasta el modelo exacto, la variante de memoria y las condiciones con el fabricante o el establecimiento correspondiente."
         ],
       },
